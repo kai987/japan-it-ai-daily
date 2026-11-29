@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-11-29T01:07:01.007501+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-11-29-top-1",
+      "url": "https://zenn.dev/karamage/articles/506ee10c5fdc59",
+      "source": "Zenn",
+      "topic": "AI開発",
+      "capturedAt": "2026-11-29T01:01:13.022496+00:00",
+      "snapshotSha256": "28d65be92df61e8c90e95a600e5911af7c143d92e3351c7a961a12ec60d52beb",
+      "accessNote": "Full public article body and author tool description; talk is attributed through the article.",
+      "originalTitle": "ルールを増やすな、検証を自動化しろ",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "作者复盘发现约定文档的引用已经失效，并记述了 Claude Code 修改禁止编辑的 SQL。",
+          "quote": "はとっくにリンク切れになっていた",
+          "locator": "導入・最初のSQL編集",
+          "conditions": "Personal report and author interpretation of a conference talk, plus a demonstration of a local harness editor. No controlled outcome comparison.",
+          "usedIn": {
+            "zh": "作者遇到的是一条并未真正挡住修改的约束。",
+            "ja": "著者はClaude Codeに修正を頼んだところ、変更禁止にしていたマイグレーションのSQLが直接書き換えられたと述べています。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "作者提出在编辑入口拒绝改动并测试 Hook 自身。",
+          "quote": "そのHook自体が動くかを確かめるテスト",
+          "locator": "検証できない成果物を信用すること",
+          "conditions": "Personal report and author interpretation of a conference talk, plus a demonstration of a local harness editor. No controlled outcome comparison.",
+          "usedIn": {
+            "zh": "作者给出的做法是在编辑入口调用 Hook，命中受保护文件时拒绝修改，再用测试检查这个 Hook 本身。",
+            "ja": "著者が提案するのは、対象ファイルへの編集をHookで拒み、Hook自身が働くこともテストする手順です。",
+            "interview": "記事ではClaude CodeがマイグレーションのSQLを直接変更し、指示書の参照先も切れていました。私は編集の入口にHookを置いて、模擬JSONで禁止したパスが拒否されるか、通常の編集は通るかを試します。ただし記事は個人の例です。判断が必要な例外や、別の入口からの変更も見落とさないようにします。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "作者工具可检查指令引用、生成 Hook 并用模拟输入测试拒绝。",
+          "quote": "模擬JSONを流し込んで本当に止まるか",
+          "locator": "追記 CC Harness Studio",
+          "conditions": "Personal report and author interpretation of a conference talk, plus a demonstration of a local harness editor. No controlled outcome comparison.",
+          "usedIn": {
+            "zh": "配套工具 CC Harness Studio 把指令引用和 Hook 接线列出来，并用模拟 JSON 验证生成的拦截规则。",
+            "ja": "個人ツールのCC Harness Studioでは、参照切れや重複した指示を確認し、生成したHookに模擬JSONを流して拒否の動作を試せます。"
+          }
+        },
+        {
+          "id": "top1-fact4",
+          "kind": "source-fact",
+          "statement": "自然语言仍可传递设计意图与判断标准。该文章是经验与设计建议。",
+          "quote": "自然言語のルールが不要になるわけではありません",
+          "locator": "検証できない成果物を信用すること",
+          "conditions": "Personal report and author interpretation of a conference talk, plus a demonstration of a local harness editor. No controlled outcome comparison.",
+          "usedIn": {
+            "zh": "文章依据作者经历和一场演讲提出设计主张，没有给出对照组数据。",
+            "ja": "ただし、SQLの書き換えは著者の経験談で、検出率や工数を比較した試験はありません。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "这篇文章把约定、执行位置和可重复的拦截证据放在一条链路上。",
+            "ja": "エージェントへの指示と、編集を拒否する処理の故障を切り分けられる記事です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-29-top-2",
+      "url": "https://dev.classmethod.jp/articles/kinesis-data-streams-queues-getting-started/",
+      "source": "DevelopersIO",
+      "topic": "イベント処理",
+      "capturedAt": "2026-11-29T01:01:12.927350+00:00",
+      "snapshotSha256": "ec031a295d7152de970c5d9bcbae02e876f14924a1a2f5b5be03af9e53c9fdd7",
+      "accessNote": "Full public CLI walkthrough with deployment conditions and received-record observations.",
+      "originalTitle": "Amazon Kinesis Data Streams がサポートしたキューを試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "东京演示在按需流上使用队列接收记录。",
+          "quote": "シャードを直接参照する必要がありません",
+          "locator": "はじめに、検証環境",
+          "conditions": "Tokyo, AWS CLI 2.41.0, one on-demand stream, one record and acknowledgment path. No workload cost or failure-path benchmark.",
+          "usedIn": {
+            "zh": "这次实作给 Kinesis Data Streams 增加了一个供消费者拉取消息的队列入口。",
+            "ja": "Kinesis Data Streamsに書き込まれたデータを、キューの接続先から取得する例です。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "队列从 LATEST 开始，在 ACTIVE 后处理一条 JSON；接收凭据用于确认。",
+          "quote": "ReceiptHandle は ack に渡す値です",
+          "locator": "レコードの処理・受信",
+          "conditions": "Tokyo, AWS CLI 2.41.0, one on-demand stream, one record and acknowledgment path. No workload cost or failure-path benchmark.",
+          "usedIn": {
+            "zh": "队列绑定流的 ARN，起始位置设为 LATEST。",
+            "ja": "ストリームのARNと開始位置LATESTを使ってキューを作り、状態がACTIVEになってから注文を表すJSONを一件送っています。",
+            "interview": "記事ではオンデマンドのストリームに、開始位置をLATESTにしたキューをつなぎました。受信したJSONを処理してからReceiptHandleで応答します。可視性タイムアウトの三十秒を待っても、その一件は戻りませんでした。ただし成功時の試行なので、私は途中で落ちた場合の再配信や重複処理も別に試します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "该次确认后收到空数组，30秒可见性超时过后依然如此。",
+          "quote": "ack したレコードは再び返りませんでした",
+          "locator": "レコードの処理・ack",
+          "conditions": "Tokyo, AWS CLI 2.41.0, one on-demand stream, one record and acknowledgment path. No workload cost or failure-path benchmark.",
+          "usedIn": {
+            "zh": "确认后的队列返回空数组，等到 30 秒可见性超时过去，再接收仍没有出现那条消息。",
+            "ja": "ack後の受信は空で、可視性タイムアウトの30秒が過ぎても同じレコードは返りませんでした。"
+          }
+        },
+        {
+          "id": "top2-fact4",
+          "kind": "source-fact",
+          "statement": "43% 为原文转述的最大值，实测记录只覆盖 CLI 操作和单条消息。",
+          "quote": "データ処理のコストを最大 43% 削減できるとされています",
+          "locator": "はじめに、まとめ",
+          "conditions": "Tokyo, AWS CLI 2.41.0, one on-demand stream, one record and acknowledgment path. No workload cost or failure-path benchmark.",
+          "usedIn": {
+            "zh": "原文提到的最高 43% 成本下降是外部公布的值，本实验只检验操作流程。",
+            "ja": "記事が触れる最大43パーセントのコスト削減は紹介された値で、当該手順の計測結果ではありません。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "读完可以把队列是否创建好、记录是否读到和处理是否确认分开检查。",
+            "ja": "送信、受信、確認応答を分けて追えるので、どこまで成功したかを記録できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-29-top-3",
+      "url": "https://qiita.com/yakumo_09/items/6c1764ee0c216819cd47",
+      "source": "Qiita",
+      "topic": "グラフ分析",
+      "capturedAt": "2026-11-29T01:01:13.195354+00:00",
+      "snapshotSha256": "07398775c8dbdb7838d1bd7dd578173a697e35cf3d57739bda47717230debc4c",
+      "accessNote": "Full public article, including measured results, billing assumptions and sample compatibility. AWS primary documentation checked for compute and auto-stop behavior.",
+      "originalTitle": "【AWS】Amazon Neptuneにグラフセッションが来たので、どれくらい安くなるのか試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "Graph Sessions 休止后保留图数据，查询到来时恢复。",
+          "quote": "15分間アクセスがないと自動で止まり",
+          "locator": "Neptune グラフセッションとは",
+          "conditions": "Tokyo, small synthetic graph, two resume observations. Cost projection assumes 40 hours, 1 GB and initial memory; the comparison is not a bill.",
+          "usedIn": {
+            "zh": "图分析库如果只在检索或开发时使用，空闲的计算资源也会影响账单。",
+            "ja": "Neptune AnalyticsのGraph Sessionsは、グラフのデータを残しながら、アクセスのない時間に計算を止めます。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "1000节点、999边的案例，记录了两次恢复及暖态查询。",
+          "quote": "10.96秒 / 6.81秒",
+          "locator": "東京で動かしてみる・実測表",
+          "conditions": "Tokyo, small synthetic graph, two resume observations. Cost projection assumes 40 hours, 1 GB and initial memory; the comparison is not a bill.",
+          "usedIn": {
+            "zh": "作者在东京用 1000 个节点、999 条边做了两次恢复测试。",
+            "ja": "1000ノードと999エッジを扱った試験で、休止後の初回クエリの応答は二回で10.96秒と6.81秒でした。",
+            "interview": "Graph Sessionsは十五分間使わないと計算を止め、データは残します。記事では千ノードのグラフで、停止後の最初のopenCypherクエリを二回測ると、十一秒弱と七秒弱でした。ただし本番の遅延分布を示す数字ではありません。私は通常の応答と再開後の初回を分け、月の稼働時間や保存量も記録します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "40小时乘东京单价再计存储得到估算；GetGraph 在暂停时依旧为 AVAILABLE。",
+          "quote": "データは 1 GB、メモリが開始サイズを超えない前提",
+          "locator": "どれくらい安くなるのか",
+          "conditions": "Tokyo, small synthetic graph, two resume observations. Cost projection assumes 40 hours, 1 GB and initial memory; the comparison is not a bill.",
+          "usedIn": {
+            "zh": "GetGraph 在暂停期间仍显示 AVAILABLE，作者通过 CloudWatch 指标出现空档判断是否停止。",
+            "ja": "停止中にもGetGraphではAVAILABLEが返り、著者はCloudWatchメトリクスの途切れを観察して停止を推定しました。"
+          }
+        },
+        {
+          "id": "top3-fact4",
+          "kind": "source-fact",
+          "statement": "原文指出 Gremlin 样例和 openCypher 的差异，以及持续活跃时的价格边界。",
+          "quote": "そのまま差し替えることはできません",
+          "locator": "AI-DLC で Neptune を使う",
+          "conditions": "Tokyo, small synthetic graph, two resume observations. Cost projection assumes 40 hours, 1 GB and initial memory; the comparison is not a bill.",
+          "usedIn": {
+            "zh": "本次实验的限制是只观测了两次恢复，无法据此推断生产系统的延迟分布。",
+            "ja": "ただし、再開の試行は二回で、常時使う場合は同じメモリ量で時間単価が高くなり得ます。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "把休止监测、冷启动和月度费用分开阅读，容易看出各自的证据和适用范围。",
+            "ja": "実測した復帰時間と利用条件からの費用試算を、別の根拠として読めます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-29-top-4",
+      "url": "https://dev.classmethod.jp/articles/amazon-route53-az-affinity-routing/",
+      "source": "DevelopersIO",
+      "topic": "ネットワーク",
+      "capturedAt": "2026-11-29T01:01:12.980846+00:00",
+      "snapshotSha256": "19b003e41f96ff41fc96fe60cec0d5749443c9eaa271a5718b9f5274a755b64c",
+      "accessNote": "Full public worked example; AWS official AZ-affinity description corroborates the policy name and observed ordering.",
+      "originalTitle": "Amazon Route 53 のアフィニティルーティングを試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "东京的三台 EC2 通过 VPC Resolver 测试可用区亲和响应。",
+          "quote": "クライアントと同じ AZ のレコードで応答",
+          "locator": "はじめに、検証環境",
+          "conditions": "Tokyo three EC2 clients via VPC Resolver and an external PC. DNS response observations after changes; no service traffic, failover or cost measurements.",
+          "usedIn": {
+            "zh": "Route 53 的 AZ 亲和路由让同一域名可以根据 VPC 查询方所在的可用区返回不同地址。",
+            "ja": "Route 53のアフィニティルーティングは、VPC内のクライアントと同じAZに結び付くDNSレコードを優先します。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "用 AZ ID 配置，私有区将 TTL 设为5秒再逐台验证。",
+          "quote": "AZ 名が指す AZ はアカウントごとに異なる場合がある",
+          "locator": "設定 AZ ID と Zone Group",
+          "conditions": "Tokyo three EC2 clients via VPC Resolver and an external PC. DNS response observations after changes; no service traffic, failover or cost measurements.",
+          "usedIn": {
+            "zh": "为了让分组可核对，记录关联的是 AZ ID，而不是可能因账户而变化的可用区名称。",
+            "ja": "設定に使ったのはアカウントによって対応が異なり得るAZ名ではなく、AZ IDです。",
+            "interview": "記事ではAZ IDごとにレコードを用意し、東京の三つのAZからVPC Resolverに問い合わせています。一つのAZの値を外すと、Zone Group、Region、Globalの順に候補を確認できました。ただしこれはDNSの結果です。私は更新後にTTLを待って、同じ端末から実際の接続先と応答時間も記録します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "移除目标 AZ、组、区域记录后依次得到组、区域和全局地址。",
+          "quote": "この順に1件ずつ削除",
+          "locator": "結果・フォールバック",
+          "conditions": "Tokyo three EC2 clients via VPC Resolver and an external PC. DNS response observations after changes; no service traffic, failover or cost measurements.",
+          "usedIn": {
+            "zh": "删除一个区的记录后，仅该区按 Zone Group 回退；接着移除组和区域记录，响应依次落到 Region、Global。",
+            "ja": "各EC2には当初同じAZの値が返りました。"
+          }
+        },
+        {
+          "id": "top4-fact4",
+          "kind": "source-fact",
+          "statement": "VPC 外得到全局记录，该实验测的是 DNS 响应。",
+          "quote": "VPC の外からのクエリには、Global のレコードが返りました",
+          "locator": "結果・パブリックホストゾーン",
+          "conditions": "Tokyo three EC2 clients via VPC Resolver and an external PC. DNS response observations after changes; no service traffic, failover or cost measurements.",
+          "usedIn": {
+            "zh": "项目若想降低跨可用区流量，还需在部署后观察实际连接。",
+            "ja": "公開ゾーンでもVPC内のEC2はAZ別の応答を得ましたが、VPC外のPCではGlobalになりました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "逐级移除记录能看清优先顺序，同时验证其他可用区有没有受到影响。",
+            "ja": "フォールバックの各段階を意図して発生させ、影響しない問い合わせ元まで比較しています。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-29-top-5",
+      "url": "https://qiita.com/engchina/items/ab313cba6f3a979c67f0",
+      "source": "Qiita",
+      "topic": "データ運用",
+      "capturedAt": "2026-11-29T01:01:13.784451+00:00",
+      "snapshotSha256": "6f69a80f70db6f81751615421985c1870d20d1796a52d57294e677ecbaf42a50",
+      "accessNote": "Full public walkthrough including failure output, recovery procedure and Delta history.",
+      "originalTitle": "【Oracle AI Data Platform】Notebook を Workflow のジョブにして毎日 7 時に実行する：手で止めたクラスタで失敗した話も",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "大阪区域以合成订单试跑 Notebook task，并设置日本时间七点的日程。",
+          "quote": "同じジョブを同時に 1 つだけ実行する",
+          "locator": "ジョブの名前と説明",
+          "conditions": "Osaka, synthetic order data, one failed and one successful manual launch. Scheduled execution and idle-stop restart not tested.",
+          "usedIn": {
+            "zh": "Oracle AIDP 的案例在大阪区域把现有的 Spark Notebook 包进 Workflow。",
+            "ja": "Oracle AI Data PlatformのNotebookを再利用するため、著者はワークスペース内でWorkflowのNotebook taskを設定しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "第一次手动触发失败，启动到 Active 后再次手动执行成功。",
+          "quote": "ユーザーが手で止めたクラスタは Workflow から起動できない",
+          "locator": "Run now で試す",
+          "conditions": "Osaka, synthetic order data, one failed and one successful manual launch. Scheduled execution and idle-stop restart not tested.",
+          "usedIn": {
+            "zh": "第一次点 Run now 后，任务在约一秒内报 WORKFLOW_EXECUTION_0068。",
+            "ja": "最初のRun nowは、手動で停止したクラスタをWorkflowが起動できず、WORKFLOW_EXECUTION_0068で約一秒後に失敗しました。",
+            "interview": "Oracle AIDPの記事では、手で止めたクラスタがWorkflowから起動できず、最初のRun nowが失敗しました。起動後の成功は、Delta表のDESCRIBE HISTORYで版が増えたことまで確認しています。ただし手動実行の結果です。私は時刻の基準をそろえ、定期実行の履歴と表の版を次の実行でも照合します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "目录显示未变化，使用 Delta 历史的操作和时刻证明表新增版本1。",
+          "quote": "version 1 がジョブによる書き換えです",
+          "locator": "Delta 表が作り直されたことを確かめる",
+          "conditions": "Osaka, synthetic order data, one failed and one successful manual launch. Scheduled execution and idle-stop restart not tested.",
+          "usedIn": {
+            "zh": "目录页显示的更新时间仍停在以前的值，于是作者查询 DESCRIBE HISTORY。",
+            "ja": "カタログの更新日時表示が変わらなかったため、著者はDESCRIBE HISTORYでDelta表の版を調べました。"
+          }
+        },
+        {
+          "id": "top5-fact4",
+          "kind": "source-fact",
+          "statement": "原文两次运行为手动触发，未验证计划触发及空闲停止后的恢复。",
+          "quote": "Idle timeout で止まったクラスタがジョブから再開されるかは、今回は確かめていません",
+          "locator": "気になった点",
+          "conditions": "Osaka, synthetic order data, one failed and one successful manual launch. Scheduled execution and idle-stop restart not tested.",
+          "usedIn": {
+            "zh": "报告的成功来自手动发起的执行。",
+            "ja": "スケジュールには日本時間の7時を指定していますが、記事で成功した実行は手動です。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "从失败日志一路检查到结果表版本，避免用目录页更新时间误判数据是否更新。",
+            "ja": "実行成功の表示に加えて、下流が読む表の版を照合する手順があります。"
+          }
+        }
+      ]
+    }
+  ]
+}
