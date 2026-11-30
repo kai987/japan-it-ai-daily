@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T01:26:28.142Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "短い録音をすぐ画面に出したいとき、同期文字起こしを使うかどうか、何を確かめますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "550e7b3e5ded1cdd939bd7d0de9e1c6b593af93a6b8f2f8f75dd0580b20ef918",
+      "audioSha256": "b6d20592fdfc0e60e17c079f8d2f46fc47fe209a5b59b2f59f8c6e4a4513673e",
+      "durationSeconds": 7.046
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "音声の容量と、いつ結果が必要かを見ます。TranscribeAudioは直接入力が25メガ、S3指定が500メガまでで、単語の時刻も返せます。記事では10秒の音声なら同期は1秒未満でした。ただし、バッチの計測には1秒ごとの状態確認も入っています。本番に入れる前に自分の環境で測り、句読点のない結果が読みやすいかも確認します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "bbffe404b2395208c777e1dfba639ad9817a21b6f3696375bc2dca277f9377d9",
+      "audioSha256": "cadb2d007230f77966dba598a611a1468cbc2cb2503ee910b196db5abc7567e7",
+      "durationSeconds": 28.098,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "データに業務用のコードが入っていて、質問への回答がばらつく場合は、どう改善しますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "ee41e595edd3c5bd1e8434904678da5c4fdf1ee5ba75f890894ac434a8031bcf",
+      "audioSha256": "0bee4853d83987771dcf1a5b69a31b3f9e3f23e058cda7b054fea7757a6f92ca",
+      "durationSeconds": 6.858
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "先に、集計に含める範囲を担当者と決めます。記事の例では、売上はstsが1の注文だけで、年度は4月始まりです。列の説明とカスタム指示に書き、Dataset Evaluationで確認します。改善に使わなかったCSVの6問でも前後を比べます。ただし45行の例ですし、聞き返しも不正解扱いなので、実際の業務の質問を増やします。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "9b26d16df966603db355b51519d36cf3491a49d3c1095767f502def5ae61aed5",
+      "audioSha256": "2c86abafecb49ba2cee087df24400ab74412ab1a668add757bf32ff790192d09",
+      "durationSeconds": 27.327,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "コードを変えていないiPadアプリが、新しいビルドで起動しなくなったら、どう切り分けますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "0f9074d5f2baf3809e4185ef05932b27d229e51e6f2c185f60f5c9db45c7f5ff",
+      "audioSha256": "fdb6bc7f056e56c55a6f050ab6eec032366943101f72dbe51f8278a999163fab",
+      "durationSeconds": 6.675
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "起動できた版と失敗した版で、端末のOSとSDKの組み合わせを並べます。記事ではiPadOS 27.2で白画面でしたが、きっかけは新しいSDKでUISceneへの対応が必須になったことです。同じ端末でSDKだけを変えたビルドを比べ、次にOSだけを変えます。Deployment Targetを下げても新APIを使えるとは限らないので、対象端末で起動まで見ます。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "7088d8da6b3b400df45f10f242a993037499096702b0c3bef5bd7e8c7bf412f2",
+      "audioSha256": "f3099b88bbb2ad91438ed880984cee02edb2d11ed7779928e6f18c867d935d4c",
+      "durationSeconds": 28.687,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "EC2を入れ替えて接続先のIPを持ち越すなら、どの情報と動作を確認しますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "8c8d4532bbf15695befaed22b64f36e38b58cb99eb1fd2a1ad3cc9c122e73580",
+      "audioSha256": "e0f54eb3764f73536cc47bc0f7d8787553fca81bbc6fc02d84a80a0dc267477b",
+      "durationSeconds": 6.86
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "同じAZに待機側を用意して、管理用とは別のENIを付け替えます。プライベートIPv4、MAC、セキュリティグループは前後で照合します。アタッチメントIDは変わるので、新しいIDと接続先を記録し、OSでもアドレスを見ます。ただし、記事は属性とOSの表示までです。切り替え試験では新しい通信と既存セッションを別々に確認します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "9ae70df709e92bb6c637e450b0d74d822dd473cc02a88e540a3e21963ad7071b",
+      "audioSha256": "1e1c2deecf14b0044d4796ba392af50e2ad6a6dcc9ffce0766ef5f48d6d19531",
+      "durationSeconds": 27.28,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "別組織の保管庫にデータベースのバックアップがあれば、復元できると判断しますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "1b6549157844220fd3fa34c3f34a5097bee64787fc49651093e31a22eb26b172",
+      "audioSha256": "ecf25a4191304fa3f1d5eedffd13c284ef82119f30c7315efdfdd36b17488c27",
+      "durationSeconds": 6.187
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "保管庫にバックアップが見えたら、実際に復元してデータを読みます。記事では東京のCloud SQLを大阪のBackup Vaultに保存し、別組織で3行を確認できました。ただし、元のプロジェクトの参照権限を外すと、保管側のオーナーでも403でした。監査ログを見ながら、本番を想定した権限で復元し、必要な時点まで戻せるかを調べます。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "a94a3d7f6aaa2584cbcbe63067bfef7068f768672fa150a36af1e7a194251d5e",
+      "audioSha256": "c6cfe40764ca05cd965d691aed42da7944482e76a706d38e559cd92bdde83d79",
+      "durationSeconds": 26.214,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "文字起こしやデータへの質問を評価するとき、数字と一緒にどの条件を残しますか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "58c0756af6fc9df09957717b84b9b33ebed892d01097202c243084ae094d957a",
+      "audioSha256": "e3387138e629e9eadebf17d7074c948cc73b9f46e77f7569e263579fc8381656",
+      "durationSeconds": 6.698
+    },
+    {
+      "index": 2,
+      "text": "Deployment Targetと実際に動くOSの条件はどう違いますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "789370cbdd3c08218b9dc055404ed279c054f1d2ad69842af592f62b4d221110",
+      "audioSha256": "4878b6b3797af238548300d13c26a8b3e0399e4aaefa068b08cf61cd3eac87dd",
+      "durationSeconds": 5.351
+    },
+    {
+      "index": 3,
+      "text": "ENIの付け替えとバックアップの復元で、設定の表示以外に何を確認しますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "8dcb8b1e877124f98fef47d74760291b54d3f187ccd3a928c302e332b559ceee",
+      "audioSha256": "30601a6ad8c6ce04572ebf77b726fbe02d3416e2835eebba7db9d955f3578f7f",
+      "durationSeconds": 6.31
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      20,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-11-30T01:26:31.333Z"
+}
