@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-30",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-11-30T01:09:27.896273+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-11-30-top-1",
+      "url": "https://dev.classmethod.jp/articles/amazon-transcribe-transcribeaudio-sync-api/",
+      "source": "DevelopersIO",
+      "topic": "音声認識",
+      "capturedAt": "2026-11-30T01:01:55.666654+00:00",
+      "snapshotSha256": "1b9e054c8b5b83e5e432f4ab74ecd2338f559c0550d4ee4ccef881d961f75b16",
+      "accessNote": "Full public original article, including request/response format, timing collection and sample differences.",
+      "originalTitle": "[アップデート] Amazon Transcribe に同期 API の TranscribeAudio が追加されたのでバッチ文字起こしと比べてみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "同步允许直传最大25 MB，或指定S3最大500 MB，响应包含整段和词级结果。",
+          "quote": "25 MB）か、S3 の URI を指定（最大 500 MB）",
+          "locator": "TranscribeAudio・入力",
+          "conditions": "Three Japanese audio lengths in a single scenario, five repetitions per input style and batch polling baseline; no broad accuracy or streaming comparison.",
+          "usedIn": {
+            "zh": "此前通过 Amazon Transcribe 的批作业来转写时，应用要提交任务、轮询状态并读取结果。",
+            "ja": "Amazon Transcribeの同期API、TranscribeAudioは、一回の応答で音声ファイルの文字起こしを返します。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "三档日本语音分别测量五次，包含批处理轮询和获取JSON。",
+          "quote": "それぞれ 5 回ずつ測った中央値",
+          "locator": "応答時間・条件",
+          "conditions": "Three Japanese audio lengths in a single scenario, five repetitions per input style and batch polling baseline; no broad accuracy or streaming comparison.",
+          "usedIn": {
+            "zh": "原文用 10 秒、1 分钟和 10 分钟的日语音频来比这两种入口及原批处理，每种条件跑五次。",
+            "ja": "著者は10秒、1分、10分の日本語音声で、直接入力、S3入力、バッチを各5回ずつ計測しました。",
+            "interview": "音声の容量と、いつ結果が必要かを見ます。TranscribeAudioは直接入力が25メガ、S3指定が500メガまでで、単語の時刻も返せます。記事では10秒の音声なら同期は1秒未満でした。ただし、バッチの計測には1秒ごとの状態確認も入っています。本番に入れる前に自分の環境で測り、句読点のない結果が読みやすいかも確認します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "十分钟直传6.54秒、S3为5.86秒、批处理39.03秒；转输解释为作者推测。",
+          "quote": "6.54 秒",
+          "locator": "応答時間・10分の比較",
+          "conditions": "Three Japanese audio lengths in a single scenario, five repetitions per input style and batch polling baseline; no broad accuracy or streaming comparison.",
+          "usedIn": {
+            "zh": "10 秒样本三组中位数分别为直传 0.66 秒、S3 0.67 秒、批处理 7.53 秒。",
+            "ja": "10秒の中央値は直接0.66秒、S3が0.67秒、バッチが7.53秒でした。"
+          }
+        },
+        {
+          "id": "top1-fact4",
+          "kind": "source-fact",
+          "statement": "原文只对照局部文本，两种形式在标点、空格和部分数字识别上存在差异。",
+          "quote": "句読点が付かない上に単語の間にスペース",
+          "locator": "認識精度・表示形式",
+          "conditions": "Three Japanese audio lengths in a single scenario, five repetitions per input style and batch polling baseline; no broad accuracy or streaming comparison.",
+          "usedIn": {
+            "zh": "准确率方面只比较了给定稿件片段，同步结果在几个数字和时刻上更贴近原文。",
+            "ja": "数字や時刻が同期側で正しく入った例が示されています。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "读者可以直接对照接口耗时、输出内容和客户端迁移的三个问题。",
+            "ja": "処理時間の測定範囲と、既存の表示に影響するフォーマットの差を一緒に確認できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-30-top-2",
+      "url": "https://dev.classmethod.jp/articles/202611230-aws-quick-ai-ready-datasets/",
+      "source": "DevelopersIO",
+      "topic": "データ分析",
+      "capturedAt": "2026-11-30T01:01:55.825203+00:00",
+      "snapshotSha256": "3f3e02b6f3357208ac941a5cca45062ad70d583ab8540e0c83cafdcda8098706",
+      "accessNote": "Full public case study, including updated editing workflow, evaluation settings, rules and the two separate question sets.",
+      "originalTitle": "[アップデート] AWS Quick で既存のデータセットを作り直さずにセマンティクスを追加できるようになったので、Dataset Evaluation で正解率を比べてみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "东京测试中旧定义的连接、类型转换、计算字段及过滤作为步骤保留。",
+          "quote": "結合、型変換、計算フィールド、フィルタがステップとして引き継がれました",
+          "locator": "まとめ・移行",
+          "conditions": "Small Tokyo example of 45 records and 11 columns. Six reserved CSV questions and ten development questions. Clarifying replies counted wrong.",
+          "usedIn": {
+            "zh": "AWS Quick 更新了兼容的旧数据集编辑入口。",
+            "ja": "AWS Quickは、対応するレガシーデータセットを編集すると新しいデータ準備画面で開きます。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "受注数据45行11列，业务规则明确sts为1才核算销售。",
+          "quote": "件数は 45 行・11 列",
+          "locator": "Dataset Evaluation・業務定義",
+          "conditions": "Small Tokyo example of 45 records and 11 columns. Six reserved CSV questions and ten development questions. Clarifying replies counted wrong.",
+          "usedIn": {
+            "zh": "只看字段和值，AI 无法从 45 行 11 列样例中确定什么状态算有效订单以及何时换财年。",
+            "ja": "Dataset Evaluationで、45行11列のデータに対する回答を比較しました。",
+            "interview": "先に、集計に含める範囲を担当者と決めます。記事の例では、売上はstsが1の注文だけで、年度は4月始まりです。列の説明とカスタム指示に書き、Dataset Evaluationで確認します。改善に使わなかったCSVの6問でも前後を比べます。ただし45行の例ですし、聞き返しも不正解扱いなので、実際の業務の質問を増やします。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "开发题1/10升到10/10，未用于调整的CSV题2/6升到6/6。",
+          "quote": "6 問中 6 問正解",
+          "locator": "改善前後・CSV本番用評価",
+          "conditions": "Small Tokyo example of 45 records and 11 columns. Six reserved CSV questions and ten development questions. Clarifying replies counted wrong.",
+          "usedIn": {
+            "zh": "用于修改规则的 10 道题从答对 1 道升至 10 道。",
+            "ja": "改善に使った開発用10問は1問から10問、改善案には使わずCSVで渡した本番用6問は2問から6問の正解になりました。"
+          }
+        },
+        {
+          "id": "top2-fact4",
+          "kind": "source-fact",
+          "statement": "只有16题；参数保留旧界面，升级保存后不可回旧界面。",
+          "quote": "ほかのデータセットでも同じ幅で上がるとは限りません",
+          "locator": "注意点・まとめ",
+          "conditions": "Small Tokyo example of 45 records and 11 columns. Six reserved CSV questions and ten development questions. Clarifying replies counted wrong.",
+          "usedIn": {
+            "zh": "这个结果受 16 道题和一份小数据集的限制。",
+            "ja": "ただし、16問と小さなデータで得た値です。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "案例把数据集保留、补齐业务定义和独立评估分成了可检查的动作。",
+            "ja": "テーブル構造と業務上の定義を分け、改善に使った問題と採点だけの問題も区別しています。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-30-top-3",
+      "url": "https://qiita.com/poku_log/items/180521e18268d6b0340b",
+      "source": "Qiita",
+      "topic": "アプリ開発",
+      "capturedAt": "2026-11-30T01:01:55.906919+00:00",
+      "snapshotSha256": "cc5c7837c7236351f6a22b0536dfc6f8efbd124204f47ec99e058ea5893ac784",
+      "accessNote": "Full public engineering article, built around one observed iPad startup failure and a compatibility discussion.",
+      "originalTitle": "最新SDKでビルドしたらアプリが起動しなくなった話から考える、システム保守と互換性",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "iPadOS 27.2，应用源码未改，新SDK构建的应用启动失败。",
+          "quote": "白画面のままクラッシュ",
+          "locator": "導入・iPadでの事例",
+          "conditions": "One iPad app on iPadOS 27.2 with a new SDK build. No exhaustive OS/SDK or deployment-target compatibility matrix.",
+          "usedIn": {
+            "zh": "一次 iPad 端的故障发生在源码没有改动的情况下。",
+            "ja": "著者はiPadOS 27.2の端末で、最新SDKから作ったアプリが白画面のままクラッシュした経験を記しています。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "最低运行系统设定不代表新SDK API在旧系统可以运行，UIScene是构建触发要求。",
+          "quote": "Deployment Targetを低く設定しても",
+          "locator": "OS・SDK・Deployment Target",
+          "conditions": "One iPad app on iPadOS 27.2 with a new SDK build. No exhaustive OS/SDK or deployment-target compatibility matrix.",
+          "usedIn": {
+            "zh": "同一应用在编译成功时仍可能启动失败。",
+            "ja": "記事は互換性を、ソースがビルドできること、既存バイナリを動かせること、期待する動作を保てることなどに分けます。",
+            "interview": "起動できた版と失敗した版で、端末のOSとSDKの組み合わせを並べます。記事ではiPadOS 27.2で白画面でしたが、きっかけは新しいSDKでUISceneへの対応が必須になったことです。同じ端末でSDKだけを変えたビルドを比べ、次にOSだけを変えます。Deployment Targetを下げても新APIを使えるとは限らないので、対象端末で起動まで見ます。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "原文区分端末OS和构建SDK，变更变量需要分别隔离。",
+          "quote": "端末のOSはiPadOS 27.2でしたが",
+          "locator": "互換性を失うきっかけ",
+          "conditions": "One iPad app on iPadOS 27.2 with a new SDK build. No exhaustive OS/SDK or deployment-target compatibility matrix.",
+          "usedIn": {
+            "zh": "作者当时同时更新了测试端系统与开发工具，事后建议按验证目的拆分。",
+            "ja": "著者の当時の検証では、端末とビルド条件を両方最新にしていました。"
+          }
+        },
+        {
+          "id": "top3-fact4",
+          "kind": "source-fact",
+          "statement": "文章讨论旧SDK临时选择与迁移，本例不是兼容组合的系统实测。",
+          "quote": "暫定対応として旧SDKでのビルドを継続",
+          "locator": "対応方法を決める",
+          "conditions": "One iPad app on iPadOS 27.2 with a new SDK build. No exhaustive OS/SDK or deployment-target compatibility matrix.",
+          "usedIn": {
+            "zh": "原文是单个项目的维护复盘，适用条件取决于项目采用的生命周期、目标端系统和发布要求。",
+            "ja": "ただし、白画面とクラッシュは一つのアプリの事例で、SDKやOSの全組み合わせを試した結果ではありません。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "案例用真实白屏说明构建与运行要分别验收。",
+            "ja": "ビルド成功、起動、動作の証拠を分けて、問題を起こした変更に近づけます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-30-top-4",
+      "url": "https://dev.classmethod.jp/articles/ec2-secondary-eni-reattach-attributes/",
+      "source": "DevelopersIO",
+      "topic": "ネットワーク",
+      "capturedAt": "2026-11-30T01:01:55.649932+00:00",
+      "snapshotSha256": "707b302b495064f5fb6a47be29ba6ceb51ba291bd621197c241fae4e40dcb037",
+      "accessNote": "Full public CLI and OS walkthrough, observation tables and scoped conclusions.",
+      "originalTitle": "EC2 のセカンダリ ENI の付け替えについて整理して、実際に試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "两台同AZ同子网的东京t3.micro使用Amazon Linux 2023。",
+          "quote": "同じ AZ にある必要があります",
+          "locator": "検証環境",
+          "conditions": "Two t3.micro Amazon Linux 2023 instances, same Tokyo AZ and subnet; properties and OS observation only, no reachability, application continuity or failover time.",
+          "usedIn": {
+            "zh": "在东京的同一可用区和子网，作者用两台 t3.micro 验证辅助网卡的切换。",
+            "ja": "EC2のセカンダリENIを、東京の同じAZ・同じサブネットに置いた二台のt3.microで付け替えた記事です。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "ENI的四项属性保持，状态经历未连接，再连接有新附件ID。",
+          "quote": "ENI ID・IPv4 アドレス・MAC アドレス・セキュリティグループ ID は残っていました",
+          "locator": "デタッチ・CLI差分",
+          "conditions": "Two t3.micro Amazon Linux 2023 instances, same Tokyo AZ and subnet; properties and OS observation only, no reachability, application continuity or failover time.",
+          "usedIn": {
+            "zh": "三次比较显示 ENI ID、私有 IPv4、MAC 和安全组都保持原值。",
+            "ja": "付け替えたのは、IPアドレス一つではなく、アドレスを持つ同じENIです。",
+            "interview": "同じAZに待機側を用意して、管理用とは別のENIを付け替えます。プライベートIPv4、MAC、セキュリティグループは前後で照合します。アタッチメントIDは変わるので、新しいIDと接続先を記録し、OSでもアドレスを見ます。ただし、記事は属性とOSの表示までです。切り替え試験では新しい通信と既存セッションを別々に確認します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "B的操作系统显示刚挂载的ENI，实验用的为网卡的主IPv4。",
+          "quote": "対象 ENI の MAC アドレスと IPv4 アドレスが表示されました",
+          "locator": "インスタンス B・OS確認",
+          "conditions": "Two t3.micro Amazon Linux 2023 instances, same Tokyo AZ and subnet; properties and OS observation only, no reachability, application continuity or failover time.",
+          "usedIn": {
+            "zh": "作者同时在两个 Amazon Linux 2023 实例上检查系统视角。",
+            "ja": "取り外した後、AのOSでは対象のMACとIPv4が消え、Bに取り付けると同じ値がBに表示されました。"
+          }
+        },
+        {
+          "id": "top4-fact4",
+          "kind": "source-fact",
+          "statement": "原文只核对属性与OS显示，不验证通信、会话、应用和数据切换。",
+          "quote": "既存セッションの引き継ぎは検証していません",
+          "locator": "対象範囲・まとめ",
+          "conditions": "Two t3.micro Amazon Linux 2023 instances, same Tokyo AZ and subnet; properties and OS observation only, no reachability, application continuity or failover time.",
+          "usedIn": {
+            "zh": "可用区相同是挂载条件。",
+            "ja": "ただし、別インスタンスへの付け替えには同じAZが必要です。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "把接口属性与新的挂载关系对应起来，可以判断哪些值随接口保留。",
+            "ja": "インターフェイス自身の値、接続に属する値、OSで観察できる動作を分類できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-11-30-top-5",
+      "url": "https://dev.classmethod.jp/articles/google-cloudsql-cross-org-bk-myan-20261129/",
+      "source": "DevelopersIO",
+      "topic": "災害復旧",
+      "capturedAt": "2026-11-30T01:01:55.824971+00:00",
+      "snapshotSha256": "a4e8f0977ce1f56bdea9bf51d71166dec887980ca2ee76fa8735c6336ab93dd2",
+      "accessNote": "Full public independent recovery report with permissions, audit evidence and scoped test matrix.",
+      "originalTitle": "【 Google Cloud 】 Cloud SQL のバックアップを別組織の大阪リージョンの Backup Vault に置いて、DRとランサムウェア対策を兼用する構成を試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "东京源库和备份计划，大阪跨组织Vault，实际恢复三条测试记录。",
+          "quote": "テストデータの3行を確認できました",
+          "locator": "検証結果①",
+          "conditions": "Two organizations and projects, Tokyo source and Osaka vault and restore, three synthetic records; pending project deletion only, without CMEK or service-control boundary tests.",
+          "usedIn": {
+            "zh": "原文将东京 Cloud SQL 的备份放到另一组织的大阪 Backup Vault。",
+            "ja": "著者は組織Aの東京にあるCloud SQLを、組織Bの大阪に置いたBackup Vaultへ保存しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "源端缺cloudsql.backupRuns.get时，另一组织管理员恢复仍报403。",
+          "quote": "控えの組織のオーナーでも",
+          "locator": "検証結果②・監査ログ",
+          "conditions": "Two organizations and projects, Tokyo source and Osaka vault and restore, three synthetic records; pending project deletion only, without CMEK or service-control boundary tests.",
+          "usedIn": {
+            "zh": "接下来，作者去掉源项目的 cloudsql.backupRuns.get 权限。",
+            "ja": "バックアップが見えていても、元のプロジェクトからcloudsql.backupRuns.getを外すと、組織Bのオーナーでも復元は403になりました。",
+            "interview": "保管庫にバックアップが見えたら、実際に復元してデータを読みます。記事では東京のCloud SQLを大阪のBackup Vaultに保存し、別組織で3行を確認できました。ただし、元のプロジェクトの参照権限を外すと、保管側のオーナーでも403でした。監査ログを見ながら、本番を想定した権限で復元し、必要な時点まで戻せるかを調べます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "库删除后备份保留；项目删除保留期内是否能恢复取决于原权限。",
+          "quote": "プロジェクトを削除した後（削除の保留中）",
+          "locator": "検証結果③〜⑤",
+          "conditions": "Two organizations and projects, Tokyo source and Osaka vault and restore, three synthetic records; pending project deletion only, without CMEK or service-control boundary tests.",
+          "usedIn": {
+            "zh": "作者另测了删除源实例以及删除源项目尚在保留期的情形。",
+            "ja": "元のインスタンスを削除してもVaultのバックアップは残り、元の権限を付け直すと復元できました。"
+          }
+        },
+        {
+          "id": "top5-fact4",
+          "kind": "source-fact",
+          "statement": "跨区保管后的PITR限制在源区，恢复到大阪用已有备份时间点；CMEK和VPC边界未实测。",
+          "quote": "元のインスタンスと同じリージョンの新しいインスタンス",
+          "locator": "前提・未検証事項",
+          "conditions": "Two organizations and projects, Tokyo source and Osaka vault and restore, three synthetic records; pending project deletion only, without CMEK or service-control boundary tests.",
+          "usedIn": {
+            "zh": "实验限制包括未覆盖完全清除后的各种状态、CMEK 和 VPC Service Controls 边界。",
+            "ja": "ただし、削除保留中の結果であり、完全削除のあらゆる形態を検証したわけではありません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "文章把备份能保留和恢复会被授权的证据分开，适合用于设计灾难演练。",
+            "ja": "データが残ることと復元の権限が残ることを、それぞれ実験で確かめています。"
+          }
+        }
+      ]
+    }
+  ]
+}
