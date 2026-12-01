@@ -26,6 +26,36 @@ for (const locale of ['zh', 'ja']) {
     await result.click();
     await expect(page).toHaveURL(new RegExp(`/daily/${oldest.id}/\\?search=`));
   });
+
+  test(`${locale}: archived titles can be selected while monthly text is still loading`, async ({ page }) => {
+    const manifest = await (await page.request.get(`${root}search-index.json`)).json();
+    const index = await (await page.request.get(manifest.titlesUrl)).json();
+    const title = index.reports.at(-1).articles[0].title;
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    let loading = false;
+    await page.route(`**${manifest.shards[0]}`, async (route) => {
+      loading = true;
+      await gate;
+      await route.continue();
+    });
+    await page.addInitScript((language) => localStorage.setItem('site-language', language), locale);
+    await page.goto(`${root}archive/`);
+    const input = page.locator('.site-search-input');
+    try {
+      await input.fill(title);
+      await expect.poll(() => loading).toBe(true);
+      await expect(page.locator('.site-search-status')).toContainText(locale === 'ja' ? '本文を検索中' : '正在搜索全文');
+      await expect(page.locator('.site-search-result-title').first()).toHaveText(title);
+      await input.press('ArrowDown');
+      await expect(page.locator('.site-search-result[aria-selected="true"] .site-search-result-title')).toHaveText(title);
+    } finally {
+      release();
+    }
+    await expect(page.locator('.site-search-status')).toContainText('件の候補');
+    await expect(page.locator('.site-search-result[aria-selected="true"] .site-search-result-title')).toHaveText(title);
+  });
+
 }
 
 test('a failed historical shard is retryable and never appears as a complete partial search', async ({ page }) => {
@@ -64,4 +94,17 @@ test('changing a query during a delayed shard load cannot restore stale results'
   await page.waitForTimeout(200);
   await expect(page.locator('.site-search-status')).toHaveText('最近の記事');
   await expect(page.locator('.site-search-result')).toHaveCount(6);
+});
+
+test('an unavailable title index still permits a complete full-text search', async ({ page }) => {
+  const root = '/japan-it-ai-daily/ja/';
+  const manifest = await (await page.request.get(root + 'search-index.json')).json();
+  const archive = await (await page.request.get(manifest.shards.at(-1))).json();
+  const oldest = archive.reports.at(-1);
+  const phrase = oldest.segments.find((text: string) => text.length > 40).slice(8, 35);
+  await page.route(`**${manifest.titlesUrl}`, (route) => route.fulfill({ status: 503 }));
+  await page.goto(root + 'archive/');
+  await page.locator('.site-search-input').fill(phrase);
+  await expect(page.locator('.site-search-status')).toContainText('件の候補');
+  await expect(page.locator(`.site-search-result[href*="/daily/${oldest.id}/"] mark`)).toContainText(phrase);
 });

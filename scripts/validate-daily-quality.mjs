@@ -1,16 +1,13 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { policy, referenceMatches } from './daily-quality-policy.mjs';
+import { validationOptions } from './validation-options.mjs';
 
 const root = resolve(process.cwd());
 const zhDir = join(root, 'src', 'content', 'daily');
 const jaDir = join(root, 'src', 'content', 'daily-ja');
-const args = new Set(process.argv.slice(2));
-
-const fromArg = [...args].find((arg) => arg.startsWith('--from='));
-const dateArg = [...args].find((arg) => arg.startsWith('--date='));
-const minDate = dateArg?.slice(7) || fromArg?.slice(7) || process.env.DAILY_QUALITY_FROM || policy.from;
-const onlyDate = dateArg?.slice(7) || null;
+const { date: onlyDate, from } = validationOptions(process.argv.slice(2));
+const minDate = onlyDate || from || process.env.DAILY_QUALITY_FROM || policy.from;
 
 const positiveNumber = (value, fallback) => {
   const parsed = Number(value);

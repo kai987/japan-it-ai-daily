@@ -35,7 +35,7 @@ const searchIndexUrl = locale === 'ja' ? `${base}ja/search-index.json` : `${base
 </div>
 
 <script>
-  import { searchItemsAsync, type SearchResult } from '../lib/search';
+  import { compactSearchText, searchItemsAsync, type SearchResult } from '../lib/search';
   import { createSearchLoader } from '../lib/search-loader';
 
   (() => {
@@ -130,44 +130,20 @@ const searchIndexUrl = locale === 'ja' ? `${base}ja/search-index.json` : `${base
       open();
     };
 
-    const renderNow = async (): Promise<void> => {
-      const version = ++renderVersion;
-      request?.abort();
-      const controller = new AbortController();
-      request = controller;
-      const query = input.value.trim();
-      ready = false;
-      currentResults = [];
-      input.removeAttribute('aria-activedescendant');
-      status.textContent = query ? 'すべての日報を検索中…' : '最近の記事を読み込み中…';
-      resultsEl.replaceChildren();
-      open();
-      try {
-        const items = await (query ? loader.all(controller.signal) : loader.recent(controller.signal));
-        const results = await searchItemsAsync(items, query, { signal: controller.signal });
-        if (version !== renderVersion) return;
-        currentResults = results;
-      } catch (error) {
-        if (controller.signal.aborted || version !== renderVersion) return;
-        console.error('Search index load failed:', error);
-        showLoadError();
-        return;
-      }
+    const displayResults = (results: SearchResult[], query: string, label: string): void => {
+      const selectedId = renderedQuery === query ? currentResults[activeIndex]?.id : undefined;
+      currentResults = results;
+      activeIndex = results.findIndex((item) => item.id === selectedId);
       ready = true;
       renderedQuery = query;
-      activeIndex = -1;
       resultsEl.replaceChildren();
-      status.textContent = query ? `${currentResults.length}件の候補` : '最近の記事';
-
-      if (!currentResults.length) {
+      status.textContent = label;
+      if (!results.length) {
         const empty = document.createElement('div');
         empty.className = 'site-search-empty';
         empty.textContent = '一致する日報・記事が見つかりません';
         resultsEl.appendChild(empty);
-        open();
-        return;
       }
-
       currentResults.forEach((item, index) => {
         const link = document.createElement('a');
         link.className = 'site-search-result';
@@ -215,7 +191,43 @@ const searchIndexUrl = locale === 'ja' ? `${base}ja/search-index.json` : `${base
         link.addEventListener('click', close);
         resultsEl.appendChild(link);
       });
+      syncActive();
       open();
+    };
+
+    const renderNow = async (): Promise<void> => {
+      const version = ++renderVersion;
+      request?.abort();
+      const controller = new AbortController();
+      request = controller;
+      const query = input.value.trim();
+      ready = false;
+      currentResults = [];
+      input.removeAttribute('aria-activedescendant');
+      status.textContent = query ? 'すべての日報を検索中…' : '最近の記事を読み込み中…';
+      resultsEl.replaceChildren();
+      open();
+      activeIndex = -1;
+      try {
+        const items = query ? await loader.all(controller.signal, (titles) => {
+          const term = compactSearchText(query);
+          if (!term || version !== renderVersion) return;
+          const matches = titles.filter((item) => compactSearchText(item.title).includes(term)).slice(0, 8);
+          if (matches.length) {
+            displayResults(matches.map((item) => ({ ...item, matchSnippet: '' })), query,
+              locale === 'ja' ? 'タイトルの候補 · 本文を検索中…' : '标题匹配 · 正在搜索全文…');
+          }
+        }) : await loader.recent(controller.signal);
+        const results = await searchItemsAsync(items, query, { signal: controller.signal });
+        if (version !== renderVersion) return;
+        displayResults(results, query, query ? `${results.length}件の候補` : '最近の記事');
+      } catch (error) {
+        if (controller.signal.aborted || version !== renderVersion) return;
+        console.error('Search index load failed:', error);
+        ready = false;
+        input.removeAttribute('aria-activedescendant');
+        showLoadError();
+      }
     };
 
     const render = (): Promise<void> => {

@@ -1,22 +1,14 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { createDurationProbe } from './audio-duration-probe.mjs';
+import { validationOptions } from './validation-options.mjs';
 import { policy, referenceMatches } from './daily-quality-policy.mjs';
 import { audioManifestState } from './audio-manifest-state.mjs';
 
 const root = resolve(process.cwd());
 const audioRoot = join(root, 'public', 'audio', 'japanese');
-const args = process.argv.slice(2);
-const argValue = (name) => {
-  const index = args.indexOf(name);
-  return index >= 0 ? args[index + 1] : undefined;
-};
-
-const writeMode = args.includes('--write');
-const generateAll = args.includes('--all');
-const useLatest = args.includes('--latest');
-const requestedDate = argValue('--date');
-const fromArg = argValue('--from');
+const { date: requestedDate, from: fromArg, all: generateAll, latest: useLatest, write: writeMode } =
+  validationOptions(process.argv.slice(2), ['all', 'latest', 'write']);
 
 const POLICY_FROM = process.env.INTERVIEW_ACTUAL_DURATION_FROM || fromArg || policy.from;
 const IDEAL_MIN = Number(process.env.INTERVIEW_DURATION_IDEAL_MIN || '24');
@@ -36,26 +28,10 @@ for (const [name, value] of Object.entries({ IDEAL_MIN, IDEAL_MAX, HARD_MIN, HAR
 if (!(HARD_MIN <= IDEAL_MIN && IDEAL_MIN <= IDEAL_MAX && IDEAL_MAX <= HARD_MAX)) {
   fail('时长阈值必须满足 HARD_MIN <= IDEAL_MIN <= IDEAL_MAX <= HARD_MAX。');
 }
-if (requestedDate && !/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) fail('日期格式必须是 YYYY-MM-DD。');
-
-const round3 = (value) => Math.round(value * 1000) / 1000;
 const durationStatus = (duration) => {
   if (duration < HARD_MIN || duration > HARD_MAX) return 'fail';
   if (duration < IDEAL_MIN || duration > IDEAL_MAX) return 'warn';
   return 'ideal';
-};
-
-const probeDuration = (path) => {
-  const result = spawnSync('ffprobe', [
-    '-v', 'error',
-    '-show_entries', 'format=duration',
-    '-of', 'default=noprint_wrappers=1:nokey=1',
-    path,
-  ], { encoding: 'utf8' });
-  if (result.status !== 0) throw new Error(result.stderr?.trim() || `ffprobe failed: ${path}`);
-  const value = Number(result.stdout.trim());
-  if (!Number.isFinite(value) || value <= 0) throw new Error(`无法读取有效时长: ${path}`);
-  return round3(value);
 };
 
 const dateDirectories = () => {
@@ -92,10 +68,8 @@ if (!dates.length) {
   console.log('Interview audio duration: no generated recordings to measure.');
   process.exit(0);
 }
-if (spawnSync('ffprobe', ['-version'], { stdio: 'ignore' }).status !== 0) {
-  fail('找不到 ffprobe。安装 ffmpeg 后会同时提供 ffprobe。');
-}
-
+const probeDuration = createDurationProbe();
+let reused = 0;
 let failed = false;
 let measured = 0;
 let updated = 0;
@@ -149,7 +123,9 @@ for (const date of dates) {
 
     let duration;
     try {
-      duration = probeDuration(path);
+      const result = probeDuration(path);
+      duration = result.seconds;
+      if (result.reused) reused += 1;
     } catch (error) {
       problems.push(`${kind} ${item.index ?? '?'}: ${error instanceof Error ? error.message : String(error)}`);
       return item;
@@ -215,6 +191,6 @@ for (const date of dates) {
   if (problems.length) failed = true;
 }
 
-console.log(`\nMeasured ${measured} MP3 file(s).${writeMode ? ` Updated ${updated} manifest(s).` : ''}`);
+console.log(`\nChecked ${measured} MP3 file(s): ${measured - reused} measured, ${reused} reused.${writeMode ? ` Updated ${updated} manifest(s).` : ''}`);
 if (failed) process.exit(1);
 console.log('Interview audio duration check passed.');
