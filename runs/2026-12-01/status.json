@@ -1,18 +1,50 @@
 {
   "schemaVersion": 1,
   "targetDate": "2026-12-01",
-  "stage": "learning_verified",
+  "stage": "drafts_ready",
   "sourceCommit": "04b09e42b3f1265112bc827873e500e98f9c7627",
   "sourceWindow": {
     "from": "2026-11-30T10:00:00+09:00",
     "to": "2026-12-01T10:00:00+09:00"
   },
   "createdAt": "2026-12-01T01:00:24.224Z",
-  "updatedAt": "2026-12-01T01:06:46.786Z",
+  "updatedAt": "2026-12-01T01:08:59.666Z",
   "completedArtifacts": [
+    {
+      "path": "runs/2026-12-01/checks.json",
+      "blobSha": "9f34daf04b50af5bbd1bc78db8cb4685eb5ad222"
+    },
+    {
+      "path": "runs/2026-12-01/drafts/daily-ja.md",
+      "blobSha": "dd4af31dd06ed73e67155b1d18e144c09023fcb7"
+    },
+    {
+      "path": "runs/2026-12-01/drafts/daily.md",
+      "blobSha": "c4b86014c0e41087a66b4c16acf86eb40e162614"
+    },
+    {
+      "path": "runs/2026-12-01/drafts/evidence.json",
+      "blobSha": "dfa58e25cd2bc3711d34a4a84f70469b0a9bb40c"
+    },
+    {
+      "path": "runs/2026-12-01/drafts/interviews.json",
+      "blobSha": "88b3315dd65737221c13072cf2cc8d7f0bf519c4"
+    },
+    {
+      "path": "runs/2026-12-01/drafts/japanese-ja.md",
+      "blobSha": "8a6a0b9b5773fd843d336414587163d8daaf5fa3"
+    },
+    {
+      "path": "runs/2026-12-01/drafts/japanese.md",
+      "blobSha": "de06acde183e86c999625dbe50ed24ff04778576"
+    },
     {
       "path": "runs/2026-12-01/history.json",
       "blobSha": "afbc307b408e50e855db715a4f1f62ea2ed3392b"
+    },
+    {
+      "path": "runs/2026-12-01/interviews.json",
+      "blobSha": "88b3315dd65737221c13072cf2cc8d7f0bf519c4"
     },
     {
       "path": "runs/2026-12-01/learning.json",
@@ -24,5 +56,5 @@
     }
   ],
   "lastError": null,
-  "nextAction": "Checkpoint six files and run local gates"
+  "nextAction": "Push exact six-file draft and wait for successful preflight"
 }
