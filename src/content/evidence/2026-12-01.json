@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-01T01:06:10.119065+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-01-top-1",
+      "url": "https://engineering.nature.global/entry/2026/11/30/162328",
+      "source": "Nature Engineering Blog",
+      "topic": "AI支援開発",
+      "capturedAt": "2026-12-01T01:00:32.225560+00:00",
+      "snapshotSha256": "d23d227c7f41b0fd8635941d752acbf7ccdb0bb155caf76cbfa0aaa0c6043fa5",
+      "accessNote": "Full team engineering account and public implementation link.",
+      "originalTitle": "AIエージェントでCIのテストを速くし続ける",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "既存のmatrixで候補収集時に繰り返していたコンパイルを省けるよう、AST収集を導入した。",
+          "quote": "AST を利用しテスト項目を収集",
+          "locator": "gotesplitの候補収集",
+          "conditions": "One Go CI environment; reported combined outcome, not an isolated benchmark or general pricing result.",
+          "usedIn": {
+            "zh": "Nature 已经用 GitHub Actions 的矩阵把 Go 测试分给多个作业。",
+            "ja": "Natureの開発チームは、PRが増える中、GitHub Actionsで実行するGoテストの待ち時間を見直しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "パッケージ間並列にDBを用意できるようにした一方、共有時計のため同一プロセス内での並列化は安定しなかった。",
+          "quote": "1job内で複数DBを繋げられるようにしました",
+          "locator": "-pと-parallel",
+          "conditions": "One Go CI environment; reported combined outcome, not an isolated benchmark or general pricing result.",
+          "usedIn": {
+            "zh": "另一项改动是放开包级并行的 -p=1 限制，配套让一个作业访问多个数据库。",
+            "ja": "パッケージを並列にする-pは、同じパッケージでt.Parallelを使う場合と異なり、別プロセスで実行します。",
+            "interview": "実行の前に何をしているかを測ります。記事ではgotesplitの候補収集が各ジョブでコンパイルをしていたので、ASTで集める方式を試しています。さらに、DBを複数用意して、-pでパッケージを並列にしました。ただし、flextimeの時刻を共有する同じパッケージ内では並列化が失敗しました。テストの件数を保ち、時間と費用も比べます。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "約12分から4分未満に短縮し、費用が80%以上減ったと報告。キャッシュ、ジョブ構成、個別テストなどを組み合わせている。",
+          "quote": "4分かからない程度",
+          "locator": "結果とビルドキャッシュ",
+          "conditions": "One Go CI environment; reported combined outcome, not an isolated benchmark or general pricing result.",
+          "usedIn": {
+            "zh": "团队在 main 上预先编译测试包、保存可复用的缓存。",
+            "ja": "mainでCIを走らせる際は、テストを実行せずにテストパッケージをビルドし、使われるキャッシュを保存しました。"
+          }
+        },
+        {
+          "id": "top1-fact4",
+          "kind": "source-fact",
+          "statement": "結果はNatureの環境全体の結果で、テストを減らすことでの短縮は禁止。",
+          "quote": "テストを不要に間引くことを禁じる",
+          "locator": "まとめ",
+          "conditions": "One Go CI environment; reported combined outcome, not an isolated benchmark or general pricing result.",
+          "usedIn": {
+            "zh": "这些是多项变化合在一起的结果，不能通过这组数字拆出每项改动的收益。",
+            "ja": "ただし、これは一つのCIで改善を重ねた結果で、ASTだけの効果や別のランナーでの価格を比較した数字ではありません。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "这篇实践把加速目标拆成测试发现、依赖编译、进程隔离与调度成本，便于逐项测量。",
+            "ja": "GoのCIで、テストを減らさずにコンパイルの重複と待ち時間を見直した実例です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-01-top-2",
+      "url": "https://dev.classmethod.jp/articles/aws-cdk-blocks-todo-app-hands-on/",
+      "source": "DevelopersIO",
+      "topic": "クラウド基盤",
+      "capturedAt": "2026-12-01T01:00:31.905833+00:00",
+      "snapshotSha256": "2e038103631776f9f5865117145a6a6525ec2fd9b6c6df03ebd845c3f7c742c9",
+      "accessNote": "Full original Local/Linux and AWS sandbox walkthrough.",
+      "originalTitle": "AWS CDK Blocksのテンプレートに機能を1つ追加して、ローカルとAWSのsandboxで動かしてみた #AWSreInvent",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "認証情報なしのLinux、Node 22.23、npm 10.9でAuth/KVStore/Realtimeを含むアプリを確認。",
+          "quote": "Linuxのコンテナ。AWSの認証情報なし",
+          "locator": "環境",
+          "conditions": "One small example with Linux local mocks and AWS sandbox; workload limits, retries and email parity differ.",
+          "usedIn": {
+            "zh": "作者从 React 模板生成待办应用，并在没有 AWS 凭据的 Linux 容器中运行，环境为 Node.js 22.23 和 npm 10.9。",
+            "ja": "AWS CDK BlocksのReactテンプレートに、TODOの期限を検査する処理を足した例です。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "期限切れ対象を毎分確認し、version条件で同期更新との競合を判定。成功後にRealtimeで通知。",
+          "quote": "そのTODOだけスキップして次の実行で見直します",
+          "locator": "CronJobの追加",
+          "conditions": "One small example with Linux local mocks and AWS sandbox; workload limits, retries and email parity differ.",
+          "usedIn": {
+            "zh": "到期逻辑由服务器负责。",
+            "ja": "保存する期限dueAtと期限切れフラグを追加し、CronJobが1分ごとに全件を見ます。",
+            "interview": "CronJobは期限切れを見つけた時点のversionを覚えて、KVStoreの書き込み条件にします。ユーザーが先に変更していたら書き換えずに、次の実行で見直します。成功した更新だけをRealtimeで通知します。ただし、記事ではCDK Blocksのローカル実行にAWSと同じリトライはありません。競合と再試行は実際のsandboxでも確かめます。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "条件の異なる3件を追加。Scheduler、LambdaログとDynamoDBのoverdue/versionを照合した。",
+          "quote": "1分以内に5分前が期限のTODOにだけ「Overdue」が付きました",
+          "locator": "sandboxでの結果",
+          "conditions": "One small example with Linux local mocks and AWS sandbox; workload limits, retries and email parity differ.",
+          "usedIn": {
+            "zh": "随后作者利用 Mac 将同一份应用部署到 AWS sandbox。",
+            "ja": "続いて、同じアプリを手元のMacからAWS sandboxに展開しました。"
+          }
+        },
+        {
+          "id": "top2-fact4",
+          "kind": "source-fact",
+          "statement": "AWSでの失敗時リトライ、Cognito確認メール、全表scanの規模は別途検討。",
+          "quote": "ローカルのCronJobは失敗してもリトライしません",
+          "locator": "ローカルで再現されないもの",
+          "conditions": "One small example with Linux local mocks and AWS sandbox; workload limits, retries and email parity differ.",
+          "usedIn": {
+            "zh": "这套实验规模很小。",
+            "ja": "ただしローカルのCronJobにはAWS側と同じ失敗時のリトライがなく、Cognitoの実メールも送りません。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "本地业务验证与云上服务验证有明确分界，适合解释开发环境的最小权限。",
+            "ja": "クラウドの権限を持たない開発環境と、実際にサービスを使う検証環境の役割を分けられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-01-top-3",
+      "url": "https://dev.classmethod.jp/articles/azure-region-pairs-disaster-recovery/",
+      "source": "DevelopersIO",
+      "topic": "クラウド基盤",
+      "capturedAt": "2026-12-01T01:00:31.905722+00:00",
+      "snapshotSha256": "fc402e49931cc02d7ae358124a6c994e09aeb8b24ca7f3cfff22af12861ab4cf",
+      "accessNote": "Full original CLI, endpoint experiment and recovery definitions.",
+      "originalTitle": "AzureのリージョンペアだけでDRはできる？GRSとRA-GRSで複製と読み取りを確かめた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "11月10日の検証で東西日本はペア。東日本でGRS、西日本が副地域。Italy NorthでGRSの作成は失敗。",
+          "quote": "Italy North（italynorth）にはペアがありません",
+          "locator": "リージョンのAPI・アカウント作成",
+          "conditions": "Two Japanese regions and unpaired Italy North; one replication timing observation, no customer failover.",
+          "usedIn": {
+            "zh": "作者在11月10日核查 Azure 区域关系时，确认了东日本和西日本互为区域配对，并用没有配对的 Italy North 作创建对照。",
+            "ja": "AzureのBlob Storageを使い、リージョンペアを選ぶだけで何が得られるのかを調べた記事です。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "GRSの副エンドポイントは解決できず、RA-GRS副側は初回HTTP 200で読取、書込は403。",
+          "quote": "書き込みから12秒後の最初の確認",
+          "locator": "セカンダリの直接検査",
+          "conditions": "Two Japanese regions and unpaired Italy North; one replication timing observation, no customer failover.",
+          "usedIn": {
+            "zh": "读取能力取决于复制类型。",
+            "ja": "GRSではフェールオーバー前のセカンダリの名前がDNSで引けず、読み取りに使えませんでした。",
+            "interview": "読み取れたら、次にアプリが副エンドポイントを使えるかを確認します。記事のRA-GRSでは書き込みの12秒後に読めましたが、セカンダリへの書き込みは403でした。LastSyncTimeも確認して、どこまでのデータが確実にあるかを見ます。ただし、この記事はフェールオーバーを試していません。業務のRTOとRPOに合うかは切り替えを練習して測ります。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "観測された時刻は同期の保証境界であり、後続の特定データが読めることと矛盾しない。",
+          "quote": "最終同期時刻より前に書き込まれたデータ",
+          "locator": "LastSyncTime",
+          "conditions": "Two Japanese regions and unpaired Italy North; one replication timing observation, no customer failover.",
+          "usedIn": {
+            "zh": "这次的12秒是两次操作之间的间隔，不是平台测得的精确复制时间。",
+            "ja": "複製は非同期で、12秒は今回の最初の確認時刻です。"
+          }
+        },
+        {
+          "id": "top3-fact4",
+          "kind": "source-fact",
+          "statement": "実測はストレージの複製と読書きに限定。RTO/RPO、アプリ配置、実切替は独立。",
+          "quote": "顧客管理のフェールオーバー（計画・計画外）は試していません",
+          "locator": "条件と復旧設計",
+          "conditions": "Two Japanese regions and unpaired Italy North; one replication timing observation, no customer failover.",
+          "usedIn": {
+            "zh": "测试没有执行客户管理的故障转移，实际恢复耗时、切换后写入和可能丢失的数据量均未测出。",
+            "ja": "ただし、顧客管理のフェールオーバーは試していません。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "它给出了区分副本存在、可读、可写及应用恢复的具体观测。",
+            "ja": "複製、セカンダリの読み取り、アプリの再開を一つずつ測ると、復旧計画の空欄が見えます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-01-top-4",
+      "url": "https://dev.classmethod.jp/articles/devops-agent-access-profiles-idc/",
+      "source": "DevelopersIO",
+      "topic": "アクセス制御",
+      "capturedAt": "2026-12-01T01:00:31.906031+00:00",
+      "snapshotSha256": "64d9cb3eb29bdd9e54794d65461c98df7b94b7b576af5d1826c1da4cb551f10e",
+      "accessNote": "Full original tested role matrix and official policy references.",
+      "originalTitle": "AWS DevOps Agent のアクセスプロファイルで IAM Identity Center のグループごとに Web アプリの権限を制御してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "東京の一人の招待済みユーザーで3グループの所属とWebアプリの操作を切り替えた。",
+          "quote": "検証用の IdC ユーザーを 1 人だけ使い",
+          "locator": "検証環境",
+          "conditions": "One invited Identity Center user in Tokyo; IAM/external IdP outside the profile scope.",
+          "usedIn": {
+            "zh": "作者在东京的 AWS DevOps Agent 空间建立 admin、investigator、viewer 三组，用同一名 IAM Identity Center 用户切换归属。",
+            "ja": "AWS DevOps Agentのアクセスプロファイルは、IAM Identity Centerでサインインした人のWebアプリ内権限を分けます。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "SearchAssetsの403が画面上の空の結果に見えた。UpdateAssetや調査にも役割差を観測。",
+          "quote": "が 403 で拒否されていました",
+          "locator": "ReadOnlyAccessだけでは足りなかった操作",
+          "conditions": "One invited Identity Center user in Tokyo; IAM/external IdP outside the profile scope.",
+          "usedIn": {
+            "zh": "测试中，管理员能够聊天并编辑 AGENTS.md。",
+            "ja": "adminではチャットやAGENTS.mdの保存ができ、investigatorでは調査を開始できるもののUpdateAssetは拒否されました。",
+            "interview": "IAM Identity Centerで両方に属する検証用ユーザーを作り、優先順位を入れ替えます。記事のDevOps Agentでは上にある有効なロール一つが使われ、viewerが上だとUpdateAssetは拒否されました。SearchAssetsの403も画面だけでは見えないことがあります。ただし、この設定が効くのはIdentity Centerでのログインです。別の入口は分けて試します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "同時所属時に上位の有効なプロファイルだけが選択され、下位権限は足されない。",
+          "quote": "複数のプロファイルのロールを合算しない",
+          "locator": "プロファイル順序の検証",
+          "conditions": "One invited Identity Center user in Tokyo; IAM/external IdP outside the profile scope.",
+          "usedIn": {
+            "zh": "测试用户同时属于 admin 和 viewer 后，调整顺序即可改变实际权限。",
+            "ja": "同じ人をadminとviewerの両方に入れ、優先順位を変えると、再読み込み後に選ばれるロールが変わりました。"
+          }
+        },
+        {
+          "id": "top4-fact4",
+          "kind": "source-fact",
+          "statement": "IAM/外部IdP経由は対象外で、アプリのセッションポリシーが上限。単一ユーザーの検証。",
+          "quote": "IdC でサインインしたユーザーだけです",
+          "locator": "まとめと制約",
+          "conditions": "One invited Identity Center user in Tokyo; IAM/external IdP outside the profile scope.",
+          "usedIn": {
+            "zh": "这次权限矩阵只对一名 Identity Center 用户实测。",
+            "ja": "ただし、記事の実測は一人のIdentity Centerユーザーです。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "权限测试同时检查登录入口、角色优先级和实际操作结果，可以发现空列表掩盖的拒绝。",
+            "ja": "ブラウザに表示される役割と、各操作で実際に適用された権限を照合できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-01-top-5",
+      "url": "https://dev.classmethod.jp/articles/ios-simulator-on-aws-device-farm/",
+      "source": "DevelopersIO",
+      "topic": "モバイルテスト",
+      "capturedAt": "2026-12-01T01:00:31.827170+00:00",
+      "snapshotSha256": "7e3f943a994a0cfdc9ef4a1082c106ee25f55c2b1eb1479b665c2e7bc321d68c",
+      "accessNote": "Full original manual browser session comparison and explicitly attributed automation docs.",
+      "originalTitle": "AWS Device Farm で iOS シミュレーターを動かしてみた #AWSreInvent",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "iPhone 16のシミュレーターをブラウザで選び、端末の画面を見た。",
+          "quote": "今回は iOS 27.0 を選びました",
+          "locator": "コンソールでのセッション開始",
+          "conditions": "One virtual iPhone and one physical iPhone with unequal OS versions; manual sessions only.",
+          "usedIn": {
+            "zh": "作者在 AWS Device Farm 的同一个设备选择器中看到了虚拟和实体 iPhone 16。",
+            "ja": "AWS Device Farmで、ブラウザからiPhone 16シミュレーターを起動した手順です。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "仮想iOS 27.0約30秒、実機iOS 26.0約80秒。測定時の課金時間は3.51分と3.62分。",
+          "quote": "操作できるまで約80秒かかりました",
+          "locator": "実機との差・計測値",
+          "conditions": "One virtual iPhone and one physical iPhone with unequal OS versions; manual sessions only.",
+          "usedIn": {
+            "zh": "这次虚拟连接约30秒变成可操作，同型号实体机约80秒，后者运行 iOS 26.0。",
+            "ja": "操作できるまでは仮想が約30秒、比較したiPhone 16実機は約80秒でした。",
+            "interview": "画面を早く確認したいPRでは、Device FarmのiPhone 16シミュレーターを使う案があります。アプリのビルドはXcodeで別に行い、Appiumならmacos_tahoeとheadlessの指定を確認します。ただし、記事の約30秒と約80秒はOSの違う端末で測った手動操作の値です。自動テストの所要時間と、機種固有の動作は自分の条件で測ります。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "ブラウザからの操作に手元のMacは不要。アプリのビルドにはXcode、Appiumの仮想ホストはmacos_tahoeとheadlessが文書条件。",
+          "quote": "そのビルドを作るには Xcode が必要です",
+          "locator": "ビルドとAppiumの設定",
+          "conditions": "One virtual iPhone and one physical iPhone with unequal OS versions; manual sessions only.",
+          "usedIn": {
+            "zh": "不在本地装 Mac 也能从浏览器查看设备，但生成自家 iOS 应用仍需 Xcode。",
+            "ja": "ブラウザで既存の画面を見るために手元のMacは不要です。"
+          }
+        },
+        {
+          "id": "top5-fact4",
+          "kind": "source-fact",
+          "statement": "観測したのは単発のリモート操作。OS条件が異なり、自動化、iPad、他機種、実機の性能は外挿不可。",
+          "quote": "今回は自動テストは試していません",
+          "locator": "制約と使い分け",
+          "conditions": "One virtual iPhone and one physical iPhone with unequal OS versions; manual sessions only.",
+          "usedIn": {
+            "zh": "这项尝试只检查了浏览器远程会话，没有实际跑 Appium 套件。",
+            "ja": "この記事の検証はリモート操作で、自動テストの比較は未実施です。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "这篇短实测能把移动测试的排队准备、真实使用成本和设备覆盖分别列出来。",
+            "ja": "ブラウザ上のiOS確認と、アプリのビルド、自動テスト、実機確認を分けて考えられます。"
+          }
+        }
+      ]
+    }
+  ]
+}
