@@ -18,8 +18,13 @@ export interface SearchManifest {
   locale: SiteLocale;
   root: string;
   recent: SearchReport[];
+  titlesUrl?: string;
   shards: string[];
 }
+
+export type SearchTitleReport = Pick<SearchReport, 'id' | 'date' | 'title'> & {
+  articles: Pick<SearchReport['articles'][number], 'title' | 'url' | 'source'>[];
+};
 
 export interface SearchShard { version: 1; reports: SearchReport[] }
 
@@ -64,10 +69,13 @@ export const buildSearchIndex = (sources: ReportSource[], base: string, locale: 
     remaining -= articles.length;
   }
   const manifest: SearchManifest = {
-    version: 1, locale, root, recent,
+    version: 1, locale, root, recent, titlesUrl: `${root}search-titles.json`,
     shards: [...shards.keys()].map((month) => `${root}search/${month}.json`),
   };
-  return { manifest, shards };
+  const titles = reports.map(({ id, date, title, articles }): SearchTitleReport => ({
+    id, date, title, articles: articles.map(({ title, source, url }) => ({ title, source, url })),
+  }));
+  return { manifest, shards, titles: { version: 1, reports: titles } };
 };
 
 export const expandSearchReports = (
