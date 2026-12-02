@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T01:29:11.912Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "音声監視の一次判定を専用モデルに変えるとき、何を確かめますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "e14bce12efb138fd0dc8747314001ecc53b48e29fd6440daf10cffb259488abf",
+      "audioSha256": "b9b982cc487d3968eaf5a5678c48621c26b3602e1fff9c5c93f379601978d2b1",
+      "durationSeconds": 5.708
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "最初は疑いのある発話を拾う仕事なので、理由は後段で書きます。記事ではMicrosoft-Decision-1で選択肢を返し、人が判定した991件で見逃しを確認しました。ただし、本番では後段の費用が三倍ほどになりました。運用では段階ごとの件数と費用を測り、エラーでgpt-5-miniに戻る場合も確認します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "de17c810979a000bfc012a3a225e6d5c24d63c37c99564322983e6a305c93d2b",
+      "audioSha256": "268bd19c9266ba9abe13c0663c0f6bf829f2f530f7827cd28d9416d2bdbb2725",
+      "durationSeconds": 25.576,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "Redshiftの約二秒という数字を、導入の判断にどう使いますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "6c55e466c76354fd95c08f8fc9d4e09ce1b42a46da6ab0544346693348c80ae3",
+      "audioSha256": "3edb0143469813179dfdf4228c7dfa06901cb1ea77899bd7f7bc845054e25558",
+      "durationSeconds": 5.266
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "最初の要求から実行できるまでと、実行して答えが返るまでを分けます。記事ではexpress configurationを東京で試し、Query Editor v2で三表の結合に一・五秒ほどかかりました。64 RPUも監視画面で確認しています。ただし、起動時間は測っておらず、永続テーブルも作れないので、実際の集計で確かめます。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "dfddf8b5299c4daa4452c39ec6004586bd0bdcfc763a6ce6dd11f5369990e3ea",
+      "audioSha256": "5410225286ea38fdfc3f2e334ab32aee5f36635c1850a72d8b0b29a996cee7f1",
+      "durationSeconds": 25.272,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "アプリの外でログインするAndroidテストをどう組みますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "35e67e25a2d0ae634022c1db081191937a053f92149ce9e3bd57f48d3070a874",
+      "audioSha256": "1416c11bb25e49d318b0faf48c9ecafa98b67e81c45a932319cdf0f181bddf80",
+      "durationSeconds": 4.363
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "アプリの画面はJetpack Compose testingで操作し、Custom Tabsに移ったらUI Automatorを使います。Android Test Orchestratorで手順の前に状態をそろえ、Allureで落ちたケースを絞って再実行します。ただし、再試行で通った場合は最初から通った場合と分けます。実機で必要な確認も残します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "69a05747e0ffbde056903143a6bbd50b6b02573b3f261b9404fe48c053566368",
+      "audioSha256": "a1ae01c795e241646f579916600a297bc74e5efd5fbf24cf17466f7751e5aafa",
+      "durationSeconds": 22.674,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "先の申し込みが分からない広告枠の配分を、どう評価しますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "430af18d75a7712fc4079abfc348df3cfb7c8494cae2b09e61d27bae10b0f274",
+      "audioSha256": "92a5e5c0ef3a65728b3bc3eae336268b085962356880445d48cb60cfd5d41340",
+      "durationSeconds": 5.048
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "ミライネージの設定では一度決めた枠を動かせません。まず余裕度だけを見る基準に対して、順序を変えて配信価値と受け入れ数を試します。一括最適化は全件が見える場合の比較に使います。ただし記事はシミュレーションで、改善率は公表していません。一件あたりの処理時間も別に測ります。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "f37c74ad7c090c8a9f1b79ec8c7bb733df4f0432b1f6881df135a603699621b4",
+      "audioSha256": "b5f30b26db59cceda6420d46d25901f67f95ff979a22894a54cc527a66e28ddf",
+      "durationSeconds": 22.824,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "複数ブランドのプレビューを、公開画面にどう近づけますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "4debc68552f80c9fe580fdd8fa5bc3430122b9632bb414c232aab87facde1098",
+      "audioSha256": "8336f6ecbda42c567fc251328779e5d2d66e13b075ce72445308ac67fb8dc459",
+      "durationSeconds": 4.7
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "iframeの別文書にブランドのCSSを読み込み、完了してからcreatePortalで共通の表示部分を描きます。next/fontの変数は別に取り出して、フォントまで照合します。ただし、そのまま描くとリンクやフォームが動くので、プレビューで許す操作を決めます。サイトと圧縮後のファイルが同じになる必要はありません。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "2a159fc7f699e48a49904b7fbf5bf49bbf80a8fa5081ad786c16de38a31030d2",
+      "audioSha256": "0b83e0ff115e2fd421f7a950440376edd58bd4a189775d7f2447dc878cafbcf3",
+      "durationSeconds": 23.81,
+      "durationStatus": "warn"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "モデルの応答時間と分析基盤の準備時間は、何を測って比べますか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "7e13bcbdf1d2f76f291511fd4260e5bc93f80f74ea65e311f3aa696c5d20f7af",
+      "audioSha256": "bbcd9d41e636700da6afc20eef6e7701a62c97cf9e86f84508273f15fd08d1d7",
+      "durationSeconds": 6.021
+    },
+    {
+      "index": 2,
+      "text": "動く画面を再現するとき、どこまで本物の操作を残しますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "68a540acfc9a236c88775dd8c32683fec6e412e320a0a0aec033a230cf735f63",
+      "audioSha256": "735b22f0db5784d59dff8ef59c9f77e9f53f7a153c58713099cf1166b6174458",
+      "durationSeconds": 5.292
+    },
+    {
+      "index": 3,
+      "text": "一括最適化を逐次配分の比較に使うとき、どんな条件の違いがありますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "65dbec8d3d65f9c61d7630da7011bdec24353c332d26a225d6c7741bda3833f3",
+      "audioSha256": "3ac1c0064bef719e846474dbce4a4e101d21df3fb68ba8120391f124b20f6780",
+      "durationSeconds": 6.477
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      20,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-02T01:29:14.941Z"
+}
