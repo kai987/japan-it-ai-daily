@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-02T01:13:15.958845+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-02-top-1",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67482/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "AI運用",
+      "capturedAt": "2026-12-02T01:07:31.613665+00:00",
+      "snapshotSha256": "43e85e0fe511346664eb46d6e2a770c893552ba95e3c8a926481b31e027966c4",
+      "accessNote": "Full engineering article including before/after and offline versus production tables.",
+      "originalTitle": "Decision Model導入記：LLM監視システム性能を向上させながらコストを85%削減するまでの話",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "一次判定にコストが集中し、理由まで文章で発行していた。",
+          "quote": "約96%を1次判定が占め",
+          "locator": "課題",
+          "conditions": "Reported production Azure judgment fees for one chat service and a labeled set of 991 utterances; preview model with fallback.",
+          "usedIn": {
+            "zh": "案例来自 CyberAgent 运营的语音社交应用。",
+            "ja": "ピグパーティのボイス監視は、文字起こしした発話を三段階で調べ、最後は監視チームが判断する仕組みです。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "中央値は約8.3秒から約0.3秒。事例の一次判定のみ。",
+          "quote": "約0.3秒",
+          "locator": "導入前後の同量比較表",
+          "conditions": "Reported production Azure judgment fees for one chat service and a labeled set of 991 utterances; preview model with fallback.",
+          "usedIn": {
+            "zh": "换成 Microsoft-Decision-1 后，系统先在预定选项内判定有无风险及类别，再由后续模型生成需要的解释。",
+            "ja": "テキスト用のMicrosoft-Decision-1には、違反の可能性を問う二択の質問と、種類を選ぶ質問を渡します。",
+            "interview": "最初は疑いのある発話を拾う仕事なので、理由は後段で書きます。記事ではMicrosoft-Decision-1で選択肢を返し、人が判定した991件で見逃しを確認しました。ただし、本番では後段の費用が三倍ほどになりました。運用では段階ごとの件数と費用を測り、エラーでgpt-5-miniに戻る場合も確認します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "本番と同条件の事前評価で、実違反の検出割合はほぼ同じ、二次送付件数は8%減。",
+          "quote": "991件の発話",
+          "locator": "検証",
+          "conditions": "Reported production Azure judgment fees for one chat service and a labeled set of 991 utterances; preview model with fallback.",
+          "usedIn": {
+            "zh": "离线验证的样本是人工已标注的 991 条发言，判定条件和生产保持一致。",
+            "ja": "本番と同じ判定条件で、監視チームがラベルを付けた991件の発話を検証しました。"
+          }
+        },
+        {
+          "id": "top1-fact4",
+          "kind": "source-fact",
+          "statement": "二次・三次の本番費用は増えたが、AI判定の全段階合計は減った。",
+          "quote": "AI判定全体のコストは85%減少",
+          "locator": "Azure実績",
+          "conditions": "Reported production Azure judgment fees for one chat service and a labeled set of 991 utterances; preview model with fallback.",
+          "usedIn": {
+            "zh": "上线后统计的是 Azure 实际账单，第二道和第三道费用却都上升到原来的约三倍，总判定费仍下降 85%。",
+            "ja": "本番のAzure費用では、二次・三次の費用が約3倍に増える一方で、AI判定全体は85%減りました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "它给出了拆分筛查和解释之后，如何同时核对漏检与后段开销的实例。",
+            "ja": "入口の判定と後段の説明を分けた設計を、見逃し・応答時間・全段階の請求額で説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-02-top-2",
+      "url": "https://dev.classmethod.jp/articles/20261201-redshift-serverless-express-configuration/",
+      "source": "DevelopersIO",
+      "topic": "クラウド分析",
+      "capturedAt": "2026-12-02T01:07:30.922240+00:00",
+      "snapshotSha256": "5a2433ee6d4f43255320d27ab3b3c3320ff22b8fe09aef5c6a14faa05244789b",
+      "accessNote": "Full original; read the author measurements, AWS statistic attribution and eligibility constraints.",
+      "originalTitle": "[アップデート] Amazon Redshift Serverless に express configuration が追加され、設定なしで約 2 秒後にクエリを実行できるようになりました  #AWSreInvent",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "既存ワークグループへの設定変更とは別の接続先。",
+          "quote": "別のエンドポイントとして提供",
+          "locator": "導入",
+          "conditions": "Documentation reports cold readiness. Tokyo sample ran on a previously enabled account and timed SQL execution only; no permanent tables.",
+          "usedIn": {
+            "zh": "这里的 express configuration 是 Amazon Redshift Serverless 提供的独立入口，使用者无需先建工作组、命名空间或 VPC。",
+            "ja": "Amazon Redshift Serverlessのexpress configurationは、ワークグループや名前空間、VPCを別途作成せずに使える専用エンドポイントです。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "32リージョンの新規環境の実行準備時間の中央値が約2秒という説明。",
+          "quote": "新規作成された 2,727",
+          "locator": "AWS文書の統計",
+          "conditions": "Documentation reports cold readiness. Tokyo sample ran on a previously enabled account and timed SQL execution only; no permanent tables.",
+          "usedIn": {
+            "zh": "原文把厂商材料和动手记录分开。",
+            "ja": "AWS文書の約2秒は、32リージョンの新規2,727インスタンスで最初のリクエストから実行可能になるまでを測った中央値です。",
+            "interview": "最初の要求から実行できるまでと、実行して答えが返るまでを分けます。記事ではexpress configurationを東京で試し、Query Editor v2で三表の結合に一・五秒ほどかかりました。64 RPUも監視画面で確認しています。ただし、起動時間は測っておらず、永続テーブルも作れないので、実際の集計で確かめます。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "三表のJOINで記録されたSQL実行時間。地域と品類の15行を照合。",
+          "quote": "1,543 ms",
+          "locator": "東京のElapsed time表",
+          "conditions": "Documentation reports cold readiness. Tokyo sample ran on a previously enabled account and timed SQL execution only; no permanent tables.",
+          "usedIn": {
+            "zh": "在东京的样例中，Parquet、CSV 和 S3 Tables 数据做三表连接，执行耗时 1,543 毫秒。",
+            "ja": "三表JOINは1,543ミリ秒で、地域とカテゴリ別の15行は事前に算出した値と一致しました。"
+          }
+        },
+        {
+          "id": "top2-fact4",
+          "kind": "source-fact",
+          "statement": "永続オブジェクトの新規作成に制限がある。",
+          "quote": "永続的なテーブルやビュー",
+          "locator": "利用上の注意",
+          "conditions": "Documentation reports cold readiness. Tokyo sample ran on a previously enabled account and timed SQL execution only; no permanent tables.",
+          "usedIn": {
+            "zh": "启用要按账号和区域办理，接入身份也需获相应的数据访问权限。",
+            "ja": "利用はアカウントとリージョンの組ごとに有効化が必要で、接続とデータへの権限もそれぞれ要ります。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "它用可核对的查询结果解释了云产品的启动数字具体测了什么。",
+            "ja": "初回の利用準備とクエリ実行を別々に計測する設計に使えます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-02-top-3",
+      "url": "https://zenn.dev/wn_engineering/articles/introducing-android-e2e-test-to-android-apps",
+      "source": "Zenn / WealthNavi",
+      "topic": "モバイルテスト",
+      "capturedAt": "2026-12-02T01:07:31.053008+00:00",
+      "snapshotSha256": "11de4540d3fcf566e1817cd0baa70a74940efaa69128812ed19424345d79e02a",
+      "accessNote": "Full WealthNavi engineering article, implementation, operations and limitations.",
+      "originalTitle": "AndroidアプリのネイティブE2Eテスト自動化ツールの実行基盤をGitHub Actions上に構築した",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "Composeと外部アプリでは異なるツールを使用。",
+          "quote": "アプリのプロセス外も操作",
+          "locator": "ツールの選定",
+          "conditions": "Single Android app team implementation; the article reports the test architecture, not a comparative performance measurement.",
+          "usedIn": {
+            "zh": "WealthNavi 的 Android 登录会从应用切到 Chrome Custom Tabs。",
+            "ja": "ウェルスナビのAndroid業務フローでは、アプリのサインイン途中にChromeのCustom Tabsが開きます。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "Test OrchestratorとclearPackageDataで各テストを独立させる。",
+          "quote": "テストごとにプロセスを分離",
+          "locator": "信頼性",
+          "conditions": "Single Android app team implementation; the article reports the test architecture, not a comparative performance measurement.",
+          "usedIn": {
+            "zh": "为了降低先跑的测试对后续用例的影响，Android Test Orchestrator 分隔进程，用 clearPackageData 清理应用数据。",
+            "ja": "Android Test Orchestratorでテストのプロセスを分け、clearPackageDataで状態の持ち越しを抑えています。",
+            "interview": "アプリの画面はJetpack Compose testingで操作し、Custom Tabsに移ったらUI Automatorを使います。Android Test Orchestratorで手順の前に状態をそろえ、Allureで落ちたケースを絞って再実行します。ただし、再試行で通った場合は最初から通った場合と分けます。実機で必要な確認も残します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "標準ランナーにはない選択的リトライをAllureの結果から実装。",
+          "quote": "Allureの結果から失敗したテストのみ",
+          "locator": "再試行",
+          "conditions": "Single Android app team implementation; the article reports the test architecture, not a comparative performance measurement.",
+          "usedIn": {
+            "zh": "标准运行器缺少只重跑失败项的功能，因此流水线从 Allure 结果提取失败的方法再启动一轮，报告保留首次成功、重试成功和始终失败三类。",
+            "ja": "標準ランナーには失敗分だけの再試行がないため、Allure結果から失敗したメソッドを選んで再実行し、初回成功、再試行成功、失敗を区別します。"
+          }
+        },
+        {
+          "id": "top3-fact4",
+          "kind": "source-fact",
+          "statement": "事業で実稼働。比較ベンチマークの結果は提示されない。",
+          "quote": "ロボアド事業のテストとして活用",
+          "locator": "おわりに",
+          "conditions": "Single Android app team implementation; the article reports the test architecture, not a comparative performance measurement.",
+          "usedIn": {
+            "zh": "这是在一款实际应用上的实施经过，目前用于团队的回归验证。",
+            "ja": "記事の成果は同社アプリを対象とした運用到達で、速度や失敗率の改善幅を同条件で比較した数値はありません。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "对于必须经过浏览器或系统弹窗的移动端流程，这篇提供了测试分层和失败诊断的具体做法。",
+            "ja": "端末全体を通るE2Eを、画面の実装方式に合わせて組み立てた事例です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-02-top-4",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67719/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "数理最適化",
+      "capturedAt": "2026-12-02T01:07:31.770762+00:00",
+      "snapshotSha256": "006d470caae10529fba99b771dd40af88232978d5a6e1b3a1a5deb161ded517c",
+      "accessNote": "Full internship project report, modeling baseline and limitations.",
+      "originalTitle": "店舗サイネージ「ミライネージ」を題材とした、逐次的な広告配信枠割り当ての数理モデリング検証",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "逐次配分を試すための仮定で、先の全申込は見えない。",
+          "quote": "一度確保した枠は後から変更できない",
+          "locator": "課題設定",
+          "conditions": "Simulation with irrevocable allocation and varying arrival order; no reported gain magnitude or production trial.",
+          "usedIn": {
+            "zh": "商店电子屏幕上的时段有限，同一广告还受到预算约束。",
+            "ja": "ミライネージは店舗の電子看板に広告を配信します。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "配信枠の空き余力だけのルールと、全申込既知の一括最適化を比較。",
+          "quote": "現在の空き枠の余裕度だけ",
+          "locator": "ベースライン",
+          "conditions": "Simulation with irrevocable allocation and varying arrival order; no reported gain magnitude or production trial.",
+          "usedIn": {
+            "zh": "实验先做只按当前空余程度分配的基线，原文说它能完成较多排期，同时发现还需要体现广告主的投放价值。",
+            "ja": "最初の比較基準は、現在空いている枠の余裕度だけを見るベースラインです。",
+            "interview": "ミライネージの設定では一度決めた枠を動かせません。まず余裕度だけを見る基準に対して、順序を変えて配信価値と受け入れ数を試します。一括最適化は全件が見える場合の比較に使います。ただし記事はシミュレーションで、改善率は公表していません。一件あたりの処理時間も別に測ります。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "複数の条件で順番と配信価値、処理時間を考慮。",
+          "quote": "申し込み順序を変えた比較実験",
+          "locator": "実装とシミュレーション",
+          "conditions": "Simulation with irrevocable allocation and varying arrival order; no reported gain magnitude or production trial.",
+          "usedIn": {
+            "zh": "作者搭建模拟环境，改变申请到达顺序和场景，量化比较与基线及一次性优化的差异。",
+            "ja": "シミュレーションでは複数のシナリオで申込みの順序を変え、ベースラインとの挙動の違いと一括最適化との差を定量的に比較しました。"
+          }
+        },
+        {
+          "id": "top4-fact4",
+          "kind": "source-fact",
+          "statement": "差を測れる状態まで進んだ。数値や本番導入効果は未掲載。",
+          "quote": "ギャップを定量的に確認",
+          "locator": "結果",
+          "conditions": "Simulation with irrevocable allocation and varying arrival order; no reported gain magnitude or production trial.",
+          "usedIn": {
+            "zh": "文章披露的是实验设计与可以度量差距的进展，没有给出改善幅度、最终公式或者全部运行参数。",
+            "ja": "記事は差を測れたことまでを報告し、ギャップの数値や本番での改善率、採用された数式は掲載していません。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "以不可改约的库存为切入点，可以讨论逐次决策怎样留出未来容量。",
+            "ja": "申込時点の最善と後続案件の収容余力がぶつかる場面を考えられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-02-top-5",
+      "url": "https://zenn.dev/my_vision/articles/b6a59833ef2356",
+      "source": "Zenn / MyVision",
+      "topic": "フロントエンド",
+      "capturedAt": "2026-12-02T01:07:31.079012+00:00",
+      "snapshotSha256": "32d0e9db12dc72138cdbb643a61b810dbedf5f42ebb8d49093f82adc8fc7a320",
+      "accessNote": "Full implementation article, CSS compilation, font variables and interaction handling.",
+      "originalTitle": "管理画面の Markdown プレビューを公開サイトと同じ見た目にする（iframe + createPortal）",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "同じレンダラーを利用しても、管理用CSSではブランド表示が合わなかった。",
+          "quote": "どのブランドの記事を開いても同じ色",
+          "locator": "既存の前提",
+          "conditions": "One multi-brand CMS implementation using same-origin documents; different compressed bytes and site-specific constraints on interaction.",
+          "usedIn": {
+            "zh": "MyVision 的公共站点按品牌用 Tailwind CSS v4，管理后台则以 Chakra UI 为主。",
+            "ja": "MyVisionの構成では複数ブランドの公開サイトがTailwind CSS v4を使い、管理画面はChakra UIを使います。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "CSSを独立させ、Reactの親ツリーはcreatePortalで共有。",
+          "quote": "iframe は別の document",
+          "locator": "DOMの設計方針",
+          "conditions": "One multi-brand CMS implementation using same-origin documents; different compressed bytes and site-specific constraints on interaction.",
+          "usedIn": {
+            "zh": "团队把样式表加载进 iframe 的独立文档，等待对应品牌的样式加载完毕后，再用 createPortal 把现有渲染器画进该文档。",
+            "ja": "iframeには別のdocumentがあるので、公開サイト側のCSSを管理画面のCSSから離して読み込めます。",
+            "interview": "iframeの別文書にブランドのCSSを読み込み、完了してからcreatePortalで共通の表示部分を描きます。next/fontの変数は別に取り出して、フォントまで照合します。ただし、そのまま描くとリンクやフォームが動くので、プレビューで許す操作を決めます。サイトと圧縮後のファイルが同じになる必要はありません。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "フォント指定の解析失敗を見落とさずビルドをエラーにする。",
+          "quote": "推測で進めずにエラーで止め",
+          "locator": "フォントの読み取り",
+          "conditions": "One multi-brand CMS implementation using same-origin documents; different compressed bytes and site-specific constraints on interaction.",
+          "usedIn": {
+            "zh": "管理端构建时针对每个站点的入口 CSS 运行相同的 PostCSS 插件，检查品牌类名与变量是否实际生成。",
+            "ja": "管理画面のビルド時には、各公開サイトのエントリーCSSに公開側と同じ@tailwindcss/postcssをかけます。"
+          }
+        },
+        {
+          "id": "top5-fact4",
+          "kind": "source-fact",
+          "statement": "Next.jsの圧縮でバイトは異なる。表示の再現と操作範囲を別に確認。",
+          "quote": "ファイルとしては一致しません",
+          "locator": "CSS生成の確認方法",
+          "conditions": "One multi-brand CMS implementation using same-origin documents; different compressed bytes and site-specific constraints on interaction.",
+          "usedIn": {
+            "zh": "这是针对现有多品牌架构的实现验证，压缩后的文件字节与 Next.js 产物可以不同。",
+            "ja": "原文は同じ見た目に近づけた実装報告で、Next.jsの圧縮後のCSSとファイルが一致することを求めていません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "同一个 Markdown 组件没有保证同一个成品外观，这个案例把差异定位到样式和字体。",
+            "ja": "見た目の再現性と、編集画面の操作境界を明確にした実装です。"
+          }
+        }
+      ]
+    }
+  ]
+}
