@@ -1,0 +1,979 @@
+{
+  "targetDate": "2026-12-03",
+  "sourceWindow": {
+    "from": "2026-12-02T10:00:00+09:00",
+    "to": "2026-12-03T10:00:00+09:00"
+  },
+  "previousTop5": [
+    {
+      "title": "Decision Model導入記：LLM監視システム性能を向上させながらコストを85%削減するまでの話",
+      "source": "CyberAgent Developers Blog",
+      "topic": "AI運用",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67482/",
+      "articleId": "2026-12-02-top-1",
+      "originalTitle": "Decision Model導入記：LLM監視システム性能を向上させながらコストを85%削減するまでの話",
+      "why": "它给出了拆分筛查和解释之后，如何同时核对漏检与后段开销的实例。"
+    },
+    {
+      "title": "[アップデート] Amazon Redshift Serverless に express configuration が追加され、設定なしで約 2 秒後にクエリを実行できるようになりました  #AWSreInvent",
+      "source": "DevelopersIO",
+      "topic": "クラウド分析",
+      "url": "https://dev.classmethod.jp/articles/20261201-redshift-serverless-express-configuration/",
+      "articleId": "2026-12-02-top-2",
+      "originalTitle": "[アップデート] Amazon Redshift Serverless に express configuration が追加され、設定なしで約 2 秒後にクエリを実行できるようになりました  #AWSreInvent",
+      "why": "它用可核对的查询结果解释了云产品的启动数字具体测了什么。"
+    },
+    {
+      "title": "AndroidアプリのネイティブE2Eテスト自動化ツールの実行基盤をGitHub Actions上に構築した",
+      "source": "Zenn / WealthNavi",
+      "topic": "モバイルテスト",
+      "url": "https://zenn.dev/wn_engineering/articles/introducing-android-e2e-test-to-android-apps",
+      "articleId": "2026-12-02-top-3",
+      "originalTitle": "AndroidアプリのネイティブE2Eテスト自動化ツールの実行基盤をGitHub Actions上に構築した",
+      "why": "对于必须经过浏览器或系统弹窗的移动端流程，这篇提供了测试分层和失败诊断的具体做法。"
+    },
+    {
+      "title": "店舗サイネージ「ミライネージ」を題材とした、逐次的な広告配信枠割り当ての数理モデリング検証",
+      "source": "CyberAgent Developers Blog",
+      "topic": "数理最適化",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67719/",
+      "articleId": "2026-12-02-top-4",
+      "originalTitle": "店舗サイネージ「ミライネージ」を題材とした、逐次的な広告配信枠割り当ての数理モデリング検証",
+      "why": "以不可改约的库存为切入点，可以讨论逐次决策怎样留出未来容量。"
+    },
+    {
+      "title": "管理画面の Markdown プレビューを公開サイトと同じ見た目にする（iframe + createPortal）",
+      "source": "Zenn / MyVision",
+      "topic": "フロントエンド",
+      "url": "https://zenn.dev/my_vision/articles/b6a59833ef2356",
+      "articleId": "2026-12-02-top-5",
+      "originalTitle": "管理画面の Markdown プレビューを公開サイトと同じ見た目にする（iframe + createPortal）",
+      "why": "同一个 Markdown 组件没有保证同一个成品外观，这个案例把差异定位到样式和字体。"
+    }
+  ],
+  "discovery": [
+    {
+      "name": "Qiita",
+      "requestedUrl": "https://qiita.com/",
+      "observedAt": "2026-12-03T01:03:24.005873+00:00",
+      "status": 200,
+      "actualUrl": "https://qiita.com/",
+      "htmlSha256": "9700ec0f23aa63d535ba2a4b1dccca4281537f3e02b34c7d673b27a5f9dc6b6b",
+      "feeds": [],
+      "linksSeen": 103
+    },
+    {
+      "name": "Zenn",
+      "requestedUrl": "https://zenn.dev/",
+      "observedAt": "2026-12-03T01:03:24.006257+00:00",
+      "status": 200,
+      "actualUrl": "https://zenn.dev/",
+      "htmlSha256": "98debb2746179775ce3a6bda7dbc3e9e5a49c3137128bf1d9863dc7cf44e8c70",
+      "feeds": [
+        "https://zenn.dev/feed"
+      ],
+      "linksSeen": 9
+    },
+    {
+      "name": "Publickey",
+      "requestedUrl": "https://www.publickey1.jp/",
+      "observedAt": "2026-12-03T01:03:24.006347+00:00",
+      "status": 200,
+      "actualUrl": "https://www.publickey1.jp/",
+      "htmlSha256": "6c064f29f0b9369511b4475528fcd4ad335254e572ec4a82e9bf3d71705bd805",
+      "feeds": [
+        "https://www.publickey1.jp/atom.xml"
+      ],
+      "linksSeen": 20
+    },
+    {
+      "name": "ITmedia AI+",
+      "requestedUrl": "https://www.itmedia.co.jp/aiplus/",
+      "observedAt": "2026-12-03T01:03:24.006418+00:00",
+      "status": 200,
+      "actualUrl": "https://www.itmedia.co.jp/aiplus/",
+      "htmlSha256": "9982753f13d45e2894f088a7d3763d110811fc1b72c622f0222dc61cc2ea5084",
+      "feeds": [],
+      "linksSeen": 54
+    },
+    {
+      "name": "@IT",
+      "requestedUrl": "https://atmarkit.itmedia.co.jp/",
+      "observedAt": "2026-12-03T01:03:24.006494+00:00",
+      "status": 200,
+      "actualUrl": "https://atmarkit.itmedia.co.jp/",
+      "htmlSha256": "f1d07acd5ecc8d67d73f266aee7544ea9f4ebf0dea4be2b5399dc2b1ceb8d560",
+      "feeds": [
+        "https://rss.itmedia.co.jp/rss/0.91/ait.xml",
+        "https://rss.itmedia.co.jp/rss/1.0/ait.xml",
+        "https://rss.itmedia.co.jp/rss/2.0/ait.xml"
+      ],
+      "linksSeen": 33
+    },
+    {
+      "name": "CodeZine",
+      "requestedUrl": "https://codezine.jp/",
+      "observedAt": "2026-12-03T01:03:24.006545+00:00",
+      "status": 403,
+      "actualUrl": "https://codezine.jp/",
+      "htmlSha256": "5ca3d0da98125a40d86f3fb94ccd9f45bfb8636b8b488de75b5b5664b6787e41",
+      "linksSeen": 0
+    },
+    {
+      "name": "gihyo.jp",
+      "requestedUrl": "https://gihyo.jp/",
+      "observedAt": "2026-12-03T01:03:24.006635+00:00",
+      "status": 200,
+      "actualUrl": "https://gihyo.jp/",
+      "htmlSha256": "0027b58a54c0ab3550298f83df138737355496bdaff7c98b99d7a00cb5583047",
+      "feeds": [
+        "https://gihyo.jp/feed/rss1",
+        "https://gihyo.jp/feed/rss2",
+        "https://gihyo.jp/feed/atom"
+      ],
+      "linksSeen": 39
+    },
+    {
+      "name": "DevelopersIO",
+      "requestedUrl": "https://dev.classmethod.jp/",
+      "observedAt": "2026-12-03T01:03:24.006731+00:00",
+      "status": 200,
+      "actualUrl": "https://dev.classmethod.jp/",
+      "htmlSha256": "753aba8d0ea6500b2b06720ebf576c2d7e94d0c3e3f2df77049c47864341c2e4",
+      "feeds": [],
+      "linksSeen": 57
+    },
+    {
+      "name": "TechFeed",
+      "requestedUrl": "https://techfeed.io/",
+      "observedAt": "2026-12-03T01:03:24.006805+00:00",
+      "status": 200,
+      "actualUrl": "https://techfeed.io/",
+      "htmlSha256": "116a1f9b19f4db599c51ecc19172c38c541d2a7284b09f27a3fff4a92b53b533",
+      "feeds": [
+        "https://techfeed.io/feeds/categories/all"
+      ],
+      "linksSeen": 2
+    },
+    {
+      "name": "Hatena Technology",
+      "requestedUrl": "https://b.hatena.ne.jp/hotentry/it",
+      "observedAt": "2026-12-03T01:03:24.006918+00:00",
+      "status": 200,
+      "actualUrl": "https://b.hatena.ne.jp/hotentry/it",
+      "htmlSha256": "f387c32f38b28ac4847e3a154aafc6b7d7d53158cd37cac3535444bdd0051035",
+      "feeds": [
+        "https://b.hatena.ne.jp/hotentry/it.rss"
+      ],
+      "linksSeen": 130
+    },
+    {
+      "name": "ASCII AI",
+      "requestedUrl": "https://ascii.jp/",
+      "observedAt": "2026-12-03T01:03:24.127814+00:00",
+      "status": 200,
+      "actualUrl": "https://ascii.jp/",
+      "htmlSha256": "c664b28e6da35866f52807d058b27a2b5d9b0e17e29ea6780f95ddefb6085d37",
+      "feeds": [],
+      "linksSeen": 158
+    },
+    {
+      "name": "AINOW",
+      "requestedUrl": "https://ainow.ai/",
+      "observedAt": "2026-12-03T01:03:24.151489+00:00",
+      "status": 200,
+      "actualUrl": "https://ainow.ai/",
+      "htmlSha256": "f8ef880eded5104cd1dc71d3ea98e56aa2a7a6d16554c7245379fafa82ee0f57",
+      "feeds": [],
+      "linksSeen": 10
+    },
+    {
+      "name": "Ledge.ai",
+      "requestedUrl": "https://ledge.ai/",
+      "observedAt": "2026-12-03T01:03:24.158928+00:00",
+      "status": 200,
+      "actualUrl": "https://ledge.ai/",
+      "htmlSha256": "799d3b5385b74d539a83f8d7c5c8d94700228ae85fde2a250c1c7a0e4f6147f5",
+      "feeds": [],
+      "linksSeen": 36
+    },
+    {
+      "name": "CyberAgent Developers Blog",
+      "requestedUrl": "https://developers.cyberagent.co.jp/blog/",
+      "observedAt": "2026-12-03T01:03:24.177694+00:00",
+      "status": 200,
+      "actualUrl": "https://developers.cyberagent.co.jp/blog/",
+      "htmlSha256": "5bf8a4e5bbfa530bb4aa07e817b725de097ce0c0acefaeab9b94f26c61db5641",
+      "feeds": [
+        "https://developers.cyberagent.co.jp/blog/feed/"
+      ],
+      "linksSeen": 23
+    },
+    {
+      "name": "LINE Yahoo Tech Blog",
+      "requestedUrl": "https://techblog.lycorp.co.jp/ja/",
+      "observedAt": "2026-12-03T01:03:24.178430+00:00",
+      "status": 200,
+      "actualUrl": "https://techblog.lycorp.co.jp/ja/",
+      "htmlSha256": "e9dc783df7bdcd9f27dfb29f3bf3f6074982767e9e1e878374ae8e7d4ed65314",
+      "feeds": [
+        "https://techblog.lycorp.co.jp/ja/feed/index.xml"
+      ],
+      "linksSeen": 23
+    },
+    {
+      "name": "Mercari Engineering",
+      "requestedUrl": "https://engineering.mercari.com/",
+      "observedAt": "2026-12-03T01:03:24.188126+00:00",
+      "status": 200,
+      "actualUrl": "https://engineering.mercari.com/",
+      "htmlSha256": "6a9e8c862e2033db4980bd460554f95d8ec71c479ca143109d5c0e752695c83d",
+      "feeds": [
+        "https://engineering.mercari.com/blog/feed.xml",
+        "https://engineering.mercari.com/en/blog/feed.xml"
+      ],
+      "linksSeen": 17
+    },
+    {
+      "name": "SmartHR Tech Blog",
+      "requestedUrl": "https://tech.smarthr.jp/",
+      "observedAt": "2026-12-03T01:03:24.200283+00:00",
+      "status": 200,
+      "actualUrl": "https://tech.smarthr.jp/",
+      "htmlSha256": "c9c647a67c52161ba2e37c1db3ecebe1dd3b7cad11141d66c35712d4b6abb61e",
+      "feeds": [
+        "https://tech.smarthr.jp/feed",
+        "https://tech.smarthr.jp/rss"
+      ],
+      "linksSeen": 16
+    },
+    {
+      "name": "LayerX Engineering Blog",
+      "requestedUrl": "https://tech.layerx.co.jp/",
+      "observedAt": "2026-12-03T01:03:24.205985+00:00",
+      "status": 200,
+      "actualUrl": "https://tech.layerx.co.jp/",
+      "htmlSha256": "ec9e0e8b573fd5be81c64f7809c5bdaeb7720399f9aaef29d112be2d54a03008",
+      "feeds": [
+        "https://tech.layerx.co.jp/feed",
+        "https://tech.layerx.co.jp/rss"
+      ],
+      "linksSeen": 44
+    },
+    {
+      "name": "DeNA Engineering",
+      "requestedUrl": "https://engineering.dena.com/blog/",
+      "observedAt": "2026-12-03T01:03:24.286127+00:00",
+      "status": 200,
+      "actualUrl": "https://engineering.dena.com/blog/",
+      "htmlSha256": "a1220e693eb4d3e1ccccd359230d8d9842fc13842b0ce35028ad04fb5b55ead5",
+      "feeds": [
+        "https://engineering.dena.com/blog/index.xml"
+      ],
+      "linksSeen": 43
+    },
+    {
+      "name": "Money Forward Developers Blog",
+      "requestedUrl": "https://moneyforward-dev.jp/",
+      "observedAt": "2026-12-03T01:03:24.326565+00:00",
+      "status": 200,
+      "actualUrl": "https://moneyforward-dev.jp/",
+      "htmlSha256": "906e6198429d33b5f7a6d7723af86502ef11197bdb0bdd586c61f1537bf5ad49",
+      "feeds": [
+        "https://moneyforward-dev.jp/feed",
+        "https://moneyforward-dev.jp/rss"
+      ],
+      "linksSeen": 13
+    }
+  ],
+  "supplementalDiscovery": [
+    {
+      "source": "Zenn",
+      "url": "https://zenn.dev/feed",
+      "items": [
+        {
+          "url": "https://zenn.dev/bitkey_dev/articles/14e14a3f223874",
+          "title": "2000件のリグレッションテストを捨てて、パターン網羅型からユーザーストーリーベースへ",
+          "stamp": "2026-12-02T01:00:10+00:00"
+        },
+        {
+          "url": "https://zenn.dev/dinii/articles/890aaffdf0dfeb",
+          "title": "マネジメントされる側の仕事は「文句」を言うこと",
+          "stamp": "2026-12-02T01:00:09+00:00"
+        }
+      ],
+      "itemCount": 2,
+      "status": 200
+    },
+    {
+      "source": "Publickey",
+      "url": "https://www.publickey1.jp/atom.xml",
+      "items": [
+        {
+          "url": "https://www.publickey1.jp/blog/26/awsopenaifdeforward_deployed_engineering.html",
+          "title": "AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ",
+          "stamp": "2026-12-02T15:55:58+00:00"
+        },
+        {
+          "url": "https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html",
+          "title": "野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開",
+          "stamp": "2026-12-02T15:53:35+00:00"
+        }
+      ],
+      "itemCount": 2,
+      "status": 200
+    },
+    {
+      "source": "@IT",
+      "url": "https://rss.itmedia.co.jp/rss/0.91/ait.xml",
+      "items": [
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news034.html",
+          "title": "「PRの25％はゴミコードだが、生成AIはOSS参加の障壁を下げた」　疲弊するメンテナンス現場に生じた“摩擦”",
+          "stamp": "2026-12-03T09:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news033.html",
+          "title": "SpaceX傘下のAIコーディングツール「Cursor」が「Grok Build」に刷新――AI製品群はどうなる？",
+          "stamp": "2026-12-03T08:30:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news016.html",
+          "title": "「7日分の開発作業→AIで半日」も、”PCリソースが限界”に　デルタ航空はどう対処？",
+          "stamp": "2026-12-03T08:15:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news024.html",
+          "title": "NIST推奨“強いパスワードの条件“とは？　「一人でできる」セキュリティ対策完全版",
+          "stamp": "2026-12-03T08:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news020.html",
+          "title": "GMOの「サイバー・イージス構想」って結局WAFと何が違う？　既存サービスとの差異化と実効性に残る疑問",
+          "stamp": "2026-12-03T07:45:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news009.html",
+          "title": "「エンジニアとして米国で10年生き残った」英語学習法と、たどり着いた“スコアより大切な力”",
+          "stamp": "2026-12-03T05:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news005.html",
+          "title": "「外部AIにデータが漏れない」　オンデバイスAIをiPhoneアプリに実装する数行のコード",
+          "stamp": "2026-12-03T05:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news043.html",
+          "title": "富士通や日立だけじゃない、国産「量子コンピュータ」を支える主な日本企業とは？",
+          "stamp": "2026-12-02T18:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/01/news074.html",
+          "title": "MCPサーバがスキルも提供する「Skills over MCP」　ClaudeとClaude Codeで何ができる？",
+          "stamp": "2026-12-02T17:30:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news040.html",
+          "title": "AIエージェントの利用量・コスト、IDまでを一元管理　「Kong Konnect」に6つの新機能",
+          "stamp": "2026-12-02T17:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news036.html",
+          "title": "「細か過ぎて更新されないスキルマップ」から脱却――ITインフラの基本スキル30項目を網羅したExcelテンプレ【無料】",
+          "stamp": "2026-12-02T13:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news038.html",
+          "title": "みずほFGが構想する「数千体のAIエージェント」、アクセス権限から利用コストまでをどう管理？",
+          "stamp": "2026-12-02T12:45:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news034.html",
+          "title": "暗号突破を巡る議論は肩透かし？　RSA解読のうわさの真相とPQCに残された課題",
+          "stamp": "2026-12-02T11:00:00+09:00"
+        },
+        {
+          "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news003.html",
+          "title": "PR： 学ぶべき技術が多過ぎる時代に、エンジニアに何から学ばせるべきか",
+          "stamp": "2026-12-02T10:00:00+09:00"
+        }
+      ],
+      "itemCount": 14,
+      "status": 200
+    },
+    {
+      "source": "gihyo.jp",
+      "url": "https://gihyo.jp/feed/rss1",
+      "items": [],
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "TechFeed",
+      "url": "https://techfeed.io/feeds/categories/all",
+      "items": [
+        {
+          "url": "https://techfeed.io/entries/6b10a5ce49a7d098b4741357?from=rss",
+          "title": "AIエージェントはブラウザを置き換えるか — 「エージェント向けインターネット」構築を掲げるOraが75億円調達",
+          "stamp": "2026-12-02T23:12:14.117000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a5ad49a7d098b4741331?from=rss",
+          "title": "ウェブトラフィックの過半数がすでにボット — AIエージェントの台頭で「開かれたウェブ」が「通行証必須のウェブ」へ変わりつつある",
+          "stamp": "2026-12-02T23:11:41.235000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a58149a7d098b47412f2?from=rss",
+          "title": "Google検索履歴をオンのまま、AI学習だけをオプトアウトできるようになった — 「人間レビュー無効」とは別設定という落とし穴にも注意",
+          "stamp": "2026-12-02T23:10:57.496000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a56949a7d098b47412cf?from=rss",
+          "title": "JavaでもLLMが呼び出せる — インターフェース定義だけでAI連携が完結するLangChain4j × Jakarta EEの設計",
+          "stamp": "2026-12-02T23:10:33.472000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a54449a7d098b47412ac?from=rss",
+          "title": "Docker Sandboxesの脆弱性、一度承認したキットのアップデートでOpenAIやAnthropicのAPIキーが無断流出 — 13サービス対象、v0.55.0で修正済み",
+          "stamp": "2026-12-02T23:09:56.550000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a52449a7d098b4741283?from=rss",
+          "title": "CiscoがAIエージェントのセキュリティ能力を28モデルで比較測定 — 高コストなモデルが低コストモデルに負けるケースも",
+          "stamp": "2026-12-02T23:09:24.117000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a50749a7d098b4741244?from=rss",
+          "title": "FileMaker ProにClaude CodeとCodexが接続可能に — ローコードにAIエージェントが加わると何が変わるか",
+          "stamp": "2026-12-02T23:08:55.642000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a4e949a7d098b4741239?from=rss",
+          "title": "RustでAIエージェントを構築する — 本番環境で使える厳選7ライブラリ",
+          "stamp": "2026-12-02T23:08:25.985000+00:00"
+        },
+        {
+          "url": "https://techfeed.io/entries/6b10a4ca49a7d098b474122e?from=rss",
+          "title": "AI製粗悪ゲームの洪水がSteamのイベントを中止に追い込んだ — 割を食うのは真面目に作るインディー開発者",
+          "stamp": "2026-12-02T23:07:54.176000+00:00"
+        }
+      ],
+      "itemCount": 9,
+      "status": 200
+    },
+    {
+      "source": "Hatena Technology",
+      "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+      "items": [
+        {
+          "url": "https://qiita.com/yuyanz/items/157311f02ee40910fc22",
+          "title": "Microsoft Copilotへのダメ出しを、次の仕事に活かす仕組みがとてもよかった - Qiita",
+          "stamp": "2026-12-02T15:22:54+00:00"
+        },
+        {
+          "url": "https://speakerdeck.com/nrslib/llms-evolve-harnesses-break",
+          "title": "変化するLLM、壊れるハーネス — 品質を守るための評価と構造化",
+          "stamp": "2026-12-02T06:24:39+00:00"
+        },
+        {
+          "url": "https://anond.hatelabo.jp/20261202173105",
+          "title": "はてなブックマークって代表作ないよね？",
+          "stamp": "2026-12-02T09:21:46+00:00"
+        },
+        {
+          "url": "https://speakerdeck.com/nttcom/kv-cache-deep-dive",
+          "title": "KV Cache Deep Dive",
+          "stamp": "2026-12-02T09:41:04+00:00"
+        },
+        {
+          "url": "https://japan.zdnet.com/article/35255380/",
+          "title": "「Microsoft To Do」の代替アプリ4選--2027年のサービス終了前に試すべし",
+          "stamp": "2026-12-02T13:14:28+00:00"
+        },
+        {
+          "url": "https://gamemakers.jp/article/2026_12_02_152596/",
+          "title": "Epic Gamesのバージョン管理システム「Lore」、デスクトップクライアントがオープンソース化。VS Code向けの拡張機能も登場した｜ゲームメーカーズ",
+          "stamp": "2026-12-02T07:38:01+00:00"
+        },
+        {
+          "url": "https://note.com/inunosenakaza/n/nbc5ce7589610",
+          "title": "AIに組版を手伝ってもらったら、本の作り方そのものが変わりそうだったはなし｜いぬのせなか座",
+          "stamp": "2026-12-02T15:35:11+00:00"
+        },
+        {
+          "url": "https://japan.cnet.com/article/35255709/",
+          "title": "ソニー、写真がAIではなく実写だと証明できるサービス　個人にも開放",
+          "stamp": "2026-12-02T05:59:32+00:00"
+        },
+        {
+          "url": "https://forest.watch.impress.co.jp/docs/serial/yajiuma/2161262.html",
+          "title": "「FFFTP」「Tera Term」をMacへ移植するプロジェクト、作者の「GitHub」アカウントが停止／「git push」だけで公開ページを作る「GitCodes」も公開【やじうまの杜】",
+          "stamp": "2026-12-02T10:44:11+00:00"
+        },
+        {
+          "url": "https://togetter.com/li/2777851",
+          "title": "XのリコメンドAI「さっき訃報をしっかり見た君はきっと訃報が好きなんだね！こっちの最新訃報も見てね！」って感じなのでここ数日全然知らん人の死亡情報を見せられてる",
+          "stamp": "2026-12-02T20:09:15+00:00"
+        },
+        {
+          "url": "https://www.itmedia.co.jp/business/articles/2612/03/news032.html",
+          "title": "フィジカルAIに「結局、何を任せたらいい？」　デモに惑わされず、本質を見抜け",
+          "stamp": "2026-12-02T22:34:04+00:00"
+        },
+        {
+          "url": "https://www.publickey1.jp/blog/26/aiawsazuregoogle_cloudaiaws_continuum_for_agents.html",
+          "title": "野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開",
+          "stamp": "2026-12-02T15:01:10+00:00"
+        },
+        {
+          "url": "https://ymrl-dev.hateblo.jp/entry/2026/12/03/000000",
+          "title": "AIと、それを使う企業に勤める身と、サステナビリティと - 層の狭間で",
+          "stamp": "2026-12-02T15:24:39+00:00"
+        },
+        {
+          "url": "https://laravel.com/go",
+          "title": "Laravel Go: the full-stack Go framework | Laravel",
+          "stamp": "2026-12-02T21:17:54+00:00"
+        },
+        {
+          "url": "https://www.publickey1.jp/blog/26/awsopenaifdeforward_deployed_engineering.html",
+          "title": "AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ",
+          "stamp": "2026-12-02T22:55:47+00:00"
+        },
+        {
+          "url": "https://tech.smarthr.jp/entry/2026/12/02/170145",
+          "title": "AI駆動開発で、ベロシティは1年かけて2倍、そこから1か月で5倍に —— 開発プロセスの自動化と、要件定義工程への越境 - SmartHR Tech Blog",
+          "stamp": "2026-12-02T22:25:15+00:00"
+        },
+        {
+          "url": "https://wirelesswire.jp/2026/12/95023/",
+          "title": "アプリがすべて生成されるOS。AIはついにOSそのものを変えてしまった",
+          "stamp": "2026-12-02T07:37:22+00:00"
+        },
+        {
+          "url": "https://www.nikkei.com/article/DGXZQOUC243100U6A121C2000000/",
+          "title": "ラピダス、主力AI半導体量産を先送り　先行顧客向けは27年度計画維持 - 日本経済新聞",
+          "stamp": "2026-12-02T20:34:31+00:00"
+        },
+        {
+          "url": "https://nextjs.org/blog/native-languages-in-nextjs",
+          "title": "Native Languages in Next.js",
+          "stamp": "2026-12-02T21:32:52+00:00"
+        },
+        {
+          "url": "https://kouki.hatenadiary.com/entry/2026/12/03/001136",
+          "title": "iOSアプリを作るならCloudKitは外せない - Lento con forza",
+          "stamp": "2026-12-02T15:18:14+00:00"
+        },
+        {
+          "url": "https://nextjs.org/blog/next-16-5",
+          "title": "Next.js 16.5",
+          "stamp": "2026-12-02T21:32:46+00:00"
+        },
+        {
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+          "title": "Announcing database branching for Amazon Aurora PostgreSQL (Preview) - AWS",
+          "stamp": "2026-12-02T17:10:11+00:00"
+        },
+        {
+          "url": "https://github.com/mizchi/playground/blob/main/2026-12-01-software-factory-hackathon-recap/article.md",
+          "title": "playground/2026-12-01-software-factory-hackathon-recap/article.md at main · mizchi/playground",
+          "stamp": "2026-12-02T12:22:05+00:00"
+        },
+        {
+          "url": "https://azukiazusa.dev/blog/try-laravel-rust/",
+          "title": "Rust 製 Web フレームワーク Laravel Rust を試してみた",
+          "stamp": "2026-12-02T14:45:48+00:00"
+        },
+        {
+          "url": "https://japan.cnet.com/article/35255731/",
+          "title": "ローソン、調理ロボで作る本格ラーメンを399円から　東京・神奈川の3店舗で",
+          "stamp": "2026-12-02T09:53:42+00:00"
+        },
+        {
+          "url": "https://forest.watch.impress.co.jp/docs/news/2161158.html",
+          "title": "「GitHub」への非公開脆弱性報告が急増、トリアージが追いつかず／2026年は8月までで前年の8.4倍に、未対応は4万件超で全体の37.6％に",
+          "stamp": "2026-12-02T07:58:11+00:00"
+        },
+        {
+          "url": "https://www.jnsa.org/result/isms/2026/index.html",
+          "title": "SCS評価制度の要求事項・評価基準とISMSとの対比表|日本ネットワークセキュリティ協会（JNSA）日本ISMSユーザグループ",
+          "stamp": "2026-12-02T10:17:10+00:00"
+        },
+        {
+          "url": "https://www.watch.impress.co.jp/docs/topic/2158985.html",
+          "title": "発売150日で1億本　「ギルティ炭酸 NOPE」はなぜ健康志向の時代にヒットしたのか",
+          "stamp": "2026-12-02T03:55:50+00:00"
+        },
+        {
+          "url": "https://qiita.com/keikeigo/items/82c5ee9c9235c9d85b0a?utm_campaign=post_article&utm_medium=twitter&utm_source=twitter_share",
+          "title": "SAAに合格してからAWS SimuLearnをやったら、資格勉強の前にやっておけばよかったと後悔した話 - Qiita",
+          "stamp": "2026-12-02T11:28:11+00:00"
+        }
+      ],
+      "itemCount": 29,
+      "status": 200
+    },
+    {
+      "source": "CyberAgent Developers Blog",
+      "url": "https://developers.cyberagent.co.jp/blog/feed/",
+      "items": [
+        {
+          "url": "https://developers.cyberagent.co.jp/blog/archives/67578/",
+          "title": "新卒でプロサッカーチームに配属された話：現場の要望から、本当に解決したいことを理解するために",
+          "stamp": "2026-12-02T23:00:29+00:00"
+        }
+      ],
+      "itemCount": 1,
+      "status": 200
+    },
+    {
+      "source": "LINE Yahoo Tech Blog",
+      "url": "https://techblog.lycorp.co.jp/ja/feed/index.xml",
+      "items": [
+        {
+          "url": "https://techblog.lycorp.co.jp/ja/20261202a",
+          "title": "LINEヤフーのアクセシビリティ推進と福岡カンファレンス参加レポート",
+          "stamp": "2026-12-02T04:00:00+00:00"
+        }
+      ],
+      "itemCount": 1,
+      "status": 200
+    },
+    {
+      "source": "Mercari Engineering",
+      "url": "https://engineering.mercari.com/blog/feed.xml",
+      "items": [],
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "SmartHR Tech Blog",
+      "url": "https://tech.smarthr.jp/feed",
+      "items": [
+        {
+          "url": "https://cdn.image.st-hatena.com/image/scale/215299da47017319ffa6be53f9490a30c5900292/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fs%2Fsmarthr%2F20261202%2F20261202170146.png",
+          "title": "AI駆動開発で、ベロシティは1年かけて2倍、そこから1か月で5倍に —— 開発プロセスの自動化と、要件定義工程への越境",
+          "stamp": "2026-12-02T17:01:45+09:00"
+        },
+        {
+          "url": "https://cdn.image.st-hatena.com/image/scale/24b3200a39d032621932347a6698334032ca919e/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fs%2Fsmarthr%2F20261202%2F20261202160535.png",
+          "title": "Ruby Prize 2026の最終ノミネート者としてydahが選ばれました",
+          "stamp": "2026-12-02T16:00:00+09:00"
+        },
+        {
+          "url": "https://cdn.image.st-hatena.com/image/scale/11c07429261f45c3211db2277babc526fdb05146/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fs%2Fsmarthr%2F20261202%2F20261202150029.png",
+          "title": "北陸Ruby会議02レポート —— Rubyの発見を持ち寄る一日",
+          "stamp": "2026-12-02T15:00:00+09:00"
+        },
+        {
+          "url": "https://cdn.image.st-hatena.com/image/scale/f412509e1a9673eaf56de15b1c3c1e867799ac29/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fs%2Fsmarthr%2F20261202%2F20261202101826.png",
+          "title": "なぜ通勤経路検索をマイクロサービスからモジュラーモノリスへ移行したのか —— 機能の実態に合わせて境界を引き直す",
+          "stamp": "2026-12-02T10:18:25+09:00"
+        }
+      ],
+      "itemCount": 4,
+      "status": 200
+    },
+    {
+      "source": "LayerX Engineering Blog",
+      "url": "https://tech.layerx.co.jp/feed",
+      "items": [
+        {
+          "url": "https://cdn.image.st-hatena.com/image/scale/150c22f157f7b0bf56bd92753e084f658faf71f8/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Ft%2Ft8m8%2F20261202%2F20261202094236.png",
+          "title": "猫のいない国で、道を選ぶ",
+          "stamp": "2026-12-02T11:00:23+09:00"
+        }
+      ],
+      "itemCount": 1,
+      "status": 200
+    },
+    {
+      "source": "DeNA Engineering",
+      "url": "https://engineering.dena.com/blog/index.xml",
+      "items": [],
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "Money Forward Developers Blog",
+      "url": "https://moneyforward-dev.jp/feed",
+      "items": [],
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "DevelopersIO",
+      "url": "https://dev.classmethod.jp/feed/",
+      "items": [
+        {
+          "url": "https://dev.classmethod.jp/articles/vin-masking-devops-agent/",
+          "title": "AWS DevOps AgentのSlack通知でVINをマスクしてみた",
+          "stamp": "2026-12-03T00:53:57+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/re2026-grafana/",
+          "title": "re:Invent 2026のExpoで年々拡大するGrafanaブースを訪問してきた",
+          "stamp": "2026-12-03T00:53:09+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/reinvent2026-con203-kubernetes-fundamentals-eks/",
+          "title": "【レポート】 CON203-R Fundamentals to scale Kubernetes across your organizationに参加してきました",
+          "stamp": "2026-12-03T00:18:07+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/aws-reinvent-2026-biz321-amazon-connect/",
+          "title": "[レポート] Amazon Connectでチャットから音声・画面共有まで会話を途切れさせずに連携するワークショップ #BIZ321 #AWSreInvent",
+          "stamp": "2026-12-03T00:15:07+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/reinvent2026-report-net216/",
+          "title": "[レポート] ネットワークの異常は検知・調査・対処までをつなげよう、という Chalk Talk を聞いてきました #AWSreInvent #NET216",
+          "stamp": "2026-12-02T23:24:30+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/agentcore-harness-amazon-ergo/",
+          "title": "Amazon Bedrock AgentCore harness で Amazon Ergo を使えるようになりました #AWSreInvent",
+          "stamp": "2026-12-02T22:49:25+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/ops-agent-well-architected-optimization/",
+          "title": "【アップデート】 AWS Ops Agent が Well-Architected optimization と統合され、推奨事項に基づいて回答してくれるようになりました #AWSreInvent",
+          "stamp": "2026-12-02T22:49:18+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/2026-12-03-reinvent-tnc208-continuum-pentest/",
+          "title": "[レポート] AWS ContinuumでVPC内のWebアプリへの自動ペネトレーションテストを体験するラボに参加してきました   #AWSreInvent",
+          "stamp": "2026-12-02T22:11:31+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/reinvent2026-report-sec3302/",
+          "title": "【レポート】AI でコンプライアンス対応を自動化する新サービス AWS Assurance のチョークトーク「AI-powered compliance automation with AWS Assurance」に参加しました！#AWSreInvent #SEC3302",
+          "stamp": "2026-12-02T22:01:59+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/console-mobile-app-switch-role-notifications/",
+          "title": "[小ネタ] AWS コンソールモバイルアプリではスイッチロールだとプッシュ通知を設定できなかった",
+          "stamp": "2026-12-02T22:00:11+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/amazon-bee-reinvent2026/",
+          "title": "ワークショップでもらったAmazon Bee（第2世代）を開封して、Bee Desktop連携まで試してみた #AWSreInvent",
+          "stamp": "2026-12-02T21:39:41+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/devops-agent-directed-actions-github/",
+          "title": "AWS DevOps Agent が GitHub に書き込めるようになったのでどこまで任せられるか試してみた",
+          "stamp": "2026-12-02T20:49:05+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/aws-ops-agent-finops-organization-2026-12/",
+          "title": "【アップデート】 AWS Ops Agent for FinOps（旧 AWS FinOps Agent）が AWS Organizations の組織全体で使えるようになりました",
+          "stamp": "2026-12-02T20:40:00+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/containment-or-defense-a-debate-on-securing-agents-in-production/",
+          "title": "[レポート]Containment or defense: a debate on securing agents in productionに参加してきました #SUP203 #AWSreInvent",
+          "stamp": "2026-12-02T20:18:52+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/reinvent-2026-aws-ops-agent-constellations/",
+          "title": "AWS Ops Agent の Agent Space Constellations が出たので、アカウントをまたいだ障害調査を試してみた #AWSreInvent",
+          "stamp": "2026-12-02T20:17:19+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/amazon-aurora-data-groups-preview/",
+          "title": "Amazon Aurora PostgreSQL の data groups（プレビュー）を試してみた",
+          "stamp": "2026-12-02T20:02:16+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/amazon-ec2-at-the-edge-gated-preview/",
+          "title": "Amazon EC2 at the edge のプレビュー提供が開始されました",
+          "stamp": "2026-12-02T19:58:28+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/ops-agent-directed-mitigation-plans/",
+          "title": "【アップデート】AWS Ops Agent（旧AWS DevOps Agent）で緩和計画をチャットから1ステージずつ承認しながら実行できるようになりました #AWSreInvent",
+          "stamp": "2026-12-02T19:52:52+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/aurora-postgresql-database-branching-preview/",
+          "title": "Amazon Aurora PostgreSQL のデータベースブランチング（プレビュー）を試してみた",
+          "stamp": "2026-12-02T19:28:23+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/20261203-amazon-redshift-duckdb-extension/",
+          "title": "[新サービス] Amazon Redshift extension for DuckDB を発表、DuckDB UI から Redshift Serverless express configuration にクエリしてみた #AWSreInvent",
+          "stamp": "2026-12-02T19:26:50+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/amazon-eks-iam-workload-identity/",
+          "title": "[アップデート] Amazon EKS が IAM のエージェント／ワークロード ID に対応し、Pod ごとに SPIFFE 形式の ID を発行できるようになりました #AWSreInvent",
+          "stamp": "2026-12-02T19:17:17+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/aws-ops-agent-code-change-risk-analysis/",
+          "title": "AWS Ops Agentのコード変更のリスク分析がGAしたので、IAMとアラームを壊すPRで試してみた #AWSreInvent",
+          "stamp": "2026-12-02T19:08:03+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/reinvent2026-report-aim339/",
+          "title": "[レポート] nanochat を PyTorch と AWS Trainium で学習させる Code Talk を聞いてきました #AWSreInvent #AIM339",
+          "stamp": "2026-12-02T19:07:02+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/reinvent2026-dvt332-kiro-crew-under-the-hood/",
+          "title": "[レポート]Kiro Crewの内部構造を聞いてきました Under the hood of Kiro Crew: orchestration, memory, and safe autonomy (DVT332-R)",
+          "stamp": "2026-12-02T18:58:40+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/bedrock-agentcore-agent-cost-visibility/",
+          "title": "[アップデート] Amazon Bedrock AgentCore Observabilityでエージェントごとのコストを確認できるようになりました！ #AWSreInvent",
+          "stamp": "2026-12-02T18:46:13+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/reinvent2026-report-sec352/",
+          "title": "[レポート] AgentCore に WAF / Network Firewall を付けて通信を制御するセッションに参加しました #AWSreInvent #SEC352",
+          "stamp": "2026-12-02T18:28:32+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/ops-agent-specialists/",
+          "title": "[アップデート] Ops Agent (旧 DevOps Agent) に Specialists という概念が生まれ、FinOps Agent や Well-Architected Agent などが Ops Agent に統合されました",
+          "stamp": "2026-12-02T18:22:03+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/aurora-postgresql-s3-tables-integration/",
+          "title": "Aurora PostgreSQL と Amazon S3 Tables の統合（プレビュー）を試してみた",
+          "stamp": "2026-12-02T18:17:13+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/aws-ai-factories-claude-openai-on-premises/",
+          "title": "AWS AI Factories で Claude と OpenAI のモデルを自社データセンターで使えるようになりました #AWSreInvent",
+          "stamp": "2026-12-02T17:56:14+00:00"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/re2026-ind402/",
+          "title": "MES・保全・IoTで設備の名前が異なるデータを、AIエージェントがどのように解決するのか？ #AWSreInvent",
+          "stamp": "2026-12-02T17:51:24+00:00"
+        }
+      ],
+      "itemCount": 30,
+      "status": 200
+    },
+    {
+      "source": "Qiita",
+      "url": "https://qiita.com/popular-items/feed",
+      "items": [
+        {
+          "url": "https://qiita.com/baclam/items/1b6c91f4249127b314d4?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "title": "Obsidianを何に使ってんの？",
+          "stamp": "2026-12-02T10:09:02+09:00"
+        },
+        {
+          "url": "https://qiita.com/Exastro-community/items/2e3cb5c89429f98bb472?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "title": "Exastroが構成情報と自動化手順を分ける仕組み ―― WhatとHowの分離とTrusted Autonomy",
+          "stamp": "2026-12-02T13:45:29+09:00"
+        },
+        {
+          "url": "https://qiita.com/shahin0809/items/a6ee5cabc6ada68d7649?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "title": "統合ブラウザと Browser Use の使い分け、結局どっち？（VS Code 1.147）",
+          "stamp": "2026-12-02T18:38:27+09:00"
+        },
+        {
+          "url": "https://qiita.com/Syoitu/items/a8e162345511633f45a4?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "title": "2周年を迎えた MCP の現在地：Skills・Elicitation・Tasks を動かして確かめた",
+          "stamp": "2026-12-02T12:22:29+09:00"
+        },
+        {
+          "url": "https://qiita.com/Katsu30/items/0ce8587aa2702bc49747?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "title": "Claude Code実装中の「この場合はどうしますか？」をなくしたくて、実装を任せきるスキルを作った",
+          "stamp": "2026-12-02T10:49:25+09:00"
+        },
+        {
+          "url": "https://qiita.com/Gaakuu/items/a7100996dcff690a5ded?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items",
+          "title": "設計は意思決定。ほぼやり直しの手戻りを経て学んだこと",
+          "stamp": "2026-12-02T14:47:47+09:00"
+        }
+      ],
+      "itemCount": 6,
+      "status": 200
+    }
+  ],
+  "articles": [
+    {
+      "articleId": "2026-12-03-top-1",
+      "title": "なぜ通勤経路検索をマイクロサービスからモジュラーモノリスへ移行したのか —— 機能の実態に合わせて境界を引き直す",
+      "url": "https://tech.smarthr.jp/entry/2026/12/02/101825",
+      "source": "SmartHR Tech Blog",
+      "topic": "ソフトウェア設計",
+      "status": 200,
+      "access": "full",
+      "publishedAt": "2026-12-02T10:18:25+09:00",
+      "capturedAt": "2026-12-03T01:03:47.341062+00:00",
+      "htmlSha256": "733ec500a452da22abedd22f1ac230fe20e0522856c7f1c4de4cdd9327f51e95",
+      "bodySha256": "58bf3425b6455d2705afb4ab3bfc5f10948a2730d0a3c4a006b2e5dbf154877c",
+      "captureKey": "01",
+      "review": "経路検索 Rails モジュールの本番移行。Packwerk、Flipper、BFFによる二段階移行。時間削減量とデータモデル刷新は未検証。"
+    },
+    {
+      "articleId": "2026-12-03-top-2",
+      "title": "2000件のリグレッションテストを捨てて、パターン網羅型からユーザーストーリーベースへ",
+      "url": "https://zenn.dev/bitkey_dev/articles/14e14a3f223874",
+      "source": "Zenn / Bitkey Developers",
+      "topic": "開発とQA",
+      "status": 200,
+      "access": "full",
+      "publishedAt": "2026-12-02T10:00:10+09:00",
+      "capturedAt": "2026-12-03T01:03:47.302040+00:00",
+      "htmlSha256": "ace1fb7c9912435de3b3dbe337b1ca2a7863e65e6f743e21e30e3b54186b5f40",
+      "bodySha256": "9f7b1ab5aad3e5d448392b343890dac2c2c27abc8bcd9b595a8073f29ee9f926",
+      "captureKey": "02",
+      "review": "workhubの回帰検証をGiven/When/Thenのユーザーストーリーへ。移行前後の指標と計測単位、実行時監視と保守費の違いを確認。"
+    },
+    {
+      "articleId": "2026-12-03-top-3",
+      "title": "2周年を迎えた MCP の現在地：Skills・Elicitation・Tasks を動かして確かめた",
+      "url": "https://qiita.com/Syoitu/items/a8e162345511633f45a4",
+      "source": "Qiita / Syoitu",
+      "topic": "AI連携",
+      "status": 200,
+      "access": "full",
+      "publishedAt": "2026-12-02T12:22:29+09:00",
+      "capturedAt": "2026-12-03T01:03:47.279792+00:00",
+      "htmlSha256": "ea5bf57e000c6acd20397f320b63d3b6f5863e61c4a1e6b5f9f85ec61bf9421c",
+      "bodySha256": "bf14e670a9ccc060e704e06685309cb7172f91752a24d23b0b8203135f299ae0",
+      "captureKey": "03",
+      "review": "TypeScript SDK v2.4.0。スキルのdigestと別プロセスへの入力再送を手元で確認、Tasksは仕様のみ。"
+    },
+    {
+      "articleId": "2026-12-03-top-4",
+      "title": "LINEヤフーのアクセシビリティ推進と福岡カンファレンス参加レポート",
+      "url": "https://techblog.lycorp.co.jp/ja/20261202a",
+      "source": "LINEヤフー Tech Blog",
+      "topic": "アクセシビリティ",
+      "status": 200,
+      "access": "full",
+      "publishedAt": "2026-12-02T13:00:00+09:00",
+      "capturedAt": "2026-12-03T01:03:47.110065+00:00",
+      "htmlSha256": "e08e4e9b7c7ab4120f0b4020c6fdc4d334a4ee57568298805d31f0cafe18afd2",
+      "bodySha256": "4743c0c29400f7a2376e4d0e9ff99726c2b69080c70954d400af7028ceaf8930",
+      "captureKey": "04",
+      "review": "天気表示とUDトークの勉強会・前夜祭、筑波技術大学との観察。提案と検証結果を分離。"
+    },
+    {
+      "articleId": "2026-12-03-top-5",
+      "title": "[レポート] Amazon Connectでチャットから音声・画面共有まで会話を途切れさせずに連携するワークショップ #BIZ321 #AWSreInvent",
+      "url": "https://dev.classmethod.jp/articles/aws-reinvent-2026-biz321-amazon-connect/",
+      "source": "DevelopersIO",
+      "topic": "クラウド業務基盤",
+      "status": 200,
+      "access": "full",
+      "publishedAt": "2026-12-03T09:15:07.560000+09:00",
+      "capturedAt": "2026-12-03T01:03:47.091495+00:00",
+      "htmlSha256": "9eb7c578c509815f5b72266b633b8fc7aa355b3fac29f333d6a2c05e10dc89ae",
+      "bodySha256": "ae109fd53edbac188d204078b60f03109b45b3a5b90bdf7893b37fc38382905d",
+      "captureKey": "05",
+      "review": "BIZ321-R の架空銀行と2つのブラウザー画面。VisitorIdとDynamoDBでコンタクトを橋渡し。共同申込・ビデオは未試行。"
+    }
+  ]
+}
