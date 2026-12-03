@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-03T01:08:49.453432+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-03-top-1",
+      "url": "https://tech.smarthr.jp/entry/2026/12/02/101825",
+      "source": "SmartHR Tech Blog",
+      "topic": "ソフトウェア設計",
+      "capturedAt": "2026-12-03T01:03:47.341062+00:00",
+      "snapshotSha256": "58bf3425b6455d2705afb4ab3bfc5f10948a2730d0a3c4a006b2e5dbf154877c",
+      "accessNote": "Original company engineering migration and limitations.",
+      "originalTitle": "なぜ通勤経路検索をマイクロサービスからモジュラーモノリスへ移行したのか —— 機能の実態に合わせて境界を引き直す",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "依存の強い二サービスを四案で比較。",
+          "quote": "両方を改修する必要",
+          "locator": "項目の追加と境界",
+          "conditions": "SmartHR Rails production migration; outcome qualitative, no quantified work-time reduction yet.",
+          "usedIn": {
+            "zh": "在 SmartHR，员工查通勤线路之后，还要在主产品填写申请，由审批人确认并更新员工信息。",
+            "ja": "SmartHRの通勤経路検索は2022年に別サービスとして始まりましたが、申請フォームの項目を増やすたび、経路検索と従業員情報を持つ基本機能の両方に手を入れていました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "統合後も依存を検査しFlipperで公開を制御。",
+          "quote": "Packwerk",
+          "locator": "モジュールの依存",
+          "conditions": "SmartHR Rails production migration; outcome qualitative, no quantified work-time reduction yet.",
+          "usedIn": {
+            "zh": "合并运行环境后，搜索仍有明确的 Rails 模块边界。",
+            "ja": "採用したRailsのモジュラーモノリスでは、経路検索を独立したモジュールに置き、公開インターフェースから利用します。",
+            "interview": "実行環境を一つにしても、機能の入口は分けます。記事ではRailsの専用モジュールに置き、Packwerkで依存を検査しました。データを先に移す間は旧バックエンドをBFFにして、画面と認証は後から切り替えます。Flipperで公開範囲も変えられます。ただし単独デプロイはできなくなるので、元の分離が実際に役立っていたかを先に確認します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "旧バックエンドをBFFに、画面と認証は次段階に分離。",
+          "quote": "BFF（Backend for Frontend）",
+          "locator": "2段階の移行",
+          "conditions": "SmartHR Rails production migration; outcome qualitative, no quantified work-time reduction yet.",
+          "usedIn": {
+            "zh": "迁移分两次完成。",
+            "ja": "最初の移行にデータベースの移し替えと検索処理を含め、旧バックエンドはBFFとして残しました。"
+          }
+        },
+        {
+          "id": "top1-fact4",
+          "kind": "source-fact",
+          "statement": "運用統合。定量的な工数削減は未確認。",
+          "quote": "作業時間がどれだけ減ったか",
+          "locator": "移行の成果",
+          "conditions": "SmartHR Rails production migration; outcome qualitative, no quantified work-time reduction yet.",
+          "usedIn": {
+            "zh": "这是生产迁移记录。",
+            "ja": "運用事例として専用のデプロイや保守作業がなくなり、主要な操作を自動で確かめられるようになりました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "从每次加字段都要联动发版的事实出发，判断分服务有没有带来独立性。",
+            "ja": "リリースの独立性を実際に得ているかを起点に、境界の置き方を説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-03-top-2",
+      "url": "https://zenn.dev/bitkey_dev/articles/14e14a3f223874",
+      "source": "Zenn / Bitkey Developers",
+      "topic": "開発とQA",
+      "capturedAt": "2026-12-03T01:03:47.302040+00:00",
+      "snapshotSha256": "9f7b1ab5aad3e5d448392b343890dac2c2c27abc8bcd9b595a8073f29ee9f926",
+      "accessNote": "Full engineering account including metrics and test coverage tradeoffs.",
+      "originalTitle": "2000件のリグレッションテストを捨てて、パターン網羅型からユーザーストーリーベースへ",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "手動回帰の件数と旧手順の負担。",
+          "quote": "1スプリントに約2000ケース",
+          "locator": "従来の回帰検証",
+          "conditions": "One workhub transition. Prior median from 14 releases. Test scope and granularity changed; maintenance remains.",
+          "usedIn": {
+            "zh": "Bitkey 在 workhub 的回归中积累了约两千个手工用例，后来用 mabl 自动执行其中一部分，但仍需人工监视。",
+            "ja": "workhubではスプリントごとの手動回帰が約二千件あり、mablで自動化した後も監視の負担が残りました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "日次実行や再試行で衝突するデータの削除を管理。",
+          "quote": "AsyncDisposable",
+          "locator": "後始末",
+          "conditions": "One workhub transition. Prior median from 14 releases. Test scope and granularity changed; maintenance remains.",
+          "usedIn": {
+            "zh": "团队按 Given/When/Then 描述用户与前提、动作和业务期望，再用 Playwright 重写跨页面流程。",
+            "ja": "BitkeyはGiven/When/Thenを参考に、誰が何を完了する必要があるかからPlaywrightのE2Eを書きました。",
+            "interview": "まず予約が終わるなど、利用者の目的を残します。記事ではmablからPlaywrightへ移る際、GivenとWhenとThenで試験を組み直し、AsyncDisposableで作ったデータを片付けました。ただし監視の工数がゼロでも、結果の確認や保守は残ります。ケース数より、毎回どのシナリオまで実行できたかを確認します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "旧二方式の中央値を2026年6月末の新方式と比較。",
+          "quote": "中央値（14リリース分）",
+          "locator": "計測値の注記",
+          "conditions": "One workhub transition. Prior median from 14 releases. Test scope and granularity changed; maintenance remains.",
+          "usedIn": {
+            "zh": "截至 2026 年 6 月底，代码库中有 97 个 spec 文件，约一小时完成一轮。",
+            "ja": "2026年6月末の記録は97個のspecファイルで、テスト完了まで約一時間です。"
+          }
+        },
+        {
+          "id": "top2-fact4",
+          "kind": "source-fact",
+          "statement": "直列実行と再試行で全テストが終了しない条件。",
+          "quote": "全テストを実行しきれず",
+          "locator": "残る課題",
+          "conditions": "One workhub transition. Prior median from 14 releases. Test scope and granularity changed; maintenance remains.",
+          "usedIn": {
+            "zh": "文章的结果受到流程范围和团队工作方式变化的影响，不能归因于更换测试工具本身。",
+            "ja": "記事は一つの製品チームの運用比較で、同じテストを単に別ツールで動かした比較ではありません。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "用执行频次、人工监视投入和关键流程覆盖衡量测试改革。",
+            "ja": "テスト件数より、守りたいユーザー行動と継続実行の条件で設計を説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-03-top-3",
+      "url": "https://qiita.com/Syoitu/items/a8e162345511633f45a4",
+      "source": "Qiita / Syoitu",
+      "topic": "AI連携",
+      "capturedAt": "2026-12-03T01:03:47.279792+00:00",
+      "snapshotSha256": "bf14e670a9ccc060e704e06685309cb7172f91752a24d23b0b8203135f299ae0",
+      "accessNote": "Full local experiment and explicitly identified specification-only material.",
+      "originalTitle": "2周年を迎えた MCP の現在地：Skills・Elicitation・Tasks を動かして確かめた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "2プロセスで手順配信と確認操作を試した。",
+          "quote": "TypeScript SDK の v2.4.0",
+          "locator": "環境",
+          "conditions": "Two local processes and TypeScript SDK v2.4.0. Skills and Elicitation exercised; Tasks read from specification only.",
+          "usedIn": {
+            "zh": "这篇实验关注两件事，怎样把同一版操作说明送到客户端，以及进程不同的时候怎样接住用户确认。",
+            "ja": "MCPで長い処理や途中確認を扱うとき、同じ接続や同じサーバーに状態を置くと、別の実行先へ移った時に話がつながりません。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "一覧のdigestと異なる内容を拒否。",
+          "quote": "配信の時点で断って",
+          "locator": "Skillsの配信",
+          "conditions": "Two local processes and TypeScript SDK v2.4.0. Skills and Elicitation exercised; Tasks read from specification only.",
+          "usedIn": {
+            "zh": "Skills over MCP 把技能作为 Resources 分发，客户端通过目录信息核验内容摘要。",
+            "ja": "Skills over MCPの試験ではResourcesで手順を配り、一覧のdigestと内容を照合しました。",
+            "interview": "MRTRで一度input_requiredを返し、人の答えは次の呼び出しのinputResponsesに載せます。記事では最初の質問と次の答えを別のプロセスで扱えました。SkillsClientで手順のdigestを照合するのは別の検査です。ただしTasksはそのSDKで動かしていないので、長時間の処理は対応する環境で別に試します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "MRTRの再呼び出しは別プロセスでも応答。",
+          "quote": "答えを付けた同じリクエスト",
+          "locator": "Elicitation",
+          "conditions": "Two local processes and TypeScript SDK v2.4.0. Skills and Elicitation exercised; Tasks read from specification only.",
+          "usedIn": {
+            "zh": "Elicitation 的多轮请求先以 input_required 告知客户端应补充什么输入，释放本轮调用。",
+            "ja": "ElicitationのMRTRでは、答えがない最初の呼び出しをinput_requiredで返し、クライアントがinputResponsesを付けて呼び直します。"
+          }
+        },
+        {
+          "id": "top3-fact4",
+          "kind": "source-fact",
+          "statement": "SDKのサーバー部品が当時なく仕様を紹介。",
+          "quote": "実際には動かせていません",
+          "locator": "Tasks",
+          "conditions": "Two local processes and TypeScript SDK v2.4.0. Skills and Elicitation exercised; Tasks read from specification only.",
+          "usedIn": {
+            "zh": "Tasks 部分来自规范的查询。",
+            "ja": "実装上の制約は、確認したSDKにTasks拡張のサーバー部品がなかったことです。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "它示范了怎样把协议能力、SDK支持和已动手验证的功能分开。",
+            "ja": "プロトコルの仕様と、実装で動かした範囲を分けて読めます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-03-top-4",
+      "url": "https://techblog.lycorp.co.jp/ja/20261202a",
+      "source": "LINEヤフー Tech Blog",
+      "topic": "アクセシビリティ",
+      "capturedAt": "2026-12-03T01:03:47.110065+00:00",
+      "snapshotSha256": "4743c0c29400f7a2376e4d0e9ff99726c2b69080c70954d400af7028ceaf8930",
+      "accessNote": "Direct participant report and organization-specific observations.",
+      "originalTitle": "LINEヤフーのアクセシビリティ推進と福岡カンファレンス参加レポート",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "体験器具を使った際の表示の観察。",
+          "quote": "最高気温と最低気温が色で判別しにく",
+          "locator": "勉強会",
+          "conditions": "Conference and workshop first-hand observations; design ideas are proposals, no post-change participant benchmark.",
+          "usedIn": {
+            "zh": "LINE 雅虎团队在福冈会议前用体验眼镜和屏幕阅读器观察 Yahoo! JAPAN 首页。",
+            "ja": "LINEヤフーの報告は福岡オフィスの勉強会と2026年11月21日のカンファレンスが対象です。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "筑波技術大学と操作観察・議論を行った。",
+          "quote": "三者が課題と改善方法について議論",
+          "locator": "インクルーシブデザイン",
+          "conditions": "Conference and workshop first-hand observations; design ideas are proposals, no post-change participant benchmark.",
+          "usedIn": {
+            "zh": "给温度加最高、最低标签、单位或图标，是现场讨论的备选方案。",
+            "ja": "参加者は最高・最低の文字、温度の単位、アイコンで意味を補う案を議論しました。",
+            "interview": "Yahoo! JAPANの最高気温と最低気温を色だけで区別できるかを見て、読みにくければ文字と単位を加えます。スクリーンリーダーでも同じ意味が伝わるかを試します。UDトークでは表示だけでなく、専門用語の訂正が話す速さに追いつくかを見ます。ただし記事は体験の報告なので、改修後の評価は実際の利用者と行います。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "UDトークで同時訂正、専門語や話速に課題。",
+          "quote": "複数人で同時に修正",
+          "locator": "前夜祭",
+          "conditions": "Conference and workshop first-hand observations; design ideas are proposals, no post-change participant benchmark.",
+          "usedIn": {
+            "zh": "前夜祭用 UD トーク转录发言，多人可即时修订并同步给参与者。",
+            "ja": "前夜祭ではUDトークで発話を字幕化し、複数の担当者が同じ書き起こしを修正しました。"
+          }
+        },
+        {
+          "id": "top4-fact4",
+          "kind": "source-fact",
+          "statement": "定性的な観察で、改修後のタスク成功率は未測定。",
+          "quote": "使って初めてわかる",
+          "locator": "報告の結論",
+          "conditions": "Conference and workshop first-hand observations; design ideas are proposals, no post-change participant benchmark.",
+          "usedIn": {
+            "zh": "文章没有测改版前后参加者的任务成功率，也没有证明某个建议适用于所有设备或用户。",
+            "ja": "体験会と登壇の定性的な記録で、支援技術の網羅性や修正後のタスク成功率は測っていません。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "用气温卡片和字幕协作，把 “可以访问” 落到具体信息能否读懂。",
+            "ja": "色、読み上げ、字幕の課題を、観察可能な利用場面から説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-03-top-5",
+      "url": "https://dev.classmethod.jp/articles/aws-reinvent-2026-biz321-amazon-connect/",
+      "source": "DevelopersIO",
+      "topic": "クラウド業務基盤",
+      "capturedAt": "2026-12-03T01:03:47.091495+00:00",
+      "snapshotSha256": "ae109fd53edbac188d204078b60f03109b45b3a5b90bdf7893b37fc38382905d",
+      "accessNote": "First-hand workshop with preconfigured stack and stated scope.",
+      "originalTitle": "[レポート] Amazon Connectでチャットから音声・画面共有まで会話を途切れさせずに連携するワークショップ #BIZ321 #AWSreInvent",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "チャットと音声が別コンタクト。",
+          "quote": "新しいコンタクトIDが発行",
+          "locator": "context bridge",
+          "conditions": "Predeployed two-hour AWS workshop with fictional bank. Chat, WebRTC voice and screen sharing only observed.",
+          "usedIn": {
+            "zh": "这场两小时的 Amazon Connect 演习以虚构银行申请为背景，客户在收入确认步骤中打开聊天。",
+            "ja": "BIZ321-Rは架空銀行の住宅ローン申込みで、フォームの途中からAmazon Connectへ相談をつなぐ演習です。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "VisitorIdをキーに文脈を音声フローで再取得。",
+          "quote": "申込者の文脈を DynamoDB に保存",
+          "locator": "引き継ぎ",
+          "conditions": "Predeployed two-hour AWS workshop with fictional bank. Chat, WebRTC voice and screen sharing only observed.",
+          "usedIn": {
+            "zh": "示例把 VisitorId 用作桥接键，聊天流写入 DynamoDB，语音流从中读取上下文。",
+            "ja": "チャット側がVisitorIdをキーにDynamoDBへ文脈を保存し、音声フローが読み直す部分をcontext bridgeと呼んでいます。",
+            "interview": "Amazon Connectでは音声に変えるとコンタクトIDも変わります。記事の設計ではVisitorIdを使ってDynamoDBに保存した文脈を、WebRTCの音声フローから読み直します。画面共有は通話に入ってから利用者が始めます。ただし実際に試したのは画面共有までなので、共同申込者の権限や切断後の復帰は別に確認します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "ブラウザーで両方を操作し画面共有まで確認。",
+          "quote": "顧客用とアドバイザー用のウィンドウ",
+          "locator": "実演",
+          "conditions": "Predeployed two-hour AWS workshop with fictional bank. Chat, WebRTC voice and screen sharing only observed.",
+          "usedIn": {
+            "zh": "作者在 Chrome 分开操作客户与客服界面。",
+            "ja": "著者はChromeで顧客側と担当者側を並べ、チャット着信時にフォームの情報が見え、WebRTCに切り替えた後もそれを参照できることを確認しました。"
+          }
+        },
+        {
+          "id": "top5-fact4",
+          "kind": "source-fact",
+          "statement": "共同申請や追加トリガーは未実施。",
+          "quote": "演習2・3までは試せませんでした",
+          "locator": "最後に",
+          "conditions": "Predeployed two-hour AWS workshop with fictional bank. Chat, WebRTC voice and screen sharing only observed.",
+          "usedIn": {
+            "zh": "演习的局限在于主要资源已预先部署，未测实际运营的稳定性或成本。",
+            "ja": "主要スタックは事前に配置されていた二時間のワークショップで、実運用の処理性能や費用は分かりません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "换成音视频后仍能接着谈，取决于关联键、数据范围和频道的约束。",
+            "ja": "チャネルを変えても相談内容を持ち越すために、何を橋渡しするか説明できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
