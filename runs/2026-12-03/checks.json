@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-03",
+  "checkedBaseCommit": "bff6c1c17e416716821c31f2d83364c08dfc46a7",
+  "worktree": "six uncommitted target files",
+  "checks": [
+    {
+      "command": "node --test tests/publication/recovery.node.mjs tests/publication/request.node.mjs tests/publication/publisher-origin.node.mjs",
+      "startedAt": "2026-12-03T01:08:53.525Z",
+      "completedAt": "2026-12-03T01:08:53.825Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/00-tests-publication-recovery-node-mjs.log"
+    },
+    {
+      "command": "npm audit --audit-level=high",
+      "startedAt": "2026-12-03T01:08:53.826Z",
+      "completedAt": "2026-12-03T01:08:54.618Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/01---audit-level-high.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-12-03T01:08:54.618Z",
+      "completedAt": "2026-12-03T01:09:03.535Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/02-check.log"
+    },
+    {
+      "command": "npm run content:integrity:check",
+      "startedAt": "2026-12-03T01:09:03.536Z",
+      "completedAt": "2026-12-03T01:09:07.948Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/03-content-integrity-check.log"
+    },
+    {
+      "command": "npm run evidence:check",
+      "startedAt": "2026-12-03T01:09:07.948Z",
+      "completedAt": "2026-12-03T01:09:08.272Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/04-evidence-check.log"
+    },
+    {
+      "command": "npm run evidence:pilot",
+      "startedAt": "2026-12-03T01:09:08.272Z",
+      "completedAt": "2026-12-03T01:09:08.437Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/05-evidence-pilot.log"
+    },
+    {
+      "command": "npm run bilingual:check-interview",
+      "startedAt": "2026-12-03T01:09:08.437Z",
+      "completedAt": "2026-12-03T01:09:08.616Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/06-bilingual-check-interview.log"
+    },
+    {
+      "command": "npm run quality:check",
+      "startedAt": "2026-12-03T01:09:08.617Z",
+      "completedAt": "2026-12-03T01:09:09.094Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/07-quality-check.log"
+    },
+    {
+      "command": "npm run audio:check",
+      "startedAt": "2026-12-03T01:09:09.094Z",
+      "completedAt": "2026-12-03T01:09:09.738Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/08-audio-check.log"
+    },
+    {
+      "command": "npm run audio:integrity:check",
+      "startedAt": "2026-12-03T01:09:09.738Z",
+      "completedAt": "2026-12-03T01:09:11.488Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/09-audio-integrity-check.log"
+    },
+    {
+      "command": "npm run audio:duration:check",
+      "startedAt": "2026-12-03T01:09:11.488Z",
+      "completedAt": "2026-12-03T01:09:12.219Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/10-audio-duration-check.log"
+    },
+    {
+      "command": "npm run audio:versions:check",
+      "startedAt": "2026-12-03T01:09:12.220Z",
+      "completedAt": "2026-12-03T01:09:12.841Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/11-audio-versions-check.log"
+    },
+    {
+      "command": "npm run test",
+      "startedAt": "2026-12-03T01:09:12.841Z",
+      "completedAt": "2026-12-03T01:09:18.925Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/12-test.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-12-03T01:09:18.925Z",
+      "completedAt": "2026-12-03T01:09:28.733Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/13-build.log"
+    },
+    {
+      "command": "npm run test:browser:speech-smoke",
+      "startedAt": "2026-12-03T01:09:28.733Z",
+      "completedAt": "2026-12-03T01:09:31.874Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/14-test-browser-speech-smoke.log"
+    },
+    {
+      "command": "npm run test:browser",
+      "startedAt": "2026-12-03T01:09:31.874Z",
+      "completedAt": "2026-12-03T01:10:16.202Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/15-test-browser.log"
+    },
+    {
+      "command": "npm run security:check",
+      "startedAt": "2026-12-03T01:10:16.202Z",
+      "completedAt": "2026-12-03T01:10:16.858Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/16-security-check.log"
+    },
+    {
+      "command": "npm run evidence:check -- --date 2026-12-03 --source-dir /Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/originals",
+      "startedAt": "2026-12-03T01:10:16.858Z",
+      "completedAt": "2026-12-03T01:10:17.038Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-03/logs-final/17-evidence-check.log"
+    }
+  ]
+}
