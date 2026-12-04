@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "targetDate": "2026-12-04",
-  "stage": "drafts_ready",
+  "stage": "preflight_passed",
   "sourceCommit": "e3ed883a4960e33f8f104f4cf834df34b2483ff1",
   "sourceWindow": {
     "from": "2026-12-03T10:00:00+09:00",
     "to": "2026-12-04T10:00:00+09:00"
   },
   "createdAt": "2026-12-04T01:08:20.259Z",
-  "updatedAt": "2026-12-04T01:24:22.871Z",
+  "updatedAt": "2026-12-04T01:38:41.832Z",
   "completedArtifacts": [
     {
       "path": "runs/2026-12-04/checks.json",
@@ -56,5 +56,8 @@
     }
   ],
   "lastError": null,
-  "nextAction": "Push exact six-file draft and wait for successful preflight"
+  "nextAction": "Save and submit exact source-bound publication request",
+  "draftCommit": "286922325572b09eb1f889d8ac9f547990746e85",
+  "preflightRunId": 47243257251,
+  "preflightWorkflowPath": ".github/workflows/deploy.yml"
 }
