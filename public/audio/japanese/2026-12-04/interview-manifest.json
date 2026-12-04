@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T01:48:38.188Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "ファイルのリスクスコアを、レビューの優先順位に使えるかどう確かめますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "5efb9b4f7d89b94fb3eaa4a907dc9ae0dc1a34c6090eff8edbea5e52f86c7fd3",
+      "audioSha256": "a83319264c5554277c93ba64d18e0fb84e36dee4ed4a64774669bf621d5e4651",
+      "durationSeconds": 5.304
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まずスコアをある時点で固定して、上位一割と下位三割を比べます。SmartHRの例では、次の四週間にBFCという不具合対応の回数が増えた割合から、二つの群の比であるLiftを出しました。ただし、修正対象が原因のファイルとは限りません。記録を追えないファイルも多かったので、スコアはレビューを厚くする手掛かりにして、対象外の変更は別に確認します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "bceefe049e7fc82c3812446821ae2b6b6ea657e0e1b1d4d4e370a0cdea7f5ff4",
+      "audioSha256": "37bffca83e66d3ef30e049fb7d07b0bd0db0e643f33447f04c6e150be00cb23e",
+      "durationSeconds": 27.351,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "MCPクライアントと社内認証の接続方式が合わないとき、どう分担しますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "d718101f42beec7a97742cf41a46a7a69ecf2eb602f52b0a31bda294d6ef250c",
+      "audioSha256": "ab2d0f3260e0b5a6d8318f80de22f802aaab6fded9fef9fb564b26cea56bf6c5",
+      "durationSeconds": 6.383
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "Flavaでは、クライアントが標準入出力でコネクターにつなぎます。コネクターは社内のOIDC認証とトークン更新を受け持ち、ゲートウェイは認証を確かめてMCPサーバーへ転送します。ただし、クライアントを事前登録するのが前提です。別の環境に導入するなら、既存の認証方式でこの分担ができるかを確認します。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "3307f3150bf432e7b693837b9de1be61413b5dfe9be240effb0c82ef1bb80e33",
+      "audioSha256": "8502310e6280d94ee0f5cad5673dbea58eaceaa5fd9ffb081d5bfeb337358950",
+      "durationSeconds": 24.293,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "撮影現場の写真選定で、AIに似た写真をまとめてもらうなら、どこまで任せますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "b7089e4b32bfafc883ca0b9dc3c33e7cc4bd4c8ac60b8951d217a9511ed6c165",
+      "audioSha256": "1be19267a16e9d54b793db8cbfbb589b598f7af4dec194dec0ec1231fa29996c",
+      "durationSeconds": 6.755
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "スチールキャッチャーのように、番号を付けた最大20枚をコンタクトシートに並べて、同じ構図の候補を出してもらいます。出演者が違う写真は、同じまとまりだという結果でも分けます。別の構図を一緒にすると、良い写真が代表の裏に隠れるからです。ただし、話数は写真だけでは決めにくいため、撮影の進行を知っている担当者がタグを付け、採否も決める形にします。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "f537aa301be5424b5492b13b4137fa787825ad6a1ce5a7e14b09802dc701cb79",
+      "audioSha256": "f95e7c876d7d8f5aa5ba48693d8d36062effd570343b211c7e41952fb9c19a93",
+      "durationSeconds": 26.928,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "LLMの強化学習で途中から報酬が崩れたら、実装差をどう調べますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "72bdeb9ac8ccab28356572614101c153bd890855da9674f23db109486e663f24",
+      "audioSha256": "ae9084054b3fe1bd7b170ea916aba0931257ee37a63f88c60cccdf26dc3f10d9",
+      "durationSeconds": 6.291
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "まず、SGLangで生成したトークン列を固定して、学習側のMegatron-Bridgeが付けた対数確率と一つずつ比べます。記事では、外れ値をたどると、モデル指定の定数が一部のRMSNormに渡らず、既定値が使われていました。定数を明示して再実行すると崩壊は解消しました。ただし、この原因はそのGemma3系モデルの事例です。モデルが変わったら設定と実際の計算を突き合わせます。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "86d144153022e93d6788de5a342ef1ede3e1dadcf496b7b7b88d087a5d1d34f9",
+      "audioSha256": "71e7648516a9ce7eb1a8ebf209932b4ae641751a5ac721b10625e91a4478516f",
+      "durationSeconds": 30.497,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Auroraのデータベースブランチで移行を試す場合、本番に移る条件をどう決めますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "6196ba8f46755110f2db9098d3e5a36eac7eddbc467b1acba5f347bec71d2cf9",
+      "audioSha256": "dc65c5a2c7ff727cd9450e24b13e8351d22e8aa1ab40152849ed8aecc50c4a29",
+      "durationSeconds": 6.221
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "まず、書き込んだページが分かれるcopy-on-writeのブランチでSQLを実行して、親の行数が変わらないことを確認します。記事では百万行を更新しても親には反映されず、マスキングも引き継がれていました。ただ、親にマージする機能はありません。本番では検証したSQLを改めて実行するので、対象データ量での処理時間と、失敗時に戻す手順を別に確認しておきます。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "6499118957b6db3883516b3c770b03a3e84fc458dca3eb93ffa8deabb1c61d03",
+      "audioSha256": "a9b806bb13f1378abf6d6f3abaccc5c142c226448d55cff64e2671d0cd1acbed",
+      "durationSeconds": 27.795,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "フォワードテストのLiftと、追跡できたファイルの割合を両方見る理由は何ですか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "e79785904da6b907584b206e014e9ff449634c0070b9a8a72017bda693f10af8",
+      "audioSha256": "1aeba0afce3bb3899ebb085c1086ea5cd1766ed07193d538cd8101ddf2262700",
+      "durationSeconds": 6.255
+    },
+    {
+      "index": 2,
+      "text": "出演者の照合と構図の比較で、写真の見せ方を変えたのはなぜですか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "29e67d0fbc37b38b1f80e7f93afb5bed9a7b01d82471cef49b5beed493df029b",
+      "audioSha256": "d334d61f115ea61e92822f81f9e79f1c6ec5015a1ecd6528515e0085f893e26a",
+      "durationSeconds": 5.791
+    },
+    {
+      "index": 3,
+      "text": "移行SQLに成功したブランチを、そのまま本番に使えると判断してよいでしょうか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "b118ed25d93319418bfea75743e5af2f9ce8bf6c245545c288441279a95be2e7",
+      "audioSha256": "cad57d85e5953cef274317c96411208d761923f15bcc385a7ad6a14b04768dcd",
+      "durationSeconds": 6.289
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      20,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-04T01:48:40.828Z"
+}
