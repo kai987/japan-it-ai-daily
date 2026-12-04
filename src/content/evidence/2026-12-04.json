@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-04T01:16:01.999341+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-04-top-1",
+      "url": "https://tech.smarthr.jp/entry/2026/12/03/100100",
+      "source": "SmartHR Tech Blog",
+      "topic": "品質保証",
+      "capturedAt": "2026-12-04T01:09:35.769439+00:00",
+      "snapshotSha256": "a4cfcd2e3682a10d0e054cc437b3ef0c8f059d70b7cb869e52fab823fc2b0cb5",
+      "accessNote": "Full public SmartHR article text including validation and results.",
+      "originalTitle": "「問題を起こしやすいファイル」をスコアで可視化する取り組み",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "SmartHR separates operational risk from longer term maintenance. The latter uses Bayesian smoothing when change history is small.",
+          "quote": "ベイズ平滑化を行っています",
+          "locator": "脆弱性スコア",
+          "conditions": "Six repositories at November 2026, four weeks from a frozen score; repair-PR involvement does not identify defect introduction. Coverage analysis excludes tests and configuration files.",
+          "usedIn": {
+            "zh": "SmartHR 把文件的近期变更风险和长期维护优先级分别打分。",
+            "ja": "SmartHRでは、変更時に注意を払うファイルと、変更の予定に関係なく手入れを考えるファイルを、別の指標で扱っています。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "A fixed score partitions files into top 10% and bottom 30%; the four-week BFC increase proportions determine lift.",
+          "quote": "上位10%のファイル群と下位30%",
+          "locator": "フォワードテスト",
+          "conditions": "Six repositories at November 2026, four weeks from a frozen score; repair-PR involvement does not identify defect introduction. Coverage analysis excludes tests and configuration files.",
+          "usedIn": {
+            "zh": "文章把回看历史和前向检验分开。",
+            "ja": "前向きの検証では、ある時点でスコアを固定します。",
+            "interview": "まずスコアをある時点で固定して、上位一割と下位三割を比べます。SmartHRの例では、次の四週間にBFCという不具合対応の回数が増えた割合から、二つの群の比であるLiftを出しました。ただし、修正対象が原因のファイルとは限りません。記録を追えないファイルも多かったので、スコアはレビューを厚くする手掛かりにして、対象外の変更は別に確認します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "Across repositories in the July–November review, only 13–37% of changed bug-fix files had traceable score records.",
+          "quote": "集計したリポジトリで13〜37%",
+          "locator": "スコアの「視野外」",
+          "conditions": "Six repositories at November 2026, four weeks from a frozen score; repair-PR involvement does not identify defect introduction. Coverage analysis excludes tests and configuration files.",
+          "usedIn": {
+            "zh": "统计还存在明显的覆盖限制。",
+            "ja": "この比較には範囲の制約があります。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "把修复历史变成评审建议，需要同时说清样本之外的文件和已经观察到的反例。",
+            "ja": "性能の良い指標でも観測対象の狭さで判断を誤るため、レビュー配分に使う評価の組み立てを説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-04-top-2",
+      "url": "https://techblog.lycorp.co.jp/ja/20261203a",
+      "source": "LINEヤフー Tech Blog",
+      "topic": "AIプラットフォーム",
+      "capturedAt": "2026-12-04T01:09:35.741499+00:00",
+      "snapshotSha256": "68ea3f6b12a7090ba071f90291b581c1f3baa073918494fd4f927dee9edf4037",
+      "accessNote": "Full public LINE Yahoo engineering write-up, design and operational figures.",
+      "originalTitle": "Flava MCP Hubの歩み：AI時代に向けた配管工事",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "The connector serves stdio clients and performs internal OIDC; gateway verifies and routes while Monitoring collects events.",
+          "quote": "クライアントはstdio方式で接続し",
+          "locator": "1層目 Connection",
+          "conditions": "Internal production report at LY Corporation under private cloud and existing IAM. Reported operational durations are not a comparative benchmark.",
+          "usedIn": {
+            "zh": "LINE 雅虎团队介绍的 Flava MCP Hub 建在内部私有云 Flava 上。",
+            "ja": "社内データへつなぐMCPサーバーが増えると、チームごとにブラウザー認証のコールバックや期限切れへの対応を作り込むことになります。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "Reported availability includes one-minute catalog connections and five-minute deployments with authentication.",
+          "quote": "1分以内に接続でき",
+          "locator": "数字で見るFlava MCP Hub",
+          "conditions": "Internal production report at LY Corporation under private cloud and existing IAM. Reported operational durations are not a comparative benchmark.",
+          "usedIn": {
+            "zh": "这样的划分把共用接入从业务服务中抽出来。",
+            "ja": "社内IAMでクライアントの事前登録が必要なことが、この分担を選んだ背景です。",
+            "interview": "Flavaでは、クライアントが標準入出力でコネクターにつなぎます。コネクターは社内のOIDC認証とトークン更新を受け持ち、ゲートウェイは認証を確かめてMCPサーバーへ転送します。ただし、クライアントを事前登録するのが前提です。別の環境に導入するなら、既存の認証方式でこの分担ができるかを確認します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "Early use of OSS under two-month timeframe transitioned to a Go gateway in response to the local stack and operating conditions.",
+          "quote": "当時使っていたバージョンと運用環境",
+          "locator": "運用過程で見えた限界",
+          "conditions": "Internal production report at LY Corporation under private cloud and existing IAM. Reported operational durations are not a comparative benchmark.",
+          "usedIn": {
+            "zh": "在初期约两个月的开发期限内，团队采用已有开源网关快速上线。",
+            "ja": "初期は約2か月の開発期間で立ち上げるためOSSを使い、運用で見つかった認証形式との互換性、ミドルウェアの順序、メモリの安定性を踏まえてGoの実装に移りました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "接入规范和组织原有认证经常各有约束，这篇给出了可落到 Connector、网关及监测的分工。",
+            "ja": "認証コードを各チームに持たせず、利用状況を次の運用判断に生かす構成が具体的です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-04-top-3",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67734/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "画像処理",
+      "capturedAt": "2026-12-04T01:09:36.353286+00:00",
+      "snapshotSha256": "ef92ca7ccd659ef79fb92c4f77a3de764bf8ab75eed60726d5f5b9673528fc78",
+      "accessNote": "Full public CyberAgent engineering post with trial outcomes.",
+      "originalTitle": "数千枚のスチール写真選定を AI で支援する ―― 番組制作の現場での試行錯誤",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "The system suggests a five-point rating and a cast candidate; humans can revise scores and retain episode and selection authority.",
+          "quote": "AI が 5 段階で採点し",
+          "locator": "任せる範囲の線引き",
+          "conditions": "Trial on several programs. The time figures are operator impressions and folder automation is a confounder; final selection is manual.",
+          "usedIn": {
+            "zh": "CyberAgent 的节目制作案例从数千张剧照的分类开始。",
+            "ja": "番組のスチール写真は撮影日ごとに届きますが、同じ日に複数の話数を撮るため、その写真をどの回に使うかは画像だけでは判断しにくいそうです。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "Composition grouping uses numbered tiles in one image for at most 20 photos rather than across-page PDF comparison.",
+          "quote": "最大 20 枚",
+          "locator": "似た写真は 1 枚に並べて比べさせる",
+          "conditions": "Trial on several programs. The time figures are operator impressions and folder automation is a confounder; final selection is manual.",
+          "usedIn": {
+            "zh": "作者比较了两种输入组织方式。",
+            "ja": "出演者の照合は、横顔や後ろ姿が混じる条件で、顔だけを切り出すより全身を渡したほうがうまくいきました。",
+            "interview": "スチールキャッチャーのように、番号を付けた最大20枚をコンタクトシートに並べて、同じ構図の候補を出してもらいます。出演者が違う写真は、同じまとまりだという結果でも分けます。別の構図を一緒にすると、良い写真が代表の裏に隠れるからです。ただし、話数は写真だけでは決めにくいため、撮影の進行を知っている担当者がタグを付け、採否も決める形にします。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "Time savings are reported as subjective, with tagging and batch folder sorting also contributing.",
+          "quote": "体感ベースではありますが",
+          "locator": "所要時間",
+          "conditions": "Trial on several programs. The time figures are operator impressions and folder automation is a confounder; final selection is manual.",
+          "usedIn": {
+            "zh": "这套工具在多个节目试用，剧集制作人员主观反馈每集省下数小时。",
+            "ja": "記事によると、試用中のドラマ担当者は1話で数時間短くなったと感じています。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "适合面试时解释为什么同一个模型在识别和比较任务里需要不同输入，以及怎样降低错误结果的影响。",
+            "ja": "同じ素材でも入力のまとめ方を作業ごとに変え、誤判断の影響を画面上の操作で抑えた事例です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-04-top-4",
+      "url": "https://zenn.dev/noetra_techblog/articles/3a812979343f05",
+      "source": "Zenn / Noetra Tech Blog",
+      "topic": "モデル事後学習",
+      "capturedAt": "2026-12-04T01:09:35.796516+00:00",
+      "snapshotSha256": "e34f66c7586ad01327f4750ab87a7af0671b85aed95d0981c8ec285b83ff7e5a",
+      "accessNote": "Full public Zenn article with experiment, code excerpts and observations.",
+      "originalTitle": "LLM RL 学習が崩壊する場合にまず調査すべきこと",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "SGLang generation is fixed token-by-token to compare log probabilities against Megatron.",
+          "quote": "トークン列を固定します",
+          "locator": "2. 学習 logprob vs 生成 logprob",
+          "conditions": "One customized model and separate execution engines. A close scatterplot does not rule out smaller mismatches.",
+          "usedIn": {
+            "zh": "强化学习运行中，奖励突然下滑的同时，生成和训练两端的对数概率差也可能跳升。",
+            "ja": "強化学習の途中で報酬が急に下がる場合、学習率や補正方法を調整する前に、学習側と生成側が同じ確率を計算しているかを調べる方法があります。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The model intended 1e-6 where an unpassed TENorm parameter caused post-norm to use the 1e-5 default.",
+          "quote": "TE デフォルト値 1e-5 が適用される",
+          "locator": "3. 外れ値の分析と実装ずれの特定",
+          "conditions": "One customized model and separate execution engines. A close scatterplot does not rule out smaller mismatches.",
+          "usedIn": {
+            "zh": "排查落在定制 Gemma3 的 RMSNorm 上。",
+            "ja": "Gemma3系カスタムモデルの事例では、散布図で対角線から下に離れる点が、特定のトークンに集中しました。",
+            "interview": "まず、SGLangで生成したトークン列を固定して、学習側のMegatron-Bridgeが付けた対数確率と一つずつ比べます。記事では、外れ値をたどると、モデル指定の定数が一部のRMSNormに渡らず、既定値が使われていました。定数を明示して再実行すると崩壊は解消しました。ただし、この原因はそのGemma3系モデルの事例です。モデルが変わったら設定と実際の計算を突き合わせます。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "The rerun with epsilon passed resolves the reported training collapse for one Gemma3-derived setup.",
+          "quote": "崩壊は解消されました",
+          "locator": "4. 修正後の効果",
+          "conditions": "One customized model and separate execution engines. A close scatterplot does not rule out smaller mismatches.",
+          "usedIn": {
+            "zh": "此前调整学习率、改变同步方式和尝试 Icepop 等重要性采样修正都没有解决这一轮崩溃。",
+            "ja": "この結論は特定モデルとエンジン実装の事例に限られます。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "能从日志现象进一步说明如何控制比较输入、把问题缩到某一层，以及如何用重跑验证定位。",
+            "ja": "学習曲線から原因を推測するだけで終わらず、再現しやすい同一入力の比較で実装差へ絞った手順が分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-04-top-5",
+      "url": "https://dev.classmethod.jp/articles/aurora-postgresql-database-branching/",
+      "source": "DevelopersIO",
+      "topic": "データベース",
+      "capturedAt": "2026-12-04T01:09:35.731930+00:00",
+      "snapshotSha256": "e0f6698cf4af31f2ef38fe8beef4be340904bb6659135e1cf6ded95cbc793a53",
+      "accessNote": "Full public DevelopersIO article with region, instance and sample data conditions.",
+      "originalTitle": "[アップデート] Aurora PostgreSQLのdatabase branchingがプレビューで登場したので、サンプルデータでマイグレーションまで試してみました #AWSreInvent",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "The preview isolates updated pages and uses a separate Serverless instance. The example is PostgreSQL 17.9 in Ohio.",
+          "quote": "ストレージはcopy-on-write",
+          "locator": "ブランチの仕様",
+          "conditions": "One Ohio preview environment on PG 17.9, Serverless 0–4 ACU, 24-hour branch TTL and synthetic data. No cross-region throughput or production comparison.",
+          "usedIn": {
+            "zh": "DevelopersIO 用 Aurora PostgreSQL 的分支预览做了一次数据库迁移演练。",
+            "ja": "Aurora PostgreSQLのプレビューでは、親クラスタから書き込み可能なブランチを切り出せます。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "The sample update takes about 16 seconds with no corresponding write to the parent. The masking result is preserved for the sampled role.",
+          "quote": "100万行のUPDATEに約16秒",
+          "locator": "ブランチでのマイグレーション",
+          "conditions": "One Ohio preview environment on PG 17.9, Serverless 0–4 ACU, 24-hour branch TTL and synthetic data. No cross-region throughput or production comparison.",
+          "usedIn": {
+            "zh": "这次测量中，分支大约一分半可用，回填一百万行约需 16 秒。",
+            "ja": "生産管理を模したサンプルで100万行の更新と列追加などを行い、更新は約16秒でした。",
+            "interview": "まず、書き込んだページが分かれるcopy-on-writeのブランチでSQLを実行して、親の行数が変わらないことを確認します。記事では百万行を更新しても親には反映されず、マスキングも引き継がれていました。ただ、親にマージする機能はありません。本番では検証したSQLを改めて実行するので、対象データ量での処理時間と、失敗時に戻す手順を別に確認しておきます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "There is no merge or promotion to a normal cluster in the preview; apply verified SQL separately.",
+          "quote": "通常のクラスタへの昇格",
+          "locator": "まとめ / 向いている使い方",
+          "conditions": "One Ohio preview environment on PG 17.9, Serverless 0–4 ACU, 24-hour branch TTL and synthetic data. No cross-region throughput or production comparison.",
+          "usedIn": {
+            "zh": "这些数字来自一套示例环境，不能当成生产性能承诺。",
+            "ja": "これは読み書きの分離を確かめた一環境の結果で、実データや別リージョンでの性能を保証する数値ではありません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "把演练、真实迁移以及闲置成本拆开看，可以避免把数据分支当作应用代码分支使用。",
+            "ja": "移行リハーサルの分離と、本番への切り替え条件や再開待ちを別々に評価できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
