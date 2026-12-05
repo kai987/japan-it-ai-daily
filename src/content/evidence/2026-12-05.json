@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-05T01:05:20.780854+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-05-top-1",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67785/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "配信サービス",
+      "capturedAt": "2026-12-05T01:00:43.844582+00:00",
+      "snapshotSha256": "a70dc9f93cff958dc89b9dcf4dc87013c7f22250a04dba6f6ffa6da4ea269a32",
+      "accessNote": "Full ABEMA implementation report.",
+      "originalTitle": "ABEMAの広告配信におけるCMチャンネル配信経路の統合と、バックグラウンド処理の改善",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "The CM channel reuses the delivery component and its VAST construction while preserving its own scheduled ad ordering.",
+          "quote": "共通化",
+          "locator": "VAST 構築処理の共通化",
+          "conditions": "Case report for non-personalized CM-channel routing. The observed results exclude intentionally replaced creatives, and ten minutes was a timeout rather than a completed duration.",
+          "usedIn": {
+            "zh": "ABEMA 的非个性化直播广告中有一条只供 CM 频道使用的专用线路。",
+            "ja": "ABEMAの広告配信は、配信する広告の並びからVASTと呼ばれるXMLを作ります。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "After old traffic stopped, two services and a gRPC endpoint were retired.",
+          "quote": "2つのマイクロサービスと1つのgRPCエンドポイント",
+          "locator": "結果",
+          "conditions": "Case report for non-personalized CM-channel routing. The observed results exclude intentionally replaced creatives, and ten minutes was a timeout rather than a completed duration.",
+          "usedIn": {
+            "zh": "迁移期间先把新旧路径并行呼叫，在验证环境比较 VAST 字段和广告内容。",
+            "ja": "切り替え前に新旧のVASTの出力や配信内容を比較し、差し替えを行った広告は検証時の同一性比較から外しました。",
+            "interview": "CMチャンネルでは、DBに保存した並びを読み、停止したCMは同じ尺の素材に差し替えます。VASTを作る部分は共通にして、新旧の出力と配信内容を並行して確認します。ただし、事例では差し替えた素材を同一性の比較から外しています。切り替え後は旧経路にトラフィックが残っていないことも確かめてから、gRPCの入口を閉じます。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "Deduplicated Redis cache processing and no retry for expected lock competition reduced memory and completed the background operation in about one minute on average.",
+          "quote": "平均して約1分で完了",
+          "locator": "改善の結果",
+          "conditions": "Case report for non-personalized CM-channel routing. The observed results exclude intentionally replaced creatives, and ten minutes was a timeout rather than a completed duration.",
+          "usedIn": {
+            "zh": "后台缓存检查另有开销。",
+            "ja": "別に行ったバックグラウンド処理の改善では、Redisで広告枠ごとに広告素材を繰り返し展開する代わりに、広告IDを集約して内容を一括で取得します。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "同一案例展示了如何从业务约束、双路对照和后台指标三方面判断能否删减服务。",
+            "ja": "見える配信結果を確かめながら経路を減らし、裏側の重複処理も別に測った事例です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-05-top-2",
+      "url": "https://tech.smarthr.jp/entry/2026/12/04/120215",
+      "source": "SmartHR Tech Blog",
+      "topic": "技術文書運用",
+      "capturedAt": "2026-12-05T01:00:43.341131+00:00",
+      "snapshotSha256": "fa628a36b3591ca671694271c19c35a8dce63ed988ec57229bb3f9475a4a2f5b",
+      "accessNote": "Full public SmartHR team report.",
+      "originalTitle": "AIが書き、AIが整え、AIが使う —— DevinでADRと仕様書を最新に保つドキュメント運用",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "A Slack reaction dispatches Devin to record the discussion in Notion with human review.",
+          "quote": "専用の絵文字でリアクションする",
+          "locator": "DevinがSlackのリアクションでADRを作成する",
+          "conditions": "One team and different observation periods; ADR count does not measure correctness, and human review remains.",
+          "usedIn": {
+            "zh": "SmartHR 团队把决策发生时的记录和当前生效的规格分开。",
+            "ja": "SmartHRのチームは、過去に何を決めたかを残すADRと、いま適用する仕様書を分けました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "The daily job updates current specifications and annotates the status of older ADRs.",
+          "quote": "内容が古くなったADRに",
+          "locator": "Devinが日次で仕様書を最新化する",
+          "conditions": "One team and different observation periods; ADR count does not measure correctness, and human review remains.",
+          "usedIn": {
+            "zh": "第二条自动化每天读取新增或修改的记录，更新现行文档，并在过时的 ADR 上注明状态。",
+            "ja": "毎日実行する別の自動化では、前回から増えたADRを現行仕様と照らし合わせます。",
+            "interview": "Slackで決まった議論に印を付けて、DevinにNotionのADRを作らせます。日次で新しい決定を仕様書に反映して、現在の説明からその根拠へ飛べるようにします。ただし、古いADRと食い違うときは、AIの分類だけで廃止を決めません。担当者がどの決定を使うか確かめ、古い記録には適用されないことを追記します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "The public record compares 38 ADRs over 72 days with 83 over 88 days, including 61 from Devin.",
+          "quote": "88日間）で83件",
+          "locator": "仕組みを運用して得られた効果",
+          "conditions": "One team and different observation periods; ADR count does not measure correctness, and human review remains.",
+          "usedIn": {
+            "zh": "文章披露导入前 72 天有 38 份 ADR，导入后 88 天有 83 份，其中 61 份由 Devin 编写。",
+            "ja": "公開された運用記録では、導入前の72日間の38件から、導入後の88日間には83件となり、そのうち61件をDevinが作成しました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "用当前状态、历史理由和人工判断三个职责解释怎样让规格在自动化之后仍可追溯。",
+            "ja": "現行仕様と意思決定の履歴をたどれるようにし、文書化を日々の作業に組み込む方法が分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-05-top-3",
+      "url": "https://zenn.dev/finatext/articles/5f8e8dc8a4bc41",
+      "source": "Zenn / Finatext Tech Blog",
+      "topic": "開発エージェント",
+      "capturedAt": "2026-12-05T01:00:43.423826+00:00",
+      "snapshotSha256": "6deb5ddd347f60109e6c20d86e2961b105c64b8b0a689190557a5dd3f942a3e9",
+      "accessNote": "Full public Zenn Finatext technical opinion.",
+      "originalTitle": "コーディングエージェントのハーネスは自作せよ（このように）",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "Extract common harness behavior and keep domain-specific instructions at the relevant project boundary.",
+          "quote": "汎用の部分を切り出して",
+          "locator": "個別のリポジトリから引き剥がす",
+          "conditions": "Engineering opinion with examples; no complete internal harness or controlled comparison published.",
+          "usedIn": {
+            "zh": "Finatext 的作者建议把围绕编码模型的指令、工作步骤和验收检查放在一起设计。",
+            "ja": "Finatextの技術ブログが提案するハーネスは、コーディングエージェントに渡す指示、使う手順、結果を確かめる仕組みをまとめたものです。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "The author presents pstack and examples of incremental instructions, deterministic rules and eval.",
+          "quote": "Progressive disclosure",
+          "locator": "よく出来たハーネスから学ぶ",
+          "conditions": "Engineering opinion with examples; no complete internal harness or controlled comparison published.",
+          "usedIn": {
+            "zh": "文中以 pstack 为参照，讨论按任务需要逐步提供详细指引、小段提示词配合可确定执行的检查，以及通过 eval 对照结果。",
+            "ja": "指示は条件が必要になった時点で追加するProgressive disclosureを例に挙げ、プロンプトの重複や矛盾を減らします。",
+            "interview": "まず共通の手順を切り出して、データ処理など対象固有の条件は別に置きます。pstackの例のように、必要になった時に詳しい指示を渡し、evalで同じ課題の結果を比べます。ただし、記事は設計提案で、どの組織でも同じ効果が出るという測定はありません。実行記録を見て効かなくなった指示を削り、必要なテストは残します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "This is a design argument and asks organizations to test effectiveness in their contexts.",
+          "quote": "有効性が客観的に確認されたもの",
+          "locator": "よく出来たハーネスから学ぶ",
+          "conditions": "Engineering opinion with examples; no complete internal harness or controlled comparison published.",
+          "usedIn": {
+            "zh": "这些是工程设计主张，文章没有公布内部工具的全套实现，也没有在统一任务集上衡量与通用方案的差异。",
+            "ja": "この文章は開発者の設計提案です。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "把团队约束、运行检查与模型指令分开，可以说明代理为何易于维护并可验证。",
+            "ja": "指示を足す前に、何をプロンプトで伝え、何を実行時の検査に任せるかを考えられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-05-top-4",
+      "url": "https://dev.classmethod.jp/articles/lambda-rds-postgresql-reconnect-on-connection-error-limited/",
+      "source": "DevelopersIO",
+      "topic": "データベース運用",
+      "capturedAt": "2026-12-05T01:00:43.322638+00:00",
+      "snapshotSha256": "49f2c8e43e243d18af67dba804950be908f6dcc1653075545599b7f117ca6683",
+      "accessNote": "Full public DevelopersIO test article and results.",
+      "originalTitle": "Lambda 関数から RDS for PostgreSQL への接続が切れたときだけ、回数に上限を付けて再接続してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "The example uses database error classes and network codes to recognize broken connections.",
+          "quote": "PostgreSQL の SQLSTATE",
+          "locator": "はじめに",
+          "conditions": "Read-only test in one Lambda and RDS environment. Retries cap attempts; production and writes have additional constraints.",
+          "usedIn": {
+            "zh": "在 Lambda 复用执行环境时，前次留下的 PostgreSQL 会话可能已失效。",
+            "ja": "Lambdaの実行環境を再利用すると、前回開いたPostgreSQL接続も残ることがあります。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The complete timeout scenario is an upper estimate from three five-second connections and the jitter allowance.",
+          "quote": "最大で約 16 秒",
+          "locator": "DB を再起動した場合",
+          "conditions": "Read-only test in one Lambda and RDS environment. Retries cap attempts; production and writes have additional constraints.",
+          "usedIn": {
+            "zh": "连接单次等待上限为 5 秒，最多执行 3 次，重试间隔加随机抖动。",
+            "ja": "例では一回の接続待ちは五秒、最初の実行を含めて三回まで試し、待ち時間にジッターを加えています。",
+            "interview": "SQLSTATEの接続例外やECONNRESETなら、古い接続を捨ててつなぎ直します。記事では最初を含めて三回までにし、待ち時間にジッターを加えています。ただし、この例は読み取りです。書き込みは応答が消えても処理済みの場合があるので、同じ処理を二度行わない仕組みと、結果を照合する手順がそろってから再試行を考えます。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "The retry example is for a read. Writes can require idempotency and result reconciliation.",
+          "quote": "冪等性キー",
+          "locator": "接続切れを見分けて再接続する関数を書く",
+          "conditions": "Read-only test in one Lambda and RDS environment. Retries cap attempts; production and writes have additional constraints.",
+          "usedIn": {
+            "zh": "这项验证使用特定测试环境和只读查询。",
+            "ja": "扱ったのは読み取りの具体例に限られます。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "能根据失败发生在哪一层说明哪些操作可以重来，哪些需要先检查结果。",
+            "ja": "何が一時的な接続エラーで、どこから別の回復手順が必要かを説明できる記事です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-05-top-5",
+      "url": "https://buildersbox.corp-sansan.com/entry/2026/12/04/150000",
+      "source": "Sansan Tech Blog",
+      "topic": "CI/CD",
+      "capturedAt": "2026-12-05T01:00:43.359001+00:00",
+      "snapshotSha256": "4fa2814786f2ae98384c814dd70af198bd9939a515085333f3213562ba410263",
+      "accessNote": "Full original Sansan engineering report discovered through Hatena.",
+      "originalTitle": "GitHub ActionsのrunnerをBlacksmithに乗り換えたらCI/CDが安くて速くなった話",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "There are six parallel jobs in a specific Flutter workflow measured on runner configurations with the same listed resources.",
+          "quote": "立ち上がります",
+          "locator": "GitHub ActionsとBlacksmithの速度比較",
+          "conditions": "One Flutter workflow, three runs each and equal listed resources. Cache state and hardware contributions were not isolated; multiple workflow changes affect spend.",
+          "usedIn": {
+            "zh": "Sansan 团队为 Flutter 应用迁移 GitHub Actions 的运行器。",
+            "ja": "Sansanのチームは、Flutterのテストと静的解析を含むGitHub Actionsの実行基盤をBlacksmithのランナーと比較しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Three runs per option averaged 328.3 versus 201.3 seconds for the full workflow; cache step timing is reported separately.",
+          "quote": "それぞれのrunnerで3回ずつ実行",
+          "locator": "GitHub ActionsとBlacksmithの速度比較",
+          "conditions": "One Flutter workflow, three runs each and equal listed resources. Cache state and hardware contributions were not isolated; multiple workflow changes affect spend.",
+          "usedIn": {
+            "zh": "在明细里，测试和静态分析缩短了时间，依赖解决更从 23.3 秒降到 4.7 秒。",
+            "ja": "特に時間が縮んだのはツール準備と依存関係の解決で、記事ではsticky diskを使っています。",
+            "interview": "同じFlutterのテストを、六並列のまま両方で三回ずつ動かします。Blacksmithの事例なら、全体の時間に加え、sticky diskを使った依存関係の準備と、テスト自体の時間を別々に見ます。ただし、月額には配布頻度や並列度を変えた影響も入っています。移行だけの費用差は、条件をそろえた試行の実行時間と単価から確認します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "The monthly cost change also includes lower parallelism and less frequent distribution.",
+          "quote": "workflow最適化の恩恵",
+          "locator": "チームのCI/CD料金の推移",
+          "conditions": "One Flutter workflow, three runs each and equal listed resources. Cache state and hardware contributions were not isolated; multiple workflow changes affect spend.",
+          "usedIn": {
+            "zh": "月账单也同时受工作流设计影响。",
+            "ja": "月額の推移には、ランナー以外の変更が含まれます。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "有同一测试工作流的比较和不同月份的真实费用，适合练习区分平台性能与作业量的变化。",
+            "ja": "実行環境を選ぶ判断に、同条件での比較と月額費用の変化を混同せずに使えます。"
+          }
+        }
+      ]
+    }
+  ]
+}
