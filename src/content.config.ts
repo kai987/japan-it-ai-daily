@@ -35,6 +35,12 @@ const dailyJa = defineCollection({
 });
 
 const level = z.enum(['N5/N4', 'N3', 'N2', 'N1', 'IT/AI']);
+const readingVocabularyItem = z.object({
+  form: z.string().trim().min(1),
+  term: z.string().trim().min(1),
+  reading: z.string().trim().min(1),
+  meaning: z.string().trim().min(1)
+});
 
 const vocabularyItem = z.object({
   term: z.string(),
@@ -80,6 +86,7 @@ const japaneseSchema = z.object({
   grammarCount: z.number().int().nonnegative().default(0),
   grammarSelectionNote: z.string().optional(),
   vocabulary: z.array(vocabularyItem).default([]),
+  readingVocabulary: z.array(readingVocabularyItem).optional(),
   grammar: z.array(grammarItem).default([]),
   technicalTerms: z.array(technicalTermItem).default([]),
   mustRememberWords: z.array(z.string()).default([]),
@@ -137,6 +144,7 @@ const japaneseJa = defineCollection({
     grammarCount: z.number().int().nonnegative().default(0),
   grammarSelectionNote: z.string().optional(),
     vocabulary: z.array(vocabularyItemJa).default([]),
+    readingVocabulary: z.array(readingVocabularyItem).optional(),
     grammar: z.array(grammarItemJa).default([]),
     technicalTerms: z.array(technicalTermItemJa).default([]),
     mustRememberWords: z.array(z.string()).default([]),

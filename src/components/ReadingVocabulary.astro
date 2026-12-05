@@ -1,0 +1,25 @@
+---
+import type { SiteLocale } from '../lib/locale';
+type Entry = { form: string; term: string; reading: string; meaning: string };
+const { items, locale } = Astro.props as { items: Entry[]; locale: SiteLocale };
+---
+{items.length > 0 && (
+  <section class="study-level-group" data-reading-vocabulary>
+    <h3>{locale === 'ja' ? '記事を読むための語彙' : '节选词汇'}（{items.length}）</h3>
+    <dl>
+      {items.map(({ form, term, reading, meaning }) => (
+        <div>
+          <dt lang="ja"><strong>{form}</strong>（{reading}）</dt>
+          <dd>
+            {form !== term && <span>{locale === 'ja' ? '辞書形' : '原形'} <span lang="ja">{term}</span>。 </span>}
+            {meaning}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+<style>
+  dl > div { margin-block: 0.75rem; }
+  dd { margin-inline-start: 0; }
+</style>

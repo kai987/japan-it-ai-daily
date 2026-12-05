@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { contentDates, contentDirs, readContent } from './content-files.mjs';
@@ -12,6 +12,7 @@ export const REVIEW_POLICY = {
   // Compatibility for snapshot consumers: this is a ceiling, not a quota.
   grammarTarget: 8,
 };
+const lowFrequencyVocabularyFrom = '2026-12-06';
 export function reviewLimits(kind, policy = REVIEW_POLICY) {
   return kind === 'grammar'
     ? { from: policy.grammarEffectiveFrom, minimum: policy.grammarMinimum, maximum: policy.grammarMaximum }
@@ -115,6 +116,29 @@ function normalizedCard(card, locale, extra) {
   }
   return out;
 }
+function readingVocabularyFor(day, backfill, lexicalKey) {
+  const recorded = backfill[day.date] ?? [];
+  const zh = day.files.japanese.data.readingVocabulary ?? recorded.map(({ zh, ja, ...item }) => ({ ...item, meaning: zh }));
+  const ja = day.files['japanese-ja'].data.readingVocabulary ?? recorded.map(({ zh, ja, ...item }) => ({ ...item, meaning: ja }));
+  const evidence = new Map();
+  if (!Array.isArray(zh) || !Array.isArray(ja) || zh.length !== ja.length) {
+    throw new Error(`${day.date}: reading vocabulary counts differ`);
+  }
+  for (const [index, item] of zh.entries()) {
+    const mirror = ja[index];
+    if (['form', 'term', 'reading'].some(field => typeof item[field] !== 'string' || !item[field].trim() || item[field] !== mirror[field])
+        || [item.meaning, mirror.meaning].some(meaning => typeof meaning !== 'string' || !meaning.trim())) {
+      throw new Error(`${day.date}: invalid bilingual reading vocabulary at ${index + 1}`);
+    }
+    const identity = lexicalKey(item.term), form = clean(item.form);
+    const chunk = day.corpus.find(chunk => chunk.sourceKind === 'report-body' && chunk.text.includes(form));
+    if (!identity || evidence.has(identity) || !chunk) {
+      throw new Error(`${day.date}: duplicate reading entry or missing report evidence for ${item.form}`);
+    }
+    evidence.set(identity, { form, excerpt: chunk.text, sourceKind: chunk.sourceKind });
+  }
+  return { zh, ja, evidence };
+}
 export function buildStudyArchive(root = process.cwd()) {
   const dates = contentDates(root);
   if (!dates.length) throw new Error('No dated four-file reports');
@@ -127,6 +151,8 @@ export function buildStudyArchive(root = process.cwd()) {
   const historicalRules = historicalVocabularyRules(rules.vocabulary, lexicalPolicy);
   const historicalKey = makeLexicalKey(historicalRules);
   const keys = {vocabulary:makeLexicalKey(rules.vocabulary), grammar:makeGrammarKey(rules.grammar)};
+  const backfillPath = join(root,'src/data/reading-vocabulary-backfill.json');
+  const readingBackfill = existsSync(backfillPath) ? JSON.parse(readFileSync(backfillPath,'utf8')) : {};
   // Teaching-card identities are recording/progress references. A lexical merge
   // must not rename those references or retroactively change original lessons.
   const originalKey = (kind, label, date) => kind === 'vocabulary' && date < lexicalPolicy.effectiveFrom
@@ -135,7 +161,8 @@ export function buildStudyArchive(root = process.cwd()) {
     const files = Object.fromEntries(contentDirs.map(dir => [dir,readContent(root,dir,date)]));
     const corpus=corpusFor(files);
     const cardCorpus=[...(files['japanese-ja'].data.vocabulary||[]),...(files['japanese-ja'].data.grammar||[])].flatMap(cardTexts).join('\n');
-    return {date,files,corpus,corpusBlock:corpus.map(x=>x.text).join('\n'),cardCorpus};
+    const day = {date,files,corpus,corpusBlock:corpus.map(x=>x.text).join('\n'),cardCorpus};
+    return {...day, reading:readingVocabularyFor(day, readingBackfill, keys.vocabulary)};
   });
   checkDays(days.map(day => ({date:day.date,vocabulary:day.files.japanese.data.vocabulary,
     japaneseVocabulary:day.files['japanese-ja'].data.vocabulary,mustRememberWords:day.files.japanese.data.mustRememberWords})), keys.vocabulary, lexicalPolicy);
@@ -170,8 +197,9 @@ export function buildStudyArchive(root = process.cwd()) {
     const introduced = new Set(day.files.japanese.data[kind].map(card => originalKey(kind,card[kind==='vocabulary'?'term':'pattern'],day.date)));
     for (const entry of registries[kind].values()) {
       const matchEntry = kind === 'vocabulary' && day.date >= lexicalPolicy.effectiveFrom ? entry.lexicalGroup.match : entry.match;
-      let evidence;
-      if (matchEntry(day.corpusBlock)) for (const chunk of day.corpus) {
+      let evidence = kind === 'vocabulary' && day.date >= lowFrequencyVocabularyFrom
+        ? day.reading.evidence.get(entry.lexicalIdentity) : undefined;
+      if (!evidence && matchEntry(day.corpusBlock)) for (const chunk of day.corpus) {
         const match = matchEntry(chunk.text);
         if (match) { evidence = {...match, sourceKind:chunk.sourceKind}; break; }
       }
@@ -187,7 +215,7 @@ export function buildStudyArchive(root = process.cwd()) {
   // Historical selection below still ranks with the old per-card statistics.
   // Only future selection uses the merged lexical family and its earliest card.
   const mergeLexicalFrequency = (includeReviews = false) => {
-    for (const group of lexicalGroups.values()) {
+    for (const [identity, group] of lexicalGroups) {
       if (group.members.length === 1) {
         group.appearedDates = group.members[0].appearedDates;
         group.appearanceForms = group.members[0].appearanceForms;
@@ -195,7 +223,9 @@ export function buildStudyArchive(root = process.cwd()) {
       }
       group.appearedDates = []; group.appearanceForms = new Map();
       for (const day of days) {
-        const evidence = group.match(day.corpusBlock), card = group.match(day.cardCorpus);
+        const readingEvidence = day.date >= lowFrequencyVocabularyFrom ? day.reading.evidence.get(identity) : undefined;
+        const evidence = readingEvidence ?? group.match(day.corpusBlock);
+        const card = group.match(day.cardCorpus);
         const review = includeReviews ? group.match([...result.lessons[day.date].ja.reviewVocabulary,...result.lessons[day.date].ja.reviewGrammar].flatMap(cardTexts).join('\n')) : null;
         const occurrence = evidence || card || review;
         if (occurrence) {group.appearedDates.push(day.date);group.appearanceForms.set(day.date,occurrence.form);}
@@ -204,7 +234,7 @@ export function buildStudyArchive(root = process.cwd()) {
   };
   mergeLexicalFrequency();
   for (const day of days) {
-    const views = {zh:{},ja:{}};
+    const views = {zh:{readingVocabulary:day.reading.zh},ja:{readingVocabulary:day.reading.ja}};
     for (const kind of ['vocabulary','grammar']) {
       const field = kind==='vocabulary'?'term':'pattern';
       const original = day.files.japanese.data[kind];
@@ -217,8 +247,12 @@ export function buildStudyArchive(root = process.cwd()) {
         !(futureVocabulary ? currentLexicalIds.has(entry.lexicalIdentity) : currentIds.has(entry.id)) && entry.evidence.has(day.date));
       if (futureVocabulary) candidates = candidates.filter(entry => entry.lexicalGroup.members[0] === entry);
       const priority = entry => ['N1','N2'].includes(entry.zh.level)?0:1;
-      const countAtDate = entry => (futureVocabulary ? entry.lexicalGroup.appearedDates : entry.appearedDates).filter(date=>date<=day.date).length;
-      candidates.sort((a,b)=>priority(a)-priority(b) || countAtDate(b)-countAtDate(a) || a.firstDate.localeCompare(b.firstDate) || a.id.localeCompare(b.id,'ja'));
+      const lowFrequencyFirst = kind === 'vocabulary' && day.date >= lowFrequencyVocabularyFrom;
+      const countAtDate = entry => (futureVocabulary ? entry.lexicalGroup.appearedDates : entry.appearedDates)
+        .filter(date => lowFrequencyFirst ? date < day.date : date <= day.date).length;
+      candidates.sort((a,b)=>priority(a)-priority(b) ||
+        (lowFrequencyFirst ? countAtDate(a)-countAtDate(b) : countAtDate(b)-countAtDate(a)) ||
+        a.firstDate.localeCompare(b.firstDate) || a.id.localeCompare(b.id,'ja'));
       const selected = candidates.slice(0,reviewCount(kind,original.length,candidates.length,day.date));
       for (const locale of ['zh','ja']) {
         views[locale][kind] = original.map((_,i) => {
