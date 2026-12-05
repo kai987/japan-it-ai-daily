@@ -1,4 +1,8 @@
 import {expect,test} from 'vitest';
+import {cpSync,mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {stringify} from 'yaml';
 import {buildStudyArchive,frequencyFor,issueNumbers,frequencyText,reviewCount,reviewLimits,REVIEW_POLICY} from './learning-review.mjs';
 import {exportStudySnapshot} from './export-study-snapshot.mjs';
 const archive=buildStudyArchive();
@@ -70,4 +74,53 @@ test('snapshot exports separate complete historical grammar without overwriting 
  expect(snapshot.lessons['2026-09-09']).toBeUndefined();
  expect(snapshot.grammarLessons['2026-09-09'].grammar).toEqual([...archive.lessons['2026-09-09'].zh.grammar,...archive.lessons['2026-09-09'].zh.reviewGrammar]);
  expect(snapshot.grammarLessons['2026-08-15'].reviewGrammarNote).toBeTruthy();
+});
+
+test('issue 115 explains reading vocabulary in both languages while retaining the formal cards', () => {
+ const { zh, ja } = archive.lessons['2026-12-04'];
+ const forms = ['結び付いた', '追跡', '混入箇所', '作り込む', '取り除かれる', '振り分け', '採否', '寄与して', '崩壊', '書き込み', '現れず'];
+ expect(zh.readingVocabulary.map(item => item.form)).toEqual(forms);
+ expect(ja.readingVocabulary.map(item => item.form)).toEqual(forms);
+ expect(zh.vocabulary.map(item => item.term)).toEqual(['縮む']);
+ expect(zh.reviewVocabulary).toHaveLength(19);
+ expect(zh.reviewVocabulary.some(item => item.term === '振り分ける')).toBe(false);
+});
+
+test('new vocabulary reviews favor lower past frequency and recognize explicitly mapped excerpt forms', () => {
+ const root = mkdtempSync(join(tmpdir(), 'daily-reading-vocabulary-'));
+ const date = '2026-12-06';
+ const entries = [
+   { form: '振り分け', term: '振り分ける', reading: 'ふりわけ', meaning: '按条件分配' },
+   { form: '現れず', term: '現れる', reading: 'あらわれず', meaning: '没有出现' },
+ ];
+ const mirrors = [
+   { ...entries[0], meaning: '条件に応じて分けること。' },
+   { ...entries[1], meaning: '現れなかったという意味。' },
+ ];
+ try {
+   cpSync('src/content', join(root, 'src/content'), { recursive: true });
+   cpSync('docs/jlpt-history', join(root, 'docs/jlpt-history'), { recursive: true });
+   cpSync('docs/grammar-history', join(root, 'docs/grammar-history'), { recursive: true });
+   mkdirSync(join(root, 'src/data'), { recursive: true });
+   cpSync('src/data/reading-vocabulary-backfill.json', join(root, 'src/data/reading-vocabulary-backfill.json'));
+   const write = (collection, data, body = '') => {
+     writeFileSync(join(root, 'src/content', collection, date + '.md'), `---\n${stringify(data)}---\n${body}\n`);
+   };
+   write('daily', {});
+   write('daily-ja', {}, '設定の振り分けを検証する。期待した表示は現れず、原因を調べた。');
+   const vocabulary = [{ term: '投影面', reading: 'とうえいめん', level: 'N2' }];
+   write('japanese', { vocabulary, mustRememberWords: [], grammar: [], readingVocabulary: entries });
+   write('japanese-ja', { vocabulary, mustRememberWords: [], grammar: [], readingVocabulary: mirrors });
+   const after = buildStudyArchive(root);
+   const reviews = after.lessons[date].ja.reviewVocabulary;
+   const terms = reviews.map(card => card.term);
+   expect(terms.indexOf('振り分ける')).toBeGreaterThanOrEqual(0);
+   expect(terms.indexOf('検証する')).toBeGreaterThan(terms.indexOf('振り分ける'));
+   expect(reviews.find(card => card.term === '振り分ける').reviewEvidence.form).toBe('振り分け');
+   expect(reviews.find(card => card.term === '現れる').reviewEvidence.form).toBe('現れず');
+   expect(after.lessons['2026-12-04'].ja.reviewVocabulary.map(card => card.identity))
+     .toEqual(archive.lessons['2026-12-04'].ja.reviewVocabulary.map(card => card.identity));
+ } finally {
+   rmSync(root, { recursive: true, force: true });
+ }
 });

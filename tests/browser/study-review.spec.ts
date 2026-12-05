@@ -4,6 +4,23 @@ import { contentDates } from '../../scripts/content-files.mjs';
 const reportDays = contentDates(new URL('../../', import.meta.url).pathname).length;
 for (const locale of ['zh','ja']) {
   const root=`/japan-it-ai-daily/${locale==='ja'?'ja/':''}`;
+  test(`${locale}: issue 115 shows its eleven excerpt words on the lesson and report`, async ({page}) => {
+    await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
+    for (const route of ['japanese', 'daily']) {
+      await page.goto(`${root}${route}/2026-12-04/`);
+      const section = page.locator('[data-reading-vocabulary]');
+      await expect(section).toBeVisible();
+      await expect(section.locator('dt')).toHaveCount(11);
+      await expect(section).toContainText('現れず（あらわれず）');
+      await expect(section).toContainText('結び付く');
+      if (route === 'japanese') {
+        await expect(page.locator('#c-1-jlpt-vocabulary [data-reading-vocabulary]')).toHaveCount(1);
+        await expect(page.locator('.vocabulary-card')).toHaveCount(20);
+      } else {
+        await expect(page.locator('[data-reading-vocabulary] + h2')).toHaveText(/^C-2/);
+      }
+    }
+  });
   test(`${locale}: learning issue, new/review totals and inspectable date frequency`,async({page},testInfo)=>{
     const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(lang=>localStorage.setItem('site-language',lang),locale);

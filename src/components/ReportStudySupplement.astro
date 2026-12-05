@@ -1,5 +1,6 @@
 ---
 import StudyBadge from './StudyBadge.astro';
+import ReadingVocabulary from './ReadingVocabulary.astro';
 import { frequencyText } from '../../scripts/learning-review.mjs';
 const { study, locale } = Astro.props;
 const root = `${import.meta.env.BASE_URL}${locale === 'ja' ? 'ja/' : ''}`;
@@ -30,6 +31,7 @@ const references = [...study.vocabulary, ...study.grammar].map((item: any) => ({
     ))}
   </section>
 ))}
+<ReadingVocabulary items={study.readingVocabulary} locale={locale} />
 <script>
   const marker = document.querySelector<HTMLElement>('[data-report-study-reference]');
   const article = marker?.closest('article.prose');
@@ -40,6 +42,9 @@ const references = [...study.vocabulary, ...study.grammar].map((item: any) => ({
       const next = headings.find(h => (h.textContent || '').trim().startsWith(kind === 'vocabulary' ? 'C-2' : 'C-4'));
       if (section && next?.parentElement === article) article.insertBefore(section,next);
     }
+    const readingVocabulary = article.querySelector<HTMLElement>('[data-reading-vocabulary]');
+    const technicalTerms = headings.find(heading => heading.textContent?.trim().startsWith('C-2'));
+    if (readingVocabulary && technicalTerms?.parentElement === article) article.insertBefore(readingVocabulary, technicalTerms);
     const references: Array<{label:string;frequency:string}> = JSON.parse(marker.dataset.reportStudyReference || '[]');
     for (const h of article.querySelectorAll<HTMLHeadingElement>('h3')) {
       const label = (h.textContent || '').replace(/^(?:C-[13]-)?\d+\.\s*/,'').split(/[（(]/)[0].trim();
