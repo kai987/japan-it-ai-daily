@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T01:20:31.672Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "広告配信の経路を減らすとき、変えてはいけない振る舞いをどう確かめますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "c5e9b0c53da0e9f6b9a4d7a5a0ba654aee230080fd5e98fb57cdb9446be34752",
+      "audioSha256": "ad1d6a0c9b87708313bd5cd46e989a80a6b0d5c06bd5fd7b1a67f066cf085fe3",
+      "durationSeconds": 5.942
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "CMチャンネルでは、DBに保存した並びを読み、停止したCMは同じ尺の素材に差し替えます。VASTを作る部分は共通にして、新旧の出力と配信内容を並行して確認します。ただし、事例では差し替えた素材を同一性の比較から外しています。切り替え後は旧経路にトラフィックが残っていないことも確かめてから、gRPCの入口を閉じます。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "38058c09b4a4864c2f7c5a4eed4a4e51814c9515b35377745aad76cca58de5e3",
+      "audioSha256": "276177b119a3f6177f8994e5af0b6d3504f837e4108701729bb0756fc9cb090f",
+      "durationSeconds": 26.645,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "AIで判断の履歴を残しながら、開発者が古い仕様を参照するのをどう防ぎますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "b3557885c230264e9c35cc562b3f8abbf3495f0e64f482347ca4cf0a90fd562c",
+      "audioSha256": "03e42648ff870012caf29908a512bc32e6afd1aaabb5bdec4047313b8058c4d4",
+      "durationSeconds": 6.511
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "Slackで決まった議論に印を付けて、DevinにNotionのADRを作らせます。日次で新しい決定を仕様書に反映して、現在の説明からその根拠へ飛べるようにします。ただし、古いADRと食い違うときは、AIの分類だけで廃止を決めません。担当者がどの決定を使うか確かめ、古い記録には適用されないことを追記します。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "6b65e35235146cdc70553f747c8573712c03da216000127001fcca0bb8753312",
+      "audioSha256": "96fe6b418144bd623b5a7998f916a69fa835d0a4066ff25f8e5c4828ddb859ad",
+      "durationSeconds": 24.706,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "複数のリポジトリで使うコーディングエージェントの指示を見直すなら、どこから始めますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "9c056c280a997f179096f7ec01b2155a6f83b85e142b8d8b8f87e611efee977a",
+      "audioSha256": "c2c2b5626bc09d469c66cd296facb790dc70ea142db9d8c8c5805892dc730f5d",
+      "durationSeconds": 6.116
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "まず共通の手順を切り出して、データ処理など対象固有の条件は別に置きます。pstackの例のように、必要になった時に詳しい指示を渡し、evalで同じ課題の結果を比べます。ただし、記事は設計提案で、どの組織でも同じ効果が出るという測定はありません。実行記録を見て効かなくなった指示を削り、必要なテストは残します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "f7666aff0083c758f7acc71d088f7e9f5b9ed380d2908cac87ea6762dd84cbc3",
+      "audioSha256": "3bc2b7917f88e293e04ab752bfc5a8fa44cd4ab44e978328f7fe34b9359744a5",
+      "durationSeconds": 25.494,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "Lambdaが前回のPostgreSQL接続を使おうとして失敗したとき、どのエラーを再試行しますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "4425074d751dd8d41fd414bdfbefe4d7724e995d7687e446fab3d7ed867e3577",
+      "audioSha256": "e2d37ca0a218d88ed66c1c09f6d89009b901a927d22591bb1a87f8dcb05e567e",
+      "durationSeconds": 7.507
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "SQLSTATEの接続例外やECONNRESETなら、古い接続を捨ててつなぎ直します。記事では最初を含めて三回までにし、待ち時間にジッターを加えています。ただし、この例は読み取りです。書き込みは応答が消えても処理済みの場合があるので、同じ処理を二度行わない仕組みと、結果を照合する手順がそろってから再試行を考えます。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "6e1de306d174bcd069cd9f2f3f0e1309416f370f16b35063690cf3e1346ef601",
+      "audioSha256": "a03eaca18d9e5b87bc29f9fc4a91556c89e46046816a03fc986c9bf9341bb916",
+      "durationSeconds": 24.853,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "CIのランナーを変えるとき、速くなった理由と費用の見方をどう説明しますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "c7490a454e3f674b6a6a485fb41912ad88b3178694226f86d09a57c892bdce07",
+      "audioSha256": "c9f85043ab2d971fb111d1a6276338e0af81868e677befa9b12e4eeea915dbfe",
+      "durationSeconds": 6.322
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "同じFlutterのテストを、六並列のまま両方で三回ずつ動かします。Blacksmithの事例なら、全体の時間に加え、sticky diskを使った依存関係の準備と、テスト自体の時間を別々に見ます。ただし、月額には配布頻度や並列度を変えた影響も入っています。移行だけの費用差は、条件をそろえた試行の実行時間と単価から確認します。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "1e2e0a2cfdb0f640319edd29d260de98e94ed9ab74a17ae72c93a4b4a9ee7287",
+      "audioSha256": "fb80a1f51ac45446b0dbb1e8ac4e5d8a046083cf7e2c5e28a7c953d4d5c1a621",
+      "durationSeconds": 26.427,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "広告IDを先に集めると、なぜバックグラウンド処理のメモリを抑えられますか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "5db142123c262be6b1f2c2ba1962caca3b09b0df9641f41d36a18371794d54d4",
+      "audioSha256": "3217b7d621fb28dad9707750b042af430fc70b757468f6ef6356ecac64035b84",
+      "durationSeconds": 5.988
+    },
+    {
+      "index": 2,
+      "text": "現在の仕様が変わったとき、作業の自動化に入れる指示はどう更新しますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "35e29f07bbcbb6b620044e65fcf3f4862a73668873e547bc2123747919847fc6",
+      "audioSha256": "05c5c722578059acb69049cf05a8521b756318922ab18592f5b967ba500ba218",
+      "durationSeconds": 6
+    },
+    {
+      "index": 3,
+      "text": "書き込みの途中で接続が切れたとき、関数内で単純にやり直すと何が起きますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "d1381a62d6a5d0917b6c04b9e6fe098510a8cb3302ac2c66e9468d7e19197502",
+      "audioSha256": "6ed17deef706d237330efc505b35e88fdfe96a360b4fdde198cb467054736d4d",
+      "durationSeconds": 6.685
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      20,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-05T01:20:34.718Z"
+}
