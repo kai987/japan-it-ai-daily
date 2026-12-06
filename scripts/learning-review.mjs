@@ -13,6 +13,10 @@ export const REVIEW_POLICY = {
   grammarTarget: 8,
 };
 const lowFrequencyVocabularyFrom = '2026-12-06';
+const lowFrequencyGrammarFrom = '2026-12-07';
+const levelPriority = level => ['N1', 'N2'].includes(level) ? 0 : 1;
+const byLowFrequency = (a, b) =>
+  levelPriority(a.level) - levelPriority(b.level) || a.priorAppearanceDays - b.priorAppearanceDays;
 export function reviewLimits(kind, policy = REVIEW_POLICY) {
   return kind === 'grammar'
     ? { from: policy.grammarEffectiveFrom, minimum: policy.grammarMinimum, maximum: policy.grammarMaximum }
@@ -102,11 +106,47 @@ function corpusFor(files) {
     for (const item of files[dir].data[kind] || []) if (item.exampleJa) chunks.push({text:clean(item.exampleJa), sourceKind:'learning-example'});
   return chunks;
 }
-// Card text participates in document frequency, but cannot manufacture eligibility
-// for a review: review candidates still need an occurrence in the original daily
-// prose / recommendation / original learning examples above.
+// Card text contributes to frequency. Review eligibility uses separate evidence
+// from the current issue, with report-body evidence required for future grammar.
 function cardTexts(card) {
   return [card.term,card.pattern,card.reading,card.meaning,card.structure,card.usage,card.note,card.nuance,card.exampleJa,card.exampleMeaning,...(card.collocations||[])].filter(value=>typeof value==='string' && value.trim()).map(clean);
+}
+function studyCorpus(files) {
+  const corpus = corpusFor(files);
+  const learning = files['japanese-ja'].data;
+  const cardCorpus = [...(learning.vocabulary || []), ...(learning.grammar || [])].flatMap(cardTexts).join('\n');
+  return { corpus, corpusBlock: corpus.map(chunk => chunk.text).join('\n'), cardCorpus };
+}
+export function rankNewGrammar(candidates, date, root = process.cwd()) {
+  const parsedDate = new Date(date);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '') || !Number.isFinite(+parsedDate) || parsedDate.toISOString().slice(0, 10) !== date)
+    throw new Error('Expected a valid target date in YYYY-MM-DD format');
+  if (!Array.isArray(candidates)) throw new Error('Expected a JSON array of grammar candidates');
+  const rules = JSON.parse(readFileSync(join(root, 'docs/grammar-history/identity-rules.json'), 'utf8'));
+  const key = makeGrammarKey(rules);
+  const dates = contentDates(root).filter(day => day < date);
+  if (!dates.length) throw new Error('No earlier report history for grammar selection');
+  const seen = new Set();
+  const entries = candidates.map(card => {
+    const identity = key(card.pattern);
+    if (typeof card.level !== 'string' || !card.level.trim()) throw new Error(`Missing reference level for ${card.pattern}`);
+    if (seen.has(identity)) throw new Error(`Repeated grammar candidate: ${card.pattern}`);
+    seen.add(identity);
+    return { pattern: card.pattern, level: card.level, match: matcherFor(card, 'grammar', rules, key), appearedDates: [] };
+  });
+  for (const day of dates) {
+    const files = Object.fromEntries(contentDirs.map(dir => [dir, readContent(root, dir, day)]));
+    for (const card of files['japanese-ja'].data.grammar) {
+      if (seen.has(key(card.pattern))) throw new Error(`Grammar candidate already introduced on ${day}: ${card.pattern}`);
+    }
+    const { corpus, corpusBlock, cardCorpus } = studyCorpus(files);
+    for (const entry of entries) {
+      if ((entry.match(corpusBlock) && corpus.some(chunk => entry.match(chunk.text))) || entry.match(cardCorpus))
+        entry.appearedDates.push(day);
+    }
+  }
+  return entries.map(({ match, ...entry }) => ({ ...entry, priorAppearanceDays: entry.appearedDates.length }))
+    .sort(byLowFrequency);
 }
 function normalizedCard(card, locale, extra) {
   const out = { ...card, ...extra };
@@ -159,9 +199,7 @@ export function buildStudyArchive(root = process.cwd()) {
     ? historicalKey(label) : keys[kind](label);
   const days = dates.map(date => {
     const files = Object.fromEntries(contentDirs.map(dir => [dir,readContent(root,dir,date)]));
-    const corpus=corpusFor(files);
-    const cardCorpus=[...(files['japanese-ja'].data.vocabulary||[]),...(files['japanese-ja'].data.grammar||[])].flatMap(cardTexts).join('\n');
-    const day = {date,files,corpus,corpusBlock:corpus.map(x=>x.text).join('\n'),cardCorpus};
+    const day = {date, files, ...studyCorpus(files)};
     return {...day, reading:readingVocabularyFor(day, readingBackfill, keys.vocabulary)};
   });
   checkDays(days.map(day => ({date:day.date,vocabulary:day.files.japanese.data.vocabulary,
@@ -243,15 +281,24 @@ export function buildStudyArchive(root = process.cwd()) {
       const currentLexicalIds = new Set(original.map(card => keys[kind](card[field])));
       const limits = reviewLimits(kind);
       const target = limits.minimum;
+      const futureGrammar = kind === 'grammar' && day.date >= lowFrequencyGrammarFrom;
       let candidates = [...registries[kind].values()].filter(entry => entry.firstDate < day.date &&
-        !(futureVocabulary ? currentLexicalIds.has(entry.lexicalIdentity) : currentIds.has(entry.id)) && entry.evidence.has(day.date));
+        !(futureVocabulary ? currentLexicalIds.has(entry.lexicalIdentity) : currentIds.has(entry.id)) &&
+        (futureGrammar ? entry.evidence.get(day.date)?.sourceKind === 'report-body' : entry.evidence.has(day.date)));
       if (futureVocabulary) candidates = candidates.filter(entry => entry.lexicalGroup.members[0] === entry);
-      const priority = entry => ['N1','N2'].includes(entry.zh.level)?0:1;
-      const lowFrequencyFirst = kind === 'vocabulary' && day.date >= lowFrequencyVocabularyFrom;
-      const countAtDate = entry => (futureVocabulary ? entry.lexicalGroup.appearedDates : entry.appearedDates)
-        .filter(date => lowFrequencyFirst ? date < day.date : date <= day.date).length;
-      candidates.sort((a,b)=>priority(a)-priority(b) ||
-        (lowFrequencyFirst ? countAtDate(a)-countAtDate(b) : countAtDate(b)-countAtDate(a)) ||
+      const lowFrequencyFirst = futureGrammar || (kind === 'vocabulary' && day.date >= lowFrequencyVocabularyFrom);
+      const rank = entry => ({
+        level: entry.zh.level,
+        priorAppearanceDays: (futureVocabulary ? entry.lexicalGroup.appearedDates : entry.appearedDates)
+          .filter(date => lowFrequencyFirst ? date < day.date : date <= day.date).length,
+      });
+      if (futureGrammar) {
+        const newRanks = original.map(card => rank(registries.grammar.get(keys.grammar(card.pattern))));
+        if (newRanks.some((current, i) => i > 0 && byLowFrequency(newRanks[i - 1], current) > 0))
+          throw new Error(`${day.date}: new grammar must be ordered by level priority and prior appearance days`);
+      }
+      candidates.sort((a,b) => (lowFrequencyFirst ? byLowFrequency(rank(a), rank(b)) :
+        levelPriority(a.zh.level) - levelPriority(b.zh.level) || rank(b).priorAppearanceDays - rank(a).priorAppearanceDays) ||
         a.firstDate.localeCompare(b.firstDate) || a.id.localeCompare(b.id,'ja'));
       const selected = candidates.slice(0,reviewCount(kind,original.length,candidates.length,day.date));
       for (const locale of ['zh','ja']) {
@@ -310,12 +357,18 @@ export function titleWithIssue(title,date) {
   return `${title.replace(/\s*[（(]第\d+号[）)]\s*$/u,'')}（第${number}号）`;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  const archive=buildStudyArchive();
-  if(process.argv.includes('--json')) console.log(JSON.stringify(archive));
-  else {
-    const day=archive.lessons[archive.lastDate];
-    console.log(`Reports: ${archive.totalDays}. ${day.date} (#${day.issueNumber}): vocabulary ${day.zh.vocabulary.length} new + ${day.zh.reviewVocabulary.length} review; grammar ${day.zh.grammar.length} new + ${day.zh.reviewGrammar.length} review.`);
-    console.log(day.zh.reviewVocabulary.map(x=>[x.term,x.reportFrequency,x.reviewEvidence]));
-    console.log(day.zh.reviewGrammar.map(x=>[x.pattern,x.level,x.reportFrequency,x.reviewEvidence]));
+  const [mode, file, date] = process.argv.slice(2);
+  if (mode === '--rank-new-grammar') {
+    if (!file || !date) throw new Error('Usage: node scripts/learning-review.mjs --rank-new-grammar <candidates.json> <target-date>');
+    console.log(JSON.stringify(rankNewGrammar(JSON.parse(readFileSync(file, 'utf8')), date), null, 2));
+  } else {
+    const archive=buildStudyArchive();
+    if(process.argv.includes('--json')) console.log(JSON.stringify(archive));
+    else {
+      const day=archive.lessons[archive.lastDate];
+      console.log(`Reports: ${archive.totalDays}. ${day.date} (#${day.issueNumber}): vocabulary ${day.zh.vocabulary.length} new + ${day.zh.reviewVocabulary.length} review; grammar ${day.zh.grammar.length} new + ${day.zh.reviewGrammar.length} review.`);
+      console.log(day.zh.reviewVocabulary.map(x=>[x.term,x.reportFrequency,x.reviewEvidence]));
+      console.log(day.zh.reviewGrammar.map(x=>[x.pattern,x.level,x.reportFrequency,x.reviewEvidence]));
+    }
   }
 }

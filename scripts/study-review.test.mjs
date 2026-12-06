@@ -1,10 +1,11 @@
 import {expect,test} from 'vitest';
-import {cpSync,mkdirSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {cpSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {stringify} from 'yaml';
-import {buildStudyArchive,frequencyFor,issueNumbers,frequencyText,reviewCount,reviewLimits,REVIEW_POLICY} from './learning-review.mjs';
+import {buildStudyArchive,frequencyFor,issueNumbers,frequencyText,rankNewGrammar,reviewCount,reviewLimits,REVIEW_POLICY} from './learning-review.mjs';
 import {exportStudySnapshot} from './export-study-snapshot.mjs';
+import {readContent} from './content-files.mjs';
 const archive=buildStudyArchive();
 test('frequency counts distinct dates, not tokens or language mirrors',()=>{
  expect(frequencyFor(['2026-09-01','2026-09-01','2026-09-02'],3)).toEqual({appearedDays:2,totalDays:3,percent:66.7,appearedDates:['2026-09-01','2026-09-02']});
@@ -120,6 +121,81 @@ test('new vocabulary reviews favor lower past frequency and recognize explicitly
    expect(reviews.find(card => card.term === '現れる').reviewEvidence.form).toBe('現れず');
    expect(after.lessons['2026-12-04'].ja.reviewVocabulary.map(card => card.identity))
      .toEqual(archive.lessons['2026-12-04'].ja.reviewVocabulary.map(card => card.identity));
+ } finally {
+   rmSync(root, { recursive: true, force: true });
+ }
+});
+
+test('next-issue grammar ranks both groups by earlier days and requires a review use in the body', () => {
+ const root = mkdtempSync(join(tmpdir(), 'daily-grammar-selection-'));
+ const grammar = (pattern, level, exampleJa) => ({ pattern, level, ...(exampleJa && { exampleJa }) });
+ const common = grammar('～に応じて', 'N2');
+ const rare = grammar('～に沿って', 'N1');
+ const lower = grammar('～に向けて', 'N3');
+ const recommendationOnly = grammar('～に際して', 'N1');
+ const exampleOnly = grammar('～をもとに', 'N2');
+ const supplementOnly = grammar('～に基づいて', 'N2');
+ const newCommon = grammar('～に先立って', 'N1', '公開に先立って検査する。');
+ const newRare = grammar('～を機に', 'N2', '移行を機に設定を見直す。記録をもとに検討する。');
+ const newLower = grammar('～たびに', 'N3');
+ const date = '2026-12-07';
+ try {
+   cpSync('docs/jlpt-history', join(root, 'docs/jlpt-history'), { recursive: true });
+   cpSync('docs/grammar-history', join(root, 'docs/grammar-history'), { recursive: true });
+   for (const collection of ['daily', 'daily-ja', 'japanese', 'japanese-ja'])
+     mkdirSync(join(root, 'src/content', collection), { recursive: true });
+   const write = (collection, day, data, body = '') => {
+     writeFileSync(join(root, 'src/content', collection, day + '.md'),
+       ['---', stringify(data) + '---', body, ''].join('\n'));
+   };
+   const writeDay = (day, body, cards = [], top = []) => {
+     const terms = { '2026-12-04': '焦点', '2026-12-05': '期限', '2026-12-06': '輪郭', '2026-12-07': '効率' };
+     const vocabulary = [{ term: terms[day], level: 'N2' }];
+     for (const collection of ['japanese', 'japanese-ja'])
+       write(collection, day, { vocabulary, grammar: cards, mustRememberWords: [] });
+     write('daily', day, {});
+     write('daily-ja', day, { top }, body);
+   };
+   const policy = JSON.parse(readFileSync('docs/jlpt-history/historical-variants.json', 'utf8'));
+   const occurrences = policy.groups.flatMap(group => group.occurrences);
+   for (const day of new Set(occurrences.map(item => item.date))) {
+     const terms = new Set(occurrences.filter(item => item.date === day).map(item => item.term));
+     write('daily', day, {});
+     write('daily-ja', day, {});
+     for (const collection of ['japanese', 'japanese-ja']) {
+       const { vocabulary } = readContent(process.cwd(), collection, day).data;
+       write(collection, day, { vocabulary: vocabulary.filter(card => terms.has(card.term)), mustRememberWords: [], grammar: [] });
+     }
+   }
+   writeDay('2026-12-04', '規模に応じて選ぶ。公開に先立って調べる。公開に先立って確かめる。',
+     [common, rare, lower, recommendationOnly, exampleOnly, supplementOnly]);
+   writeDay('2026-12-05', '規模に応じて選ぶ。公開に先立って調べる。');
+   writeDay('2026-12-06', '規模に応じて選ぶ。手順に沿って進める。', [],
+     [{ why: '移行に際して再確認した。' }]);
+   const historical = buildStudyArchive(root);
+   expect(historical.lessons['2026-12-06'].ja.reviewGrammar.map(card => card.pattern))
+     .toEqual([common.pattern, rare.pattern, recommendationOnly.pattern]);
+   const body = `公開に先立って試す。移行を機に見直す。手順に沿って進め、規模に応じて配分する。公開に向けて準備する。
+## C. 学習
+計画に基づいて整理する。`;
+   const top = [{ why: '移行に際して再確認した。' }];
+   writeDay(date, body, [newCommon, newRare, newLower], top);
+   expect(rankNewGrammar([newLower, newCommon, newRare], date, root).map(item => [item.pattern, item.priorAppearanceDays]))
+     .toEqual([[newRare.pattern, 0], [newCommon.pattern, 2], [newLower.pattern, 0]]);
+   expect(() => rankNewGrammar([rare], date, root)).toThrow(/already introduced/);
+   expect(() => buildStudyArchive(root)).toThrow(/new grammar must be ordered/);
+   writeDay(date, body, [newRare, newCommon, newLower], top);
+   const next = buildStudyArchive(root);
+   for (const locale of ['zh', 'ja']) {
+     const lesson = next.lessons[date][locale];
+     expect(lesson.grammar.map(card => card.pattern)).toEqual([newRare.pattern, newCommon.pattern, newLower.pattern]);
+     expect(lesson.reviewGrammar.map(card => card.pattern)).toEqual([rare.pattern, common.pattern, lower.pattern]);
+     expect(lesson.reviewGrammar.every(card => card.reviewEvidence.sourceKind === 'report-body')).toBe(true);
+     expect(next.lessons['2026-12-06'][locale].reviewGrammar.map(card => card.pattern))
+       .toEqual(historical.lessons['2026-12-06'][locale].reviewGrammar.map(card => card.pattern));
+   }
+   expect(exportStudySnapshot(next).grammarLessons[date].grammar.map(card => card.pattern))
+     .toEqual([newRare.pattern, newCommon.pattern, newLower.pattern, rare.pattern, common.pattern, lower.pattern]);
  } finally {
    rmSync(root, { recursive: true, force: true });
  }
