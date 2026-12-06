@@ -6,6 +6,8 @@ Use this prompt in the repository's Codex chat:
 
 每期逐段检查 Top 5 日文节选，先记录影响理解的动词、活用形、名词化和复合词。识别原形和文中词义后，按可核实参考等级分档，N1/N2 优先，同档选历史出现日数较少的词。未进入正式新学或复习、或参考等级查不到的关键生词，在两种语言的 C-1 保留实际词形、原形、读音和语境义，按 `docs/learning-review/README.md` 的 `readingVocabulary` 合同填写。新学、复习和节选词汇各自标明。
 
+从 2026-12-07 起，新学语法也按参考等级和截至前一天的出现日数选材。全历史去重后，把有原文用例的候选交给 `node scripts/learning-review.mjs --rank-new-grammar <candidates.json> <target-date>`，先选 N1/N2，同档按出现日数从少到多，按该顺序写入中日 C-3 和两份学习数据。复习语法遵循相同优先级，候选必须在当天日文正文有可核对的用例。
+
 > 执行本仓库的日本 IT/AI 日报本地任务。先读取 AGENTS.md、docs/automation/CODEX_LOCAL.md 及其列出的最新完整合同，使用当前源代码和真实观察执行，不依赖旧聊天摘要。
 >
 > 先确认真实 JST 时间，fetch 最新 main，检查完整文件清单、全部已登记日期、进度分支、当前租约、发布请求和 publisher/Pages 状态。用真实 observation 调用 scripts/daily-publication.mjs 的 mode=daily planner，最早到期且未完成日期优先；文字已验证且无变化则跳过文字生成，并按 CODEX_AUDIO.md 检查未完成音频；文字和音频均验证完成且无变化才结束，不制造空提交，不重写已发布日报，不提前生成明天。部分读取或访问失败不代表不存在。
