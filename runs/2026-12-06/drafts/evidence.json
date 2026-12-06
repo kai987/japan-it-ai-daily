@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-06T01:10:05.339266+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-06-top-1",
+      "url": "https://dev.classmethod.jp/articles/cloudfront-no-store-cached-for-minimum-ttl/",
+      "source": "DevelopersIO",
+      "topic": "配信基盤",
+      "capturedAt": "2026-12-06T01:04:25.965719+00:00",
+      "snapshotSha256": "c7f7e9d3d919a818ace57d9005eef2d16ea55f589bc0b5c731ac0429e175d78d",
+      "accessNote": "Public full DevelopersIO test report including condition table, results and conclusions.",
+      "originalTitle": "CloudFront で Cache-Control: no-store を付けたオブジェクトが、最小 TTL の間キャッシュされるか確認してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "A test with small text files on a Tokyo S3 origin and CloudFront cache behaviors with 0 and 60 second minimum TTL.",
+          "quote": "オリジンアクセスコントロール",
+          "locator": "構成",
+          "conditions": "Small public test objects, one configured S3 origin and CloudFront distribution; single client, no retries. Invalidation duration is an observation.",
+          "usedIn": {
+            "zh": "对象更新后的第一份旧内容，未必来自 S3。",
+            "ja": "CloudFrontでオリジンの指示を尊重したいときは、レスポンスヘッダーと配信側のキャッシュポリシーを別々に確認します。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "A cached old response persisted through Age 59 in the 60-second policy; zero TTL showed different no-store and no-cache observations.",
+          "quote": "になるまで古い内容が返り",
+          "locator": "先に結論から",
+          "conditions": "Small public test objects, one configured S3 origin and CloudFront distribution; single client, no retries. Invalidation duration is an observation.",
+          "usedIn": {
+            "zh": "60 秒策略下，S3 对象被覆盖以后，旧内容仍返回到 Age 为 59。",
+            "ja": "最小TTLが60秒の場合、上書き後もAgeが59になるまで古い内容が返りました。",
+            "interview": "まず最小TTLがゼロかを見て、x-cacheとAgeを本文と一緒に記録します。記事では最小TTLが六十秒だと、保存しない指示があっても古い内容が返りました。最小TTLがゼロのときは、保存しない場合と、先にオリジンへ確認する場合で結果が違います。ただし無効化が二十三秒で終わったのは、その一回の計測です。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "The invalidation finished in 23 seconds in this distribution test, followed by current bytes.",
+          "quote": "作成から 23 秒で無効化が完了",
+          "locator": "無効化で古い内容を消す",
+          "conditions": "Small public test objects, one configured S3 origin and CloudFront distribution; single client, no retries. Invalidation duration is an observation.",
+          "usedIn": {
+            "zh": "一次主动失效操作在提交后 23 秒完成，之后取到了新文本。",
+            "ja": "無効化は、この試行では作成から23秒で完了し、直後の取得では新しい内容が返りました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "这个案例能把“源对象已修改”和“访问者已经拿到新版本”拆成两项可测的条件。",
+            "ja": "更新直後に古いデータが返る理由を、オリジンと配信層の二つの設定から調べる練習になります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-06-top-2",
+      "url": "https://zenn.dev/imaimai17468/articles/c786a7991bc272",
+      "source": "Zenn",
+      "topic": "フロントエンド設計",
+      "capturedAt": "2026-12-06T01:04:26.145252+00:00",
+      "snapshotSha256": "b4203c2b728008825950cc91a0d07ecd698b714201fba90eb2e8d0e587cd8ac1",
+      "accessNote": "Public author-authored Zenn design proposal with dependency edges, code examples and caveats.",
+      "originalTitle": "Functional Vertical Slice Architecture というフロントエンドアーキテクチャのすすめ",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "The proposal separates colocation, import direction and runtime side effects; cross-feature composition is moved up.",
+          "quote": "Feature間の直接依存を避け",
+          "locator": "既存のアーキテクチャとの関係",
+          "conditions": "Architectural proposal and illustrative code. Application-level composition, core-shell placement and tests are design decisions. No measured production speed delta.",
+          "usedIn": {
+            "zh": "这篇设计提案把功能代码放在哪里、允许谁引用谁、哪里能做外部操作分别处理。",
+            "ja": "Functional Vertical Slice Architectureは、配置、依存方向、副作用の実行を別々に捉えるフロントエンドの設計案です。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "A filtered product list is derived from given state; IO belongs at the imperative boundary.",
+          "quote": "絞り込みは本来、純粋な計算",
+          "locator": "副作用の削減例",
+          "conditions": "Architectural proposal and illustrative code. Application-level composition, core-shell placement and tests are design decisions. No measured production speed delta.",
+          "usedIn": {
+            "zh": "文章用价格过滤说明为什么派生值不该额外维护同步状态。",
+            "ja": "記事は、商品一覧の絞り込みを別の状態へ同期する構成を取り上げます。",
+            "interview": "商品一覧と価格上限から表示内容が決まるなら、別の状態に入れて同期せず、その場で絞り込みます。取得済みの値をコアに渡し、通信や更新の要求は外側のシェルで扱います。機能同士の組み合わせは上位の層に置きます。ただし小さい処理まで別ファイルに分ける必要はなく、画面を通した確認も残します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "Separation is proportional to complexity; this is a design proposal using examples.",
+          "quote": "過剰な分離を避ける",
+          "locator": "適用上の注意",
+          "conditions": "Architectural proposal and illustrative code. Application-level composition, core-shell placement and tests are design decisions. No measured production speed delta.",
+          "usedIn": {
+            "zh": "提案允许短小的纯逻辑和副作用放在同一个文件，只要职责清楚。",
+            "ja": "ただし、すべての関数を別ファイルに置く設計ではありません。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "能具体回答“组件有状态时怎么测试”，并区分目录、模块依赖和运行时职责。",
+            "ja": "フォルダの構造を説明するだけでなく、状態の同期と外部I/Oの責務を示せます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-06-top-3",
+      "url": "https://zenn.dev/google_cloud_jp/articles/8a7c677525092b",
+      "source": "Google Cloud Japan / Zenn",
+      "topic": "AI評価",
+      "capturedAt": "2026-12-06T01:04:26.223221+00:00",
+      "snapshotSha256": "cd23343a17ddbc6b267253f049874094cccd21d72338a5e0cb3f3fcbb235a550",
+      "accessNote": "Public experiment writeup, configuration, comparison table and PR/nightly suggestions. Tool source itself was not run.",
+      "originalTitle": "Skill / MCP と計測でたわむれる",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "The MCP schema travels with model requests, while skill discovery and loading differ.",
+          "quote": "毎回の推論リクエストへの同梱",
+          "locator": "Skill と MCP の動き方",
+          "conditions": "Local simulated customer support, EAGER skill discovery, 2.15.1 ADK, 2.3.0 MCP, gemini-3.8-flash. Each six-case set has 18 runs. Model and second connection initialization affect latency.",
+          "usedIn": {
+            "zh": "这组实验在模拟订单客服的环境比较 Skill 的选择和 MCP 工具的暴露策略。",
+            "ja": "Google Cloud Japanの記事では、サポート業務を模した環境でSkillの発火とMCPツールの公開範囲を調べます。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "Six end-to-end and six activation cases each ran three times; 5 skills and gated update tools reached 6/6 repeated passes.",
+          "quote": "総トークンを約 47% 削減",
+          "locator": "最適化後の再計測",
+          "conditions": "Local simulated customer support, EAGER skill discovery, 2.15.1 ADK, 2.3.0 MCP, gemini-3.8-flash. Each six-case set has 18 runs. Model and second connection initialization affect latency.",
+          "usedIn": {
+            "zh": "优化前有 9 个 Skill 和 24 个常驻工具。",
+            "ja": "実験では、曖昧な9スキルと24ツールを常時公開する構成から、整理した5スキルと読取用3ツールに絞り込みました。",
+            "interview": "発火の過不足、最終結果、合計トークンを同じケースで比べます。記事では九つのスキルを五つに整理し、常時公開を読取用の三つに絞って、更新用は必要なときに開いています。各ケースを三回試すと、偶然の成功と繰り返し通る結果を分けられます。ただし初期化の待ち時間もあるので、応答時間は別に測ります。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "Initialization cost can offset lower model inference time; the test configuration fixes versions and model.",
+          "quote": "サーバーを 2 系統目として初期化",
+          "locator": "最適化後の再計測",
+          "conditions": "Local simulated customer support, EAGER skill discovery, 2.15.1 ADK, 2.3.0 MCP, gemini-3.8-flash. Each six-case set has 18 runs. Model and second connection initialization affect latency.",
+          "usedIn": {
+            "zh": "这一结果依赖 v2.15.1 的 ADK、v2.3.0 的 MCP 库、gemini-3.8-flash 和原文的本地评测集。",
+            "ja": "この実測はgoogle-adk 2.15.1、mcp 2.3.0、gemini-3.8-flashとローカルのサポート実験に基づきます。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "让评估者能区分“没选对技能”“执行步骤出错”和“结果对但调用过多”。",
+            "ja": "正しい答えが出た場合でも、余分なツールやSkillが効率を悪化させていないか判断できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-06-top-4",
+      "url": "https://dev.classmethod.jp/articles/20261201-duckdb-scales/",
+      "source": "DevelopersIO",
+      "topic": "分散分析",
+      "capturedAt": "2026-12-06T01:04:25.998657+00:00",
+      "snapshotSha256": "6c79d8f0088f3003d68e0ee52532b410cbe7ce8475532111fcb2403e0a90a944",
+      "accessNote": "Public DevelopersIO technical analysis with cited primary DuckLabs and AWS documentation and benchmark interpretation.",
+      "originalTitle": "[新サービス] DuckDB を複数マシンで分散実行する拡張機能 DuckDB Scales の技術解説 #AWSreInvent",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "Stage tasks and shared intermediate results allow worker execution; speculative execution takes the first result.",
+          "quote": "先に終わった方の結果を採用",
+          "locator": "投機的実行",
+          "conditions": "DuckLabs benchmark uses different infrastructure from Athena preview. Only eligible read-only tables and DPU limits apply to the experimental managed service.",
+          "usedIn": {
+            "zh": "DuckDB Scales 把查询拆分成普通 SQL 工作任务，交给多个 DuckDB worker。",
+            "ja": "DuckDB Scalesは、重いSQLを分割して複数のDuckDBワーカーに渡す拡張です。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "DuckLabs reports 100 TB TPC-H on EC2/S3 Express One Zone with 256 workers.",
+          "quote": "22 クエリの実行時間の中央値は 57.1 秒",
+          "locator": "ベンチマーク結果",
+          "conditions": "DuckLabs benchmark uses different infrastructure from Athena preview. Only eligible read-only tables and DPU limits apply to the experimental managed service.",
+          "usedIn": {
+            "zh": "原文引述 DuckLabs 的 100 TB TPC-H 数据。",
+            "ja": "DuckLabsの100 TBのTPC-H測定では、256ワーカーで全22クエリの中央値が57.1秒でした。",
+            "interview": "まず読み取り専用で、カタログのアイスバーグかパーケット形式のテーブルかを確認します。最大の処理単位が八以上か未設定であることも、記事のアテナの条件です。直接ストレージからファイルを読む場合は単一のワーカーです。別環境のワーカー二百五十六台の測定値をそのまま試用環境での予測には使いません。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "Athena preview has a read-only table eligibility and max DPU conditions; direct file queries stay single-worker.",
+          "quote": "Parquet 形式の Hive テーブル",
+          "locator": "Amazon Athena での利用",
+          "conditions": "DuckLabs benchmark uses different infrastructure from Athena preview. Only eligible read-only tables and DPU limits apply to the experimental managed service.",
+          "usedIn": {
+            "zh": "Athena 的东京等五个区域提供预览，但能分布式执行的读查询有表和计算上限条件。",
+            "ja": "東京を含む5リージョンのAthenaプレビューには、複数ワーカーを使える条件があります。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "能把厂商展示的分布式能力和用户当前环境里真正可用的范围区分开。",
+            "ja": "分散の仕組み、提供条件、ベンチマークを分けて作業負荷を見積もる題材です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-06-top-5",
+      "url": "https://qiita.com/shahin0809/items/2719c0039c4e947cf05d",
+      "source": "Qiita",
+      "topic": "開発ツール",
+      "capturedAt": "2026-12-06T01:04:26.223433+00:00",
+      "snapshotSha256": "c37a23ac75f6d3a63fa621c97687e0bd737d498dc481363b14d5b3641f89e0cc",
+      "accessNote": "Public original Qiita technical review and first-person validated operations. No closed content was inferred.",
+      "originalTitle": "エージェントの返答を「見て分かる」形で受け取る：VS Code の /html-preview と /vscode-ui、画面添付と Mark Up を整理した",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "Author checked the tagged defaults and two display formats in the Agents window.",
+          "quote": "1.148 から両方とも既定でオン",
+          "locator": "設定",
+          "conditions": "Author checked VS Code tags 1.147–1.149 and reported separate on-device observations. The screenshot experiment and model input capability matter; final UI was not replayed.",
+          "usedIn": {
+            "zh": "VS Code 的 Agents 窗口有两种不同的出图路径。",
+            "ja": "Qiitaの記事はVS CodeのAgentsウィンドウで、返答の図表を表示する二つの経路を区別します。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "HTML rendering has static limits, whereas native components require strict numeric fields.",
+          "quote": "スクリプト・フォーム・外部リソースが動かない",
+          "locator": "まとめ",
+          "conditions": "Author checked VS Code tags 1.147–1.149 and reported separate on-device observations. The screenshot experiment and model input capability matter; final UI was not replayed.",
+          "usedIn": {
+            "zh": "HTML 路径把内容当作静态展示，表格和内嵌 SVG 可以显示，脚本、表单和外部资源不会运行。",
+            "ja": "HTMLプレビューはスクリプト、フォーム、外部リソースが動かない読み取り向けの表示です。",
+            "interview": "説明の図表だけなら、エージェンツの画面でHTMLプレビューか数値を描くネイティブ表示かを選びます。修正する場所は添付画像に印を付け、不要な情報が映っていないか送信前に見ます。記事でもCSSの変更までは観測しましたが、修正後の見た目は別です。私なら対象の画面をもう一度開いて、重なりが消えたかを確かめます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "The annotated screenshot gave rise to a CSS change; its rendered outcome was not checked.",
+          "quote": "見た目までは確認していません",
+          "locator": "画面添付と Mark Up",
+          "conditions": "Author checked VS Code tags 1.147–1.149 and reported separate on-device observations. The screenshot experiment and model input capability matter; final UI was not replayed.",
+          "usedIn": {
+            "zh": "另一条路径是把画面贴到问题里并给相关区域加标记。",
+            "ja": "画面添付では、筆者が別アプリのウィンドウを選んで画像を添付し、Mark Upで重なった場所を囲みました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "把模型的回复显示、图像输入和修复后验收分开，更容易重现界面类问题。",
+            "ja": "レビューでグラフを読む場面と、画面上の修正箇所を共有する場面で入力と出力を選び分けられます。"
+          }
+        }
+      ]
+    }
+  ]
+}
