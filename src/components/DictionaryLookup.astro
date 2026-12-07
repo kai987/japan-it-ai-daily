@@ -1,9 +1,10 @@
 ---
 import { reviewHomeLink } from '../vendor/jlpt-vocab/handoff.mjs';
 import type { SiteLocale } from '../lib/locale';
-const { word, reading = '', locale } = Astro.props as { word: string; reading?: string; locale: SiteLocale };
+import type { LookupContext } from '../vendor/jlpt-vocab/lexical.mjs';
+const { word, reading = '', locale, context } = Astro.props as { word: string; reading?: string; locale: SiteLocale; context?: LookupContext };
 ---
-{word && <details class="dictionary-supplement" data-shared-dictionary data-word={word} data-reading={reading} data-locale={locale}>
+{word && <details class="dictionary-supplement" data-shared-dictionary data-word={word} data-reading={reading} data-locale={locale} data-reading-role={context?.readingRole} data-surface-form={context?.surfaceForm} data-occurrence={context?.occurrence?JSON.stringify(context.occurrence):undefined}>
  <summary>{locale === 'ja' ? '共通辞書で確認' : '查询共享词库'}</summary>
  <div data-dictionary-content aria-live="polite"></div>
  <p class="dictionary-credit">{locale === 'ja' ? '教材の説明とは別の辞書情報です。' : '词典补充资料与教材释义分开显示。'} <a href="https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/" target="_blank" rel="noopener noreferrer">JMdict / Tomoshi</a> · <a href={reviewHomeLink()} target="_blank" rel="noopener noreferrer">{locale === 'ja' ? '共通復習を開く' : '打开统一复习'}</a></p>

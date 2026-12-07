@@ -93,7 +93,7 @@ const grammarGroups = [
                         <span class="study-label">{copy.meaning}</span>
                         <p class="study-meaning">{item.meaning}</p>
                       </div>
-                      <DictionaryLookup word={item.term} reading={item.reading} locale={locale} />
+                      <DictionaryLookup word={item.term} reading={item.reading} locale={locale} context={{readingRole:'lemma',occurrence:{project:'it-daily',scope:item.studyKind==='review'?'review':'new',date:lesson.id,id:item.identity,example:item.exampleJa}}} />
 
                       {item.collocations.length > 0 && (
                         <div class="study-field">

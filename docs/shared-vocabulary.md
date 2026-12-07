@@ -12,3 +12,7 @@ Candidates are an array with term (or word), reading, level (or jlpt), optional 
 ## V1.8.4 central review handoff
 
 An exact, explicitly selected dictionary pair produces a fingerprint-bound public reference. The handoff opens the central vocabulary site in a new tab; only the dictionary identity and catalog evidence are included in the URL fragment, never lesson IDs, personal notes, scores or histories. The central site verifies the reference against its current dictionary before presenting an explicit add-card confirmation. Existing review cards and histories are retained; no automatic migration or write to original learning state. The pinned handoff module is checked by the upstream Git blob lock. Original lesson/audio/quiz behavior and schedules are unchanged.
+
+## V1.8.9
+
+Pinned lexical resolver e82945a3d024bbb3c2dd1632885ed9cfee442a79. Exact lookup remains first. Source cards explicitly identify lemma versus surface reading and, when available, public occurrence ID/date/example. Show POS-verified morphological candidates, reading adaptation evidence, independent ext expressions and scoped contextual candidates; no whole-expression FSRS link, no automatic ambiguity selection. The advisory CLI adds lexicalResolution and lexicalCounts without changing the original exact audit, original lesson IDs, readings, audio, level or daily selection policy. Browser test verifies real authored cards with a controlled dictionary fixture.
