@@ -14,7 +14,7 @@ const { items, locale } = Astro.props as { items: Entry[]; locale: SiteLocale };
           <dd>
             {form !== term && <span>{locale === 'ja' ? '辞書形' : '原形'} <span lang="ja">{term}</span>。 </span>}
             {meaning}
-            <DictionaryLookup word={term} reading={reading} locale={locale} />
+            <DictionaryLookup word={term} reading={reading} locale={locale} context={{readingRole:'surface',surfaceForm:form}} />
           </dd>
         </div>
       ))}

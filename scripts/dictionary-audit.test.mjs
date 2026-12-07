@@ -17,6 +17,14 @@ describe('shared dictionary advisory',()=>{
   expect(result.items[2].levelStatus).toBe('not-comparable');
   expect(JSON.stringify(cards)).toBe(before);
  });
+ it('adds a verified suru candidate without rewriting the original word or reading',async()=>{
+  const cards=[{identity:'検証する',term:'検証する',reading:'けんしょうする',studyKind:'new'}];
+  const lookup=async q=>({status:q.word==='検証'?'matched':'missing',candidates:q.word==='検証'?[{id:1257950,pairs:[{form:'検証',reading:'けんしょう'}]}]:[]});
+  const entry={id:1257950,pairs:[{form:'検証',reading:'けんしょう'}],senses:[{id:1,pos:['vs'],restrictions:[],glosses:[]}]};
+  const a=await auditCards(cards,{metadata:{snapshot:'a',version:'b',created:'2026-12-07'},lookup,lookupMany:qs=>Promise.all(qs.map(lookup)),getEntry:async()=>entry});
+  expect(a.items[0].status).toBe('missing');expect(a.items[0].lexicalResolution.status).toBe('morphology');expect(a.items[0].lexicalResolution.candidates[0].id).toBe(1257950);
+  expect(a.items[0].word).toBe('検証する');expect(a.items[0].reading).toBe('けんしょうする');
+ });
  it('vendors exact pinned SDK bytes',()=>{
   const lock=JSON.parse(readFileSync(new URL('../src/vendor/jlpt-vocab/upstream.json',import.meta.url),'utf8'));
   for(const [path,sha] of Object.entries(lock.gitBlobs)){

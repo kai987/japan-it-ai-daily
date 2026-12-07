@@ -75,7 +75,7 @@ const tocHeadings = [
       <p class="meta" data-grammar-range>{locale === 'ja' ? '文法：新規＋復習で5～8項目が目安。適切な用例が少ない日は無理に8項目まで増やしません。' : '语法：新学＋复习合计5～8项为参考范围，合格用例不足时不强行补满8项。'}</p>
       <div class="tags">{report.data.topics.map((topic:string) => <span class="tag">{topic}</span>)}</div>
       <Content />
-      <ReportStudySupplement study={study} locale={locale} />
+      <ReportStudySupplement study={study} locale={locale} date={report.id} />
       {SupplementContent && (
         <section class="learning-supplement">
           <div class="supplement-note">历史日报补生成 · JLPT 等级为学习参考</div>
