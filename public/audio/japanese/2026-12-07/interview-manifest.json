@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T01:27:21.662Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "得点シーンの検知で、読み違いを防ぎながら編集位置を正しく残すにはどうしますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "6067d326e3f6aedff42a2e06de1c03a46dd4e7a8041d1f7912087d9cea6a8c6a",
+      "audioSha256": "78c67a2826859716e6acea17cf4ed005f321bccf2245b66c464d1921f4cfe64e",
+      "durationSeconds": 6.546
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "私なら、スコアを読めなかった画像はゼロ対ゼロと区別します。記事の方法では五枚のうち三枚が同じ値なら確定し、マーカーは最初に変化を読んだ位置に置きます。同じ誤読が続く場合は多数決で防げないので、左上だけを切り出してロゴの影響を減らします。ただし、取り消された得点は編集者が映像を見て判断します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "421565356aa92d0d37dedaef35b9d4168ecd75524121d9582410d960a1b481a8",
+      "audioSha256": "370fd6b166b8dfcf18ad00b64159182bdf206932fd6b2b3198c7aad7d42994aa",
+      "durationSeconds": 25.077,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "かな漢字変換で、古い訂正を使いながら別の語に干渉させないにはどう設計しますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "b4582f503b71bff7b6fabaa517355f19b177b1b656755ae38eceb232c8757da6",
+      "audioSha256": "e33374b434d17175a45ef87a70ca77e2288738a30bc67ab568c032e002100a2f",
+      "durationSeconds": 6.869
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "まずRWKVの状態を使い、入力履歴が長くても、次の一トークンの計算量が文脈長に比例しない形にします。訂正直後の状態は別に保存し、統計側が該当する履歴を見つけた変換だけで借ります。学習には、訂正が効く例と効くと困る例を両方入れます。ただし、入力操作が違うIME同士の精度は、この仕組みだけでは比較できません。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "806661553e4ec6730d067d0d875814b1df7b9ab23804be89041797ccb9ce7040",
+      "audioSha256": "65de527dd31fa12e025a451e4bc6fb6e882953e7f85e371cb65df6714b790728",
+      "durationSeconds": 27.518,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "EBSのルートボリュームを別のAZへ切り替えるとき、何をもって復旧と判断しますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "fa80be161c218a163d357f83ca991d0eada92eb09a4259e64ad2f830d0cd9fe3",
+      "audioSha256": "6d72e2e225479c21ef2d7717e5480f402ba37fe69d6d2a8f98421746821f97a4",
+      "durationSeconds": 6.755
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "切り替えのAPIだけがSDK統合で使えない場合は、そこだけLambdaに分けます。状態機械が起動を要求して終わっても、業務復旧とは判断しません。ALB経由で新しいインスタンスが応答し、ルート上のファイルを読んだboot-countが増えているかを見ます。ただし、記事は手動試験なので、記録された約二十六秒を復旧時間の保証にはしません。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "a7e3c7853b91d0331c8bdaf704b05ad84c4e360e3f1e5755f5c90ee2152aa5fb",
+      "audioSha256": "b581538db331e19a76bc3419f7680753f35128d66039365971295766626b873d",
+      "durationSeconds": 25.344,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "dbt checkをチームのCIに入れるとき、どんなテストを追加しますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "31b5c933d24b0354f0615ed5eeb9f43007f55735517f32476422d7ed71e63004",
+      "audioSha256": "8f9185228e2bd3ae04a0f7c4d4311e94a1ef185bad7ed8ece263308cce001425",
+      "durationSeconds": 5.455
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "命名や依存関係の規約を、違反する行を返すSQLにします。dbtはDuckDBからParquetのメタデータを読むので、まずローカルで回せます。規約を一つだけ破るモデルも用意して、warnなら違反を表示して終了コードがゼロ、errorなら一になることを確認します。ただし、定義の検査なので、業務データの中身は別のテストで確かめます。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "7253f7b2275afb3727076bd17cf4a2941945a7d287a7f8fc93fa95980aa088f0",
+      "audioSha256": "b1a10478e3286c481c1bec4d18f422c595dcce25c0fca5aaab72e01bfc06da10",
+      "durationSeconds": 25.9,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Next.jsの実験的なGoルートを採用するか、何を比較して決めますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "c76768b7ca9a2f878f43ca22176ea4c0f7700ccf74978a27712a5eca4a884fef",
+      "audioSha256": "fadc35a1156ca759c070e9cb34175276b5e1093787b198b8d54ac308d08228af",
+      "durationSeconds": 5.948
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "App Routerの一つのAPIをroute.goで試し、まず同じ入力で同じ結果を返すかを見ます。記事では二百回のリクエストで、GoのCPU時間がTypeScriptの約五分の一でした。ただし、これはその比較のCPU時間です。私なら応答時間の分布も取り、外部サービス待ちが長い処理では、運用が複雑になる分まで含めて判断します。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "36c2597f02aef9064886b6b7185a23bb44cef9a8489fc2ec882f89628db9c57f",
+      "audioSha256": "a67a0995d375e17af21478ce9ab559682843f5c4e469b291a226f63db5a7cfad",
+      "durationSeconds": 26.201,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "得点検知で多数決だけでは防げなかった誤りは何ですか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "328006e16bb1a37b8c6f9bc69b7268f25632b88d96ed28b77922da88c8868fb4",
+      "audioSha256": "f15dc69d17ea6650900759ae5c3abad4d42ca080c891a7d1162b753edb7e5261",
+      "durationSeconds": 4.886
+    },
+    {
+      "index": 2,
+      "text": "状態機械が終了してから、どんな証拠で復旧を確認できますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "36190754f5f99c234cdfd04bf7c0683d5371dd94240c7ef2a2052ddb3c21201a",
+      "audioSha256": "7bb6b158abfde1f6c5b2f121b6b36f50bc3dcc23fa7626ce69781e4673ae580f",
+      "durationSeconds": 5.315
+    },
+    {
+      "index": 3,
+      "text": "dbt checkで警告と失敗の終了コードはどう違いますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "59a302d46b90d7c3da4c93a2d1e450ae8d596a9548b20df76ca937bb905d31c2",
+      "audioSha256": "e6c7b4a3f0cc7077d0e2e88a80a7ab33a1f22fb532d4f35a4fd456a43ff2736a",
+      "durationSeconds": 5.002
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      20,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-07T01:27:24.450Z"
+}
