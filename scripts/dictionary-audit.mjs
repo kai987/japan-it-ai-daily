@@ -1,5 +1,5 @@
 /** Advisory-only validation of IT Daily authored vocabulary against the shared dictionary. */
-import {createVocabularyClient,normalize,DEFAULT_BASE} from '../src/vendor/jlpt-vocab/client.mjs';
+import {createVocabularyClient} from '../src/vendor/jlpt-vocab/client.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';

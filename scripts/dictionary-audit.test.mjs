@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {auditCards} from './dictionary-audit.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {createVocabularyClient,normalize} from '../src/vendor/jlpt-vocab/client.mjs';
+import {normalize} from '../src/vendor/jlpt-vocab/client.mjs';
 
 describe('shared dictionary advisory',()=>{
  it('keeps original labels and separates missing reading, level differences and technical words',async()=>{

@@ -1,5 +1,4 @@
 import {test,expect} from '@playwright/test';
-import {createHash} from 'node:crypto';
 const base='https://kai987.github.io/Comprehensive-Japanese-JLPT-Vocabulary-Database/';
 test('optional shared dictionary keeps lesson and audio markup intact, checks exact pair and handles failure',async({page})=>{
  const version='a'.repeat(20),snapshot='b'.repeat(64),files=new Map<string,string>();
@@ -20,7 +19,7 @@ test('optional shared dictionary keeps lesson and audio markup intact, checks ex
  set('manifest.json',{mode:'public',version,snapshot,created:'2026-12-07',entries:1,sources:['dictionary'],credits:{dictionary:'JMdict'},license:'CC BY-SA 4.0'});
  set(version+'/search/'+norm(word).codePointAt(0)!%256+'.json',[[norm(word),1,word,reading,norm(reading),'N1']]);
  set(version+'/entries/1.json',[{id:1,forms:[word],readings:[reading],pairs:[{form:word,reading}],senses:[{id:1,pos:['n'],glosses:[{lang:'eng',text:'fixture gloss'}],restrictions:[],notes:[]}]}]);
- set('catalog-integrity.json',{schema:1,producer:'c'.repeat(64),files:Object.fromEntries([...files].map(([p,s])=>[p,{bytes:Buffer.byteLength(s),sha256:createHash('sha256').update(s).digest('hex')}]))});
+ set('catalog-integrity.json',{schema:1,producer:'c'.repeat(64),files:Object.fromEntries(await Promise.all([...files].map(async ([p,s])=>{const bytes=new TextEncoder().encode(s);const digest=await crypto.subtle.digest('SHA-256',bytes);return [p,{bytes:bytes.length,sha256:Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')}]})))});
  expect(requests).toBe(0);
  await box.locator('summary').click();await expect(box).toContainText('fixture gloss');await expect(card.locator('.study-meaning')).toHaveText(original);
  expect(requests).toBe(4);

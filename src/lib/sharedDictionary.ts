@@ -17,7 +17,7 @@ function showEntry(panel:HTMLElement,e:Entry,locale:string,day:string,form:strin
  put(panel,'strong',(e.forms.length?e.forms:e.readings).join('・')+'（'+e.readings.join('・')+'）');
  put(panel,'p','JMdict #'+e.id+' · '+day);
  if(e.levels?.length)put(panel,'p',(ja?'参考レベル（非公式）：':'参考等级（非官方）：')+e.levels.map(x=>x.level).join(' / '));
- const compatible=e.senses.filter(s=>s.restrictions.every(r=>r.type==='stagk'?r.value===form:r.type==='stagr'?r.value===reading:true));
+ const compatible=e.senses.filter(s=>['stagk','stagr'].every(type=>{const allowed=s.restrictions.filter(r=>r.type===type);return !allowed.length||allowed.some(r=>r.value===(type==='stagk'?form:reading))}));
  for(const s of compatible.slice(0,10)){
   const block=document.createElement('div');block.className='dictionary-sense';panel.append(block);
   put(block,'small','Sense '+s.id+' · '+s.pos.join(' / '));
