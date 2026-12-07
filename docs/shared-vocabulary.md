@@ -16,3 +16,7 @@ An exact, explicitly selected dictionary pair produces a fingerprint-bound publi
 ## V1.8.9
 
 Pinned lexical resolver e82945a3d024bbb3c2dd1632885ed9cfee442a79. Exact lookup remains first. Source cards explicitly identify lemma versus surface reading and, when available, public occurrence ID/date/example. Show POS-verified morphological candidates, reading adaptation evidence, independent ext expressions and scoped contextual candidates; no whole-expression FSRS link, no automatic ambiguity selection. The advisory CLI adds lexicalResolution and lexicalCounts without changing the original exact audit, original lesson IDs, readings, audio, level or daily selection policy. Browser test verifies real authored cards with a controlled dictionary fixture.
+
+## V1.8.9 performance maintenance
+
+SDK 1.0.1 pinned to 813b342f11f5ac206bfa7ead5c9a2ecbdcdade06. Same public lookup contract and lexical 1.8.9 rules; indexed validated search shards, grouped batch requests, bounded completed cache and independent pending loads. No data migration, audio or lesson changes. The shared historical benchmark validated exact outputs and semantic fingerprints across 4,125 source occurrences, 1,515 queries and 294 lexical cases. Existing learner history is retained.
