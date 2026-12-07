@@ -1,5 +1,6 @@
 ---
 import type { SiteLocale } from '../lib/locale';
+import DictionaryLookup from './DictionaryLookup.astro';
 type Entry = { form: string; term: string; reading: string; meaning: string };
 const { items, locale } = Astro.props as { items: Entry[]; locale: SiteLocale };
 ---
@@ -13,6 +14,7 @@ const { items, locale } = Astro.props as { items: Entry[]; locale: SiteLocale };
           <dd>
             {form !== term && <span>{locale === 'ja' ? '辞書形' : '原形'} <span lang="ja">{term}</span>。 </span>}
             {meaning}
+            <DictionaryLookup word={term} reading={reading} locale={locale} />
           </dd>
         </div>
       ))}

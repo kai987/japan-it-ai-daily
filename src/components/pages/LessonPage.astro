@@ -10,6 +10,7 @@ import { learningView } from '../../lib/learningView';
 import LessonAudio from '../LessonAudio.astro';
 import StudyBadge from '../StudyBadge.astro';
 import ReadingVocabulary from '../ReadingVocabulary.astro';
+import DictionaryLookup from '../DictionaryLookup.astro';
 const { lesson, locale } = Astro.props as { lesson: CollectionEntry<'japanese'> | CollectionEntry<'japaneseJa'>; locale: SiteLocale };
 const data = learningView(lesson);
 const copy = pageCopy.Lesson[locale];
@@ -92,6 +93,7 @@ const grammarGroups = [
                         <span class="study-label">{copy.meaning}</span>
                         <p class="study-meaning">{item.meaning}</p>
                       </div>
+                      <DictionaryLookup word={item.term} reading={item.reading} locale={locale} />
 
                       {item.collocations.length > 0 && (
                         <div class="study-field">
