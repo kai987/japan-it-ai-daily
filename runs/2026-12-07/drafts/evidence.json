@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-07T01:09:56.922316+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-07-top-1",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67589/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "映像解析",
+      "capturedAt": "2026-12-07T01:01:07.207583+00:00",
+      "snapshotSha256": "6974fc2d56e8d8c1879d981ce8286fd1a3aff776011bad970a141dac600ec4b0",
+      "accessNote": "Public CyberAgent original, system description, match comparison and operating limitations.",
+      "originalTitle": "AIがスコアボードを読んで得点シーンを検知する ― 「ABEMA」のスポーツ速報動画を支える得点検知システム",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "An approximately ten-second HLS sports segment supplies six frames.",
+          "quote": "6 枚の静止画を取り出しています",
+          "locator": "中継映像から静止画を取り出す",
+          "conditions": "Three match videos established the 12 correct, 6 to 0 false comparison. Later rollout case and human cancellation handling are separate. Actual marker and edit uses the same recording.",
+          "usedIn": {
+            "zh": "为了给编辑定位进球片段，ABEMA 没有直接用模型追踪球员和球，而是读取转播画面叠加的比分。",
+            "ja": "ABEMAの速報班は、現場で得点を探す作業と、映像を切り出す作業を分けました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "In three match videos all twelve real scores stayed detected after temporal confirmation.",
+          "quote": "誤検知は 6 件から 0 件",
+          "locator": "1 枚の読み違いで得点を誤検知する",
+          "conditions": "Three match videos established the 12 correct, 6 to 0 false comparison. Later rollout case and human cancellation handling are separate. Actual marker and edit uses the same recording.",
+          "usedIn": {
+            "zh": "连续判定从第一个不同分数开始观察五帧，至少三帧一致才更新已确认比分，而且本项目只把单边增加一分记作事件。",
+            "ja": "スコアの変化は、最初の候補から5枚を見て、同じ値が3枚以上なら確定します。",
+            "interview": "私なら、スコアを読めなかった画像はゼロ対ゼロと区別します。記事の方法では五枚のうち三枚が同じ値なら確定し、マーカーは最初に変化を読んだ位置に置きます。同じ誤読が続く場合は多数決で防げないので、左上だけを切り出してロゴの影響を減らします。ただし、取り消された得点は編集者が映像を見て判断します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "Same source recording aligns the marker and editor timeline. The top-left crop addresses persistent logo OCR errors separately.",
+          "quote": "解析の対象をメインの収録に統一",
+          "locator": "編集画面でマーカーの位置がずれる",
+          "conditions": "Three match videos established the 12 correct, 6 to 0 false comparison. Later rollout case and human cancellation handling are separate. Actual marker and edit uses the same recording.",
+          "usedIn": {
+            "zh": "模型持续把台标里的数字当比分时，重复确认并不能消除误读，作者改为只送入左上四分之一。",
+            "ja": "新しい表示デザインでは、中央のロゴに入る数字を誤って読み、同じ誤読が何枚も続きました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "把一次识别任务拆成读取、事件确认和编辑界面三个验证点，方便定位误差。",
+            "ja": "映像認識の検証を、読み取り、時系列の確定、編集画面との対応の三つに分けて説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-07-top-2",
+      "url": "https://zenn.dev/azookey/articles/1f566c7167b6e4",
+      "source": "Zenn",
+      "topic": "日本語入力とAI",
+      "capturedAt": "2026-12-07T01:01:06.803247+00:00",
+      "snapshotSha256": "e580e7143541464d2de56183017ef4df38abcce181473ccb34507d981c9da02e",
+      "accessNote": "Public author-written Zenn model and IME design, training/retrieval description and evaluation limitations.",
+      "originalTitle": "履歴学習を実現するニューラルかな漢字変換モデル「nagamochi-v1」",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "A recurrent state replaces the context-length-dependent GPT-2 KV history in this design.",
+          "quote": "RWKV-7というアーキテクチャ",
+          "locator": "再帰的言語モデルを利用する",
+          "conditions": "Author experiments cover Zenzai with nagamochi-v1. No common cross-IME numerical benchmark. Retrieval can introduce interference and comparison depends on candidate presentation time.",
+          "usedIn": {
+            "zh": "同一个人名纠正一次之后，输入法最好能在合适的上下文记住写法。",
+            "ja": "かな漢字変換では、前に直した人名の表記を次にも使えると便利です。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "Stage 2 includes context-linked positive and interfering correction cases, at about a tenth of Stage 1 data.",
+          "quote": "Stage 1の10%程度",
+          "locator": "学習レシピを改善する",
+          "conditions": "Author experiments cover Zenzai with nagamochi-v1. No common cross-IME numerical benchmark. Retrieval can introduce interference and comparison depends on candidate presentation time.",
+          "usedIn": {
+            "zh": "作者先训练基础假名汉字转换，再从长文档分段构造仿真的输入与确认历史，进行第二阶段微调。",
+            "ja": "学習は二段階です。",
+            "interview": "まずRWKVの状態を使い、入力履歴が長くても、次の一トークンの計算量が文脈長に比例しない形にします。訂正直後の状態は別に保存し、統計側が該当する履歴を見つけた変換だけで借ります。学習には、訂正が効く例と効くと困る例を両方入れます。ただし、入力操作が違うIME同士の精度は、この仕組みだけでは比較できません。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "An earlier state is borrowed for scoring only. Commit writes to the latest state.",
+          "quote": "次に何かを確定したときは",
+          "locator": "検索拡張生成（RAG）",
+          "conditions": "Author experiments cover Zenzai with nagamochi-v1. No common cross-IME numerical benchmark. Retrieval can introduce interference and comparison depends on candidate presentation time.",
+          "usedIn": {
+            "zh": "运行时只有人工订正会同时保留读音和表记，直接确认首选词时保留表记。",
+            "ja": "履歴に残す情報にも差を付けます。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "区分模型的计算开销、记忆检索和用户交互，便于设计有解释力的评估。",
+            "ja": "推論コストと、過去の訂正をどの場面に反映できるかを別々に評価する例です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-07-top-3",
+      "url": "https://dev.classmethod.jp/articles/ebs-multi-az-root-volume-failover/",
+      "source": "DevelopersIO",
+      "topic": "クラウド復旧",
+      "capturedAt": "2026-12-07T01:01:06.790936+00:00",
+      "snapshotSha256": "e3765bb0a42d70fdcf45801de2d140e34712a773f4c170919f26537327353b45",
+      "accessNote": "Public DevelopersIO practitioner experiment, code, status and ALB checks; article concludes with manual-only scope.",
+      "originalTitle": "Amazon EBS の multi-AZ ボリュームのフェイルオーバーを Step Functions と Lambda で組んでみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "A persisted boot counter confirms reuse of root-volume data.",
+          "quote": "へ1行追記し、その行数を boot-count",
+          "locator": "cdkd で EC2 と ALB を作成",
+          "conditions": "Controlled two-AZ EC2 root-volume switch. Lambda covered the then-unavailable API integration. No automatic failover guarantee or RTO inferred.",
+          "usedIn": {
+            "zh": "这项恢复演习让两台不同可用区的 EC2 轮流从同一个 multi-AZ EBS 根卷启动。",
+            "ja": "AWSのmulti-AZ対応EBSをEC2のルートに使い、別のAZにあるインスタンスへ引き継ぐ実験です。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "The test used Lambda for FailoverVolumes unavailable to the workflow SDK integration at that time.",
+          "quote": "呼び出しだけを Lambda にしました",
+          "locator": "Lambda を作る",
+          "conditions": "Controlled two-AZ EC2 root-volume switch. Lambda covered the then-unavailable API integration. No automatic failover guarantee or RTO inferred.",
+          "usedIn": {
+            "zh": "把手工命令接成 Step Functions 时，FailoverVolumes 在当时的 SDK 集成里还无法识别。",
+            "ja": "手順をStep Functionsに移したところ、検証時点のSDK統合はFailoverVolumesを認識しませんでした。",
+            "interview": "切り替えのAPIだけがSDK統合で使えない場合は、そこだけLambdaに分けます。状態機械が起動を要求して終わっても、業務復旧とは判断しません。ALB経由で新しいインスタンスが応答し、ルート上のファイルを読んだboot-countが増えているかを見ます。ただし、記事は手動試験なので、記録された約二十六秒を復旧時間の保証にはしません。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "Execution ended after requesting instance start. Application response was checked separately later.",
+          "quote": "実行は25.8秒で SUCCEEDED",
+          "locator": "ステートマシンの実行",
+          "conditions": "Controlled two-AZ EC2 root-volume switch. Lambda covered the then-unavailable API integration. No automatic failover guarantee or RTO inferred.",
+          "usedIn": {
+            "zh": "状态机约 25.8 秒返回成功，只证明走到了发起启动的步骤。",
+            "ja": "一回の実行は約25.8秒で成功と表示されました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "示范如何用两个独立证据证明实例切换成功和数据连续。",
+            "ja": "APIが受理されたこと、データが残ったこと、サービスが戻ったことを切り分けられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-07-top-4",
+      "url": "https://dev.classmethod.jp/articles/dbt-v2-check-project-conventions/",
+      "source": "DevelopersIO",
+      "topic": "データ品質",
+      "capturedAt": "2026-12-07T01:01:06.685916+00:00",
+      "snapshotSha256": "6b4ad3456d0c71a1610d59fe97c3e5fac51d72bdd232316f5e530c9efa656e02",
+      "accessNote": "Public DevelopersIO dbt experiment with source, four cases and Snowflake logs.",
+      "originalTitle": "dbt v2 の dbt check でプロジェクトの規約を検査してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "SQL sees project definitions through an observed metadata implementation.",
+          "quote": "check の SQL を DuckDB で実行",
+          "locator": "処理の流れ",
+          "conditions": "Observed dbt 2.0.0 metadata implementation and four rules; manually authored SQL conditions and a specific Snowflake build, not a general validation guarantee.",
+          "usedIn": {
+            "zh": "在 dbt 2.0.0 的试验中，作者把分析工程的约束写成能返回违规行的 SQL。",
+            "ja": "dbt v2のdbt checkでは、命名や依存関係など、チームの規約をSQLで表現できます。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The four targeted violations failed their respective rules. A warning-only case exited zero.",
+          "quote": "終了コードは 1 です",
+          "locator": "失敗する",
+          "conditions": "Observed dbt 2.0.0 metadata implementation and four rules; manually authored SQL conditions and a specific Snowflake build, not a general validation guarantee.",
+          "usedIn": {
+            "zh": "四条规则分别约束模型命名、staging 依赖、主键测试和说明字段。",
+            "ja": "試験では、命名、stagingの依存先、主キーのテスト、説明欄の4規約を用意しました。",
+            "interview": "命名や依存関係の規約を、違反する行を返すSQLにします。dbtはDuckDBからParquetのメタデータを読むので、まずローカルで回せます。規約を一つだけ破るモデルも用意して、warnなら違反を表示して終了コードがゼロ、errorなら一になることを確認します。ただし、定義の検査なので、業務データの中身は別のテストで確かめます。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "The author confirmed all four checks preceded model creation in Snowflake.",
+          "quote": "モデルを作る前に 4 個の check",
+          "locator": "Snowflake で確かめる",
+          "conditions": "Observed dbt 2.0.0 metadata implementation and four rules; manually authored SQL conditions and a specific Snowflake build, not a general validation guarantee.",
+          "usedIn": {
+            "zh": "作者随后在 Snowflake 的 dbt Projects 构建中，从日志确认模型创建前执行了同样四条检查。",
+            "ja": "Snowflakeのdbt Projectsでも、モデルの作成より先にDuckDBを使った4検査が動いたことをログで確認しています。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "把团队约定变成可复查的 SQL，并用故意违规的样例防止检查形同虚设。",
+            "ja": "規約の実装だけでなく、それが本当に違反を拾うことまで試験できる題材です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-07-top-5",
+      "url": "https://www.publickey1.jp/blog/26/nextjs_165gowebaijsts.html",
+      "source": "Publickey",
+      "topic": "Web開発",
+      "capturedAt": "2026-12-07T01:01:06.713278+00:00",
+      "snapshotSha256": "c093f65377417bab51bcad0f6f13b14cc3e98ae0fd62f070c2e75a899553a36e",
+      "accessNote": "Publickey reporting including linked vendor release. Exact time from the publisher Atom feed; vendor benchmark attribution preserved.",
+      "originalTitle": "Next.js 16.5でGo言語によるWebアプリケーション開発が可能に。AI時代にはJS/TSの開発生産性だけでなく、コンパイル言語の効率性も重要に",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "The highlighted Go support is experimental for specific endpoint implementations.",
+          "quote": "実験的機能を有効にすることで",
+          "locator": "高速な処理はコンパイル言語で記述していく",
+          "conditions": "Publickey reports Vercel data; the 200 request CPU comparison does not measure production latency. Go route support is experimental.",
+          "usedIn": {
+            "zh": "Publickey 对 Next.js 16.5 的介绍里，Go 接入的范围是 App Router API 端点，可以实验性使用 route.go 处理特定请求。",
+            "ja": "Publickeyが取り上げたNext.js 16.5では、App RouterのAPIルートを試験的にroute.goで書けるようになりました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Publickey reports vendor CPU comparison for TypeScript and Go routes.",
+          "quote": "200回のリクエスト",
+          "locator": "高速な処理はコンパイル言語で記述していく",
+          "conditions": "Publickey reports Vercel data; the 200 request CPU comparison does not measure production latency. Go route support is experimental.",
+          "usedIn": {
+            "zh": "Vercel 选取 200 次请求比较 route.ts 和 route.go，报告后者在这个对照里的 CPU 时间约为前者的五分之一。",
+            "ja": "記事にあるVercelの比較は、同じ回数の200リクエストに対するCPU時間を計っています。",
+            "interview": "App Routerの一つのAPIをroute.goで試し、まず同じ入力で同じ結果を返すかを見ます。記事では二百回のリクエストで、GoのCPU時間がTypeScriptの約五分の一でした。ただし、これはその比較のCPU時間です。私なら応答時間の分布も取り、外部サービス待ちが長い処理では、運用が複雑になる分まで含めて判断します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "Cross-deployment caching is conditioned on unchanged dependency code and environment variables.",
+          "quote": "前回のキャッシュを利用できます",
+          "locator": "Next.js 16.5の変更の概要",
+          "conditions": "Publickey reports Vercel data; the 200 request CPU comparison does not measure production latency. Go route support is experimental.",
+          "usedIn": {
+            "zh": "同版还有构建相关的工作，Turbopack 缩短冷编译并降低内存，而跨部署缓存只在依赖代码和环境变量未改时可利用。",
+            "ja": "別の変更として、Turbopackの初回コンパイルの高速化とメモリ削減、依存コードや環境変数が変わらない場合に使えるデプロイ間キャッシュが挙がります。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "适合训练面试中如何限定版本承诺和厂商性能数字的解释范围。",
+            "ja": "試験機能の対象と、ベンダーが測った指標を明確に説明する練習ができます。"
+          }
+        }
+      ]
+    }
+  ]
+}
