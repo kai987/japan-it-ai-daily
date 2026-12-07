@@ -1,6 +1,7 @@
 ---
 import StudyBadge from './StudyBadge.astro';
 import ReadingVocabulary from './ReadingVocabulary.astro';
+import DictionaryLookup from './DictionaryLookup.astro';
 import { frequencyText } from '../../scripts/learning-review.mjs';
 const { study, locale } = Astro.props;
 const root = `${import.meta.env.BASE_URL}${locale === 'ja' ? 'ja/' : ''}`;
@@ -20,6 +21,7 @@ const references = [...study.vocabulary, ...study.grammar].map((item: any) => ({
       <article class="study-card" data-study-kind="review">
         <header class="study-card-header"><h4>{item.term || item.pattern}{item.reading && <span class="reading">（{item.reading}）</span>}</h4><StudyBadge item={item} locale={locale} /></header>
         <p><strong>{locale === 'ja' ? '意味：' : '含义：'}</strong>{item.meaning}</p>
+        {group.kind === 'vocabulary' && <DictionaryLookup word={item.term} reading={item.reading} locale={locale} />}
         {item.structure && <p><strong>{locale === 'ja' ? '接続：' : '接续：'}</strong>{item.structure}</p>}
         {item.usage && <p>{item.usage}</p>}
         {item.collocations?.length > 0 && <p>{item.collocations.join(' ／ ')}</p>}

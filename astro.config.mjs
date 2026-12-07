@@ -51,7 +51,7 @@ export default defineConfig({
         "img-src 'self' data: blob:",
         "font-src 'self' data:",
         `media-src 'self'${externalAudioOrigin ? ` ${externalAudioOrigin}` : ''}`,
-        "connect-src 'self'",
+        "connect-src 'self' https://kai987.github.io",
         "worker-src 'none'",
         "manifest-src 'self'",
         'upgrade-insecure-requests'

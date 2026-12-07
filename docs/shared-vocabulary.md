@@ -1,0 +1,10 @@
+# Shared dictionary integration (V1.8.1)
+
+The IT Daily site consumes the public vocabulary database at the same GitHub Pages origin, using the pinned MIT SDK in src/vendor/jlpt-vocab (upstream commit 10c9b6fec9a35a5078297f62e7d01de484403206). The browser does not import remote executable code. Dictionary details are fetched only after the user opens a disclosure. It displays original dictionary senses, source-language glosses and example IDs; Chinese source translations are marked unreviewed. Missing/ambiguous/unavailable results never overwrite authored material or block audio, search or publication. A user selects ambiguous candidates manually. The bounded display is not a complete dictionary; the linked site provides full lookup. HTTPS host allowance is restricted to kai987.github.io for local previews; existing CSP script restrictions remain intact.
+
+Before authoring or reviewing a daily report, optionally run:
+
+    node scripts/dictionary-audit.mjs --date YYYY-MM-DD --output /tmp/dictionary-audit.json
+    node scripts/dictionary-audit.mjs --candidates /tmp/candidate-words.json --catalog-dir /path/to/public/data --output /tmp/candidate-audit.json
+
+Candidates are an array with term (or word), reading, level (or jlpt), optional observed form and existing identity/study metadata. The audit uses one public snapshot for the batch, preserves original forms/readings/levels, reports missing and form-only reading-review separately, and compares community level labels only when comparable. Existing new/review evidence, report frequency and publisher rules remain authoritative. Suggestions are advisory, not automatic admission to lessons. Do not send article prose, personal notes or reading histories to the dictionary. Public lookups fetch static shards, not a query endpoint. For restricted BCCWJ or exam evidence use the local research database separately and do not publish it. This tool is deliberately outside mandatory daily CI and no schedule changes are made. On failure retry manually or use a locally validated catalog. No historical source, audio or study-index data is rewritten.
