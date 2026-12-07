@@ -1,5 +1,7 @@
-import {createVocabularyClient,referenceKey,DEFAULT_BASE} from '../vendor/jlpt-vocab/client.mjs';
+import {createVocabularyClient,referenceKey,dictionaryLink} from '../vendor/jlpt-vocab/client.mjs';
 import type {Snapshot,Entry,Candidate} from '../vendor/jlpt-vocab/client.mjs';
+import {reviewAddLink,reviewHomeLink} from '../vendor/jlpt-vocab/handoff.mjs';
+import type {Reference} from '../vendor/jlpt-vocab/handoff.mjs';
 let session:Promise<Snapshot>|undefined;
 const client=createVocabularyClient();
 function snapshot(){
@@ -11,7 +13,7 @@ function put(parent:HTMLElement,tag:string,text:string){
 function button(parent:HTMLElement,label:string,action:()=>void){
  const b=document.createElement('button');b.type='button';b.className='dictionary-action';b.textContent=label;b.addEventListener('click',action);parent.append(b);return b;
 }
-function showEntry(panel:HTMLElement,e:Entry,locale:string,day:string,form:string,reading:string){
+function showEntry(panel:HTMLElement,e:Entry,locale:string,day:string,form:string,reading:string,ref:Reference){
  const ja=locale==='ja';
  panel.replaceChildren();
  put(panel,'strong',(e.forms.length?e.forms:e.readings).join('・')+'（'+e.readings.join('・')+'）');
@@ -30,7 +32,10 @@ function showEntry(panel:HTMLElement,e:Entry,locale:string,day:string,form:strin
  }
  if(!compatible.length)put(panel,'p',ja?'この表記・読みの制限を確認してください。':'该表记和读音的义项限制需要核对。');
  if(compatible.length>10)put(panel,'small',ja?'先頭10語義を表示。':'仅显示前10个适用义项。');
- const a=document.createElement('a');a.href=DEFAULT_BASE;a.target='_blank';a.rel='noopener noreferrer';a.textContent=ja?'辞書サイトを開く':'打开完整词库';panel.append(a);
+ const a=document.createElement('a');a.href=dictionaryLink({entryId:e.id});a.target='_blank';a.rel='noopener noreferrer';a.textContent=ja?'辞書サイトを開く':'打开完整词库';panel.append(a);
+ const links=put(panel,'p','');
+ const add=document.createElement('a');add.href=reviewAddLink(ref,'it-daily');add.target='_blank';add.rel='noopener noreferrer';add.dataset.reviewHandoff='';add.textContent=ja?'共通復習に追加（確認画面）':'加入统一复习（确认）';links.append(add);
+ links.append(document.createTextNode(' · '));const home=document.createElement('a');home.href=reviewHomeLink();home.target='_blank';home.rel='noopener noreferrer';home.dataset.reviewHome='';home.textContent=ja?'共通復習を開く':'打开统一复习';links.append(home);
 }
 async function openPanel(root:HTMLElement){
  const panel=root.querySelector<HTMLElement>('[data-dictionary-content]');if(!panel)return;
@@ -46,7 +51,8 @@ async function openPanel(root:HTMLElement){
   async function select(c:Candidate,pair:{form:string;reading:string}){
    panel!.replaceChildren();put(panel!,'p',ja?'語義を読み込み中…':'正在加载义项…');
    try{const entry=await s.getEntry(c.id);if(!entry||!entry.pairs.some(x=>referenceKey(c.id,x.form,x.reading)===referenceKey(c.id,pair.form,pair.reading)))throw Error('Dictionary pair changed');
-    showEntry(panel!,entry,locale,s.metadata.created,pair.form,pair.reading);root.dataset.dictionaryState='done';
+    const ref=await s.makeReference(c.id,pair.form,pair.reading);
+    showEntry(panel!,entry,locale,s.metadata.created,pair.form,pair.reading,ref);root.dataset.dictionaryState='done';
    }catch{session=undefined;panel!.replaceChildren();put(panel!,'p',ja?'辞書を取得できません。教材は変更されません。':'词库暂时无法获取，原教材不受影响。');button(panel!,ja?'再試行':'重试',()=>void openPanel(root));root.dataset.dictionaryState='error'}
   }
   if(result.status==='matched'&&result.candidates[0].pairs.length===1){const c=result.candidates[0];await select(c,c.pairs[0]);return}

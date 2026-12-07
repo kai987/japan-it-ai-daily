@@ -22,6 +22,9 @@ test('optional shared dictionary keeps lesson and audio markup intact, checks ex
  set('catalog-integrity.json',{schema:1,producer:'c'.repeat(64),files:Object.fromEntries(await Promise.all([...files].map(async ([p,s])=>{const bytes=new TextEncoder().encode(s);const digest=await crypto.subtle.digest('SHA-256',bytes);return [p,{bytes:bytes.length,sha256:Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')}]})))});
  expect(requests).toBe(0);
  await box.locator('summary').click();await expect(box).toContainText('fixture gloss');await expect(card.locator('.study-meaning')).toHaveText(original);
+ const url=new URL((await box.locator('[data-review-handoff]').getAttribute('href'))!);
+ expect(url.origin).toBe('https://kai987.github.io');expect(url.search).toBe('');
+ const params=new URLSearchParams(url.hash.split('?')[1]);expect(params.get('source')).toBe('it-daily');expect(params.get('entry')).toBe('1');expect(params.get('form')).toBe(word);expect(params.get('reading')).toBe(reading);expect(params.get('fingerprint')).toMatch(/^[a-f0-9]{64}$/);
  expect(requests).toBe(4);
  failed=true;await page.reload();
  const retry=page.locator('.vocabulary-card').first().locator('[data-shared-dictionary]');
