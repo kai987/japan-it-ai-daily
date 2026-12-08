@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-08T01:09:03.504163+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-08-top-1",
+      "url": "https://zenn.dev/dress_code/articles/113cf87a4b76e6",
+      "source": "Zenn",
+      "topic": "テスト設計",
+      "capturedAt": "2026-12-08T01:00:55.057772+00:00",
+      "snapshotSha256": "c2fe3c95b69760d5d517a13807e7ff1dc208a78aa822ae899078cf413458cb13",
+      "accessNote": "Original engineer report with test model and result table.",
+      "originalTitle": "TanStack Oracles を導入して、仕様を法則で守るテストを始めました",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "Independent specification model and real driver compare outcomes after selected histories.",
+          "quote": "モデルとドライバー",
+          "locator": "モデルとドライバー",
+          "conditions": "A single selected policy oracle with a fixed seed; initial split checks cut off 145 mutants. Final owned mutation set and measured tool coverage do not extrapolate to all behaviors.",
+          "usedIn": {
+            "zh": "这次实验把 TanStack Oracles 用于后端许可规则。",
+            "ja": "Dress Codeでは、バックエンドの許可表を人の目だけで追う負担を減らすため、TanStack Oraclesを試しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "Of the 347 mutants, 241 were killed, 106 unowned, and neither owned gaps nor work-limit cutoffs remained.",
+          "quote": "347 mutants、241 killed、0 gaps",
+          "locator": "執筆時点の数値",
+          "conditions": "A single selected policy oracle with a fixed seed; initial split checks cut off 145 mutants. Final owned mutation set and measured tool coverage do not extrapolate to all behaviors.",
+          "usedIn": {
+            "zh": "作者用 owns 指定每个 Oracle 负责的实现范围。",
+            "ja": "変異テストでは、各Oracleが担当する関数をownsで結び付けます。",
+            "interview": "仕様から状態モデルを独立して書き、ドライバーが同じ操作を実装に流して判定を比べます。変異テストでは、ownsで担当範囲を決め、検出と処理上限による打ち切りを分けます。記事では三百四十七件のうち二百四十一件を検出し、百六件は未担当でした。ただし、結果は固定したシードと担当範囲に限られます。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "The proposed Devin follow-up had not been tested.",
+          "quote": "まだ試していません",
+          "locator": "運用で決めたこと",
+          "conditions": "A single selected policy oracle with a fixed seed; initial split checks cut off 145 mutants. Final owned mutation set and measured tool coverage do not extrapolate to all behaviors.",
+          "usedIn": {
+            "zh": "这些数据说明观察到的规则和路径能发现哪些变异。",
+            "ja": "処理量の上限を設けるとテストを待ち続けることは避けられます。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "适合用来解释如何避免用一个成功状态掩盖覆盖范围和中止原因。",
+            "ja": "緑になったテストでも、何を検出したのかを結果の内訳から説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-08-top-2",
+      "url": "https://zenn.dev/aishift/articles/8a72fe2b666ab8",
+      "source": "Zenn",
+      "topic": "生成UI",
+      "capturedAt": "2026-12-08T01:00:55.159139+00:00",
+      "snapshotSha256": "8c25b2c03e1d222787a0b824cc876e82eef7ce36ac85fb36bd81653fe2cc714f",
+      "accessNote": "Full implementation walkthrough and mock fixture results.",
+      "originalTitle": "A2UI × AG-UI で「エージェントが画面を返す」をモックで組み立ててみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "A2UI declares content and AG-UI transports its snapshot event and coordinates state.",
+          "quote": "A2UI は「何を描くか」",
+          "locator": "まとめ",
+          "conditions": "Travel form prototype with fixed JSON; React development mode, catalog validation, required-field/submit contracts, valid and invalid fixtures.",
+          "usedIn": {
+            "zh": "作者用旅行表单说明两份协议的分工。",
+            "ja": "AI Shift Tech Blogの記事では、旅行フォームを題材に、A2UIの宣言をAG-UIのACTIVITY_SNAPSHOTに入れて配送します。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "Message schema accepted an unknown component; catalog schema and the specific UI contract catch additional cases.",
+          "quote": "カタログにない部品が通りました",
+          "locator": "メッセージの形のチェック",
+          "conditions": "Travel form prototype with fixed JSON; React development mode, catalog validation, required-field/submit contracts, valid and invalid fixtures.",
+          "usedIn": {
+            "zh": "测试中，外形合法的 JSON 带了目录未定义的 DatePicker。",
+            "ja": "メッセージの外形を検査しただけでは、未知のDatePickerも通ってしまい、画面には該当欄だけが出ませんでした。",
+            "interview": "まずAG-UIのイベントでA2UIの宣言を渡します。その前に、サーバーで部品がカタログにあるか、必要な入力欄と送信操作がそろうかを確認します。記事では未知の日付部品が外形の検査を通ったので、部品の照合を足し、失敗はランエラーで返しました。ただし、生成には固定のモックを使っており、本物のモデルの通過率は分かりません。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "The recorded good and bad cases used fixed mocks; actual LLM rejection and latency await measurement.",
+          "quote": "検証で落ちる割合や応答時間",
+          "locator": "次に試したいこと",
+          "conditions": "Travel form prototype with fixed JSON; React development mode, catalog validation, required-field/submit contracts, valid and invalid fixtures.",
+          "usedIn": {
+            "zh": "React 开发模式的重复初始化还造成了 Surface 重复，修复点是 agent 和处理器的创建位置。",
+            "ja": "開発時にはReact StrictModeの二重初期化でエージェントを二重に購読し、Surfaceの重複を検出しました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "这篇文章把“可解析”“能渲染”和“用户能操作”拆成了可单独观察的测试。",
+            "ja": "スキーマを通るデータと、利用者が操作を完了できるUIの差を説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-08-top-3",
+      "url": "https://dev.classmethod.jp/articles/rds-postgresql-exclusion-constraint-concurrent-reservations/",
+      "source": "DevelopersIO",
+      "topic": "データベース",
+      "capturedAt": "2026-12-08T01:00:54.804176+00:00",
+      "snapshotSha256": "cc066cfdc782f2c0b5b6e8b6c46962a9d254910b58f98384145ba62a274f1ea9",
+      "accessNote": "Original reproducible database constraint experiment.",
+      "originalTitle": "Amazon RDS for PostgreSQL の排他制約で予約の重なりを防ぎ、空の範囲と同時の予約で返るエラーを確認してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "GiST combines equal resource ID with overlapping time ranges.",
+          "quote": "部屋の番号が同じときだけ重なる範囲を拒む",
+          "locator": "排他制約の仕組み",
+          "conditions": "Tokyo RDS PostgreSQL 17.11 small instance, concurrent inserts on the same time interval; two and five sessions tested once, twenty sessions three times.",
+          "usedIn": {
+            "zh": "在东京区域 RDS PostgreSQL 17.11 的试验实例上，作者把同房间时段互斥设为数据库约束。",
+            "ja": "DevelopersIOの実験は、RDS for PostgreSQL 17.11の小型インスタンスで時間枠の重複を防ぎます。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "Empty ranges are screened separately; the 2, 5 and 20 connection tests each accepted one reservation.",
+          "quote": "空の範囲を拒む CHECK 制約",
+          "locator": "空の範囲を拒む CHECK 制約を足す",
+          "conditions": "Tokyo RDS PostgreSQL 17.11 small instance, concurrent inserts on the same time interval; two and five sessions tested once, twenty sessions three times.",
+          "usedIn": {
+            "zh": "空范围不会被区间重叠运算拦下，作者因此用 CHECK 补上空范围检查。",
+            "ja": "空の範囲は重複として検出されないので、空区間を拒むCHECKを別に置きます。",
+            "interview": "部屋が同じで時間範囲が重なる二行を、ポストグレスの排他制約で拒みます。半開区間なら前の予約が終わった時刻から次を入れられます。空区間は別のチェック制約で防ぎます。ただし、同時接続が増えた実験では制約違反ではなくデッドロックが返ったので、エラーを判別し、後者は回数を決めて処理全体を再試行します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "The author proposes bounded backoff for deadlock failure and separate reporting of exclusion conflicts.",
+          "quote": "指数バックオフとジッター",
+          "locator": "アプリでの扱い",
+          "conditions": "Tokyo RDS PostgreSQL 17.11 small instance, concurrent inserts on the same time interval; two and five sessions tested once, twenty sessions three times.",
+          "usedIn": {
+            "zh": "应用可以把 23P01 告知为时段冲突，把可重试的 40P01 放入有次数限制和随机抖动的退避重试。",
+            "ja": "エラーコードに応じて、確定した枠の衝突は利用者に伝え、デッドロックでは回数を制限してトランザクション全体をやり直す設計が考えられます。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "并发测试给出了逐组 SQLSTATE，能直接讨论边界行为与错误处理。",
+            "ja": "不変条件をDBで守り、同時書き込みの結果をSQLSTATEで観測する手順を追えます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-08-top-4",
+      "url": "https://dev.classmethod.jp/articles/snowflake-cortex-agents-dynamic-filtering-cortex-search-service-documents/",
+      "source": "DevelopersIO",
+      "topic": "検索・AI",
+      "capturedAt": "2026-12-08T01:00:54.782400+00:00",
+      "snapshotSha256": "2a0097197eecf4d73e6d9b4c4a3b6388cdb2e3e4a64914758245bb9260dc6074",
+      "accessNote": "Practitioner trace from isolated synthetic data.",
+      "originalTitle": "Snowflake Cortex Agentsから動的フィルタでCortex Searchサービスのドキュメントをフィルタリングして使用できるか確認した",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "Configure audience as a searchable attribute in a search service with synthetic FAQs.",
+          "quote": "属性によるフィルタが可能",
+          "locator": "はじめに",
+          "conditions": "Snowflake agent trace on a fabricated FAQ dataset, using exact and similar-but-mismatched audience inputs. The system trace is distinct from the user-facing answer.",
+          "usedIn": {
+            "zh": "这篇 Snowflake 实测用一套合成 FAQ 区分客户与内部文档。",
+            "ja": "Cortex Searchの検索対象をCortex Agentsから絞り込む検証です。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The second tool call dropped the filter when the mismatched input returned no applicable chunks.",
+          "quote": "2回目の実行ではフィルタなしの検索",
+          "locator": "フィルタ条件がCortex Searchサービス内の値と異なるとき",
+          "conditions": "Snowflake agent trace on a fabricated FAQ dataset, using exact and similar-but-mismatched audience inputs. The system trace is distinct from the user-facing answer.",
+          "usedIn": {
+            "zh": "属性值明确时，作者在工具调用记录中看到过滤条件生效。",
+            "ja": "指定値が一致しているときは、検索のトレースから属性フィルタを確認できました。",
+            "interview": "コーテックスサーチのオーディエンス属性を使って、検索のトレースから各回の条件を確認します。記事では類似した別の値を渡すと、最初は参考になるデータが出ず、二度目はフィルタなしで探しました。ただし、架空のFAQでの観測です。対象範囲が権限に関わるなら、検索側の制御でその範囲を強制します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "Evidence is from an artificial corpus and trace under a specific prompt, not a guarantee of access policy.",
+          "quote": "この検索実行では参考となるチャンクは得られません",
+          "locator": "フィルタ条件がCortex Searchサービス内の値と異なるとき",
+          "conditions": "Snowflake agent trace on a fabricated FAQ dataset, using exact and similar-but-mismatched audience inputs. The system trace is distinct from the user-facing answer.",
+          "usedIn": {
+            "zh": "可以先在客户端将同义值映射到固定枚举。",
+            "ja": "入力表記の読み替えに加え、対象範囲を必ず限定する要件があるなら、検索側で許可を強制する設計を考えます。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "工具调用记录展示了结果为空后如何搜索，便于讨论约束应在哪一层生效。",
+            "ja": "返答が自然でも、検索時に指定条件が守られたかはトレースから調べられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-08-top-5",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67869/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "可観測性",
+      "capturedAt": "2026-12-08T01:00:55.518055+00:00",
+      "snapshotSha256": "82666d187ab90d74180ad042bbe42d1871d7c083c22d4f757c056e50b437d8fc",
+      "accessNote": "Original Go instrumentation walkthrough, compiler output and measured build data.",
+      "originalTitle": "Go のコンパイル時計装ツール otelc の処理を追ってみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "A small net/http and SQLite service demonstrates replacement of the compiler inputs.",
+          "quote": "SQLite にクエリを1回実行",
+          "locator": "はじめに",
+          "conditions": "One HTTP endpoint issuing one SQLite query, observed forced full builds and compiler output. No request-load benchmark.",
+          "usedIn": {
+            "zh": "otelc 的示例为 HTTP 服务和 SQLite 查询自动生成 span。",
+            "ja": "CyberAgentの解説は、リクエストごとにSQLiteへ問い合わせる小さなHTTPサーバーでGoのコンパイル時計装を示します。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "An argument-count check is applied during generation. The illustrative full build time and binary sizes grew.",
+          "quote": "フックの引数の数を検査",
+          "locator": "linkname でフックとつなぐ",
+          "conditions": "One HTTP endpoint issuing one SQLite query, observed forced full builds and compiler output. No request-load benchmark.",
+          "usedIn": {
+            "zh": "函数入口借助跳板转发参数地址，结束时回传返回值。",
+            "ja": "対象関数にトランポリンを組み込み、引数と戻り値のアドレスをフックに渡します。",
+            "interview": "ツールエグゼックでコンパイラの呼び出しを捉え、オーバーレイで書き換えたファイルを渡します。対象関数からフックへ引数のアドレスを送ります。記事の小さなHTTPとSQLiteの例では、ビルドが長くなり、バイナリが大きくなって、引数のヒープ移動も見えました。ただし、実行時の測定はしていないので、遅延は別途測ります。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "The sample shows heap moves and allocation calls, without a runtime benchmark.",
+          "quote": "ベンチマークを取っていない",
+          "locator": "otelc のコスト",
+          "conditions": "One HTTP endpoint issuing one SQLite query, observed forced full builds and compiler output. No request-load benchmark.",
+          "usedIn": {
+            "zh": "逃逸分析显示 HTTP 和 SQL 调用的若干参数移到了堆上，反汇编也出现了分配函数的调用。",
+            "ja": "引数のアドレスをフックから使う構造のため、例ではHTTPとDB呼び出しの引数などがヒープに移りました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "它给出从编译器执行到钩子运行的路径，也明确了现有数据能回答哪些性能问题。",
+            "ja": "手書きの計装を減らす代わりに、どこでコードと依存が増えるかを実装から確認できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
