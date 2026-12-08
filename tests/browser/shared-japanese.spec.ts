@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,type Page} from '@playwright/test';
 import {dictionaryBase,japaneseCatalog} from '../japanese-dictionary-fixture';
 
 for(const locale of ['zh','ja'] as const)test('Japanese definitions preserve '+locale+' lessons and expose clear language and source choices',async({page})=>{
@@ -145,4 +145,160 @@ for(const state of ['missing','error'] as const)test('Japanese '+state+' leaves 
   await expect(box.locator('[data-definition-language="ja"]')).toContainText('日本語の補足説明です。');
  }
  await expect(card.locator('.study-meaning')).toHaveText(original);
+});
+
+type LearningFailure='503'|'integrity';
+const firstLearningExamples=['これは補足の例文です。','これは二つ目の補足例文です。','三つ目の原文も省略しません。'];
+const firstLearningTranslations=(locale:'zh'|'ja')=>['这是第1义项例句的中文。','这是第1义项第2条例句的中文。','这是第1义项第3条例句的中文。'].map(text=>(locale==='ja'?'例文の中国語訳：':'例句中文：')+text);
+async function learningCatalogRoute(page:Page){
+ let files=new Map<string,string>(),failure:LearningFailure|undefined;
+ const requests:string[]=[];
+ await page.route(dictionaryBase+'data/**',async route=>{
+  const path=route.request().url().slice((dictionaryBase+'data/').length);
+  requests.push(path);
+  const isLearning=path.endsWith('/japanese-learning.json');
+  let body=files.get(path)??'{}';
+  if(isLearning&&failure==='integrity'){
+   // Keep valid JSON and the original inventory: only the optional file's
+   // bytes are corrupted, so neither core nor Japanese data should disappear.
+   const rows=JSON.parse(body);rows[0].explanationZh='损坏的数据不应进入页面';body=JSON.stringify(rows);
+  }
+  await route.fulfill({status:files.has(path)&&!(isLearning&&failure==='503')?200:503,
+   contentType:'application/json',headers:{'access-control-allow-origin':'*'},body});
+ });
+ return {requests,useFiles:(value:Map<string,string>)=>{files=value},failLearning:(value?:LearningFailure)=>{failure=value}};
+}
+
+for(const locale of ['zh','ja'] as const)test('original learning notes on '+locale+' pages preserve the lesson and render bounded text with local language changes',async({page})=>{
+ const transport=await learningCatalogRoute(page),errors:string[]=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.addInitScript(value=>localStorage.setItem('site-language',value),locale);
+ await page.goto('/japan-it-ai-daily/'+(locale==='ja'?'ja/':'')+'japanese/2026-09-18/');
+ const card=page.locator('.vocabulary-card').first(),box=card.locator('[data-shared-dictionary]');
+ const original=await card.locator('.study-meaning').innerText(),studyKind=await card.getAttribute('data-study-kind');
+ const study=card.locator('.study-meta'),frequency=study.locator('.study-frequency');
+ await frequency.locator('summary').click();await expect(frequency).toHaveAttribute('open','');
+ const studyMarkup=await study.innerHTML(),storage=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ transport.useFiles((await japaneseCatalog((await box.getAttribute('data-word'))!,(await box.getAttribute('data-reading'))!,false,{learning:true})).files);
+ expect(transport.requests).toHaveLength(0);await box.locator(':scope > summary').click();
+ const sense=box.locator('[data-sense-id="1"]'),note=sense.locator('[data-japanese-learning="jmdict_ja_supplement:1:1"]');
+ await expect(note).toBeVisible();await expect(box).toHaveAttribute('data-dictionary-state','done');
+ await expect(note).toContainText('第1义项的中文学习说明');
+ await expect(note).toContainText(locale==='ja'?'プロジェクト独自の学習補足 · AI 補助 · 未確認':'项目原创学习补充 · AI 辅助 · 未审校');
+ await expect(note.getByRole('link',{name:locale==='ja'?'プロジェクト出典':'项目来源',exact:true})).toHaveAttribute('href','https://example.invalid/jmdict_ja_supplement');
+ await expect(note.getByRole('link',{name:'Fixture license',exact:true})).toHaveAttribute('href','https://example.invalid/license');
+ await expect(sense.locator('[data-definition-language="ja"]')).toContainText('日本語の補足説明です。');
+ await expect(sense.locator('.dictionary-source-example')).toHaveText(firstLearningExamples.map(text=>(locale==='ja'?'補足例文：':'补充例句：')+text));
+ const translations=firstLearningTranslations(locale);
+ await expect(note.locator('.dictionary-learning-example p')).toHaveText(translations);
+ const usage=note.locator('.dictionary-learning-usage');
+ await expect(usage).not.toHaveAttribute('open','');await expect(usage.locator('p').first()).toBeHidden();
+ await expect(usage.locator('summary')).toHaveText(locale==='ja'?'用法・組み合わせ・使い分け':'用法、搭配与辨析');
+ await usage.locator('summary').click();
+ await expect(usage.locator('p').first()).toHaveText('本义项的用法；<img src=x> 作为普通文字显示。');
+ await expect(usage.locator('li')).toHaveText(['用語の例 — 用语示例']);
+ await expect(usage.locator('p').last()).toHaveText('本义项与其他用法分开理解。');
+ await expect(box.locator('img')).toHaveCount(0);await expect(box.locator('[data-japanese-learning]')).toHaveCount(1);
+ await expect(box).not.toContainText('别表记的学习说明');
+ expect(transport.requests).toHaveLength(8);
+ expect(transport.requests.filter(path=>path.endsWith('/japanese-learning.json'))).toHaveLength(1);
+ const handoff=await box.locator('[data-review-handoff]').getAttribute('href');
+ await box.getByRole('button',{name:'中文',exact:true}).click();
+ await expect(sense.locator('[data-definition-language="zh"]')).toContainText('中文补充释义');
+ await expect(note.locator('.dictionary-learning-example p')).toHaveText(firstLearningExamples.flatMap((example,index)=>[example,translations[index]]));
+ await expect(usage).not.toHaveAttribute('open','');await expect(box.locator('img')).toHaveCount(0);
+ await box.getByRole('button',{name:'English / 原文',exact:true}).click();
+ await expect(sense.locator('[data-definition-language="en"]')).toContainText('fixture English definition');
+ await expect(box.locator('[data-japanese-learning]')).toHaveCount(0);
+ await box.getByRole('button',{name:'日本語',exact:true}).click();
+ await expect(note).toBeVisible();await expect(usage).not.toHaveAttribute('open','');
+ await expect(note.locator('.dictionary-learning-example p')).toHaveText(translations);
+ expect(transport.requests).toHaveLength(8);expect(await box.locator('[data-review-handoff]').getAttribute('href')).toBe(handoff);
+ await expect(card.locator('.study-meaning')).toHaveText(original);expect(await card.getAttribute('data-study-kind')).toBe(studyKind);
+ expect(await study.innerHTML()).toBe(studyMarkup);await expect(frequency).toHaveAttribute('open','');
+ const after=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ expect(after['jlpt-dictionary-language-v1']).toBe('ja');delete after['jlpt-dictionary-language-v1'];expect(after).toEqual(storage);
+ expect(errors).toEqual([]);
+});
+
+for(const locale of ['zh','ja'] as const)for(const failure of ['503','integrity'] as const)test('learning '+failure+' on '+locale+' pages keeps core and Japanese data available and retries only on request',async({page})=>{
+ const transport=await learningCatalogRoute(page);
+ transport.failLearning(failure);
+ await page.addInitScript(value=>localStorage.setItem('site-language',value),locale);
+ await page.goto('/japan-it-ai-daily/'+(locale==='ja'?'ja/':'')+'japanese/2026-09-18/');
+ const card=page.locator('.vocabulary-card').first(),box=card.locator('[data-shared-dictionary]');
+ const original=await card.locator('.study-meaning').innerText(),studyMarkup=await card.locator('.study-meta').innerHTML();
+ const storage=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ transport.useFiles((await japaneseCatalog((await box.getAttribute('data-word'))!,(await box.getAttribute('data-reading'))!,false,{learning:true})).files);
+ await box.locator(':scope > summary').click();
+ await expect(box.locator('[data-japanese-learning-status="error"]')).toBeVisible();
+ await expect(box).toHaveAttribute('data-dictionary-state','done');
+ await expect(box.locator('[data-definition-language="ja"]')).toContainText('日本語の補足説明です。');
+ await expect(box.locator('[data-japanese-status="error"]')).toHaveCount(0);
+ await expect(box.locator('[data-japanese-learning]')).toHaveCount(0);await expect(box).not.toContainText('损坏的数据不应进入页面');
+ await expect(box.locator('[data-review-handoff]')).toBeVisible();
+ const handoff=await box.locator('[data-review-handoff]').getAttribute('href');expect(transport.requests).toHaveLength(8);
+ await box.getByRole('button',{name:'中文',exact:true}).click();
+ await expect(box.locator('[data-definition-language="zh"]')).toContainText('中文补充释义');
+ await expect(box.locator('[data-japanese-learning-status="error"]')).toBeVisible();
+ await box.getByRole('button',{name:'English / 原文',exact:true}).click();
+ await expect(box.locator('[data-definition-language="en"]')).toContainText('fixture English definition');
+ await expect(box.locator('[data-japanese-learning-status]')).toHaveCount(0);
+ await box.getByRole('button',{name:'日本語',exact:true}).click();
+ await expect(box.locator('[data-japanese-learning-status="error"]')).toBeVisible();expect(transport.requests).toHaveLength(8);
+ transport.failLearning();
+ await box.getByRole('button',{name:locale==='ja'?'学習補足を再試行':'重试学习补充',exact:true}).click();
+ const note=box.locator('[data-japanese-learning="jmdict_ja_supplement:1:1"]');
+ await expect(note).toContainText('第1义项的中文学习说明');await expect(box.locator('[data-japanese-learning-status]')).toHaveCount(0);
+ await expect(box.locator('[data-definition-language="ja"]')).toContainText('日本語の補足説明です。');
+ await expect(note.locator('.dictionary-learning-example p')).toHaveText(firstLearningTranslations(locale));
+ await expect(box.locator('.dictionary-sense .dictionary-source-example')).toHaveText(firstLearningExamples.map(text=>(locale==='ja'?'補足例文：':'补充例句：')+text));
+ expect(transport.requests.filter(path=>path.endsWith('/japanese-learning.json'))).toHaveLength(2);
+ expect(await box.locator('[data-review-handoff]').getAttribute('href')).toBe(handoff);
+ await expect(card.locator('.study-meaning')).toHaveText(original);expect(await card.locator('.study-meta').innerHTML()).toBe(studyMarkup);
+ const after=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
+ delete after['jlpt-dictionary-language-v1'];expect(after).toEqual(storage);
+});
+
+for(const locale of ['zh','ja'] as const)test('learning notes on '+locale+' pages respect the real suru sense scope and reading evidence',async({page})=>{
+ const transport=await learningCatalogRoute(page);
+ const fixture=await japaneseCatalog('検証','けんしょう',false,{mode:'suru',learning:true});
+ // The excluded note must genuinely exist in the hashed catalog so absence
+ // from the DOM proves lexical scope filtering, not missing fixture data.
+ expect(fixture.entry.japaneseLearningNotes?.map(note=>note.sense)).toEqual([1,2,6,14]);
+ transport.useFiles(fixture.files);
+ await page.addInitScript(value=>localStorage.setItem('site-language',value),locale);
+ await page.goto('/japan-it-ai-daily/'+(locale==='ja'?'ja/':'')+'japanese/2026-09-18/');
+ const card=page.locator('.vocabulary-card').filter({has:page.locator('[data-shared-dictionary][data-word="検証する"]')}).first();
+ const box=card.locator('[data-shared-dictionary]'),original=await card.locator('.study-meaning').innerText();
+ const studyMarkup=await card.locator('.study-meta').innerHTML();
+ expect(transport.requests).toHaveLength(0);await box.locator(':scope > summary').click();
+ await expect(box.locator('[data-lexical-association]')).toHaveAttribute('data-lexical-association','suru-stem');
+ await expect(box).toHaveAttribute('data-reading','けんしょうする');
+ await expect(card.locator('.study-card-header .reading')).toHaveText('（けんしょうする）');
+ const handoff=new URL((await box.locator('[data-review-handoff]').getAttribute('href'))!);
+ const selected=new URLSearchParams(handoff.hash.split('?')[1]);
+ expect(selected.get('entry')).toBe('1');expect(selected.get('form')).toBe('検証');expect(selected.get('reading')).toBe('けんしょう');
+ for(const language of ['ja','zh'] as const){
+  if(language==='zh')await box.getByRole('button',{name:'中文',exact:true}).click();
+  await expect(box.locator('[data-readable-sense-count]')).toHaveAttribute('data-readable-sense-count','11');
+  await expect(box.locator('.dictionary-sense')).toHaveCount(10);await box.locator('[data-sense-toggle]').click();
+  expect(await box.locator('.dictionary-sense').evaluateAll(rows=>rows.map(row=>row.getAttribute('data-sense-id')))).toEqual(['1','4','5','6','7','8','9','10','11','12','13']);
+  expect(await box.locator('[data-japanese-learning]').evaluateAll(rows=>rows.map(row=>row.getAttribute('data-japanese-learning')))).toEqual(['jmdict_ja_supplement:1:1','jmdict_ja_supplement:1:6']);
+  await expect(box.locator('[data-sense-id="6"] [data-japanese-learning]')).toContainText('第6义项的中文学习说明');
+  await expect(box.locator('[data-sense-id="14"]')).toHaveCount(0);await expect(box.locator('[data-empty-sense-id="14"]')).toHaveCount(0);
+  await expect(box.locator('[data-japanese-references]')).toHaveCount(0);
+  await expect(box).not.toContainText('授業の対象外である第十四語義。');await expect(box).not.toContainText('不属于课程范围的学习说明');
+  await expect(box).not.toContainText('别表记的学习说明');await expect(box).not.toContainText('这是第14义项例句的中文。');
+  if(language==='zh'){
+   await expect(box.locator('[data-sense-id="6"] [data-definition-language]')).toHaveCount(0);
+   await expect(box.locator('[data-sense-id="6"] .dictionary-learning-example p')).toHaveText(['これは補足の例文です。',(locale==='ja'?'例文の中国語訳：':'例句中文：')+'这是第6义项例句的中文。']);
+  }
+ }
+ await box.getByRole('button',{name:'English / 原文',exact:true}).click();
+ await expect(box.locator('[data-readable-sense-count]')).toHaveAttribute('data-readable-sense-count','9');
+ await expect(box.locator('[data-japanese-learning]')).toHaveCount(0);await expect(box.locator('[data-sense-id="14"]')).toHaveCount(0);
+ expect(transport.requests).toHaveLength(8);
+ expect(transport.requests.filter(path=>path.endsWith('/japanese-learning.json'))).toHaveLength(1);
+ await expect(card.locator('.study-meaning')).toHaveText(original);expect(await card.locator('.study-meta').innerHTML()).toBe(studyMarkup);
 });
