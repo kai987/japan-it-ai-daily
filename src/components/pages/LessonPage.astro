@@ -9,7 +9,6 @@ import { pageCopy } from '../../lib/pageCopy';
 import { learningView } from '../../lib/learningView';
 import LessonAudio from '../LessonAudio.astro';
 import StudyBadge from '../StudyBadge.astro';
-import ReadingVocabulary from '../ReadingVocabulary.astro';
 import DictionaryLookup from '../DictionaryLookup.astro';
 const { lesson, locale } = Astro.props as { lesson: CollectionEntry<'japanese'> | CollectionEntry<'japaneseJa'>; locale: SiteLocale };
 const data = learningView(lesson);
@@ -148,7 +147,6 @@ const grammarGroups = [
               </section>
             ))}
             {data.reviewVocabularyNote && <p class="meta">{data.reviewVocabularyNote}</p>}
-            <ReadingVocabulary items={data.readingVocabulary} locale={locale} />
           </section>
 
           {data.technicalTerms.length > 0 && (
@@ -252,7 +250,7 @@ const grammarGroups = [
           )}
         </Fragment>
       ) : (
-        <div class="legacy-lesson"><Content /><ReadingVocabulary items={data.readingVocabulary} locale={locale} /></div>
+        <div class="legacy-lesson"><Content /></div>
       )}
     </article>
 

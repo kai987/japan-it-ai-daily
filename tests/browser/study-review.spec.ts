@@ -4,20 +4,26 @@ import { contentDates } from '../../scripts/content-files.mjs';
 const reportDays = contentDates(new URL('../../', import.meta.url).pathname).length;
 for (const locale of ['zh','ja']) {
   const root=`/japan-it-ai-daily/${locale==='ja'?'ja/':''}`;
-  test(`${locale}: issue 115 shows its eleven excerpt words on the lesson and report`, async ({page}) => {
+  test(`${locale}: lessons omit excerpt vocabulary while reports retain it`, async ({page}) => {
     await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
-    for (const route of ['japanese', 'daily']) {
-      await page.goto(`${root}${route}/2026-12-04/`);
-      const section = page.locator('[data-reading-vocabulary]');
+    for (const date of ['2026-12-04', '2026-12-07']) {
+      await page.goto(`${root}japanese/${date}/`);
+      await expect(page.locator('[data-reading-vocabulary]')).toHaveCount(0);
+      await expect(page.getByRole('heading', {name:/記事を読むための語彙|节选词汇/})).toHaveCount(0);
+      const data=getStudyArchive().lessons[date][locale];
+      await expect(page.locator('#c-1-jlpt-vocabulary')).toBeVisible();
+      await expect(page.locator('.vocabulary-card')).toHaveCount(data.studyVocabularyCount);
+      await expect(page.locator('.grammar-card')).toHaveCount(data.studyGrammarCount);
+    }
+    for (const [date,count] of [['2026-12-04',11],['2026-12-07',12]] as const) {
+      await page.goto(`${root}daily/${date}/`);
+      const section=page.locator('[data-reading-vocabulary]');
       await expect(section).toBeVisible();
-      await expect(section.locator('dt')).toHaveCount(11);
-      await expect(section).toContainText('現れず（あらわれず）');
-      await expect(section).toContainText('結び付く');
-      if (route === 'japanese') {
-        await expect(page.locator('#c-1-jlpt-vocabulary [data-reading-vocabulary]')).toHaveCount(1);
-        await expect(page.locator('.vocabulary-card')).toHaveCount(20);
-      } else {
-        await expect(page.locator('[data-reading-vocabulary] + h2')).toHaveText(/^C-2/);
+      await expect(section.locator('dt')).toHaveCount(count);
+      await expect(page.locator('[data-reading-vocabulary] + h2')).toHaveText(/^C-2/);
+      if(date==='2026-12-04'){
+        await expect(section).toContainText('現れず（あらわれず）');
+        await expect(section).toContainText('結び付く');
       }
     }
   });
