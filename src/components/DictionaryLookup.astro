@@ -24,4 +24,10 @@ const { word, reading = '', locale, context } = Astro.props as { word: string; r
 .dictionary-supplement [data-dictionary-content] p{margin:5px 0}
 .dictionary-supplement .dictionary-sense{border-top:1px solid var(--border);padding-top:6px;margin-top:8px}
 .dictionary-supplement .dictionary-action{display:block;text-align:left;margin:5px 0;padding:6px 8px;max-width:100%;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--accent);cursor:pointer;font:inherit}
+.dictionary-supplement .dictionary-language{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.dictionary-supplement .dictionary-language-choice{border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--accent);cursor:pointer;font:inherit;padding:6px 8px}
+.dictionary-supplement .dictionary-language-choice[aria-pressed="true"]{border-color:var(--accent);font-weight:700}
+.dictionary-supplement .dictionary-japanese{margin:6px 0}.dictionary-supplement .dictionary-source-example{padding-left:8px;border-left:2px solid var(--border)}
+.dictionary-supplement .dictionary-source-references{border-top:1px solid var(--border);padding-top:8px;margin-top:10px}.dictionary-supplement .dictionary-source-references h4{margin:4px 0;font-size:13px}
+.dictionary-supplement .dictionary-source-credits{margin-top:10px}.dictionary-supplement .dictionary-source-credits section{padding:6px 0}.dictionary-supplement .dictionary-license{white-space:pre-wrap}
 </style>
