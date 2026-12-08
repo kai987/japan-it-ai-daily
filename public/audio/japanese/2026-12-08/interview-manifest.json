@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T01:23:17.171Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "仕様の判定をOracleで検証する場合、変異テストの数字をどう読みますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "3894a5aa7b9c6b8836ac928fb2848c5cecba0bf819ace9755207d9a16bf553ec",
+      "audioSha256": "299b2921098475fe9854144ca2b9b734bfb721bd89dbc1a2883a8d4758622e37",
+      "durationSeconds": 5.64
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "仕様から状態モデルを独立して書き、ドライバーが同じ操作を実装に流して判定を比べます。変異テストでは、ownsで担当範囲を決め、検出と処理上限による打ち切りを分けます。記事では三百四十七件のうち二百四十一件を検出し、百六件は未担当でした。ただし、結果は固定したシードと担当範囲に限られます。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "18ead7d74957cde3ed232b4b344fe695f377184c9963b66fb69f645241d73ae2",
+      "audioSha256": "d2a5d2cd328baa427d0331f551637577e3b04f508546847f0cc447eb19787ab8",
+      "durationSeconds": 25.535,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "エージェントが作るA2UIのフォームを、そのままブラウザに渡してよいですか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "3c395f20cddb7128fefb0c62d26b2f58ddc82398f7c3352e22acdbde587c1c9b",
+      "audioSha256": "696282abf4099635ee68225be8bc6761c18ee2d46d05a85e74a4beb2ccfcb14f",
+      "durationSeconds": 5.687
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "まずAG-UIのイベントでA2UIの宣言を渡します。その前に、サーバーで部品がカタログにあるか、必要な入力欄と送信操作がそろうかを確認します。記事では未知の日付部品が外形の検査を通ったので、部品の照合を足し、失敗はランエラーで返しました。ただし、生成には固定のモックを使っており、本物のモデルの通過率は分かりません。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "aff05c34f1cb82973f650b1ab0ba62efa5aec05a1a318cd7111a3251c9d947e1",
+      "audioSha256": "21486e6bbfb61667e2f5e20f113b6a97742afb1740deba59ffc0f277017fec4f",
+      "durationSeconds": 26.23,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "同じ会議室に予約が集中したとき、重複をどこで防ぎますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "14751786fe97413dd30c7977764957815505dce551404c7b9f9d3fb8418cd85e",
+      "audioSha256": "52ae5ff14b0d1d6fcf683796227cc4dbe19df87011cf52d96ae181cfbb32ff6f",
+      "durationSeconds": 5.327
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "部屋が同じで時間範囲が重なる二行を、ポストグレスの排他制約で拒みます。半開区間なら前の予約が終わった時刻から次を入れられます。空区間は別のチェック制約で防ぎます。ただし、同時接続が増えた実験では制約違反ではなくデッドロックが返ったので、エラーを判別し、後者は回数を決めて処理全体を再試行します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "6554ac1261f67c2ce0f3a258c08db878cf5b8664e9c0cc6428f6e29ffb3ae3d5",
+      "audioSha256": "dea7bebced118f57462709bd890fd8ddfab80ce8846bf74e9a01c59e60ef3afc",
+      "durationSeconds": 25.156,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "検索の範囲を動的フィルタで指定する場合、どこまで確認しますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "20559e204b544fef39f0ca851df4314517a9d47dd4f20040c84ecd0431d4a6ee",
+      "audioSha256": "a4836fc25dcce17e3d8918461d5ea84d2cbb4e4c1cd345bdd025f35dde5d2e15",
+      "durationSeconds": 5.315
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "コーテックスサーチのオーディエンス属性を使って、検索のトレースから各回の条件を確認します。記事では類似した別の値を渡すと、最初は参考になるデータが出ず、二度目はフィルタなしで探しました。ただし、架空のFAQでの観測です。対象範囲が権限に関わるなら、検索側の制御でその範囲を強制します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "c5f4957b4e673dd4aa7f4ab91efa635a69daedbb8cde69fd658d618586a49aae",
+      "audioSha256": "bcf2b7cdc1df4eba0a17d3177a9ba7e3d6039a1a7751f1c403ecb4b2c27e5d71",
+      "durationSeconds": 23.949,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Goのコンパイル時計装はどこで動き、どんな代償がありますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "73bf6c288d5513f932877fc95fd6733a410f1c6360e0e46720d17c09bbe256a2",
+      "audioSha256": "be84b96e1c05c612a6dda2d71c0d9f090088ba5cc989e69a77d7f78727e51285",
+      "durationSeconds": 4.879
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "ツールエグゼックでコンパイラの呼び出しを捉え、オーバーレイで書き換えたファイルを渡します。対象関数からフックへ引数のアドレスを送ります。記事の小さなHTTPとSQLiteの例では、ビルドが長くなり、バイナリが大きくなって、引数のヒープ移動も見えました。ただし、実行時の測定はしていないので、遅延は別途測ります。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "8b14f196d770f0f242897b21b48266de3fddb2d99e164495c5fba048f8156a39",
+      "audioSha256": "7e44de63d2dc0b73fb893a2541633ccab995d0fe3856e634cb00442890d9b19a",
+      "durationSeconds": 23.278,
+      "durationStatus": "warn"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "テストが緑でも、仕様の確認結果として弱い場合を二つ挙げてください。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "b6e9e9f381c3b99f94cbf1dd4429ae44cf1ad004cacfd62920cf69bb6cdb5c3e",
+      "audioSha256": "542c0f06aed8ba87c69493fe79a7f5505412401f3831216e22e52c96602feccd",
+      "durationSeconds": 5.687
+    },
+    {
+      "index": 2,
+      "text": "空き枠がない場合と、同時処理が待ち合った場合をどう分けますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "bf1e597776285eaba8257d93dbcd84366c5eff2ef84692ba15a0a834de9a61ff",
+      "audioSha256": "2db430bb6297c14ffdc403315a1c34d336a517c5930519b4c6833a32afdc638b",
+      "durationSeconds": 4.99
+    },
+    {
+      "index": 3,
+      "text": "生成結果から直接は分からない実行情報をどう確認しますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "155192d8103c73904bdeb12c89db1c4ea24202165bdc8e589f60a7a21e9ccc32",
+      "audioSha256": "f509e4850fe379fb55d428d49e5a43ce564bf5189614282301e844747f7f3d5f",
+      "durationSeconds": 5.243
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      20,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-08T01:23:19.342Z"
+}
