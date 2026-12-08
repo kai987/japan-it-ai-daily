@@ -28,6 +28,8 @@ const { word, reading = '', locale, context } = Astro.props as { word: string; r
 .dictionary-supplement .dictionary-language-choice{border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--accent);cursor:pointer;font:inherit;padding:6px 8px}
 .dictionary-supplement .dictionary-language-choice[aria-pressed="true"]{border-color:var(--accent);font-weight:700}
 .dictionary-supplement .dictionary-japanese{margin:6px 0}.dictionary-supplement .dictionary-source-example{padding-left:8px;border-left:2px solid var(--border)}
-.dictionary-supplement .dictionary-source-references{border-top:1px solid var(--border);padding-top:8px;margin-top:10px}.dictionary-supplement .dictionary-source-references h4{margin:4px 0;font-size:13px}
+.dictionary-supplement .dictionary-source-references,.dictionary-supplement .dictionary-empty-senses{border-top:1px solid var(--border);padding-top:8px;margin-top:10px}
+.dictionary-supplement .dictionary-source-references>summary,.dictionary-supplement .dictionary-empty-senses>summary{cursor:pointer;font-weight:650}
+.dictionary-supplement .dictionary-sense-count{color:var(--muted)}
 .dictionary-supplement .dictionary-source-credits{margin-top:10px}.dictionary-supplement .dictionary-source-credits section{padding:6px 0}.dictionary-supplement .dictionary-license{white-space:pre-wrap}
 </style>

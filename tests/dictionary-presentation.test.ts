@@ -1,5 +1,6 @@
 import {test,expect} from 'vitest'
-import {japaneseReferences,sensePresentation} from '../src/lib/dictionaryPresentation.ts'
+import {dictionarySenseGroups,japaneseReferences,sensePresentation} from '../src/lib/dictionaryPresentation.ts'
+import type {Entry} from '../src/vendor/jlpt-vocab/client.mjs'
 import {japaneseCatalog} from './japanese-dictionary-fixture.ts'
 
 test('dictionary language fallback and exact scope never promote source candidates into aligned senses',async()=>{
@@ -18,4 +19,51 @@ test('dictionary language fallback and exact scope never promote source candidat
  expect(japaneseReferences(entry,pair,[1])).toEqual([])
  expect(japaneseReferences(entry,pair,[])).toEqual([])
  expect(japaneseReferences(entry,{form:pair.form,reading:'wrong'})).toEqual([])
+})
+
+test('readable senses keep original IDs, language fallbacks and independent examples before the display limit',async()=>{
+ const {entry,pair}=await japaneseCatalog('甲','こう',false,{mode:'reading'}),original=JSON.stringify(entry)
+ const expected={
+  ja:{ids:[1,4,5,6,7,8,9,10,11,12,13,14,15],empty:[3,16]},
+  zh:{ids:[1,4,5,7,8,9,10,11,12,13,14,15],empty:[3,6,16]},
+  en:{ids:[1,4,7,8,9,10,11,12,13,14,15],empty:[3,5,6,16]},
+ }
+ for(const language of ['ja','zh','en'] as const){
+  const {readable,empty}=dictionarySenseGroups(entry,pair,language)
+  expect(readable.map(row=>row.sense.id)).toEqual(expected[language].ids)
+  expect(empty.map(sense=>sense.id)).toEqual(expected[language].empty)
+  expect(readable[1].presentation.language).toBe('missing')
+  expect(readable[1].examples.map(example=>example.source_id)).toEqual(['independent-example'])
+  expect(readable.every(row=>row.sense===entry.senses.find(sense=>sense.id===row.sense.id))).toBe(true)
+ }
+ expect(dictionarySenseGroups(entry,pair,'ja').readable.slice(0,10).map(row=>row.sense.id)).toEqual([1,4,5,6,7,8,9,10,11,12])
+ expect(JSON.stringify(entry)).toBe(original)
+})
+
+test('scope and both pair restrictions are applied before readable, empty and source counts',async()=>{
+ const {entry,pair,other}=await japaneseCatalog('甲','こう',false,{mode:'reading'})
+ entry.senses.find(sense=>sense.id===7)!.restrictions.push({type:'stagr',value:other.reading})
+ const groups=dictionarySenseGroups(entry,pair,'ja',[2,4,7,16])
+ expect(groups.readable.map(row=>row.sense.id)).toEqual([4])
+ expect(groups.empty.map(sense=>sense.id)).toEqual([16])
+ expect(dictionarySenseGroups(entry,pair,'ja',[])).toEqual({readable:[],empty:[]})
+ expect(dictionarySenseGroups(entry,{...pair,reading:'wrong'},'ja')).toEqual({readable:[],empty:[]})
+ expect(japaneseReferences(entry,pair).filter(row=>row.status==='reference')).toHaveLength(14)
+ expect(japaneseReferences(entry,pair).filter(row=>row.status==='candidate')).toHaveLength(14)
+ expect(japaneseReferences(entry,pair,[4,16])).toEqual([])
+})
+
+test('blank texts and incomplete optional examples do not create readable placeholders or suppress a real fallback',async()=>{
+ const {entry,pair}=await japaneseCatalog()
+ const blank:Entry={...entry,senses:[{...entry.senses[0],glosses:[{lang:'eng',text:' \t'}]}],
+  translations:[{master_sense:1,glosses:[{text:' \n'}],review_status:'unreviewed'}],
+  japaneseDefinitions:entry.japaneseDefinitions!.filter(row=>row.sense===1).map(row=>({...row,text:' '})),
+  examples:[{sense:1,ja:'  ',en:'\t',source_type:'fixture',source_id:'empty',target:pair.form}],
+ }
+ expect(dictionarySenseGroups(blank,pair,'ja').readable).toEqual([])
+ expect(dictionarySenseGroups(blank,pair,'ja').empty.map(sense=>sense.id)).toEqual([1])
+ const fallback={...blank,senses:[{...blank.senses[0],glosses:[{lang:'eng',text:' '},{lang:'ger',text:'Original fallback'}]}]}
+ expect(sensePresentation(fallback,fallback.senses[0],pair,'ja')).toEqual({language:'original',glosses:[{lang:'ger',text:'Original fallback'}]})
+ const exampleOnly={...blank,examples:[{sense:1,en:'An English-only example.'}] as Entry['examples']}
+ expect(dictionarySenseGroups(exampleOnly,pair,'ja').readable[0].examples).toHaveLength(1)
 })
