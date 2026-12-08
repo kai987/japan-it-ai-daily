@@ -1,5 +1,5 @@
 import {test,expect} from 'vitest'
-import {dictionarySenseGroups,japaneseReferences,sensePresentation} from '../src/lib/dictionaryPresentation.ts'
+import {dictionarySenseGroups,japaneseLearningForSense,japaneseReferences,sensePresentation} from '../src/lib/dictionaryPresentation.ts'
 import type {Entry} from '../src/vendor/jlpt-vocab/client.mjs'
 import {japaneseCatalog} from './japanese-dictionary-fixture.ts'
 
@@ -66,4 +66,29 @@ test('blank texts and incomplete optional examples do not create readable placeh
  expect(sensePresentation(fallback,fallback.senses[0],pair,'ja')).toEqual({language:'original',glosses:[{lang:'ger',text:'Original fallback'}]})
  const exampleOnly={...blank,examples:[{sense:1,en:'An English-only example.'}] as Entry['examples']}
  expect(dictionarySenseGroups(exampleOnly,pair,'ja').readable[0].examples).toHaveLength(1)
+})
+
+test('bound learning notes retain exact pair and supported-sense scope in Chinese mode',async()=>{
+ const {entry,pair,other}=await japaneseCatalog('甲','こう',false,{mode:'reading',learning:true})
+ const before=JSON.stringify(entry)
+ expect(dictionarySenseGroups(entry,pair,'zh').readable.filter(row=>row.learningNotes.length).map(row=>row.sense.id)).toEqual([1,6])
+ expect(dictionarySenseGroups(entry,pair,'zh',[6]).readable.map(row=>row.sense.id)).toEqual([6])
+ expect(dictionarySenseGroups(entry,pair,'zh',[])).toEqual({readable:[],empty:[]})
+ expect(dictionarySenseGroups(entry,other,'zh').readable.map(row=>row.sense.id)).toEqual([2])
+ expect(dictionarySenseGroups(entry,pair,'en').readable.every(row=>row.learningNotes.length===0)).toBe(true)
+ expect(japaneseLearningForSense(entry,entry.senses[0],other)).toEqual([])
+ expect(japaneseLearningForSense(entry,entry.senses[0],{form:pair.form,reading:'wrong'})).toEqual([])
+ expect(JSON.stringify(entry)).toBe(before)
+})
+
+test('learning presentation cannot reuse a stale parent definition or an error layer',async()=>{
+ const {entry,pair}=await japaneseCatalog('甲','こう',false,{learning:true})
+ const sense=entry.senses[0]
+ expect(japaneseLearningForSense(entry,sense,pair)).toHaveLength(1)
+ expect(japaneseLearningForSense({...entry,japaneseLearningStatus:'error'},sense,pair)).toEqual([])
+ expect(japaneseLearningForSense({...entry,japaneseDefinitions:[]},sense,pair)).toEqual([])
+ for(const field of ['definitionHash','targetHash'] as const){
+  const changed={...entry,japaneseLearningNotes:entry.japaneseLearningNotes!.map(note=>({...note,[field]:'f'.repeat(64)}))}
+  expect(japaneseLearningForSense(changed,sense,pair)).toEqual([])
+ }
 })

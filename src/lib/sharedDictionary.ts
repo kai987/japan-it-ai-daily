@@ -1,5 +1,5 @@
 import {createVocabularyClient,referenceKey,dictionaryLink} from '../vendor/jlpt-vocab/client.mjs';
-import type {Snapshot,Entry,JapaneseDefinition,Pair} from '../vendor/jlpt-vocab/client.mjs';
+import type {Snapshot,Entry,JapaneseDefinition,JapaneseLearningNote,Pair} from '../vendor/jlpt-vocab/client.mjs';
 import {reviewAddLink,reviewHomeLink} from '../vendor/jlpt-vocab/handoff.mjs';
 import type {Reference} from '../vendor/jlpt-vocab/handoff.mjs';
 import {resolveLexical} from '../vendor/jlpt-vocab/lexical.mjs';
@@ -19,7 +19,7 @@ function button(parent:HTMLElement,label:string,action:()=>void){
 function sourceLink(parent:HTMLElement,url:string,label:string){
  const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;parent.append(a);return a;
 }
-function japaneseText(parent:HTMLElement,d:JapaneseDefinition,entry:Entry,ja:boolean){
+function japaneseText(parent:HTMLElement,d:JapaneseDefinition,entry:Entry,ja:boolean,allExamples=false){
  const box=put(parent,'div','');box.className='dictionary-japanese';box.dataset.japaneseDefinition=d.key;
  put(box,'p',d.text).lang='ja';
  const kind=d.status==='reference'?(ja?'出典の参考説明・語義未対応':'来源参考 · 未对齐义项'):d.status==='candidate'?(ja?'対応候補・語義未確認':'候选关联 · 待确认义项'):d.status==='supplement'?(d.method==='ai_assisted'?(ja?'AI 補助の学習用説明':'AI 辅助补充'):(ja?'学習用の補足説明':'学习补充')):(ja?'人による確認済み説明':'人工审校释义');
@@ -27,9 +27,25 @@ function japaneseText(parent:HTMLElement,d:JapaneseDefinition,entry:Entry,ja:boo
  const line=put(box,'small',kind+' · '+review+' · '),source=entry.japaneseSources?.find(s=>s.id===d.source);
  if(source)sourceLink(line,source.url,source.name);else line.append(document.createTextNode(d.source));
  line.append(document.createTextNode(' · '+d.sourceEntry+' / '+d.sourceSense));
- for(const example of d.examples.slice(0,2)){
+ for(const example of d.examples.slice(0,allExamples?undefined:2)){
   const p=put(box,'p',(d.status==='supplement'?(ja?'補足例文：':'补充例句：'):(ja?'出典の例文：':'来源例句：'))+example);p.lang='ja';p.className='dictionary-source-example';
  }
+}
+function japaneseLearningText(parent:HTMLElement,note:JapaneseLearningNote,entry:Entry,language:DefinitionLanguage,ja:boolean){
+ const box=put(parent,'div','');box.className='dictionary-learning';box.dataset.japaneseLearning=note.definitionKey;box.lang='zh-CN';
+ put(box,'strong',ja?'中国語の学習説明':'中文学习说明');put(box,'p',note.explanationZh);
+ const line=put(box,'small',ja?'プロジェクト独自の学習補足 · AI 補助 · 未確認':'项目原创学习补充 · AI 辅助 · 未审校');
+ const source=entry.japaneseSources?.find(s=>s.id==='jmdict_ja_supplement');
+ if(source){line.append(document.createTextNode(' · '));sourceLink(line,source.url,ja?'プロジェクト出典':'项目来源');line.append(document.createTextNode(' · '));sourceLink(line,source.licenseUrl,source.license)}
+ for(const example of note.exampleTranslations){
+  const translation=put(box,'div','');translation.className='dictionary-learning-example';
+  if(language==='zh')put(translation,'p',example.ja).lang='ja';
+  put(translation,'p',(ja?'例文の中国語訳：':'例句中文：')+example.zh);
+ }
+ const usage=put(box,'details','');usage.className='dictionary-learning-usage';put(usage,'summary',ja?'用法・組み合わせ・使い分け':'用法、搭配与辨析');
+ put(usage,'p',note.usageZh);const list=put(usage,'ul','');
+ for(const collocation of note.collocations){const item=put(list,'li','');put(item,'span',collocation.ja).lang='ja';item.append(document.createTextNode(' — '+collocation.zh))}
+ put(usage,'p',note.distinctionZh);
 }
 function showEntry(panel:HTMLElement,e:Entry,locale:string,day:string,form:string,reading:string,ref:Reference,association?:LexicalCandidate,reviewed?:ContextReview){
  const ja=locale==='ja';
@@ -51,6 +67,10 @@ function showEntry(panel:HTMLElement,e:Entry,locale:string,day:string,form:strin
    const notice=put(content,'p',reason+(ja?'。利用可能な中国語または原文を表示します。':'，显示可用的中文或原文。'));notice.dataset.japaneseStatus=e.japaneseStatus??'unsupported';
    if(e.japaneseStatus==='error')button(content,ja?'日本語資料を再試行':'重试日语资料',()=>{const root=panel.closest<HTMLElement>('[data-shared-dictionary]');if(root){session=undefined;void openPanel(root)}});
   }
+  if(language!=='en'&&e.japaneseLearningStatus==='error'){
+   const notice=put(content,'p',ja?'中国語の学習補足を読み込めませんでした。読み込み済みの辞書説明は引き続き利用できます。':'中文学习补充暂时加载失败，已加载的词典释义仍可阅读。');notice.dataset.japaneseLearningStatus='error';notice.setAttribute('role','status');
+   button(content,ja?'学習補足を再試行':'重试学习补充',()=>{const root=panel.closest<HTMLElement>('[data-shared-dictionary]');if(root){session=undefined;void openPanel(root)}});
+  }
   const references=language==='ja'?japaneseReferences(e,{form,reading},supported):[];
   for(const status of ['reference','candidate'] as const){
    const rows=references.filter(d=>d.status===status);if(!rows.length)continue;
@@ -69,18 +89,21 @@ function showEntry(panel:HTMLElement,e:Entry,locale:string,day:string,form:strin
   const {readable,empty}=dictionarySenseGroups(e,{form,reading},language,supported);
   const count=put(content,'p',(ja?'表示できる語義：':'可读义项：')+readable.length+(ja?' 件':' 个'));count.dataset.readableSenseCount=String(readable.length);count.className='dictionary-sense-count';
   const senses=put(content,'div','');let allSenses=false;
-  function appendSense({sense:s,presentation:value,examples}:ReadableSense){
+  function appendSense({sense:s,presentation:value,examples,learningNotes}:ReadableSense){
    const block=put(senses,'div','');block.className='dictionary-sense';block.dataset.senseId=String(s.id);
    put(block,'small','Sense '+s.id+' · '+s.pos.join(' / '));
+   if(!(language==='zh'&&learningNotes.length&&value.language!=='zh')){
    const definition=put(block,'div','');definition.dataset.definitionLanguage=value.language;
    const fallback=language==='ja'?(ja?'対応する日本語説明なし。表示言語：':'暂无对齐的日语释义，显示'):language==='zh'?(ja?'中国語説明なし。表示言語：':'暂无中文释义，显示'):'';
    if(value.language==='ja'){
-    put(definition,'small','日本語');for(const d of value.definitions)japaneseText(definition,d,e,ja);
+    put(definition,'small','日本語');for(const d of value.definitions)japaneseText(definition,d,e,ja,learningNotes.some(note=>note.definitionKey===d.key));
    }else if(value.language==='zh'){
     put(definition,'small',(language==='ja'?fallback:'')+(ja?'中文・未確認':'中文 · 源译文未审校'));put(definition,'p',value.texts.join('；'));
    }else if(value.language==='en'||value.language==='original'){
     put(definition,'small',fallback+(value.language==='en'?'English（原文）':'原文'));put(definition,'p',value.glosses.map(g=>g.lang+': '+g.text).join('；'));
    }else put(definition,'small',ja?'例文のみ':'仅例句');
+   }
+   for(const note of learningNotes)japaneseLearningText(block,note,e,language,ja);
    for(const ex of examples.slice(0,2))put(block,'p',[ex.ja,ex.en].filter(text=>typeof text==='string'&&text.trim()).join(' — ')+' ['+ex.source_type+':'+ex.source_id+']');
   }
   const renderSenses=()=>{senses.replaceChildren();for(const row of readable.slice(0,allSenses?undefined:10))appendSense(row)};
@@ -147,7 +170,7 @@ async function openPanel(root:HTMLElement){
   }
   async function select(id:number,pair:Pair,association?:LexicalCandidate,reviewed?:ContextReview){
    panel!.replaceChildren();put(panel!,'p',ja?'語義を読み込み中…':'正在加载义项…');
-   try{const entry=await s.getEntry(id,{japanese:true});if(!entry||!entry.pairs.some(x=>referenceKey(id,x.form,x.reading)===referenceKey(id,pair.form,pair.reading)))throw Error('Dictionary pair changed');
+   try{const entry=await s.getEntry(id,{japanese:true,learning:true});if(!entry||!entry.pairs.some(x=>referenceKey(id,x.form,x.reading)===referenceKey(id,pair.form,pair.reading)))throw Error('Dictionary pair changed');
     const ref=await s.makeReference(id,pair.form,pair.reading);
     showEntry(panel!,entry,locale,s.metadata.created,pair.form,pair.reading,ref,association,reviewed);root.dataset.dictionaryState='done';
    }catch{session=undefined;panel!.replaceChildren();put(panel!,'p',ja?'辞書を取得できません。教材は変更されません。':'词库暂时无法获取，原教材不受影响。');button(panel!,ja?'再試行':'重试',()=>void openPanel(root));root.dataset.dictionaryState='error'}
