@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T01:32:33.301Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "VS Codeの二つの設定で、改善された箇所をどう切り分けますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "fec013b873b6f99d7c6b5a7cc1e81b2c1f0707e730283a5af929f6e20c4956a3",
+      "audioSha256": "c975981c9b4082f46af71db0f1786c2a23825bc57d32f4540bd5a3992ea0211b",
+      "durationSeconds": 5.334
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、テキストメイトの色付けと、画面を描く処理を分けます。ウェブアセンブリ版の色付けはウィンドウを開き直して、ファイル全体の処理が終わるまでを測ります。GPU描画は長い行や細かい表示を重ねた画面のスクロールを比べます。ただし、記事の数値は公式の環境のものなので、自分の機種でも測り直します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "d03b7e6abd36fb630f5e88eee127dfcbebc16a92e4a9176901fff98d0901b531",
+      "audioSha256": "f772c744db2d22aecd7e1f912430409d2a1316bc8b65f1d5124f1c72aad5f8e9",
+      "durationSeconds": 23.773,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "ポストグレスのプロキシで、読み取りをレプリカに回すときは何を確かめますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "2b961080d6981af12ea961385b76a10d0c5b4828e934735b06bfbaa69b5fcaec",
+      "audioSha256": "f40857695779b700eb717135ec1cd9aed721b5c19c9b3d68f778f0ade424fe3c",
+      "durationSeconds": 6.186
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "接続プールの上限と、どのトランザクションがレプリカへ行くかを見ます。記事のPGプロキシでは、動的ルーティングを接続ごとに有効にし、レプリカの接続を取れないときはプライマリへ戻します。ただし、更新した内容をすぐ読みたい場合は、レプリカの反映が遅れることがあるので、その接続では読み取りを振り分けません。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "3a106eaa4d07528df84045a9a735862bfa74c9cd0c9569d82b8539b174ac70df",
+      "audioSha256": "a57ac4f1fe8b5521001f77ddab227dc7dc7305ccf3dbe48e6373084f89a14599",
+      "durationSeconds": 23.497,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "日次と月次のバックアップが同じ時刻に走ると、復旧ポイントはどうなりますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "a03f4914b98bc4b3eee2229a9a087e719155858476827890cf958602339718fa",
+      "audioSha256": "16ce9a694364c289dc6236faa774ca01f9a25a612c41abff8409f60da8fbaa60",
+      "durationSeconds": 6.198
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "記事では、東京のイービーエスを同じ保存先にバックアップし、保持期間を一日と二日に分けています。一つのプランで時刻が重なると、長く残すほうだけが作られました。別のプランでは二つとも成功しました。ただし、コピーを使わない例なので、別の保存先へ送る運用では同じ条件で検証します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "af1fe65019fd9ba5904639e3d9caedb2e9d69768d1a145400ca2e07ee0b5b5c9",
+      "audioSha256": "656aa7823af8c18d0d80f17294dd0c0f86b792b6964b065f7d58e15a02630ec4",
+      "durationSeconds": 22.635,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "AIに社内の申請を見てもらう前に、どんな入力確認を入れますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "a322aec4e90cf873e4979cb9a2a21ad5a414748eb3becbed14a22fb4de6bfdd3",
+      "audioSha256": "fd3d26a2a4a0a1de6bcf704bbd6c6634cf75756c2ed557f7ba225df5a4ffc5fc",
+      "durationSeconds": 5.466
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "まず、申請が重複していないか、資料を読む権限があるかを確認します。この記事のフローでは、原本の更新時刻と同期の完了時刻を比べ、参照用の資料が古ければそこで止めます。読めない資料も、存在しない資料とは分けます。ただし、デビンの出力は下書きなので、返却する文面は担当者が根拠を確認して確定します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "cbd20622f78ba959e657c40f54cd2ac0b35bd88bc669361ab0eced5da796d207",
+      "audioSha256": "0284449a72ed0fd3360844dd5acad91a89f02eb65201823a41c5c6181e7c7b9c",
+      "durationSeconds": 25.387,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "会話の後に条件付きで通知する処理は、どのようにテストしますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "e1f9cbcf93bfb25e75b31741c58abb776bfa92fc9b7ea87c035c8358faf261b6",
+      "audioSha256": "7feea63b15da449a821c2d13aa60850f5d1ba84e24fd36b1923d0536fbc8a4f0",
+      "durationSeconds": 5.129
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "会話が終わったら、折り返しが必要かを先に判定します。会話の識別子や時間帯は変数に入れて、後ろのステップへ渡します。テストでは判定を実際に動かしても、外部へのリクエストはモックにして、希望がないときに進まないことも確かめます。ただし、記事は短いチャットの事例なので、通話の処理時間は別に測ります。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "6fb9119a31be9c7307a183d9967b078ebb673a3d11dd8c945b2a8f4a972eea20",
+      "audioSha256": "49037fa383e746cd8181b979fc3cda456f21b3dcb49f706ef5814c67204ed386",
+      "durationSeconds": 24.239,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "画面が重い原因を探すとき、どんな二つの指標を分けますか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "6627ceac7732e8c450e5b6313f621d5d3e4e6af528026736b9fad393809cc335",
+      "audioSha256": "2dda8c725b8e4a12b13121977c1a975b641ef51e070e50314bf6f61d9066cdc8",
+      "durationSeconds": 4.874
+    },
+    {
+      "index": 2,
+      "text": "同じ対象の処理をまとめたとき、何を数え直しますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "5709fc9eec23ab7d5d458aca5b98ff61d9e306dd8589605f1e19dab2cd4566b3",
+      "audioSha256": "6183fcbcf327d75c3ee095b4114c3199c0ee10c8c3aa18699b04845d7ae0e310",
+      "durationSeconds": 4.7
+    },
+    {
+      "index": 3,
+      "text": "AIの処理を公開する前後で、何を確かめますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "e9e0a7510098f25364d20d4e1ff2979f8edfd26ff68c448d0790dfa6ce42fa25",
+      "audioSha256": "762854132dcb5c15b889d2bc1a6eae8d5e49f053d94660086ecd95278e2d14ef",
+      "durationSeconds": 4.42
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      20,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-09T01:32:35.251Z"
+}
