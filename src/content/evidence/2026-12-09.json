@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-09T01:15:20.779646+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-09-top-1",
+      "url": "https://qiita.com/shahin0809/items/e55faa315d644e9f0491",
+      "source": "Qiita",
+      "topic": "開発ツール",
+      "capturedAt": "2026-12-09T01:05:25.058988+00:00",
+      "snapshotSha256": "43e1363293b4ca15bdfbe5c29725ff055d6833320eb819d2188130c8b495e64b",
+      "accessNote": "Original Qiita article and corroborating VS Code 1.149 release note: https://code.visualstudio.com/updates/v1_149/ .",
+      "originalTitle": "VS Code 1.149からエディタが軽くなる！？GPU 描画と WebAssembly ハイライトの設定方法と公式の測定まとめ",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "VS Code 1.149 offers separate experimental settings for TextMate tokenization and GPU rendering.",
+          "quote": "エディタそのものを速くする Experimental 設定が2つ",
+          "locator": "はじめに",
+          "conditions": "VS Code 1.149.0; author enabled settings. Measurements cited from official M5 Pro test and separate dense editor setup.",
+          "usedIn": {
+            "zh": "这篇 Qiita 文章用 VS Code 1.149 演示两项实验功能如何生效。",
+            "ja": "Qiitaの解説では、VS Code 1.149で追加された二つの実験的な設定を有効にして、変更が反映される条件を確認しています。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "Official M5 Pro timings cover tokenization of eight language files; separate dense-rendering results report 68 to 115 fps.",
+          "quote": "35.7 秒 → 18.8 秒",
+          "locator": "公式の測定（WebAssembly）",
+          "conditions": "VS Code 1.149.0; author enabled settings. Measurements cited from official M5 Pro test and separate dense editor setup.",
+          "usedIn": {
+            "zh": "作者分开引用了官方的两类测量。",
+            "ja": "採用された変更の説明に載っている測定では、M5 ProのmacOSで8言語のファイルを開いて全行の色付けが終わるまでが35.7秒から18.8秒になりました。",
+            "interview": "まず、テキストメイトの色付けと、画面を描く処理を分けます。ウェブアセンブリ版の色付けはウィンドウを開き直して、ファイル全体の処理が終わるまでを測ります。GPU描画は長い行や細かい表示を重ねた画面のスクロールを比べます。ただし、記事の数値は公式の環境のものなので、自分の機種でも測り直します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "The article author tried enabling settings; cited timings originate with the VS Code team.",
+          "quote": "私の環境で設定を有効にするところまで",
+          "locator": "はじめに",
+          "conditions": "VS Code 1.149.0; author enabled settings. Measurements cited from official M5 Pro test and separate dense editor setup.",
+          "usedIn": {
+            "zh": "不过这些数字来自发布团队的指定环境，作者在自己的机器上确认的是选项能开启。",
+            "ja": "同じ画面でもトークン化にかかる時間と描画の滑らかさは別の指標です。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "用明示条件的对照数据解释什么情况下 GPU 才能带来可见变化。",
+            "ja": "計測結果から、どちらの設定がどの待ち時間に効くかを説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-09-top-2",
+      "url": "https://www.publickey1.jp/blog/26/postgresqlpg_proxydatadog.html",
+      "source": "Publickey",
+      "topic": "データ基盤",
+      "capturedAt": "2026-12-09T01:05:24.997138+00:00",
+      "snapshotSha256": "aa5ef8215197f36bf44b6a6adf556587cc87352b13c57ebe54d1a835fe92c590",
+      "accessNote": "Original Publickey article; date fixed by its feed. Datadog technical explanation: https://www.datadoghq.com/blog/open-source-pg-proxy/ .",
+      "originalTitle": "PostgreSQLの大規模処理を支えるコネクションプーリング、ロードバランシング、ヘルスチェックなどを統合した「PG Proxy」、Datadogがオープンソースで公開",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "Publickey describes combining pooling, routing, health checks and integrations in Datadog’s Go proxy.",
+          "quote": "これらの機能を1つのプロキシとして実装",
+          "locator": "PG Proxyについて",
+          "conditions": "Vendor production counts, not a general benchmark. Dynamic routing is opt-in and application consistency depends on replica lag.",
+          "usedIn": {
+            "zh": "Datadog 把原先分散在 PgBouncer、HAProxy 和 Envoy 上的管理职责收拢到 Go 代理。",
+            "ja": "Publickeyは、DatadogがGoで作ったPG Proxyの公開を報じています。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "Vendor docs detail opt-in transaction routing, eligible reads and fallback to the primary.",
+          "quote": "レプリカが利用できない場合はプライマリDBにフォールバック",
+          "locator": "読み取り/書き込みルーティング",
+          "conditions": "Vendor production counts, not a general benchmark. Dynamic routing is opt-in and application consistency depends on replica lag.",
+          "usedIn": {
+            "zh": "开发方说明动态路由需由客户端连接主动启用。",
+            "ja": "開発元の説明では、動的ルーティングはクライアント接続ごとに有効にします。",
+            "interview": "接続プールの上限と、どのトランザクションがレプリカへ行くかを見ます。記事のPGプロキシでは、動的ルーティングを接続ごとに有効にし、レプリカの接続を取れないときはプライマリへ戻します。ただし、更新した内容をすぐ読みたい場合は、レプリカの反映が遅れることがあるので、その接続では読み取りを振り分けません。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "Production figures are vendor measurements; Datadog specifies the units as protocol messages.",
+          "quote": "月間4兆件の処理",
+          "locator": "Datadog社内の利用状況",
+          "conditions": "Vendor production counts, not a general benchmark. Dynamic routing is opt-in and application consistency depends on replica lag.",
+          "usedIn": {
+            "zh": "Datadog 报告的生产规模为每月四万亿条协议消息，每核每秒超过一千条。",
+            "ja": "Datadogの報告値は、月間4兆件のプロトコルメッセージと1コア当たり毎秒千件超です。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "它从应用接入点出发，说明集中路由能省下哪些迁移协调工作。",
+            "ja": "機能をプロキシに集約した場合の利点と、レプリカ側の整合性の条件を考えられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-09-top-3",
+      "url": "https://dev.classmethod.jp/articles/aws-backup-overlapping-daily-monthly-plans/",
+      "source": "DevelopersIO",
+      "topic": "クラウド運用",
+      "capturedAt": "2026-12-09T01:05:24.909318+00:00",
+      "snapshotSha256": "8ae1110610c10d1a58668e63807eb44fdb3c08b4378fc7c5299fc6520dfc75c1",
+      "accessNote": "Original DevelopersIO case; AWS describes overlap across start windows: https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html .",
+      "originalTitle": "AWS Backupで日次と月次のバックアップが同じ時刻に重なったとき、別のプランと同じプランで動きを比べてみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "The test used an unattached 1 GiB Tokyo EBS volume and a single vault; two daily runs were configured with different retention.",
+          "quote": "どのインスタンスにもアタッチしていない1GiBのEBSボリューム",
+          "locator": "検証環境",
+          "conditions": "A single Tokyo EBS test environment with no copy; same 00:10 schedule with 1-day and 2-day retention in place of a real monthly cadence.",
+          "usedIn": {
+            "zh": "DevelopersIO 用东京区域未挂载的 1 GiB EBS 盘，试验日常与长期保留的快照规则同时运行时会产生几个恢复点。",
+            "ja": "日次と月次のバックアップが被った場合を、AWS Backupで検証した記事です。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "One plan produced one recovery point with longer retention, while separate plans produced two successful jobs and points.",
+          "quote": "プランごとに復旧ポイントが作られました",
+          "locator": "結論",
+          "conditions": "A single Tokyo EBS test environment with no copy; same 00:10 schedule with 1-day and 2-day retention in place of a real monthly cadence.",
+          "usedIn": {
+            "zh": "同一计划下，AWS Backup 只执行保留更久的一条规则，留下一个恢复点。",
+            "ja": "一つのプランに二つのルールを入れた場合は、保持2日の復旧ポイントだけが残りました。",
+            "interview": "記事では、東京のイービーエスを同じ保存先にバックアップし、保持期間を一日と二日に分けています。一つのプランで時刻が重なると、長く残すほうだけが作られました。別のプランでは二つとも成功しました。ただし、コピーを使わない例なので、別の保存先へ送る運用では同じ条件で検証します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "In the reported same-time case, two recovery points do not add another recovery time.",
+          "quote": "戻せる時点は増えません",
+          "locator": "月次を足すときの考え方",
+          "conditions": "A single Tokyo EBS test environment with no copy; same 00:10 schedule with 1-day and 2-day retention in place of a real monthly cadence.",
+          "usedIn": {
+            "zh": "观察结果时应把备份份数与覆盖的时间点分开。",
+            "ja": "同時刻の復旧ポイントを増やさずに済ませるには、対象を一つのプランで扱えるかを調べます。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "用实际作业记录解释备份份数与可恢复时点数的关系。",
+            "ja": "運用の設計をプラン、ルール、復旧ポイントの三つに分けて説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-09-top-4",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67912/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "AI業務設計",
+      "capturedAt": "2026-12-09T01:05:25.590297+00:00",
+      "snapshotSha256": "50f482e328fe1546f654e4ffb031fecdbeb50bc2dff4b05ade96b9860d0ee1db",
+      "accessNote": "Original CyberAgent internal workflow case; concise evidence only.",
+      "originalTitle": "非エンジニアがDevinで「エンジニア版AI番付」の事前チェックを仕組み化するまで",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "n8n checks Slack submissions before starting Devin; staff approve the feedback.",
+          "quote": "入力や重複申請を確認する",
+          "locator": "個別に実行していた確認をワークフローへ",
+          "conditions": "Internal preparatory workflow and human review, with no before/after accuracy or labor benchmark.",
+          "usedIn": {
+            "zh": "CyberAgent 的团队为提交 AI 应用材料的组织增加了一轮反馈。",
+            "ja": "サイバーエージェントの事例では、組織がAI活用の取り組みを提出する前に証左がそろっているかを確認します。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The workflow guards freshness and distinguishes absence from lack of access.",
+          "quote": "元資料の更新日時と同期完了日時を比べ",
+          "locator": "参照する範囲と資料の新しさを確認する",
+          "conditions": "Internal preparatory workflow and human review, with no before/after accuracy or labor benchmark.",
+          "usedIn": {
+            "zh": "证据通过专用存储提供，流程比对原件更新时间与同步完成时间，避免使用旧副本。",
+            "ja": "Devinが読む範囲は、対象組織の資料を同期した参照用ストレージに絞っています。",
+            "interview": "まず、申請が重複していないか、資料を読む権限があるかを確認します。この記事のフローでは、原本の更新時刻と同期の完了時刻を比べ、参照用の資料が古ければそこで止めます。読めない資料も、存在しない資料とは分けます。ただし、デビンの出力は下書きなので、返却する文面は担当者が根拠を確認して確定します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "The workflow prepares a preliminary suggestion, not the official evaluation; people review it before return.",
+          "quote": "評価案は必ず人が確認してから返す",
+          "locator": "返却前に人が内容を確認する",
+          "conditions": "Internal preparatory workflow and human review, with no before/after accuracy or labor benchmark.",
+          "usedIn": {
+            "zh": "运营人员核对草稿的措辞与依据，再确定返还内容。",
+            "ja": "用意した資料をもとに、Devinが追加資料や改善案を下書きします。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "可学习怎样把「请参考最新材料」转成可以核查的工作流条件。",
+            "ja": "機械的な事前確認を入れる箇所が、処理の順序から分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-09-top-5",
+      "url": "https://dev.classmethod.jp/articles/elevenagents-routines-conversation-followup/",
+      "source": "DevelopersIO",
+      "topic": "対話AI",
+      "capturedAt": "2026-12-09T01:05:24.975335+00:00",
+      "snapshotSha256": "6338cf0e4b43cad6f488c917db8628e77a45f5946f027a6c31c0a2433a0336c2",
+      "accessNote": "Original DevelopersIO prototype with separate mock and live test observations.",
+      "originalTitle": "ElevenAgentsのRoutinesで、会話が終わったあとのフォローアップを自動化してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "The conversation-ended trigger passes extracted values to an agent that determines whether a follow-up is needed.",
+          "quote": "会話が終わるとルーティンの実行が始まり",
+          "locator": "折り返しが必要な会話だけを外部 API に通知するルーティン",
+          "conditions": "ElevenAgents beta, two short text previews, echo endpoint, draft HTTP mocked; no universal latency bound.",
+          "usedIn": {
+            "zh": "ElevenAgents 的 Routines 测试用家具售后聊天举例。",
+            "ja": "ElevenAgentsのRoutinesは、会話が終わった後の処理を組み立てるベータ機能です。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Draft tests mocked outbound calls, placed trigger values in variables and exercised both conditions.",
+          "quote": "Agent ステップを Live、HTTP request を Mock",
+          "locator": "Mock と Live を切り替えてテストする",
+          "conditions": "ElevenAgents beta, two short text previews, echo endpoint, draft HTTP mocked; no universal latency bound.",
+          "usedIn": {
+            "zh": "后续步骤的输入列表无法直接选择某些触发字段，作者先把会话 ID 和时段放进变量。",
+            "ja": "後ろのステップから直接選べない会話IDなどは、変数を経由して渡します。",
+            "interview": "会話が終わったら、折り返しが必要かを先に判定します。会話の識別子や時間帯は変数に入れて、後ろのステップへ渡します。テストでは判定を実際に動かしても、外部へのリクエストはモックにして、希望がないときに進まないことも確かめます。ただし、記事は短いチャットの事例なので、通話の処理時間は別に測ります。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "Two short text sessions started about four seconds after ending; not a call-length or production benchmark.",
+          "quote": "2回とも End chat を押してから約4秒",
+          "locator": "検証結果の考察",
+          "conditions": "ElevenAgents beta, two short text previews, echo endpoint, draft HTTP mocked; no universal latency bound.",
+          "usedIn": {
+            "zh": "两次短文本聊天从结束到执行启动约四秒。",
+            "ja": "実行履歴には各ステップの入力と出力が残るため、条件で止まったのか、先へ進んだのかを区別できます。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "把终端反馈、日志与请求对应起来，便于验收工作流。",
+            "ja": "条件付きの処理で、どの入力がどこまで届いたかを調べられます。"
+          }
+        }
+      ]
+    }
+  ]
+}
