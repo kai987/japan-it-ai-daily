@@ -47,7 +47,7 @@ jobs:
       - name: Build
         run: npm run build
       - name: Install browser for regression checks
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Verify browser interactions
         run: npm run test:browser
       - name: Retain learning UI verification

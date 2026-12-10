@@ -96,7 +96,7 @@ jobs:
       - name: Build candidate
         run: npm run build
       - name: Install browser
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps --only-shell chromium
       - name: Fast report speech smoke
         run: npm run test:browser:speech-smoke
       - name: Full browser regression
