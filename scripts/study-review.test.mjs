@@ -70,12 +70,17 @@ test('historical grammar is supplemented without retroactively adding vocabulary
  expect(archive.lessons['2026-08-14'].zh.studyGrammarCount).toBe(5);
  expect(archive.lessons['2026-08-15'].zh.studyGrammarCount).toBe(3);
 });
-test('snapshot exports separate complete historical grammar without overwriting old vocabulary',()=>{
+test('snapshot includes early vocabulary and complete grammar alongside the existing review lessons',()=>{
  const snapshot=exportStudySnapshot(archive,'a'.repeat(40));
  expect(Object.keys(snapshot.grammarLessons)).toEqual(Object.keys(archive.lessons));
  expect(snapshot.lessons['2026-09-09']).toBeUndefined();
  expect(snapshot.grammarLessons['2026-09-09'].grammar).toEqual([...archive.lessons['2026-09-09'].zh.grammar,...archive.lessons['2026-09-09'].zh.reviewGrammar]);
  expect(snapshot.grammarLessons['2026-08-15'].reviewGrammarNote).toBeTruthy();
+ const early = Object.entries(archive.lessons).filter(([date]) => date < REVIEW_POLICY.effectiveFrom);
+ expect(early).toHaveLength(37);
+ expect(snapshot.historicalVocabularyLessons).toEqual(Object.fromEntries(early.map(([date, day]) => [
+  date, { issueNumber: day.issueNumber, vocabulary: day.zh.vocabulary },
+ ])));
 });
 
 test('issue 115 explains reading vocabulary in both languages while retaining the formal cards', () => {
