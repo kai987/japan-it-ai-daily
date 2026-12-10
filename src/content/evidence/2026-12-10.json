@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-10T11:37:15.610780+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-10-top-1",
+      "url": "https://zenn.dev/progate/articles/progate-browser-os-overview",
+      "source": "Zenn",
+      "topic": "ブラウザー実行環境",
+      "capturedAt": "2026-12-10T11:28:48.262530+00:00",
+      "snapshotSha256": "7b6e70716faa19ce83735f3a06cc8885fb81e1cd65e2b7afcbac9d9f0d54c1c7",
+      "accessNote": "Original Zenn Progate engineering article. Benchmarks quoted as the author’s comparison under limited conditions.",
+      "originalTitle": "Progate の演習環境はブラウザーの中の自作 OS で動いている",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "BrowserOS has a TypeScript kernel on the browser main thread and Wasm processes using workers and Linux-style imports.",
+          "quote": "カーネルは TypeScript で書いてあり",
+          "locator": "ブラウザーの中に OS を作った",
+          "conditions": "Author implementation case. Linux-style syscall compatibility sampled using Alpine C comparisons, and author loop tests against unkernel. Not an across-device performance claim.",
+          "usedIn": {
+            "zh": "Progate 将终端、编辑器和预览变成浏览器内操作系统的进程。",
+            "ja": "Progateは、学習者ごとにサーバーでVMを用意していた演習環境をブラウザー内へ移しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "Both native Wasm and emulated user-space applications use the same BrowserOS resources; a window server handles drawing and input.",
+          "quote": "ユーザー空間の x86-64 エミュレーター blink",
+          "locator": "x86 の Linux アプリも動く",
+          "conditions": "Author implementation case. Linux-style syscall compatibility sampled using Alpine C comparisons, and author loop tests against unkernel. Not an across-device performance claim.",
+          "usedIn": {
+            "zh": "团队让演习常用程序走预编译的 Wasm 路径，也让未移植的 x86-64 程序经 blink 模拟指令。",
+            "ja": "演習で頻繁に使う処理はWasmにビルドして用意し、未移植のx86-64アプリにはWasm化したユーザー空間エミュレーターblinkを使います。",
+            "interview": "プロゲートの環境では、プログラムを一つずつウェブワーカーで動かします。普通のワズム版も、ブリンクで動かすエックス八六版も、ファイルやソケットは同じカーネルに頼るので、互いにデータを渡せます。ただし、記事で速さを比べたのはノードとパイソンのループなので、すべての処理が同じ割合で速くなるとは考えません。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "Author reports selected loop comparison, not general throughput. Alpine comparison and the unreleased desktop are distinct.",
+          "quote": "Node のループは約 14 倍",
+          "locator": "よく使うものは wasm にして用意しておき、速く動かす／unkernelとの比較",
+          "conditions": "Author implementation case. Linux-style syscall compatibility sampled using Alpine C comparisons, and author loop tests against unkernel. Not an across-device performance claim.",
+          "usedIn": {
+            "zh": "原文给出了与 unkernel 的局部对照，同样的循环下 Node 约快 14 倍、Python 约快 7 倍。",
+            "ja": "開発元の手元でunkernelと同じループを比較した際は、BrowserOSのNodeが約14倍、Pythonが約7倍速く終わったと報告しています。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "它说明了浏览器演习环境为何从运行时逐步演化出复用的内核。",
+            "ja": "環境をブラウザーに移した理由から、互換用と演習用で実行経路を使い分ける設計まで追えます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-10-top-2",
+      "url": "https://www.m3tech.blog/entry/3way-merge-on-save",
+      "source": "エムスリーテックブログ",
+      "topic": "並行編集",
+      "capturedAt": "2026-12-10T11:28:48.378210+00:00",
+      "snapshotSha256": "08d945b128bd75c6503d2ebb3c639da57764ed0962d0910eb376f80ed94b1792",
+      "accessNote": "Original M3 engineering article discovered through Hatena Technology. The original article carries publishing time and headline in metadata.",
+      "originalTitle": "Webの設定画面は3-wayマージで保存しよう",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "Keep the edited value and its original value, then combine them against the current database state.",
+          "quote": "DBの現在値 (c)",
+          "locator": "さあ、3-wayマージだ",
+          "conditions": "Design analysis of independently mergeable fields. Must check the final constraints and use transaction-scoped current values. No production throughput data.",
+          "usedIn": {
+            "zh": "同一个设置页面可以一直开着。",
+            "ja": "Webの設定画面では、開いた時点の一覧を丸ごと保存すると、その間に別の利用者が保存した変更を消してしまうことがあります。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "For set-like fields use additions and removals; scalar changes that disagree are a conflict.",
+          "quote": "増えた項目をDB現在値に加え",
+          "locator": "複数選択型・順不同リスト指定型",
+          "conditions": "Design analysis of independently mergeable fields. Must check the final constraints and use transaction-scoped current values. No production throughput data.",
+          "usedIn": {
+            "zh": "判断方式随字段含义而变。",
+            "ja": "一つの数値や選択肢では、片方だけが変更したときはその値を残し、両方が同じ値に変更したときも保存できます。",
+            "interview": "利用者が画面を開いたときの値と、編集後の値を両方送ります。サーバーは保存時にデータベースの今の値も読み、片方だけの変更なら残します。順不同のリストは追加と削除を今の値へ反映できます。ただし、両方が別の数値に変えたり、合成後に選べる数を超えたりしたら、書き込まずに利用者へ知らせます。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "Lock the current row during the save transaction and reject conflicts or invalid combined constraints; conceptual design examples, no measured performance.",
+          "quote": "現在のDB上の設定レコードをSELECT FOR UPDATE",
+          "locator": "設定の保存処理はこうなる",
+          "conditions": "Design analysis of independently mergeable fields. Must check the final constraints and use transaction-scoped current values. No production throughput data.",
+          "usedIn": {
+            "zh": "例子把读当前行、执行合并、检查限制和提交放在保存的事务内，用行锁避免最后写入时再发生竞态。",
+            "ja": "保存時はSELECT FOR UPDATEで対象行を読み、マージ後の値で制約を確認してから書き込みます。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "适用于分析「后来保存的人赢」如何造成丢失更新，以及何时能安全保留两侧改动。",
+            "ja": "二人の編集結果を保存できる条件と、競合として扱う条件を整理できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-10-top-3",
+      "url": "https://dev.classmethod.jp/articles/snowflake-try-violation-actions/",
+      "source": "DevelopersIO",
+      "topic": "データ品質",
+      "capturedAt": "2026-12-10T11:28:48.159820+00:00",
+      "snapshotSha256": "1d9b5898399f70ef8e6387e116b7e4b3583c7b2cc8d1e2224b7fb9c51767f07b",
+      "accessNote": "Original DevelopersIO article and Snowflake public preview documentation at https://docs.snowflake.com/en/user-guide/data-quality-skip-downstream-refresh .",
+      "originalTitle": "[新機能]Snowflakeのデータ品質違反時に自動でアクションを実行できるViolation Actionsを試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "The Preview can skip downstream refresh and run a remediation Task on an expectation violation.",
+          "quote": "下流のDynamic Tableのリフレッシュをスキップ",
+          "locator": "Violation Actions for data quality checksとは",
+          "conditions": "Public Preview as of Dec 9. Scenario tests NULL using system DMF and controlled rows. Quality gates are evaluated with downstream refresh attempts; the source separates runtime from declarative capability.",
+          "usedIn": {
+            "zh": "Snowflake 的 Violation Actions 处于公开预览。",
+            "ja": "Snowflakeでは、Data Metric Functionの期待値に違反したときの処理を関連付けに設定する機能が公開プレビューになりました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "The author checked 22 valid rows, 3 quarantined rows, and the effect of two new valid rows on the corresponding date of the downstream aggregate.",
+          "quote": "正常22件（101〜122）のみ",
+          "locator": "テーブルの最終状態",
+          "conditions": "Public Preview as of Dec 9. Scenario tests NULL using system DMF and controlled rows. Quality gates are evaluated with downstream refresh attempts; the source separates runtime from declarative capability.",
+          "usedIn": {
+            "zh": "实验向初始记录中加入 2 条正常订单与 3 条空金额订单。",
+            "ja": "試験では正常行と一緒に異常行3件を追加しました。",
+            "interview": "記事では金額の空欄を数えて、違反時に異常行を隔離するタスクを起動し、下流の集計の更新を止めます。隔離後にもう一度チェックし、ゼロ件になって正常な行が集計へ入ったことを確認します。ただし、修復が速いと更新を止めた履歴が残らないので、タスクの成否と下流の更新履歴は分けて見ます。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "Data is screened on refresh attempts. An early repair can result in no recorded skip.",
+          "quote": "Taskの修復が速いと、スキップ履歴が残らない",
+          "locator": "下流Dynamic Tableのリフレッシュ履歴",
+          "conditions": "Public Preview as of Dec 9. Scenario tests NULL using system DMF and controlled rows. Quality gates are evaluated with downstream refresh attempts; the source separates runtime from declarative capability.",
+          "usedIn": {
+            "zh": "要确认门禁是否真的拦住一次刷新，应查看动态表的刷新状态，而不能只看 Task 是否完成。",
+            "ja": "抑止は下流がリフレッシュを試みるときに働きます。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "原文给出了如何分开验收规则命中、异常隔离和下游正常更新。",
+            "ja": "異常を見つける処理と、下流を止めたり再開したりする処理を実行履歴から追えます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-10-top-4",
+      "url": "https://dev.classmethod.jp/articles/agentcore-memory-built-in-strategies-behavior/",
+      "source": "DevelopersIO",
+      "topic": "AIメモリー",
+      "capturedAt": "2026-12-10T11:28:48.213930+00:00",
+      "snapshotSha256": "1b527e8d1f55eeee4cf1e945adcd1fb48dec3748b01699e9e1b83e182875a8c8",
+      "accessNote": "Original DevelopersIO evaluation. Built-in strategies documentation at https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/long-term-configuring-built-in-strategies.html .",
+      "originalTitle": "AgentCore Memory の組み込みストラテジーの基本的な挙動を確認する",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "Fixed CreateEvent input controls conversation variance for three built-in memory strategies and separate namespaces.",
+          "quote": "ストラテジーに渡る内容を揃えられないためです",
+          "locator": "会話の保存方法",
+          "conditions": "Three fixed prompts/scenarios per strategy in Tokyo, each repeated three times. Sampled record-content comparison, not a benchmark or guarantee of responses.",
+          "usedIn": {
+            "zh": "作者想比较 AgentCore 长期记忆到底会留下什么，而不是比较聊天模型的回答。",
+            "ja": "Amazon Bedrock AgentCore Memoryの検証では、一つのメモリーにSemantic、User Preference、Summaryを設定します。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The second input yielded Semantic counts of 5,6,6 and preference counts of 2,1,2. The observed Summary included assistant content.",
+          "quote": "5、6、6 件",
+          "locator": "検証結果／S2",
+          "conditions": "Three fixed prompts/scenarios per strategy in Tokyo, each repeated three times. Sampled record-content comparison, not a benchmark or guarantee of responses.",
+          "usedIn": {
+            "zh": "测试在东京区域对三个会话场景各运行三次。",
+            "ja": "東京リージョンで雑談や好みの変化を含む三つのシナリオを、それぞれ3回試しています。",
+            "interview": "実際のチャットでは返事が毎回変わるので、決まった発話を直接イベントとして入れます。事実、好み、会話の要約は別の名前空間で読みます。記事の試験では、アシスタントの発話が要約に残りました。ただし、同じ会話でも抽出の件数には揺れがあるので、件数だけでなく何を保存したかまで確かめます。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "Changes sometimes updated an existing memory record. Observations are limited to the author-selected scenarios and default configuration.",
+          "quote": "既存のレコードが更新される様子",
+          "locator": "おわりに",
+          "conditions": "Three fixed prompts/scenarios per strategy in Tokyo, each repeated three times. Sampled record-content comparison, not a benchmark or guarantee of responses.",
+          "usedIn": {
+            "zh": "进一步试了偏好变化，观察到已有记录随新内容更新。",
+            "ja": "好みを変えた試験では、既存の記憶が更新される様子も確認しています。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "适合用来设计长期记忆的可重复验收，而不是仅凭一次成功对话判断。",
+            "ja": "AIの記憶がどう作られ、何が検索対象に入るのかを、試験で得たレコードから読めます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-10-top-5",
+      "url": "https://dev.classmethod.jp/articles/s3-object-tag-metadata-update/",
+      "source": "DevelopersIO",
+      "topic": "オブジェクトストレージ",
+      "capturedAt": "2026-12-10T11:28:48.115867+00:00",
+      "snapshotSha256": "8751f008cba22f9a3b2260ee35caa839769bc557252ac295aaae949f69e25a26",
+      "accessNote": "Original DevelopersIO experiment comparing S3 object tag edits and user metadata replacement.",
+      "originalTitle": "Amazon S3 のオブジェクトタグとメタデータの変更時の挙動を比較してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "Tokyo general-purpose versioned bucket tested both kinds of metadata on one object.",
+          "quote": "バケットのバージョニングを有効にした状態",
+          "locator": "結論／検証環境",
+          "conditions": "Tokyo general-purpose bucket, Versioning enabled and public access blocked. Tags carried forward in the metadata copy. No cost or performance measurement.",
+          "usedIn": {
+            "zh": "同一个 S3 对象可以同时带标签和用户定义元数据。",
+            "ja": "Amazon S3のオブジェクトには、タグとユーザー定義メタデータという二つの方法でキーと値の情報を付与できます。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Changing only the object tags left the existing ID and version count in place. Copy/replace of custom metadata produced a new version.",
+          "quote": "タグの変更前後でバージョン ID に変化はなく",
+          "locator": "オブジェクトタグを変更する",
+          "conditions": "Tokyo general-purpose bucket, Versioning enabled and public access blocked. Tags carried forward in the metadata copy. No cost or performance measurement.",
+          "usedIn": {
+            "zh": "作者先编辑标签，读取对象时看到新值，版本数仍为 1，ID 也相同。",
+            "ja": "検証は東京リージョンの汎用バケットで、バージョニングを有効にして行いました。",
+            "interview": "記事のバージョニングを有効にしたバケットでは、タグだけを編集しても同じバージョンのままでした。ユーザー定義メタデータを変えるときは、同じキーにコピーし直します。この場合は新しい版ができ、古い版に前の値が残ります。ただし、古い版をいつまで残すかは運用の設定次第なので、保存期間も別に確かめます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "Before and after values can be recovered from separate versions; the test explicitly copied tags and did not measure cost.",
+          "quote": "旧バージョンのメタデータを確認したところ",
+          "locator": "ユーザー定義メタデータを変更する",
+          "conditions": "Tokyo general-purpose bucket, Versioning enabled and public access blocked. Tags carried forward in the metadata copy. No cost or performance measurement.",
+          "usedIn": {
+            "zh": "若在上传之后频繁改变额外属性，应比较是否需要新增对象版本、旧版保留多久，以及复制时需要保留哪些标签。",
+            "ja": "後者では2版になり、メタデータの新しい値を使いつつ、旧版から変更前の値も参照できました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "给出了核验属性变更是否会留下新对象版本的最小对照。",
+            "ja": "属性変更のAPIが版管理に影響するかを、同一オブジェクトで見比べられます。"
+          }
+        }
+      ]
+    }
+  ]
+}
