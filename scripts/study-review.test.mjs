@@ -15,21 +15,22 @@ test('issue numbers count published dates even when calendar dates have gaps',()
  expect(issueNumbers(['2026-09-03','2026-09-01','2026-09-01'])).toEqual({'2026-09-01':1,'2026-09-03':2});
  expect(archive.lessons['2026-09-18'].issueNumber).toBe(38);
 });
-test('September 18 fills 20 words and 7 grammar without inventing new cards',()=>{
+test('September 18 fills 20 words and uses all six body-attested grammar candidates',()=>{
  const day=archive.lessons['2026-09-18'].zh;
  expect(day.vocabulary).toHaveLength(17); expect(day.reviewVocabulary).toHaveLength(3);
- expect(day.grammar).toHaveLength(0); expect(day.reviewGrammar).toHaveLength(7);
+ expect(day.grammar).toHaveLength(0); expect(day.reviewGrammar).toHaveLength(6);
+ expect(day.reviewGrammar.map(card => card.identity)).toEqual(['につれて','一方で','わけではない','べきだ','に対して','ために']);
 });
 test('review identity was introduced earlier and really occurs on its report date',()=>{
  for(const [date,day] of Object.entries(archive.lessons)) for(const locale of ['zh','ja']) for(const kind of ['Vocabulary','Grammar']){
   const newItems=day[locale][kind.toLowerCase()], reviews=day[locale]['review'+kind];
   const ids=[...newItems,...reviews].map(x=>x.identity);expect(new Set(ids).size).toBe(ids.length);
-  for(const item of reviews){expect(item.studyKind).toBe('review');expect(item.firstIntroducedDate<date).toBe(true);expect(item.reportFrequency.appearedDates).toContain(date);expect(item.reviewEvidence.excerpt).toContain(item.reviewEvidence.form);}
+  for(const item of reviews){expect(item.studyKind).toBe('review');expect(item.firstIntroducedDate<date).toBe(true);expect(item.reportFrequency.appearedDates).toContain(date);expect(item.reviewEvidence.excerpt).toContain(item.reviewEvidence.form);if(kind==='Grammar')expect(item.reviewEvidence.sourceKind).toBe('report-body');}
  }
 });
 test('Chinese/Japanese mirrors share counts, identities, proof and statistics',()=>{
  for(const day of Object.values(archive.lessons)) for(const field of ['vocabulary','grammar','reviewVocabulary','reviewGrammar'])
- expect(day.zh[field].map(x=>[x.identity,x.firstIntroducedDate,x.reportFrequency,x.reviewEvidence])).toEqual(day.ja[field].map(x=>[x.identity,x.firstIntroducedDate,x.reportFrequency,x.reviewEvidence]));
+ expect(day.zh[field].map(x=>[x.identity,x.firstIntroducedDate,x.priorAppearanceDays,x.reportFrequency,x.reviewEvidence])).toEqual(day.ja[field].map(x=>[x.identity,x.firstIntroducedDate,x.priorAppearanceDays,x.reportFrequency,x.reviewEvidence]));
 });
 test('frequency numerator denominator and rounded percentage are inspectable for every card',()=>{
  for(const day of Object.values(archive.lessons)) for(const field of ['vocabulary','grammar','reviewVocabulary','reviewGrammar']) for(const item of day.zh[field]){
@@ -40,7 +41,7 @@ test('introducing review does not reinstate duplicated NEW entries in history',(
  for(const kind of ['vocabulary','grammar']){const ids=Object.values(archive.lessons).flatMap(day=>day.zh[kind].map(x=>x.identity));expect(new Set(ids).size).toBe(ids.length);}
 });
 test('snapshot uses the main report denominator, not the N1 mirror date count',()=>{
- const snap=exportStudySnapshot(archive,'a'.repeat(40));expect(snap.totalDays).toBe(Object.keys(archive.lessons).length);expect(snap.lessons['2026-09-18'].grammar).toHaveLength(7);expect(snap.sourceCommit).toBe('a'.repeat(40));
+ const snap=exportStudySnapshot(archive,'a'.repeat(40));expect(snap.totalDays).toBe(Object.keys(archive.lessons).length);expect(snap.lessons['2026-09-18'].grammar).toHaveLength(6);expect(snap.sourceCommit).toBe('a'.repeat(40));
 });
 
 test('grammar is a 5–8 range, not an eight-item quota',()=>{
@@ -84,12 +85,13 @@ test('issue 115 explains reading vocabulary in both languages while retaining th
  expect(ja.readingVocabulary.map(item => item.form)).toEqual(forms);
  expect(zh.vocabulary.map(item => item.term)).toEqual(['縮む']);
  expect(zh.reviewVocabulary).toHaveLength(19);
- expect(zh.reviewVocabulary.some(item => item.term === '振り分ける')).toBe(false);
+ expect(zh.reviewVocabulary.find(item => item.term === '振り分ける')?.reviewEvidence)
+   .toMatchObject({ form: '振り分け', sourceKind: 'report-body' });
 });
 
-test('new vocabulary reviews favor lower past frequency and recognize explicitly mapped excerpt forms', () => {
+test('historical vocabulary reviews favor lower past frequency and recognize mapped excerpt forms', () => {
  const root = mkdtempSync(join(tmpdir(), 'daily-reading-vocabulary-'));
- const date = '2026-12-06';
+ const date = '2026-12-05';
  const entries = [
    { form: '振り分け', term: '振り分ける', reading: 'ふりわけ', meaning: '按条件分配' },
    { form: '現れず', term: '現れる', reading: 'あらわれず', meaning: '没有出现' },
@@ -116,17 +118,20 @@ test('new vocabulary reviews favor lower past frequency and recognize explicitly
    const reviews = after.lessons[date].ja.reviewVocabulary;
    const terms = reviews.map(card => card.term);
    expect(terms.indexOf('振り分ける')).toBeGreaterThanOrEqual(0);
+   const rare = reviews.find(card => card.term === '振り分ける');
+   const common = reviews.find(card => card.term === '検証する');
+   expect(rare.priorAppearanceDays).toBeLessThan(common.priorAppearanceDays);
    expect(terms.indexOf('検証する')).toBeGreaterThan(terms.indexOf('振り分ける'));
    expect(reviews.find(card => card.term === '振り分ける').reviewEvidence.form).toBe('振り分け');
    expect(reviews.find(card => card.term === '現れる').reviewEvidence.form).toBe('現れず');
-   expect(after.lessons['2026-12-04'].ja.reviewVocabulary.map(card => card.identity))
-     .toEqual(archive.lessons['2026-12-04'].ja.reviewVocabulary.map(card => card.identity));
+   expect(after.lessons['2026-12-04'].ja.reviewVocabulary.map(card => [card.identity, card.priorAppearanceDays]))
+     .toEqual(archive.lessons['2026-12-04'].ja.reviewVocabulary.map(card => [card.identity, card.priorAppearanceDays]));
  } finally {
    rmSync(root, { recursive: true, force: true });
  }
 });
 
-test('next-issue grammar ranks both groups by earlier days and requires a review use in the body', () => {
+test('historical and future grammar rank by earlier days and require a review use in the body', () => {
  const root = mkdtempSync(join(tmpdir(), 'daily-grammar-selection-'));
  const grammar = (pattern, level, exampleJa) => ({ pattern, level, ...(exampleJa && { exampleJa }) });
  const common = grammar('～に応じて', 'N2');
@@ -135,6 +140,8 @@ test('next-issue grammar ranks both groups by earlier days and requires a review
  const recommendationOnly = grammar('～に際して', 'N1');
  const exampleOnly = grammar('～をもとに', 'N2');
  const supplementOnly = grammar('～に基づいて', 'N2');
+ const historicalCommon = grammar('～にわたって', 'N2');
+ const historicalRare = grammar('～に伴って', 'N1');
  const newCommon = grammar('～に先立って', 'N1', '公開に先立って検査する。');
  const newRare = grammar('～を機に', 'N2', '移行を機に設定を見直す。記録をもとに検討する。');
  const newLower = grammar('～たびに', 'N3');
@@ -167,14 +174,16 @@ test('next-issue grammar ranks both groups by earlier days and requires a review
        write(collection, day, { vocabulary: vocabulary.filter(card => terms.has(card.term)), mustRememberWords: [], grammar: [] });
      }
    }
-   writeDay('2026-12-04', '規模に応じて選ぶ。公開に先立って調べる。公開に先立って確かめる。',
+   writeDay('2026-12-04', '規模に応じて選ぶ。公開に先立って調べる。公開に先立って確かめる。二日にわたって調べた。二日にわたって比べた。',
      [common, rare, lower, recommendationOnly, exampleOnly, supplementOnly]);
-   writeDay('2026-12-05', '規模に応じて選ぶ。公開に先立って調べる。');
-   writeDay('2026-12-06', '規模に応じて選ぶ。手順に沿って進める。', [],
+   writeDay('2026-12-05', '規模に応じて選ぶ。公開に先立って調べる。移行に伴って確認する。', [historicalCommon, historicalRare]);
+   writeDay('2026-12-06', '規模に応じて選ぶ。手順に沿って進める。\n## C-1. 学習\n計画に基づいて整理する。', [],
      [{ why: '移行に際して再確認した。' }]);
    const historical = buildStudyArchive(root);
+   expect(historical.lessons['2026-12-05'].ja.grammar.map(card => [card.pattern, card.priorAppearanceDays]))
+     .toEqual([[historicalRare.pattern, 0], [historicalCommon.pattern, 1]]);
    expect(historical.lessons['2026-12-06'].ja.reviewGrammar.map(card => card.pattern))
-     .toEqual([common.pattern, rare.pattern, recommendationOnly.pattern]);
+     .toEqual([rare.pattern, common.pattern]);
    const body = `公開に先立って試す。移行を機に見直す。手順に沿って進め、規模に応じて配分する。公開に向けて準備する。
 ## C. 学習
 計画に基づいて整理する。`;

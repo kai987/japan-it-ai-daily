@@ -7,11 +7,25 @@
   const parts = location.pathname.split('/').filter(Boolean);
   const lessonIndex = parts.lastIndexOf('japanese');
   const lessonId = lessonIndex >= 0 ? parts[lessonIndex + 1] : '';
+  const sourceManifests = new Map<string, Promise<LearningManifest | null>>();
+  const failedRecordings = new WeakSet<HTMLButtonElement>();
 
   function markBrowserSpeech(button: HTMLButtonElement) {
     delete button.dataset.audio;
     button.dataset.audioProvider = 'browser-tts';
     button.title = document.documentElement.lang.startsWith('ja') ? 'ブラウザーの日本語音声で朗読' : '浏览器日语朗读';
+  }
+  function setRecording(button: HTMLButtonElement, manifest: LearningManifest, date: string) {
+    const asset = resolveLearningRecordingAsset(manifest, {
+      kind: button.dataset.speechKind || '', term: button.dataset.vocabularyTerm,
+      reading: button.dataset.vocabularyReading, text: button.dataset.speech || '',
+    });
+    if (!asset) return null;
+    const url = versionAudioAssetUrl(configuredAudioAssetUrl('japanese', asset.audioDate || date, asset.file), asset.sha256);
+    button.dataset.audio = url;
+    button.dataset.audioProvider = 'aivis';
+    button.title = `AivisSpeech · ${manifest.voice?.name || 'AivisSpeech'}${manifest.voice?.style ? ` · ${manifest.voice.style}` : ''}`;
+    return url;
   }
   buttons.forEach(markBrowserSpeech);
   const manifestReady = (async () => {
@@ -19,26 +33,31 @@
     const manifest = await fetchAudioManifest<LearningManifest>(localAudioAssetUrl('japanese', lessonId, 'manifest.json'));
     if (!manifest) return;
     try {
-      for (const button of buttons) {
-        const asset = resolveLearningRecordingAsset(manifest, {
-          kind: button.dataset.speechKind || '', term: button.dataset.vocabularyTerm,
-          reading: button.dataset.vocabularyReading, text: button.dataset.speech || '',
-        });
-        if (!asset) continue;
-        button.dataset.audio = versionAudioAssetUrl(configuredAudioAssetUrl('japanese', asset.audioDate || lessonId, asset.file), asset.sha256);
-        button.dataset.audioProvider = 'aivis';
-        button.title = `AivisSpeech · ${manifest.voice?.name || 'AivisSpeech'}${manifest.voice?.style ? ` · ${manifest.voice.style}` : ''}`;
-      }
+      for (const button of buttons) setRecording(button, manifest, lessonId);
     } catch { buttons.forEach(markBrowserSpeech); }
   })();
   const playback = createSpeechPlayback({
     rate: (button) => button.dataset.speechKind === 'word' ? 0.82 : 0.9,
-    onRecordingError: markBrowserSpeech,
+    onRecordingError(button) {
+      failedRecordings.add(button);
+      markBrowserSpeech(button);
+    },
   });
   for (const button of buttons) button.addEventListener('click', () => {
     void playback.toggle(button, (button.dataset.speech || '').trim(), async () => {
       await manifestReady;
-      return button.dataset.audio || null;
+      if (button.dataset.audio) return button.dataset.audio;
+      const sourceDate = button.dataset.reviewSourceDate;
+      if (failedRecordings.has(button) || !sourceDate || !/^\d{4}-\d{2}-\d{2}$/.test(sourceDate) || sourceDate >= lessonId)
+        return null;
+      // An older day's manifest can predate the current review selection.
+      let source = sourceManifests.get(sourceDate);
+      if (!source) {
+        source = fetchAudioManifest<LearningManifest>(localAudioAssetUrl('japanese', sourceDate, 'manifest.json'));
+        sourceManifests.set(sourceDate, source);
+      }
+      const manifest = await source;
+      return manifest && !failedRecordings.has(button) ? setRecording(button, manifest, sourceDate) : null;
     });
   });
 </script>

@@ -44,8 +44,10 @@
     "test:browser:speech-smoke": "playwright test tests/browser/speech-smoke.spec.ts"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "0.3.8",
     "@astrojs/rss": "4.0.19",
     "astro": "7.2.9",
+    "github-slugger": "2.0.0",
     "http-cache-semantics": "file:vendor/http-cache-semantics",
     "picomatch": "file:vendor/picomatch"
   },

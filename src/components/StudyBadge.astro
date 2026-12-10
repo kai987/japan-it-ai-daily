@@ -21,6 +21,9 @@ const focusHref = (date: string) => {
       <span class="frequency-ratio">（{frequency.appearedDays}/{frequency.totalDays}日）</span>
     </summary>
     <div class="frequency-details">
+      {Number.isInteger(item.priorAppearanceDays) && <p data-prior-appearance-days={item.priorAppearanceDays}>
+        {locale === 'ja' ? `前日までの出現：${item.priorAppearanceDays}日` : `截至前一天出现 ${item.priorAppearanceDays} 天`}
+      </p>}
       <p>{locale === 'ja' ? '日報本文・推薦理由・学習カードに出現した日を集計。外部記事の全文は含みません。' : FREQUENCY_SCOPE}</p>
       <div class="frequency-dates">
         {frequencyRows.map((row: string[]) => (

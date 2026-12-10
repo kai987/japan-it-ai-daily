@@ -1,4 +1,6 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
+import { reportStudyOrder } from './scripts/report-study-order.mjs';
 
 const verifiedInlineScripts = [
   "'sha256-Fy4Jj/MNW5fKhEX/U+HrnIZZL84Ngeq+w6YdWcwYHQE='", // initial theme
@@ -72,6 +74,7 @@ export default defineConfig({
     }
   },
   markdown: {
+    processor: satteri({ hastPlugins: [reportStudyOrder] }),
     syntaxHighlight: {
       type: 'prism',
       excludeLangs: ['mermaid', 'math']

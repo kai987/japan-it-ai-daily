@@ -15,24 +15,24 @@ const policy = JSON.parse(readFileSync(join(root, 'docs/jlpt-history/historical-
 const snapshot = exportStudySnapshot(archive, 'a'.repeat(40));
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-test('merging lexical families preserves the complete published teaching inventory', () => {
-  // Original identities, examples, source dates and review evidence from 80d78fe3.
-  // Frequency and additive lexical metadata deliberately do not determine IDs.
+test('reordering preserves original teaching identities, examples and introduction dates', () => {
+  // Compare the published new-card inventory at 544a535f without display order.
   const rows = Object.entries(archive.lessons).filter(([date]) => date < policy.effectiveFrom)
     .flatMap(([date, day]) => ['zh', 'ja'].flatMap(locale =>
-      ['vocabulary', 'reviewVocabulary', 'grammar', 'reviewGrammar'].map(field =>
+      ['vocabulary', 'grammar'].map(field =>
         [date, locale, field, day[locale][field].map(card => [card.identity, card.term ?? card.pattern,
-          card.reading ?? '', card.exampleJa, card.firstIntroducedDate, card.studyKind, card.reviewEvidence ?? null])])));
-  expect(digest(rows)).toBe('e777125df2787eaf341b73e8f2e9b0b4757a779e30a9540d216b922cc30ef820');
+          card.reading ?? '', card.exampleJa, card.firstIntroducedDate, card.studyKind])
+          .sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)])));
+  expect(digest(rows)).toBe('6abd79a23ccc3fd50e4fc1d42d686f7f3cd66ec9c61ef0e9a044c52136d527d2');
 });
 
 test('canonical frequencies and earliest lexical dates retain both original forms and audio', () => {
   for (const group of policy.groups) {
     const cards = group.occurrences.map(occurrence => {
-      const day = archive.lessons[occurrence.date].ja;
-      const index = day.vocabulary.findIndex(card => card.term === occurrence.term);
-      const card = day.vocabulary[index];
-      const original = readContent(root, 'japanese-ja', occurrence.date).data.vocabulary[index];
+      const card = archive.lessons[occurrence.date].ja.vocabulary.find(card => card.term === occurrence.term);
+      const authored = readContent(root, 'japanese-ja', occurrence.date).data.vocabulary;
+      const index = authored.findIndex(card => card.term === occurrence.term);
+      const original = authored[index];
       expect(card).toMatchObject({...original, identity:occurrence.legacyIdentity, studyKind:'new',
         firstIntroducedDate:occurrence.date, lexicalIdentity:group.lexicalIdentity,
         lexicalFirstIntroducedDate:group.firstIntroducedDate});
