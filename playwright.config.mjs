@@ -1,9 +1,10 @@
+import { availableParallelism } from 'node:os';
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/browser',
   fullyParallel: true,
-  workers: 2,
+  workers: process.env.CI ? Math.min(4, availableParallelism()) : 2,
   use: {
     baseURL: process.env.E2E_BASE_URL || 'http://127.0.0.1:4321',
     viewport: { width: 1440, height: 1000 },

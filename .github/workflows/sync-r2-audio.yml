@@ -60,6 +60,7 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -68,6 +69,7 @@ jobs:
         run: npm run audio:integrity:check
 
       - name: Ensure ffprobe
+        id: ffprobe
         shell: bash
         run: |
           set -euo pipefail
@@ -76,8 +78,22 @@ jobs:
             sudo apt-get install -y ffmpeg
           fi
           ffprobe -version | head -n 1
+          version_sha="$(ffprobe -version | sha256sum)"
+          printf 'version_sha=%s\n' "${version_sha%% *}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache interview audio measurements
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/it-ai-audio-cache/japan-it-ai-daily/ffprobe-duration-v1
+          key: ffprobe-duration-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.ffprobe.outputs.version_sha }}-${{ hashFiles('scripts/audio-duration-probe.mjs') }}-${{ github.sha }}
+          restore-keys: |
+            ffprobe-duration-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.ffprobe.outputs.version_sha }}-${{ hashFiles('scripts/audio-duration-probe.mjs') }}-
 
       - name: Verify actual interview audio duration
+        env:
+          XDG_CACHE_HOME: ${{ runner.temp }}/it-ai-audio-cache
         run: npm run audio:duration:check
 
       - name: Sync audio to R2
