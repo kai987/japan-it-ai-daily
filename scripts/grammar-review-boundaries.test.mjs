@@ -57,17 +57,23 @@ test('the complete bilingual archive and N1 snapshot source no longer select the
   }
 });
 
-test('affected dates reuse the recordings of their actual selected review cards', () => {
+test('historic review manifests and reselected cards both refer to the original recordings', () => {
   const archive = buildStudyArchive();
   for (const date of ['2026-10-23', '2026-10-24', '2026-10-27', '2026-10-29', '2026-10-30', '2026-10-31']) {
     const manifest = JSON.parse(readFileSync(`public/audio/japanese/${date}/manifest.json`, 'utf8'));
     const reviews = manifest.grammar.filter(card => card.studyKind === 'review');
-    expect(reviews.map(card => card.identity)).toEqual(reviewAudioCardsForDate(process.cwd(), date, archive).grammar.map(card => card.identity));
     for (const card of reviews) {
       const source = JSON.parse(readFileSync(`public/audio/japanese/${card.audioDate}/manifest.json`, 'utf8'));
       const recording = source.grammar.find(item => item.studyKind !== 'review' && item.example === card.example);
       expect(recording?.exampleJa).toBe(card.exampleJa);
       expect(recording?.exampleSha256).toBe(card.exampleSha256);
+    }
+    for (const card of reviewAudioCardsForDate(process.cwd(), date, archive).grammar) {
+      const source = JSON.parse(readFileSync(`public/audio/japanese/${card.audioDate}/manifest.json`, 'utf8'));
+      const recording = source.grammar.find(item => item.studyKind !== 'review' && item.example === card.example);
+      expect(recording?.pattern).toBe(card.pattern);
+      expect(recording?.exampleJa).toBe(card.exampleJa);
+      expect(recording?.exampleSha256).toMatch(/^[a-f0-9]{64}$/);
     }
   }
 });

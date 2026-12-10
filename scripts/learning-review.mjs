@@ -12,10 +12,9 @@ export const REVIEW_POLICY = {
   // Compatibility for snapshot consumers: this is a ceiling, not a quota.
   grammarTarget: 8,
 };
-const lowFrequencyVocabularyFrom = '2026-12-06';
-const lowFrequencyGrammarFrom = '2026-12-07';
+const authoredGrammarOrderFrom = '2026-12-07';
 const levelPriority = level => ['N1', 'N2'].includes(level) ? 0 : 1;
-const byLowFrequency = (a, b) =>
+export const byLowFrequency = (a, b) =>
   levelPriority(a.level) - levelPriority(b.level) || a.priorAppearanceDays - b.priorAppearanceDays;
 export function reviewLimits(kind, policy = REVIEW_POLICY) {
   return kind === 'grammar'
@@ -98,7 +97,7 @@ export function matcherFor(card, kind, rules, key) {
 function corpusFor(files) {
   const ja = files['daily-ja'];
   // Ignore generated review material and Chinese translations, URLs and code.
-  const prose = ja.body.split(/^#{1,2}\s+C[.．]\s*/m)[0]
+  const prose = ja.body.split(/^#{1,2}\s+C(?:[.．]|-1\b)/m)[0]
     .replace(/```[\s\S]*?```/g,'').replace(/^#{1,6}[^\n]*$/gm,'').replace(/https?:\/\/\S+/g,'');
   const chunks = prose.split(/\n|(?<=。)/u).map(clean).filter(Boolean).map(text => ({text, sourceKind:'report-body'}));
   chunks.push(...(ja.data.top || []).map(item => ({text:clean(item.why || ''), sourceKind:'article-summary'})));
@@ -107,7 +106,7 @@ function corpusFor(files) {
   return chunks;
 }
 // Card text contributes to frequency. Review eligibility uses separate evidence
-// from the current issue, with report-body evidence required for future grammar.
+// from the current issue, with report-body evidence required for grammar.
 function cardTexts(card) {
   return [card.term,card.pattern,card.reading,card.meaning,card.structure,card.usage,card.note,card.nuance,card.exampleJa,card.exampleMeaning,...(card.collocations||[])].filter(value=>typeof value==='string' && value.trim()).map(clean);
 }
@@ -235,8 +234,7 @@ export function buildStudyArchive(root = process.cwd()) {
     const introduced = new Set(day.files.japanese.data[kind].map(card => originalKey(kind,card[kind==='vocabulary'?'term':'pattern'],day.date)));
     for (const entry of registries[kind].values()) {
       const matchEntry = kind === 'vocabulary' && day.date >= lexicalPolicy.effectiveFrom ? entry.lexicalGroup.match : entry.match;
-      let evidence = kind === 'vocabulary' && day.date >= lowFrequencyVocabularyFrom
-        ? day.reading.evidence.get(entry.lexicalIdentity) : undefined;
+      let evidence = kind === 'vocabulary' ? day.reading.evidence.get(entry.lexicalIdentity) : undefined;
       if (!evidence && matchEntry(day.corpusBlock)) for (const chunk of day.corpus) {
         const match = matchEntry(chunk.text);
         if (match) { evidence = {...match, sourceKind:chunk.sourceKind}; break; }
@@ -250,8 +248,6 @@ export function buildStudyArchive(root = process.cwd()) {
     }
   }
   const result = {schemaVersion:1,policy:REVIEW_POLICY,frequencyScope:FREQUENCY_SCOPE,totalDays:dates.length,firstDate:dates[0],lastDate:dates.at(-1),issueNumbers:numbers,lessons:{}};
-  // Historical selection below still ranks with the old per-card statistics.
-  // Only future selection uses the merged lexical family and its earliest card.
   const mergeLexicalFrequency = (includeReviews = false) => {
     for (const [identity, group] of lexicalGroups) {
       if (group.members.length === 1) {
@@ -261,7 +257,7 @@ export function buildStudyArchive(root = process.cwd()) {
       }
       group.appearedDates = []; group.appearanceForms = new Map();
       for (const day of days) {
-        const readingEvidence = day.date >= lowFrequencyVocabularyFrom ? day.reading.evidence.get(identity) : undefined;
+        const readingEvidence = day.reading.evidence.get(identity);
         const evidence = readingEvidence ?? group.match(day.corpusBlock);
         const card = group.match(day.cardCorpus);
         const review = includeReviews ? group.match([...result.lessons[day.date].ja.reviewVocabulary,...result.lessons[day.date].ja.reviewGrammar].flatMap(cardTexts).join('\n')) : null;
@@ -276,41 +272,43 @@ export function buildStudyArchive(root = process.cwd()) {
     for (const kind of ['vocabulary','grammar']) {
       const field = kind==='vocabulary'?'term':'pattern';
       const original = day.files.japanese.data[kind];
+      const vocabulary = kind === 'vocabulary';
       const currentIds = new Set(original.map(card => originalKey(kind,card[field],day.date)));
-      const futureVocabulary = kind === 'vocabulary' && day.date >= lexicalPolicy.effectiveFrom;
+      const canonicalVocabulary = vocabulary && day.date >= lexicalPolicy.effectiveFrom;
       const currentLexicalIds = new Set(original.map(card => keys[kind](card[field])));
       const limits = reviewLimits(kind);
       const target = limits.minimum;
-      const futureGrammar = kind === 'grammar' && day.date >= lowFrequencyGrammarFrom;
-      let candidates = [...registries[kind].values()].filter(entry => entry.firstDate < day.date &&
-        !(futureVocabulary ? currentLexicalIds.has(entry.lexicalIdentity) : currentIds.has(entry.id)) &&
-        (futureGrammar ? entry.evidence.get(day.date)?.sourceKind === 'report-body' : entry.evidence.has(day.date)));
-      if (futureVocabulary) candidates = candidates.filter(entry => entry.lexicalGroup.members[0] === entry);
-      const lowFrequencyFirst = futureGrammar || (kind === 'vocabulary' && day.date >= lowFrequencyVocabularyFrom);
       const rank = entry => ({
+        entry,
         level: entry.zh.level,
-        priorAppearanceDays: (futureVocabulary ? entry.lexicalGroup.appearedDates : entry.appearedDates)
-          .filter(date => lowFrequencyFirst ? date < day.date : date <= day.date).length,
+        priorAppearanceDays: (vocabulary ? entry.lexicalGroup.appearedDates : entry.appearedDates)
+          .filter(date => date < day.date).length,
       });
-      if (futureGrammar) {
-        const newRanks = original.map(card => rank(registries.grammar.get(keys.grammar(card.pattern))));
-        if (newRanks.some((current, i) => i > 0 && byLowFrequency(newRanks[i - 1], current) > 0))
-          throw new Error(`${day.date}: new grammar must be ordered by level priority and prior appearance days`);
-      }
-      candidates.sort((a,b) => (lowFrequencyFirst ? byLowFrequency(rank(a), rank(b)) :
-        levelPriority(a.zh.level) - levelPriority(b.zh.level) || rank(b).priorAppearanceDays - rank(a).priorAppearanceDays) ||
-        a.firstDate.localeCompare(b.firstDate) || a.id.localeCompare(b.id,'ja'));
+      const newCards = original.map((card, index) => ({
+        ...rank(registries[kind].get(originalKey(kind,card[field],day.date))),
+        index,
+      }));
+      if (kind === 'grammar' && day.date >= authoredGrammarOrderFrom &&
+          newCards.some((card, index) => index > 0 && byLowFrequency(newCards[index - 1], card) > 0))
+        throw new Error(`${day.date}: new grammar must be ordered by level priority and prior appearance days`);
+      newCards.sort(byLowFrequency);
+      const candidates = [...registries[kind].values()].filter(entry => entry.firstDate < day.date &&
+        (canonicalVocabulary ? !currentLexicalIds.has(entry.lexicalIdentity) && entry.lexicalGroup.members[0] === entry : !currentIds.has(entry.id)) &&
+        (vocabulary ? entry.evidence.has(day.date) : entry.evidence.get(day.date)?.sourceKind === 'report-body'))
+        .map(rank);
+      candidates.sort((a,b) => byLowFrequency(a,b) ||
+        a.entry.firstDate.localeCompare(b.entry.firstDate) || a.entry.id.localeCompare(b.entry.id,'ja'));
       const selected = candidates.slice(0,reviewCount(kind,original.length,candidates.length,day.date));
       for (const locale of ['zh','ja']) {
-        views[locale][kind] = original.map((_,i) => {
-          const card=day.files[locale==='zh'?'japanese':'japanese-ja'].data[kind][i],entry=registries[kind].get(originalKey(kind,card[field],day.date));
-          return normalizedCard(card,locale,{studyKind:'new',identity:entry.id,firstIntroducedDate:entry.firstDate,
+        views[locale][kind] = newCards.map(({entry, index, priorAppearanceDays}) => {
+          const card = day.files[locale==='zh'?'japanese':'japanese-ja'].data[kind][index];
+          return normalizedCard(card,locale,{studyKind:'new',identity:entry.id,firstIntroducedDate:entry.firstDate,priorAppearanceDays,
             ...(kind === 'vocabulary' ? {lexicalIdentity:entry.lexicalIdentity,lexicalFirstIntroducedDate:entry.lexicalGroup.firstDate} : {}),
             reportFrequency:frequencyFor(entry.appearedDates,dates.length,entry.appearanceForms)});
         });
         const reviewField = kind==='vocabulary'?'reviewVocabulary':'reviewGrammar';
-        views[locale][reviewField] = selected.map(entry=>normalizedCard(entry[locale],locale,{
-          studyKind:'review',identity:entry.id,firstIntroducedDate:entry.firstDate,
+        views[locale][reviewField] = selected.map(({entry, priorAppearanceDays})=>normalizedCard(entry[locale],locale,{
+          studyKind:'review',identity:entry.id,firstIntroducedDate:entry.firstDate,priorAppearanceDays,
           ...(kind === 'vocabulary' ? {lexicalIdentity:entry.lexicalIdentity,lexicalFirstIntroducedDate:entry.lexicalGroup.firstDate} : {}),
           reviewEvidence:entry.evidence.get(day.date),reportFrequency:frequencyFor(entry.appearedDates,dates.length,entry.appearanceForms),
         }));

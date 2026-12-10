@@ -107,7 +107,7 @@ test('reading counts use the real lexical sense scope before showing extra sense
   requests++;const path=route.request().url().slice((dictionaryBase+'data/').length);
   await route.fulfill({status:files.has(path)?200:503,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:files.get(path)??'{}'});
  });
- await page.goto('/japan-it-ai-daily/japanese/2026-09-18/');
+ await page.goto('/japan-it-ai-daily/japanese/2026-08-12/');
  const box=page.locator('[data-shared-dictionary][data-word="検証する"]').first();
  await box.locator('summary').click();await expect(box.locator('[data-lexical-association]')).toHaveAttribute('data-lexical-association','suru-stem');
  await expect(box.locator('[data-readable-sense-count]')).toHaveAttribute('data-readable-sense-count','11');
@@ -268,7 +268,7 @@ for(const locale of ['zh','ja'] as const)test('learning notes on '+locale+' page
  expect(fixture.entry.japaneseLearningNotes?.map(note=>note.sense)).toEqual([1,2,6,14]);
  transport.useFiles(fixture.files);
  await page.addInitScript(value=>localStorage.setItem('site-language',value),locale);
- await page.goto('/japan-it-ai-daily/'+(locale==='ja'?'ja/':'')+'japanese/2026-09-18/');
+ await page.goto('/japan-it-ai-daily/'+(locale==='ja'?'ja/':'')+'japanese/2026-08-12/');
  const card=page.locator('.vocabulary-card').filter({has:page.locator('[data-shared-dictionary][data-word="検証する"]')}).first();
  const box=card.locator('[data-shared-dictionary]'),original=await card.locator('.study-meaning').innerText();
  const studyMarkup=await card.locator('.study-meta').innerHTML();

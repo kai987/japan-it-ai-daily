@@ -48,9 +48,8 @@ const references = [...study.vocabulary, ...study.grammar].map((item: any) => ({
     const technicalTerms = headings.find(heading => heading.textContent?.trim().startsWith('C-2'));
     if (readingVocabulary && technicalTerms?.parentElement === article) article.insertBefore(readingVocabulary, technicalTerms);
     const references: Array<{label:string;frequency:string}> = JSON.parse(marker.dataset.reportStudyReference || '[]');
-    for (const h of article.querySelectorAll<HTMLHeadingElement>('h3')) {
-      const label = (h.textContent || '').replace(/^(?:C-[13]-)?\d+\.\s*/,'').split(/[（(]/)[0].trim();
-      const item = references.find(r => r.label === label);
+    for (const h of article.querySelectorAll<HTMLHeadingElement>('h3[data-report-study-card]')) {
+      const item = references.find(r => r.label === h.dataset.reportStudyCard);
       if (!item) continue;
       let node = h.nextElementSibling;
       while (node && !/^H[1-3]$/.test(node.tagName)) {

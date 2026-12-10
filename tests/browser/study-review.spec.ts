@@ -1,9 +1,78 @@
 import { test, expect } from '@playwright/test';
 import { getStudyArchive } from '../../scripts/learning-review.mjs';
 import { contentDates } from '../../scripts/content-files.mjs';
+import { readImmutableAudioFixture } from './audio-fixture.mjs';
 const reportDays = contentDates(new URL('../../', import.meta.url).pathname).length;
+type VocabularyLabel = { term: string; reading: string };
+type GrammarLabel = { pattern: string };
+type StudyLabels = {
+  vocabulary: VocabularyLabel[];
+  reviewVocabulary: VocabularyLabel[];
+  grammar: GrammarLabel[];
+  reviewGrammar: GrammarLabel[];
+};
+const cardLabel = (card: VocabularyLabel | GrammarLabel) =>
+  'term' in card ? `${card.term}（${card.reading}）` : card.pattern;
+
 for (const locale of ['zh','ja']) {
   const root=`/japan-it-ai-daily/${locale==='ja'?'ja/':''}`;
+  test(`${locale}: historical lessons and report sections display the same low-frequency order`, async ({page}) => {
+    await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
+    for (const date of ['2026-09-18','2026-09-21','2026-09-24']) {
+      const day: StudyLabels = getStudyArchive().lessons[date][locale];
+      await page.goto(`${root}daily/${date}/`);
+      const reportCards = await page.locator('[data-report-study-card]').evaluateAll(nodes =>
+        nodes.map(node => node.getAttribute('data-report-study-card')));
+      expect(reportCards).toEqual([...day.vocabulary.map(card => card.term), ...day.grammar.map(card => card.pattern)]);
+      if (date === '2026-09-18') {
+        await expect(page.locator('h3[id="c-1-1-桁違い"]')).toHaveAttribute('data-report-study-card','桁違い');
+      }
+      for (const [kind, cards] of [['vocabulary',day.reviewVocabulary],['grammar',day.reviewGrammar]] as const) {
+        await expect(page.locator(`[data-review-supplement="${kind}"] h4`)).toHaveText(cards.map(cardLabel));
+      }
+      await page.goto(`${root}japanese/${date}/`);
+      for (const [kind, studyKind, cards] of [
+        ['vocabulary','new',day.vocabulary], ['vocabulary','review',day.reviewVocabulary],
+        ['grammar','new',day.grammar], ['grammar','review',day.reviewGrammar],
+      ] as const) {
+        await expect(page.locator(`.${kind}-card[data-study-kind="${studyKind}"] h3`)).toHaveText(cards.map(cardLabel));
+      }
+    }
+  });
+  test(`${locale}: reselected reviews play the original versioned recording`, async ({page}) => {
+    await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
+    await page.addInitScript(() => {
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        (window as any).__reviewAudio = this;
+        return play.call(this);
+      };
+    });
+    await page.route(/--[a-f0-9]{64}\.mp3$/, async route => {
+      const bytes = await readImmutableAudioFixture(route.request().url());
+      await route.fulfill({body:bytes,contentType:'audio/mpeg'});
+    });
+    const lessonManifest = page.waitForResponse(r => r.url().endsWith('/2026-09-18/manifest.json'));
+    await page.goto(`${root}japanese/2026-09-18/`);
+    const manifest = await (await lessonManifest).json();
+    expect(manifest.items.some((item: { term: string }) => item.term === '秘匿する')).toBe(false);
+    const button = page.locator('[data-study-kind="review"] button[data-vocabulary-term="秘匿する"][data-speech-kind="example"]');
+    await button.click();
+    await expect(button).toHaveAttribute('data-audio', /\/2026-08-19\/example-09(?:--[a-f0-9]{64}\.mp3|\.mp3\?v=[a-f0-9]{64})$/);
+    await expect.poll(() => page.evaluate(() => (window as any).__reviewAudio?.currentTime ?? 0)).toBeGreaterThan(0);
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed','false');
+
+    await page.goto(`${root}japanese/2026-09-21/`);
+    const grammar = page.locator('.grammar-card[data-study-kind="review"]')
+      .filter({has:page.getByRole('heading',{name:'～べきだ',exact:true})})
+      .locator('[data-speech-kind="grammar-example"]');
+    await grammar.click();
+    await expect(grammar).toHaveAttribute('data-audio', /\/2026-09-10\/grammar-example-01(?:--[a-f0-9]{64}\.mp3|\.mp3\?v=[a-f0-9]{64})$/);
+    await expect.poll(() => page.evaluate(() => (window as any).__reviewAudio?.currentTime ?? 0)).toBeGreaterThan(0);
+    await grammar.click();
+    await expect(grammar).toHaveAttribute('aria-pressed','false');
+  });
   test(`${locale}: lessons omit excerpt vocabulary while reports retain it`, async ({page}) => {
     await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
     for (const date of ['2026-12-04', '2026-12-07']) {
@@ -33,9 +102,9 @@ for (const locale of ['zh','ja']) {
     await page.goto(`${root}japanese/2026-09-18/`);
     await expect(page.locator('article h1')).toContainText('（第38号）');
     await expect(page.locator('.vocabulary-card')).toHaveCount(20);
-    await expect(page.locator('.grammar-card')).toHaveCount(7);
+    await expect(page.locator('.grammar-card')).toHaveCount(6);
     await expect(page.locator('.vocabulary-card[data-study-kind="review"]')).toHaveCount(3);
-    await expect(page.locator('.grammar-card[data-study-kind="review"]')).toHaveCount(7);
+    await expect(page.locator('.grammar-card[data-study-kind="review"]')).toHaveCount(6);
 
     const reviewMeta=page.locator('.vocabulary-card[data-study-kind="review"] .study-meta').first();
     await expect(reviewMeta).toHaveCSS('text-align','right');
@@ -60,12 +129,13 @@ for (const locale of ['zh','ja']) {
 
     await frequency.locator('summary').click();
     await expect(frequency).toHaveAttribute('open','');
+    await expect(frequency.locator('[data-prior-appearance-days]')).toHaveAttribute('data-prior-appearance-days','1');
     await expect(frequency).toContainText('2026-09-18');
     const b=await levelBadge.boundingBox(),f=await frequency.boundingBox();
     expect(f!.y).toBeGreaterThan(b!.y);
     await frequency.locator('summary').click();
 
-    const denseCard=page.locator('.vocabulary-card[data-study-kind="review"]').filter({hasText:'検証する'}).first();
+    const denseCard=page.locator('.vocabulary-card[data-study-kind="review"]').filter({hasText:'可観測'}).first();
     const denseFrequency=denseCard.locator('.study-frequency');
     await denseFrequency.locator('summary').click();
     const dateGrid=denseFrequency.locator('.frequency-dates');
@@ -85,7 +155,7 @@ for (const locale of ['zh','ja']) {
       await expect(popup).toHaveURL(/\/ja\/daily\/2026-08-12\/\?studyFocus=/);
       const focused=popup.locator('#study-focus-target');
       await expect(focused).toBeVisible();
-      expect((await focused.textContent())?.normalize('NFKC')).toContain('検証');
+      expect((await focused.textContent())?.normalize('NFKC')).toContain('可観測');
       await expect.poll(async()=>focused.evaluate(el=>{
         const rect=el.getBoundingClientRect();
         return rect.top < innerHeight && rect.bottom > 0;
@@ -150,7 +220,7 @@ for (const locale of ['zh','ja']) {
     await page.goto(`${root}daily/2026-09-18/`);
     await expect(page.locator('.report-speech-button')).toHaveCount(13);
     await expect(page.locator('[data-review-supplement="vocabulary"] .study-card')).toHaveCount(3);
-    await expect(page.locator('[data-review-supplement="grammar"] .study-card')).toHaveCount(7);
+    await expect(page.locator('[data-review-supplement="grammar"] .study-card')).toHaveCount(6);
     await expect(page.locator('.report-reference-frequency')).toHaveCount(17);
     expect(await page.locator('article.prose').evaluate(el=>{
       const review=el.querySelector('[data-review-supplement="grammar"]');
