@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-11T01:24:26.844541+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-11-top-1",
+      "url": "https://dev.classmethod.jp/articles/azure-ai-gateway-auto-model-alias-preview/",
+      "source": "DevelopersIO",
+      "topic": "生成AIのモデル選択",
+      "capturedAt": "2026-12-11T01:09:49.049445+00:00",
+      "snapshotSha256": "9536a156b18a723d32bd6623d63d6572eac2bb94e2d9a91d57f956cfd7e5dacf",
+      "accessNote": "Full original Japanese article with configuration and observed headers. Microsoft preview documentation used for the routing order and scope.",
+      "originalTitle": "[プレビュー] Azure AI Gateway でモデルルーターによる自動モデル選択が使えるようになりました",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "The preview router ranks alias models for each request. Ordering and weights also affect the gateway decision.",
+          "quote": "リクエストごとにランク付け",
+          "locator": "モデルの選び方 / モデルルーター",
+          "conditions": "Preview, equal-priority GPT-5.6 Luna and Sol alias, Balanced then alternate objective or priority. The sampled prompt and header observations do not establish a general routing or savings benchmark.",
+          "usedIn": {
+            "zh": "Azure AI Gateway 把应用侧使用的别名和实际服务的后端分开，同一个别名可以登记多个模型。",
+            "ja": "複数のモデルに接続するアプリでは、利用者に個別のモデル名を知らせずに、運用側で選び方を変えたいことがあります。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "The author used equal priority and weights for GPT-5.6 Luna and GPT-5.6 Sol and checked the served-model response header.",
+          "quote": "priority 0、weight 1",
+          "locator": "Model first / エイリアスの作成",
+          "conditions": "Preview, equal-priority GPT-5.6 Luna and Sol alias, Balanced then alternate objective or priority. The sampled prompt and header observations do not establish a general routing or savings benchmark.",
+          "usedIn": {
+            "zh": "对部署者来说，什么时候缩小候选范围很重要。",
+            "ja": "Model firstは優先度の異なる候補も含めてモデルを選びます。",
+            "interview": "まずModel firstとPriorities firstで、候補の範囲を分けて見ます。前者は全グループ、後者は最上位のグループです。実際の応答はx-ms-served-modelで確かめます。記事の試験では、易しい問いでも難しい問いでも同じモデルでした。プレビューなので、設定の表示と選ばれたモデル名を別々に記録します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "The preview honored priorities and reflected the objective setting in headers. In this pairing the sampled prompts did not demonstrate difficulty-sensitive model selection.",
+          "quote": "プロンプトの難しさによらず",
+          "locator": "おわりに / 検証で観測した結果",
+          "conditions": "Preview, equal-priority GPT-5.6 Luna and Sol alias, Balanced then alternate objective or priority. The sampled prompt and header observations do not establish a general routing or savings benchmark.",
+          "usedIn": {
+            "zh": "作者通过响应头 x-ms-served-model 核对路由结果。",
+            "ja": "簡単な問いと難しい問いの両方でgpt-5.6-lunaが応答しました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "用响应头把策略是否生效与模型是否按预期切换分别验收。",
+            "ja": "設定が反映された事実と、求めていた振り分けが起きたかを分けて説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-11-top-2",
+      "url": "https://zenn.dev/prevent/articles/cd5cf8128ea29b",
+      "source": "Zenn",
+      "topic": "コンテナの経路制御",
+      "capturedAt": "2026-12-11T01:09:49.171517+00:00",
+      "snapshotSha256": "5418b5be7de6914f0aa4ebc1d66b9bd3bf9e599c0b33d5f7251769994c2eb7ef",
+      "accessNote": "Full original Japanese article with DNS/TLS, Docker and Traefik settings and the two-host test.",
+      "originalTitle": "EC2 に Traefik Proxy を立ててコンテナへリクエストを振り分ける",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "CloudFront uses an EC2 VPC origin with a wildcard hostname and TLS on the public side.",
+          "quote": "EC2 (VPC Origins)",
+          "locator": "CloudFront / オリジン",
+          "conditions": "The article demonstrates two http-echo backends on one EC2 instance with CloudFront, Docker and Traefik. It does not measure throughput, failover or operation at scale.",
+          "usedIn": {
+            "zh": "PREVENT 分享了临时开容器预览页面的一种做法。",
+            "ja": "PREVENTの開発記事は、数台のコンテナを短く立ち上げて画面の動きを順々に確かめる場面を扱っています。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "The Docker provider requires explicit opt-in and the service labels configure separate host rules.",
+          "quote": "exposedByDefault",
+          "locator": "Traefik Proxy / Docker provider",
+          "conditions": "The article demonstrates two http-echo backends on one EC2 instance with CloudFront, Docker and Traefik. It does not measure throughput, failover or operation at scale.",
+          "usedIn": {
+            "zh": "Traefik 使用 Docker 提供的容器信息来发现服务。",
+            "ja": "TraefikのDockerプロバイダーはコンテナの情報を拾います。",
+            "interview": "CloudFrontでTLSを終え、VPC OriginsでEC2に渡します。TraefikはexposedByDefaultをfalseにして、公開するコンテナだけにHost条件を付けます。記事は二つのhttp-echoをブラウザーで確かめた例です。本番で共用するなら、同時にアクセスしたときの容量と、誰に見せるかを追加で確認します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "Both test hostnames reached their intended http-echo containers in the single EC2 setup.",
+          "quote": "期待通りリクエストが流れました",
+          "locator": "動作確認",
+          "conditions": "The article demonstrates two http-echo backends on one EC2 instance with CloudFront, Docker and Traefik. It does not measure throughput, failover or operation at scale.",
+          "usedIn": {
+            "zh": "作者在浏览器分别访问了两个子域并确认回显。",
+            "ja": "記事では二つのhttp-echoコンテナに別の名前を付け、ブラウザーで別々の応答を確認しました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "清楚区分入口、服务发现与每个容器的公开条件。",
+            "ja": "証明書の入口と、コンテナごとの公開条件をどこで持つか説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-11-top-3",
+      "url": "https://tech.layerx.co.jp/entry/where-llms-fail-at-daily-reports",
+      "source": "LayerX Engineering Blog",
+      "topic": "生成AIの評価",
+      "capturedAt": "2026-12-11T01:10:52.843167+00:00",
+      "snapshotSha256": "e9d872d2884fe9be9faef4c91cbf7ce65bf36671b4e3812a4e8e8e01f5a1df07",
+      "accessNote": "Full original engineering article with methodology, conditions, table values and limitations.",
+      "originalTitle": "総合格闘技としての日報生成タスク: ERB合成データを利用した検証",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "The synthetic evaluation used 25 person-day cases spanning 8 people and 487 documents.",
+          "quote": "25 ケース (8 人分)",
+          "locator": "3.1 ケースの作り方",
+          "conditions": "Synthetic data, 25 person-day cases, fixed documents with optional role metadata, no human-written ground truth and one run per case-condition. The judge is a model.",
+          "usedIn": {
+            "zh": "LayerX 用 EnterpriseRAG-Bench 合成资料模拟员工写工作日报。",
+            "ja": "LayerXの検証は、文章の書き方が整っていても、上司が読む値打ちのある仕事が落ちる理由を調べています。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "Reported pseudo-reference recall rose from 28.4–33.0 with the first 3,000 characters to 54.1–60.6 with full text and role metadata.",
+          "quote": "54.1〜60.6",
+          "locator": "結果の概要 / RQ1",
+          "conditions": "Synthetic data, 25 person-day cases, fixed documents with optional role metadata, no human-written ground truth and one run per case-condition. The judge is a model.",
+          "usedIn": {
+            "zh": "Claude Haiku 5.5 和 Sonnet 5.5 在各条件下均只生成一次。",
+            "ja": "各文書の先頭3,000字だけを渡した一括条件で、疑似正解の項目の再現率はHaikuで28.4%、Sonnetで33.0%でした。",
+            "interview": "EnterpriseRAG-Benchの試験では、文書の全文と本人の役割を渡すと、疑似正解の九十四から九十七パーセントを候補に抜き出せました。載らなかった項目の多くはその先で落ちています。候補と完成した日報を別々に見ます。ただし、採点も疑似正解もモデルによるので、人が選ぶ仕事とは改めて比べます。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "The separate extraction stage retrieved 94–97% of pseudo-reference items. Between 86% and 95% of missing final items had appeared in extraction.",
+          "quote": "94〜97%",
+          "locator": "結果の概要 / RQ2",
+          "conditions": "Synthetic data, 25 person-day cases, fixed documents with optional role metadata, no human-written ground truth and one run per case-condition. The judge is a model.",
+          "usedIn": {
+            "zh": "作者还让模型先逐份抽取候选工作，再只用这些候选写日报，以便追查漏项。",
+            "ja": "文書から候補を抜き出す段と文章にまとめる段を分け、全文と役割を使った条件では疑似正解の94〜97%が候補に入りました。"
+          }
+        },
+        {
+          "id": "top3-fact4",
+          "kind": "source-fact",
+          "statement": "The rubric and pseudo-reference use a model. Paired case-level bootstrapping measured uncertainty across cases.",
+          "quote": "対応のあるブートストラップ",
+          "locator": "評価方法 / 判定と信頼区間",
+          "conditions": "Synthetic data, 25 person-day cases, fixed documents with optional role metadata, no human-written ground truth and one run per case-condition. The judge is a model.",
+          "usedIn": {
+            "zh": "文章第二套评分关注是否忽略了比已选工作更重要的活动。",
+            "ja": "別のルーブリックでは、選び漏れが一件もない日報が疑似正解で36%、全文と役割を渡した書き方では4〜8%でした。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "能把材料不足、提取遗漏和重要性判断三个错误来源分开讨论。",
+            "ja": "文章の見栄えに隠れた選び漏れを、途中のデータと指標から調べる例です。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-11-top-4",
+      "url": "https://dev.classmethod.jp/articles/s3-lambda-jpeg-exif-gps-strip-without-reencoding/",
+      "source": "DevelopersIO",
+      "topic": "画像メタデータと配信",
+      "capturedAt": "2026-12-11T01:09:49.171728+00:00",
+      "snapshotSha256": "2e5059e1a11fcfaef8da819e226b46dac2bb5480f2af7aad3ea01c91c922f611",
+      "accessNote": "Full original Japanese article with code, configuration and five-file verification.",
+      "originalTitle": "S3 にアップロードされた JPEG 写真から、Lambda で再エンコードせずに位置情報などのメタデータを消してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "An S3 upload triggers a Lambda in the Tokyo-region example. Unsupported or broken inputs remain quarantined.",
+          "quote": "Python 3.13、arm64",
+          "locator": "構成 / S3 イベント通知",
+          "conditions": "The demonstration runs on five generated inputs in the Tokyo example. Three JPEGs retain their decoded pixels, and a PNG and corrupt sample remain quarantined. Untested APP13 and COM cases remain outside the demonstrated sample coverage.",
+          "usedIn": {
+            "zh": "带定位的照片可以在图像上不露出坐标，却在 EXIF 中记录拍摄地。",
+            "ja": "プロフィール画像を表示しただけでは見えなくても、JPEGのEXIFに撮影地の緯度や経度が残ることがあります。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The code keeps only orientation information in rebuilt EXIF when present and does not recode the JPEG image data.",
+          "quote": "Orientation=6",
+          "locator": "試験 / Orientation の比較",
+          "conditions": "The demonstration runs on five generated inputs in the Tokyo example. Three JPEGs retain their decoded pixels, and a PNG and corrupt sample remain quarantined. Untested APP13 and COM cases remain outside the demonstrated sample coverage.",
+          "usedIn": {
+            "zh": "为了避免重新压缩，函数针对 APP1 等标记段和 EOI 之后的附加字节处理，保留编码后的图像数据。",
+            "ja": "関数は画素を展開して再圧縮する代わりに、JPEGのセグメントという区切りを確認します。",
+            "interview": "画素はそのままにして、APP1やEOIの後ろのデータを外します。Orientationだけ付け直すと、表示の向きも保てます。記事ではPillowの模擬画像で画素を比べました。ただし、APP13とCOMは試料になく、導入前に別の画像で確認が必要です。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "The synthesized trailing-EXIF sample lost 4,905 trailing bytes and the verified JPEG pixels were unchanged.",
+          "quote": "4,905 バイト",
+          "locator": "試験 / EOI 後方のデータ",
+          "conditions": "The demonstration runs on five generated inputs in the Tokyo example. Three JPEGs retain their decoded pixels, and a PNG and corrupt sample remain quarantined. Untested APP13 and COM cases remain outside the demonstrated sample coverage.",
+          "usedIn": {
+            "zh": "测试用 Pillow 生成五份文件，三个正常 JPEG 转入分发桶，PNG 和截断的 JPEG 留在隔离桶。",
+            "ja": "Pillowで作った五つの試料のうち、正常JPEG三つを移し、PNGと壊れたJPEGを残しました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "从文件结构而不仅是图片预览来解释为什么定位信息可能仍被交付。",
+            "ja": "デコードして見える範囲と、配信されるバイトに残る情報の違いを説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-11-top-5",
+      "url": "https://gihyo.jp/article/2026/12/gpui-own-repository",
+      "source": "gihyo.jp",
+      "topic": "RustのUI基盤",
+      "capturedAt": "2026-12-11T01:09:49.048288+00:00",
+      "snapshotSha256": "3a2348d71a6a0376047b5553b70de490e637deda06cefd8228af6baa221540b8",
+      "accessNote": "Full Japanese release report with the Zed announcement and standalone repository corroborating the release facts.",
+      "originalTitle": "Zed、GPU駆動のRust UIフレームワーク「GPUI」を専用リポジトリで公開",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "The Rust UI framework moved into a standalone Apache-2.0 repository with crates published for reuse.",
+          "quote": "専用リポジトリ",
+          "locator": "専用リポジトリ",
+          "conditions": "This is a release report. The author describes a 120 fps design aim and a deployment example, without controlled measurements comparable across applications.",
+          "usedIn": {
+            "zh": "gihyo.jp 报道，Zed Industries 把负责 Zed 绘制的 GPUI 移出编辑器仓库，作为独立 Rust 库发布。",
+            "ja": "Zed Industriesは、エディターの画面を描くRustのGPUIをZed本体から切り出し、専用リポジトリに移しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Delta ported the framework to WebAssembly and can render in the browser from the same Rust code.",
+          "quote": "WebAssembly",
+          "locator": "GPUIの歴史 / Delta",
+          "conditions": "This is a release report. The author describes a 120 fps design aim and a deployment example, without controlled measurements comparable across applications.",
+          "usedIn": {
+            "zh": "GPUI 的绘制思路接近游戏引擎，把绘制数据送给 GPU 上的着色器。",
+            "ja": "GPUIはゲームエンジンのように、GPUのシェーダーへ描画用のデータを送ります。",
+            "interview": "GPUIはシェーダーへ描画データを送り、Zedではキー操作を一フレームで反映することを目指しました。Deltaは同じRustの描画コードをWebAssemblyにして、ブラウザーでも動かします。ただし、記事に採用先での実測はないので、キー入力への応答とスクロール時の描画を手元の端末で確かめます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "The Zed team currently retains core maintenance and merge authority and is discussing shared maintenance.",
+          "quote": "マージ権限を維持",
+          "locator": "今後の開発",
+          "conditions": "This is a release report. The author describes a 120 fps design aim and a deployment example, without controlled measurements comparable across applications.",
+          "usedIn": {
+            "zh": "发布介绍解释了架构和交付方式，未提供与其他界面框架在同一硬件、同一负载上的性能对照。",
+            "ja": "記事とZedの告知は、他のUI基盤との同一条件の性能比較を示していません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "把帧预算、代码共享范围和开源库治理这三种采用问题放在同一案例下分析。",
+            "ja": "描画の設計目標と、ライブラリの開発・配布が独立する理由を結び付けられます。"
+          }
+        }
+      ]
+    }
+  ]
+}
