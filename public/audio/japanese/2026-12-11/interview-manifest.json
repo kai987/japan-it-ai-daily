@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T01:41:54.985Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "AI Gatewayに自動でモデルを選ばせる場合、設定どおりの振り分けかどうかは、何を見て確かめますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "82b5f8be980d76d0a1547957ed22d2f5b782220909861cafce68d16c2ad76fda",
+      "audioSha256": "91cb83b8155826d581b766f48b14444d5d965129d7feef087750587388b4c23e",
+      "durationSeconds": 7.672
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まずModel firstとPriorities firstで、候補の範囲を分けて見ます。前者は全グループ、後者は最上位のグループです。実際の応答はx-ms-served-modelで確かめます。記事の試験では、易しい問いでも難しい問いでも同じモデルでした。プレビューなので、設定の表示と選ばれたモデル名を別々に記録します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "4a41b156486e5b15885acf0946ff19761e5e4fe617def01ab17ad4812622e172",
+      "audioSha256": "2eeeb7d57c3a6c8cde26a26368cb14814da3691767fa961929f6eadacd4e359c",
+      "durationSeconds": 24.272,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "チームのプレビュー環境で、同じ入口から複数のコンテナへ安全に振り分けたいときは、どう組み立てますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "7b7964d6c653956b70af8c4142305e20b325d068387492522036f6e75e9cdcb2",
+      "audioSha256": "c3569e1a30eb3519a4b94af851067f65d43cce077feefaf94b28db1c929bdb7e",
+      "durationSeconds": 7.904
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "CloudFrontでTLSを終え、VPC OriginsでEC2に渡します。TraefikはexposedByDefaultをfalseにして、公開するコンテナだけにHost条件を付けます。記事は二つのhttp-echoをブラウザーで確かめた例です。本番で共用するなら、同時にアクセスしたときの容量と、誰に見せるかを追加で確認します。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "d1b7ad2908ccdec32026413f9bfa586d0b95b9cff6fdc9e6b44b7b1ce524da25",
+      "audioSha256": "7c3586e9c4b1c50205e47b34c60754637779ca800420187d1568ced08f4f0f68",
+      "durationSeconds": 24.442,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "生成した日報に大事な仕事が載らないとき、原因をどう切り分けますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "06c2b3cb15e5d03320e8ae52fd7a2b1f5b007d0706ed8cac5cf8308cde69d504",
+      "audioSha256": "e3987f94f76e18ac27de349edd5f50f9eefa1718c74cb1fb2e0053cd0a4525ba",
+      "durationSeconds": 5.872
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "EnterpriseRAG-Benchの試験では、文書の全文と本人の役割を渡すと、疑似正解の九十四から九十七パーセントを候補に抜き出せました。載らなかった項目の多くはその先で落ちています。候補と完成した日報を別々に見ます。ただし、採点も疑似正解もモデルによるので、人が選ぶ仕事とは改めて比べます。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "c116a097887d74fdceb94ca092223f0a3dea91a279f49b66a46d8926c783f657",
+      "audioSha256": "1c2c7201813a6ebb5500119b5087560ada98cf2ead3c8794d51c5d4a37b4e333",
+      "durationSeconds": 25.119,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "投稿写真から撮影場所を取り除きながら、元と同じ表示を保つにはどう検証しますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "866111588092a092453778be81d622d0dea774aac530d6316f9fb933198e32aa",
+      "audioSha256": "468c89faf21ee9b26181e97c9f571f3d3cd12cdd0616976ea90de5db07e51467",
+      "durationSeconds": 7.054
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "画素はそのままにして、APP1やEOIの後ろのデータを外します。Orientationだけ付け直すと、表示の向きも保てます。記事ではPillowの模擬画像で画素を比べました。ただし、APP13とCOMは試料になく、導入前に別の画像で確認が必要です。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "623d1ccfc1d2d6bb79029faafbd8ce4a7cc058a85e901e9d363b75316bb4848b",
+      "audioSha256": "0597291f95e19de36aedf322d222edeac7d1216eea2ee843707b4cd249194ecd",
+      "durationSeconds": 19.677,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "GPUIを社内ツールに使うとき、設計上の狙いと採用前に測ることをどう説明しますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "7326762d171b07c1947ffe57ae707a769903e44db8b20b538599a6995f930164",
+      "audioSha256": "7194e40ed089336ce37e7260e54c611d65b20ece144a8c0d37a49581157a0d94",
+      "durationSeconds": 7.672
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "GPUIはシェーダーへ描画データを送り、Zedではキー操作を一フレームで反映することを目指しました。Deltaは同じRustの描画コードをWebAssemblyにして、ブラウザーでも動かします。ただし、記事に採用先での実測はないので、キー入力への応答とスクロール時の描画を手元の端末で確かめます。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "6efed5b3771d21645af53b48743958284f5c514fe0908e4af8324d4e32284721",
+      "audioSha256": "b5e13f5f06ef13d10b2fe412334053d1bcd932ea48db52b03ef1106e26fcb6cc",
+      "durationSeconds": 22.591,
+      "durationStatus": "warn"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "モデルの優先度を変えたテストで、候補の絞り方と実際の応答をどう分けて確認しますか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "4f2eb67785317a608813596a529eefbb977251296d1ae8eeb323d55e35465590",
+      "audioSha256": "cb4cb457a785a5d1852ff527bac984485c3d37948b776e51750608a8410ea395",
+      "durationSeconds": 7.219
+    },
+    {
+      "index": 2,
+      "text": "完成した日報の再現率だけでは、どこのミスを区別できませんか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "5e5c5e2cb51282c0ca89b37782a19c6ca56ceb7f61cc5d51129f9b7adcc1ff18",
+      "audioSha256": "4a8129bdab6631de1933e7bfec74d3a593e701b368438ab11aec1b0049073c77",
+      "durationSeconds": 5.478
+    },
+    {
+      "index": 3,
+      "text": "画像の差分がない場合でも、配信用のJPEGで何を調べますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "81daec5fea05bf338dfa8a3f4adb59479e65f929598a8def665cdab8a6601d0f",
+      "audioSha256": "2ed2613b4852c179fdf129bbff2a3a9ce86345854c08e8c73293929309664eb7",
+      "durationSeconds": 5.118
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-11T04:53:00.468Z"
+}
