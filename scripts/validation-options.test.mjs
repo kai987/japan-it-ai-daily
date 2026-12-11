@@ -78,6 +78,24 @@ test('duration write updates only the explicitly selected manifest', () => {
   expect(readFileSync(other)).toEqual(original);
 });
 
+test('the default duration gate warns at 18 seconds and rejects shorter answers', () => {
+  const { run, dir } = fixture();
+  const args = ['--date', earlier, '--write'];
+  const audio = join(dir, 'interview-answer-1.mp3');
+  const manifest = () => JSON.parse(readFileSync(join(dir, 'interview-manifest.json'), 'utf8'));
+
+  writeFileSync(audio, '18');
+  const atMinimum = run(validators[1], args);
+  expect(atMinimum.status, atMinimum.stderr).toBe(0);
+  expect(manifest().durationPolicy.hardSeconds).toEqual([18, 40]);
+  expect(manifest().interview[0]).toMatchObject({ durationSeconds: 18, durationStatus: 'warn' });
+
+  writeFileSync(audio, '17.99');
+  const belowMinimum = run(validators[1], args);
+  expect(belowMinimum.status).toBe(1);
+  expect(belowMinimum.stderr).toContain('outside hard range 18–40s');
+});
+
 test('duration reuse depends on file bytes and ffprobe version; current policy always applies', () => {
   const { root, run, dir } = fixture();
   const check = (env = {}) => run(validators[1], ['--date', earlier], env);
