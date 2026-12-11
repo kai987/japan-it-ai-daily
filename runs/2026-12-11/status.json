@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "targetDate": "2026-12-11",
-  "stage": "drafts_ready",
+  "stage": "preflight_passed",
   "sourceCommit": "210c8ee6bf9754498f7f38cf1d8f1d2b6b5db177",
   "sourceWindow": {
     "from": "2026-12-10T10:00:00+09:00",
     "to": "2026-12-11T10:00:00+09:00"
   },
   "createdAt": "2026-12-11T01:07:54.881Z",
-  "updatedAt": "2026-12-11T01:29:30.532Z",
+  "updatedAt": "2026-12-11T01:33:29.984Z",
   "completedArtifacts": [
     {
       "path": "runs/2026-12-11/checks.json",
@@ -55,14 +55,9 @@
       "blobSha": "8fcc2d12311f1d93952dcab3c46fa96ec7eb7f52"
     }
   ],
-  "lastError": {
-    "stage": "draft_preflight",
-    "step": "Run tests",
-    "attempt": 1,
-    "reason": "Full-history review audio plan test timed out in 5000ms on the runner; local full test suite passed",
-    "log": "/Users/paulasmith/.codex/automations/it-ai-codex/run-evidence/2026-12-11/daily-run.Nmppis7i/logs/draft-attempt-1.log"
-  },
-  "nextAction": "Rerun complete exact-draft workflow without changing content or gates",
+  "lastError": null,
+  "nextAction": "Save and submit exact source-bound publication request",
   "draftCommit": "945fd818f2530ba0bac3c937b4fd0c30bd721d1b",
-  "preflightRunId": 48690239261
+  "preflightRunId": 48690239261,
+  "preflightWorkflowPath": ".github/workflows/deploy.yml"
 }
