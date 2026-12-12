@@ -1,0 +1,479 @@
+{
+  "targetDate": "2026-12-12",
+  "sourceWindow": {
+    "from": "2026-12-11T10:00:00+09:00",
+    "to": "2026-12-12T10:00:00+09:00"
+  },
+  "previousTop5": [
+    {
+      "articleId": "2026-12-11-top-1",
+      "title": "[プレビュー] Azure AI Gateway でモデルルーターによる自動モデル選択が使えるようになりました",
+      "source": "DevelopersIO",
+      "topic": "生成AIのモデル選択",
+      "url": "https://dev.classmethod.jp/articles/azure-ai-gateway-auto-model-alias-preview/",
+      "access": "full",
+      "accessNote": "Article compares two orderings and modes. The reported prompt pairs did not reproduce difficulty-based switching; response headers identify picked model and mode.",
+      "capturedAt": "2026-12-11T01:09:49.049445+00:00",
+      "publishedAt": "2026-12-10T20:18:41.356000+09:00",
+      "bodySha256": "9536a156b18a723d32bd6623d63d6572eac2bb94e2d9a91d57f956cfd7e5dacf",
+      "htmlSha256": "ba6fd64900f21980f2db91b7ecd96077de818f22e5b32ab140dd844e69a84a75",
+      "captureFile": "01.txt"
+    },
+    {
+      "articleId": "2026-12-11-top-2",
+      "title": "EC2 に Traefik Proxy を立ててコンテナへリクエストを振り分ける",
+      "source": "Zenn",
+      "topic": "コンテナの経路制御",
+      "url": "https://zenn.dev/prevent/articles/cd5cf8128ea29b",
+      "access": "full",
+      "accessNote": "Temporary preview setup with wildcard DNS and TLS, VPC Origins, Docker discovery and explicit Host rules. Two echo services resolved separately; no scale test.",
+      "capturedAt": "2026-12-11T01:09:49.171517+00:00",
+      "publishedAt": "2026-12-10T16:51:33+09:00",
+      "bodySha256": "5418b5be7de6914f0aa4ebc1d66b9bd3bf9e599c0b33d5f7251769994c2eb7ef",
+      "htmlSha256": "c939fe7de5c3a159a223310ad7e941988bf9d2f4bfcdc71c21fdbe22334cf513",
+      "captureFile": "02.txt"
+    },
+    {
+      "articleId": "2026-12-11-top-3",
+      "title": "総合格闘技としての日報生成タスク: ERB合成データを利用した検証",
+      "source": "LayerX Engineering Blog",
+      "topic": "生成AIの評価",
+      "url": "https://tech.layerx.co.jp/entry/where-llms-fail-at-daily-reports",
+      "access": "full",
+      "accessNote": "Twenty-five synthetic person-day cases; role metadata and full/truncated inputs, one run per condition, recovery through extraction and writing, Opus pseudo-reference and rubric with no human calibration.",
+      "capturedAt": "2026-12-11T01:10:52.843167+00:00",
+      "publishedAt": "2026-12-10T14:46:57+09:00",
+      "bodySha256": "e9d872d2884fe9be9faef4c91cbf7ce65bf36671b4e3812a4e8e8e01f5a1df07",
+      "htmlSha256": "1385aa0d17f020bd25f85078a14207035ee4274ef10362c753a5d1e38222fb46",
+      "captureFile": "03.txt"
+    },
+    {
+      "articleId": "2026-12-11-top-4",
+      "title": "S3 にアップロードされた JPEG 写真から、Lambda で再エンコードせずに位置情報などのメタデータを消してみた",
+      "source": "DevelopersIO",
+      "topic": "画像メタデータと配信",
+      "url": "https://dev.classmethod.jp/articles/s3-lambda-jpeg-exif-gps-strip-without-reencoding/",
+      "access": "full",
+      "accessNote": "Tokyo S3/Lambda demonstration uses synthetic images, compares unchanged decoded pixels with retained orientation, checks trailing data and duplicates. APP13 and COM absent from samples.",
+      "capturedAt": "2026-12-11T01:09:49.171728+00:00",
+      "publishedAt": "2026-12-10T19:00:09.289000+09:00",
+      "bodySha256": "2e5059e1a11fcfaef8da819e226b46dac2bb5480f2af7aad3ea01c91c922f611",
+      "htmlSha256": "835075cffa491ad15effb47c090cab0d8fd7d43866100d6cf8e15e154f880685",
+      "captureFile": "04.txt"
+    },
+    {
+      "articleId": "2026-12-11-top-5",
+      "title": "Zed、GPU駆動のRust UIフレームワーク「GPUI」を専用リポジトリで公開",
+      "source": "gihyo.jp",
+      "topic": "RustのUI基盤",
+      "url": "https://gihyo.jp/article/2026/12/gpui-own-repository",
+      "access": "full",
+      "accessNote": "Independent GPUI repository, Apache 2.0 and crates.io release, one-frame design goal and Delta WebAssembly port. Release reporting, not a cross-framework benchmark.",
+      "capturedAt": "2026-12-11T01:09:49.048288+00:00",
+      "publishedAt": "2026-12-10T13:43:00+09:00",
+      "bodySha256": "3a2348d71a6a0376047b5553b70de490e637deda06cefd8228af6baa221540b8",
+      "htmlSha256": "28ee8bb38b85aac0e6d61161716ae838f15192a37d2fed9813da020853388236",
+      "captureFile": "05.txt"
+    }
+  ],
+  "discovery": [
+    {
+      "name": "Qiita",
+      "requestedUrl": "https://qiita.com/",
+      "observedAt": "2026-12-12T03:51:03.247952+00:00",
+      "status": 200,
+      "actualUrl": "https://qiita.com/",
+      "htmlSha256": "767f4367822c8abc3189c6b215d898ad3614ee43b7e0bef20dc36182521acdab",
+      "feeds": [],
+      "linkCount": 91
+    },
+    {
+      "name": "Zenn",
+      "requestedUrl": "https://zenn.dev/",
+      "observedAt": "2026-12-12T03:51:03.248305+00:00",
+      "status": 200,
+      "actualUrl": "https://zenn.dev/",
+      "htmlSha256": "26e130e283eec2ea8031b11594e2be014b98daac0884f9c2f77af99bfae91e7e",
+      "feeds": [
+        "https://zenn.dev/feed"
+      ],
+      "linkCount": 8
+    },
+    {
+      "name": "Publickey",
+      "requestedUrl": "https://www.publickey1.jp/",
+      "observedAt": "2026-12-12T03:51:03.248413+00:00",
+      "status": 200,
+      "actualUrl": "https://www.publickey1.jp/",
+      "htmlSha256": "4eab5f2bb5605fd33da68ec3c0da73aeb39004525fc280abb93496ad53ebfff9",
+      "feeds": [
+        "https://www.publickey1.jp/atom.xml"
+      ],
+      "linkCount": 20
+    },
+    {
+      "name": "ITmedia AI+",
+      "requestedUrl": "https://www.itmedia.co.jp/aiplus/",
+      "observedAt": "2026-12-12T03:51:03.248531+00:00",
+      "status": 200,
+      "actualUrl": "https://www.itmedia.co.jp/aiplus/",
+      "htmlSha256": "7b0ece0dadd7cbcd2b2be9fd6fbb31e3bc6e339256a83e06c68b98b67d52762e",
+      "feeds": [],
+      "linkCount": 54
+    },
+    {
+      "name": "@IT",
+      "requestedUrl": "https://atmarkit.itmedia.co.jp/",
+      "observedAt": "2026-12-12T03:51:03.248665+00:00",
+      "status": 200,
+      "actualUrl": "https://atmarkit.itmedia.co.jp/",
+      "htmlSha256": "d61c725c132aa799ac6aecef8dc2cbf502c13cf34dcb20f8eb69131160c4859b",
+      "feeds": [
+        "https://rss.itmedia.co.jp/rss/0.91/ait.xml",
+        "https://rss.itmedia.co.jp/rss/1.0/ait.xml",
+        "https://rss.itmedia.co.jp/rss/2.0/ait.xml"
+      ],
+      "linkCount": 31
+    },
+    {
+      "name": "CodeZine",
+      "requestedUrl": "https://codezine.jp/",
+      "observedAt": "2026-12-12T03:51:03.248741+00:00",
+      "status": 403,
+      "actualUrl": "https://codezine.jp/",
+      "htmlSha256": "c847a22e7d0f72819ab6b50dade954f01a5e128161b0ebbf43eb5d0174aac123",
+      "linkCount": 0
+    },
+    {
+      "name": "gihyo.jp",
+      "requestedUrl": "https://gihyo.jp/",
+      "observedAt": "2026-12-12T03:51:03.248807+00:00",
+      "status": 200,
+      "actualUrl": "https://gihyo.jp/",
+      "htmlSha256": "3db050ca8da440a53c63720c13cf2489764026994e0d7d3aee25442dccd6169c",
+      "feeds": [
+        "https://gihyo.jp/feed/rss1",
+        "https://gihyo.jp/feed/rss2",
+        "https://gihyo.jp/feed/atom"
+      ],
+      "linkCount": 39
+    },
+    {
+      "name": "DevelopersIO",
+      "requestedUrl": "https://dev.classmethod.jp/",
+      "observedAt": "2026-12-12T03:51:03.248858+00:00",
+      "status": 200,
+      "actualUrl": "https://dev.classmethod.jp/",
+      "htmlSha256": "87a52b2a020539f3fb265c075924caf7bc2bab601b7f0cdfce79d348311cdf87",
+      "feeds": [],
+      "linkCount": 58
+    },
+    {
+      "name": "TechFeed",
+      "requestedUrl": "https://techfeed.io/",
+      "observedAt": "2026-12-12T03:51:03.249040+00:00",
+      "status": 200,
+      "actualUrl": "https://techfeed.io/",
+      "htmlSha256": "26d989548e2e927aaa353f70f8dbb2d359c6b94f55e81ea8818389394f7bc31d",
+      "feeds": [
+        "https://techfeed.io/feeds/categories/all"
+      ],
+      "linkCount": 2
+    },
+    {
+      "name": "Hatena Technology",
+      "requestedUrl": "https://b.hatena.ne.jp/hotentry/it",
+      "observedAt": "2026-12-12T03:51:03.249625+00:00",
+      "status": 200,
+      "actualUrl": "https://b.hatena.ne.jp/hotentry/it",
+      "htmlSha256": "d8d9cb2c5cad7778a53aa107ac27d88532920196581c94f9882496221d05ba1a",
+      "feeds": [
+        "https://b.hatena.ne.jp/hotentry/it.rss"
+      ],
+      "linkCount": 132
+    },
+    {
+      "name": "ASCII AI",
+      "requestedUrl": "https://ascii.jp/",
+      "observedAt": "2026-12-12T03:51:03.327504+00:00",
+      "status": 200,
+      "actualUrl": "https://ascii.jp/",
+      "htmlSha256": "391fc085d5e0c1e6b2068250f43471ffb9b635be33c3775106c6d2e5d916e1ff",
+      "feeds": [],
+      "linkCount": 146
+    },
+    {
+      "name": "AINOW",
+      "requestedUrl": "https://ainow.ai/",
+      "observedAt": "2026-12-12T03:51:03.339608+00:00",
+      "status": 200,
+      "actualUrl": "https://ainow.ai/",
+      "htmlSha256": "ec61e01881c020e26559bde8d17e10420a230bd2f878c138f11d8ee015d60964",
+      "feeds": [],
+      "linkCount": 10
+    },
+    {
+      "name": "Ledge.ai",
+      "requestedUrl": "https://ledge.ai/",
+      "observedAt": "2026-12-12T03:51:03.407152+00:00",
+      "status": 200,
+      "actualUrl": "https://ledge.ai/",
+      "htmlSha256": "8958b7647eb6f206812c8e8b0ba6aa89bb0f4cde577335d57f853b60fbda796d",
+      "feeds": [],
+      "linkCount": 35
+    },
+    {
+      "name": "CyberAgent Developers Blog",
+      "requestedUrl": "https://developers.cyberagent.co.jp/blog/",
+      "observedAt": "2026-12-12T03:51:03.413133+00:00",
+      "status": 200,
+      "actualUrl": "https://developers.cyberagent.co.jp/blog/",
+      "htmlSha256": "c2ec565ecde505a20d9e257083bc47cf446589f71398830ecad516e652622e72",
+      "feeds": [
+        "https://developers.cyberagent.co.jp/blog/feed/"
+      ],
+      "linkCount": 23
+    },
+    {
+      "name": "LINE Yahoo Tech Blog",
+      "requestedUrl": "https://techblog.lycorp.co.jp/ja/",
+      "observedAt": "2026-12-12T03:51:03.435291+00:00",
+      "status": 200,
+      "actualUrl": "https://techblog.lycorp.co.jp/ja/",
+      "htmlSha256": "b1c14e820e73a265a0f86f026259747d0fd3523102765796b57346bd7e01da26",
+      "feeds": [
+        "https://techblog.lycorp.co.jp/ja/feed/index.xml"
+      ],
+      "linkCount": 23
+    },
+    {
+      "name": "Mercari Engineering",
+      "requestedUrl": "https://engineering.mercari.com/",
+      "observedAt": "2026-12-12T03:51:03.441166+00:00",
+      "status": 200,
+      "actualUrl": "https://engineering.mercari.com/",
+      "htmlSha256": "6a9e8c862e2033db4980bd460554f95d8ec71c479ca143109d5c0e752695c83d",
+      "feeds": [
+        "https://engineering.mercari.com/blog/feed.xml",
+        "https://engineering.mercari.com/en/blog/feed.xml"
+      ],
+      "linkCount": 17
+    },
+    {
+      "name": "SmartHR Tech Blog",
+      "requestedUrl": "https://tech.smarthr.jp/",
+      "observedAt": "2026-12-12T03:51:03.490844+00:00",
+      "status": 200,
+      "actualUrl": "https://tech.smarthr.jp/",
+      "htmlSha256": "295a5833b51e9b51d3a6147f82ff6c7cbdb4da5a0bd61740bae51ebff9d5a1bc",
+      "feeds": [
+        "https://tech.smarthr.jp/feed",
+        "https://tech.smarthr.jp/rss"
+      ],
+      "linkCount": 16
+    },
+    {
+      "name": "LayerX Engineering Blog",
+      "requestedUrl": "https://tech.layerx.co.jp/",
+      "observedAt": "2026-12-12T03:51:03.530463+00:00",
+      "status": 200,
+      "actualUrl": "https://tech.layerx.co.jp/",
+      "htmlSha256": "fea9161ccaa3829ce16081e1edc4d4fc0173d7f49a1ea0a52efeac61694b6243",
+      "feeds": [
+        "https://tech.layerx.co.jp/feed",
+        "https://tech.layerx.co.jp/rss"
+      ],
+      "linkCount": 44
+    },
+    {
+      "name": "DeNA Engineering",
+      "requestedUrl": "https://engineering.dena.com/blog/",
+      "observedAt": "2026-12-12T03:51:03.537021+00:00",
+      "status": 200,
+      "actualUrl": "https://engineering.dena.com/blog/",
+      "htmlSha256": "a48d9e0c133b587f79b3d5495a0ee78c31684600634e03addbd92dd5b436f70d",
+      "feeds": [
+        "https://engineering.dena.com/blog/index.xml"
+      ],
+      "linkCount": 43
+    },
+    {
+      "name": "Money Forward Developers Blog",
+      "requestedUrl": "https://moneyforward-dev.jp/",
+      "observedAt": "2026-12-12T03:51:03.636387+00:00",
+      "status": 200,
+      "actualUrl": "https://moneyforward-dev.jp/",
+      "htmlSha256": "d4d40c68b991e7fe914756611d5c6549d2be4ba5daa9a3acf58ea5dfa3214141",
+      "feeds": [
+        "https://moneyforward-dev.jp/feed",
+        "https://moneyforward-dev.jp/rss"
+      ],
+      "linkCount": 13
+    }
+  ],
+  "supplementalDiscovery": [
+    {
+      "source": "Zenn",
+      "url": "https://zenn.dev/feed",
+      "itemCount": 4,
+      "status": 200
+    },
+    {
+      "source": "Publickey",
+      "url": "https://www.publickey1.jp/atom.xml",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "@IT",
+      "url": "https://rss.itmedia.co.jp/rss/0.91/ait.xml",
+      "itemCount": 7,
+      "status": 200
+    },
+    {
+      "source": "gihyo.jp",
+      "url": "https://gihyo.jp/feed/rss1",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "TechFeed",
+      "url": "https://techfeed.io/feeds/categories/all",
+      "itemCount": 10,
+      "status": 200
+    },
+    {
+      "source": "Hatena Technology",
+      "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+      "itemCount": 29,
+      "status": 200
+    },
+    {
+      "source": "CyberAgent Developers Blog",
+      "url": "https://developers.cyberagent.co.jp/blog/feed/",
+      "itemCount": 1,
+      "status": 200
+    },
+    {
+      "source": "LINE Yahoo Tech Blog",
+      "url": "https://techblog.lycorp.co.jp/ja/feed/index.xml",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "Mercari Engineering",
+      "url": "https://engineering.mercari.com/blog/feed.xml",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "SmartHR Tech Blog",
+      "url": "https://tech.smarthr.jp/feed",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "LayerX Engineering Blog",
+      "url": "https://tech.layerx.co.jp/feed",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "DeNA Engineering",
+      "url": "https://engineering.dena.com/blog/index.xml",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "Money Forward Developers Blog",
+      "url": "https://moneyforward-dev.jp/feed",
+      "itemCount": 0,
+      "status": 200
+    },
+    {
+      "source": "DevelopersIO",
+      "url": "https://dev.classmethod.jp/feed/",
+      "itemCount": 26,
+      "status": 200
+    },
+    {
+      "source": "Qiita",
+      "url": "https://qiita.com/popular-items/feed",
+      "itemCount": 5,
+      "status": 200
+    }
+  ],
+  "articles": [
+    {
+      "articleId": "2026-12-12-top-1",
+      "title": "富岳を超えて：1000GPU超の計算基盤「Gaggle Cluster 2」を構成する技術",
+      "source": "Zenn",
+      "topic": "分散GPU学習",
+      "url": "https://zenn.dev/turing_motors/articles/60be102bac7cb4",
+      "access": "full",
+      "accessNote": "Turing engineering article on planned deployment and theoretical hardware specifications, without a new cluster performance benchmark.",
+      "capturedAt": "2026-12-12T03:51:20.544989+00:00",
+      "publishedAt": "2026-12-11T17:00:06+09:00",
+      "bodySha256": "ee317ae9c38e9994ea7326898fc5e3793ddea1edf7df6f23497394ffcec674f3",
+      "htmlSha256": "fe1e5d77587fd8a1b156e737cb6396f60163138ad054a3f993c7b55884c9e4a9",
+      "captureFile": "01.txt"
+    },
+    {
+      "articleId": "2026-12-12-top-2",
+      "title": "「配って終わり」にしない。データで回すサイバーエージェントの全社AI運用",
+      "source": "CyberAgent Developers Blog",
+      "topic": "AI運用",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/68087/",
+      "access": "full",
+      "accessNote": "Operator case study, not a controlled evaluation of work time or costs.",
+      "capturedAt": "2026-12-12T03:51:21.016565+00:00",
+      "publishedAt": "2026-12-11T18:34:41+09:00",
+      "bodySha256": "81fb763f7d5328c0569d4d2512141f73a6f7fe679f8596e3c3b4d10238600ea5",
+      "htmlSha256": "bb1d9bf2bff6c946320252c72ca02cd49fbe2c5abb7416f957804a29f31eabcf",
+      "captureFile": "02.txt"
+    },
+    {
+      "articleId": "2026-12-12-top-3",
+      "title": "Amplify Gen3 でバックエンドの型を生成してフロントエンドで使ってみる",
+      "source": "DevelopersIO",
+      "topic": "フロントエンド型検査",
+      "url": "https://dev.classmethod.jp/articles/amplify-gen3-gentypes/",
+      "access": "full",
+      "accessNote": "Next.js test of generated database types and TypeScript errors. Static checking does not replace database authorization.",
+      "capturedAt": "2026-12-12T03:51:20.434474+00:00",
+      "publishedAt": "2026-12-11T22:37:32.015000+09:00",
+      "bodySha256": "5b534a8c7a0365537e6198733449abe349d3cbbd6d84fed14b6ac56df722c94d",
+      "htmlSha256": "611ebde18155db2e1fac854d74d340ed4d51702ddc8ff175d2216506f628f037",
+      "captureFile": "03.txt"
+    },
+    {
+      "articleId": "2026-12-12-top-4",
+      "title": "SSM Run Commandが「届かない・終わらない」とき、ステータスは何になるのか？実行タイムアウト・配信タイムアウト・キャンセル・停止中EC2で確かめてみた",
+      "source": "DevelopersIO",
+      "topic": "クラウド実行管理",
+      "url": "https://dev.classmethod.jp/articles/202612-mitsuguchi-ssm-run-command-kensho/",
+      "access": "full",
+      "accessNote": "Single test per case on one EC2 node using a fixed Run Command document.",
+      "capturedAt": "2026-12-12T03:51:20.508088+00:00",
+      "publishedAt": "2026-12-11T19:09:00.139000+09:00",
+      "bodySha256": "7dfce953f4d4edbe987742756db7aa0e1c12f14991e19c15921555c2d8c912f9",
+      "htmlSha256": "cdb327334bad9a9d2f56f79c681aa26d5bc080b571983af855b1887fdc175257",
+      "captureFile": "04.txt"
+    },
+    {
+      "articleId": "2026-12-12-top-5",
+      "title": "[アップデート] Amazon Aurora DSQL でポイントインタイムリカバリを使って、任意の時点のデータを新しいクラスターに復元できるようになりました",
+      "source": "DevelopersIO",
+      "topic": "データ復旧",
+      "url": "https://dev.classmethod.jp/articles/aurora-dsql-pitr/",
+      "access": "full",
+      "accessNote": "Three-row Tokyo-region restore experiment and point-in-time recovery mechanism.",
+      "capturedAt": "2026-12-12T03:51:20.495921+00:00",
+      "publishedAt": "2026-12-11T18:02:17.968000+09:00",
+      "bodySha256": "12315c32cbecad4b7fa8a3d6a6ee4893034e6a5d14f367157faf3f822767617c",
+      "htmlSha256": "ea0d6769b02f66b14c96850673292182b0f38157a2dc69de4db11b03cc542b93",
+      "captureFile": "05.txt"
+    }
+  ],
+  "norankedOutsideWindow": true
+}
