@@ -25,7 +25,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --prefer-offline
       - name: Audit dependencies
         run: npm audit --audit-level=high
       - name: Type check
@@ -44,10 +44,8 @@ jobs:
         run: npm run audio:versions:check
       - name: Run tests
         run: npm test
-      - name: Build
-        run: npm run build
-      - name: Install browser for regression checks
-        run: npx playwright install --with-deps --only-shell chromium
+      - name: Build site and prepare Chromium
+        uses: ./.github/actions/build-browser
       - name: Verify browser interactions
         run: npm run test:browser
       - name: Retain learning UI verification

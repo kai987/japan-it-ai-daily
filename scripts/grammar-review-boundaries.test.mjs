@@ -4,6 +4,8 @@ import { makeGrammarKey } from './check-grammar-history.mjs';
 import { buildStudyArchive, matcherFor } from './learning-review.mjs';
 import { reviewAudioCardsForDate } from './learning-audio-plan.mjs';
 
+// Both language views come from the same immutable archive fixture.
+const archive = buildStudyArchive();
 const rules = JSON.parse(readFileSync(new URL('../docs/grammar-history/identity-rules.json', import.meta.url), 'utf8'));
 const key = makeGrammarKey(rules);
 const match = pattern => matcherFor({ pattern }, 'grammar', rules, key);
@@ -46,7 +48,6 @@ test('a rejected occurrence does not hide later valid evidence in the same chunk
 });
 
 test('the complete bilingual archive and N1 snapshot source no longer select the false October31 review', () => {
-  const archive = buildStudyArchive();
   for (const locale of ['zh', 'ja']) {
     const day = archive.lessons['2026-10-31'][locale];
     expect(day.reviewGrammar.some(card => card.identity === '限り')).toBe(false);
@@ -58,7 +59,6 @@ test('the complete bilingual archive and N1 snapshot source no longer select the
 });
 
 test('historic review manifests and reselected cards both refer to the original recordings', () => {
-  const archive = buildStudyArchive();
   for (const date of ['2026-10-23', '2026-10-24', '2026-10-27', '2026-10-29', '2026-10-30', '2026-10-31']) {
     const manifest = JSON.parse(readFileSync(`public/audio/japanese/${date}/manifest.json`, 'utf8'));
     const reviews = manifest.grammar.filter(card => card.studyKind === 'review');

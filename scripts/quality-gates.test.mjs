@@ -14,8 +14,9 @@ function fixture(date, check) {
     mkdirSync(join(root, 'src/content', dir), { recursive: true });
     copyFileSync(`src/content/${dir}/${date}.md`, join(root, 'src/content', dir, `${date}.md`));
   }
-  mkdirSync(join(root, 'public'), { recursive: true });
-  symlinkSync(resolve('public/audio'), join(root, 'public/audio'), 'dir');
+  const recordings = join(root, 'public/audio/japanese');
+  mkdirSync(recordings, { recursive: true });
+  symlinkSync(resolve('public/audio/japanese', date), join(recordings, date), 'dir');
   try { check(root); } finally { rmSync(root, { recursive: true, force: true }); }
 }
 const quality = (root, ...args) => spawnSync(process.execPath, [resolve('scripts/validate-daily-quality.mjs'), ...args], { cwd: root, encoding: 'utf8' });
@@ -79,4 +80,19 @@ test('public audio verification checks bytes, not merely a successful HTTP statu
   expect(await verifyRemoteAssets(assets, 'https://audio.example/', async () => new Response(bytes))).toBe(1);
   await expect(verifyRemoteAssets(assets, 'https://audio.example/', async () => new Response('stale audio'))).rejects.toThrow('SHA-256 mismatch');
   await expect(verifyRemoteAssets(assets, 'https://audio.example/', async () => new Response('', { status: 404 }))).rejects.toThrow('HTTP 404');
+});
+
+test('calibrated estimates track recorded issue 123 answers at normal speed', () => {
+  fixture('2026-12-12', root => {
+    const result = spawnSync(process.execPath, [resolve('scripts/validate-daily-quality.mjs'), '--date', '2026-12-12'], {
+      cwd: root, encoding: 'utf8',
+      env: { ...process.env, AIVIS_INTERVIEW_SPEED: '1', INTERVIEW_DURATION_IDEAL_MIN: '34' },
+    });
+    expect(result.status, result.stderr).toBe(0);
+    const estimates = [...result.stderr.matchAll(/预计朗读 ([0-9.]+) 秒/g)].map(match => Number(match[1]));
+    const manifest = JSON.parse(readFileSync(join(root, 'public/audio/japanese/2026-12-12/interview-manifest.json')));
+    const answers = manifest.interview.filter(item => item.type === 'answer');
+    expect(estimates).toHaveLength(5);
+    answers.forEach((item, index) => expect(Math.abs(estimates[index] - item.durationSeconds)).toBeLessThan(2));
+  });
 });

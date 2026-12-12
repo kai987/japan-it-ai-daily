@@ -1,9 +1,10 @@
+import { execFileSync } from 'node:child_process';
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { normalizeSiteUrl, prepareExpectedRelease, sha256, verifyPublishedRelease } from './verify-deployment.mjs';
+import { normalizeSiteUrl, prepareArchivedRelease, prepareExpectedRelease, sha256, verifyPublishedRelease } from './verify-deployment.mjs';
 
 const commit = 'a'.repeat(40), date = '2026-08-12';
 const snapshot = { schemaVersion: 1, sourceCommit: commit, lastDate: date, totalDays: 1, issueNumbers: { [date]: 1 } };
@@ -24,6 +25,13 @@ test('prepares hashes from actual build output and validates its source commit',
       mkdirSync(join(dir, page.path), { recursive: true });
       writeFileSync(join(dir, page.path, 'index.html'), html);
     }
+    const archive = join(dir, 'artifact.tar');
+    const snapshotPath = join(dir, 'study-index.json');
+    execFileSync('tar', ['-cf', archive, '-C', dir, './study-index.json', './daily', './ja']);
+    assert.deepEqual(prepareArchivedRelease(archive, commit, snapshotPath), expected);
+    assert.throws(() => prepareArchivedRelease(archive, commit, join(dir, expected.pages[0].path, 'index.html')), /differs/);
+    execFileSync('tar', ['-rf', archive, '-C', dir, './study-index.json']);
+    assert.throws(() => prepareArchivedRelease(archive, commit, snapshotPath), /duplicate/);
     assert.deepEqual(prepareExpectedRelease(dir, commit), expected);
     assert.throws(() => prepareExpectedRelease(dir, 'b'.repeat(40)), /commit mismatch/);
   } finally { rmSync(dir, { recursive: true, force: true }); }

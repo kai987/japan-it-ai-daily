@@ -34,7 +34,7 @@ Follow current user instructions first. The publication runbook's later new/revi
 
 ## Local prerequisites
 
-Use Node 24 and lockfile-compatible dependencies (`npm ci` when needed), Git, authenticated GitHub access, and Playwright Chromium. GitHub read access is enough for this trial; a successful read does not prove future write permission. A scheduled local run later requires the Mac awake, connected, and the Codex app running; the schedule was enabled separately by the user-authorized cutover.
+Use Node 24 and lockfile-compatible dependencies (`npm ci --prefer-offline` to reuse the local npm download cache in isolated worktrees), Git, authenticated GitHub access, and Playwright Chromium. GitHub read access is enough for this trial; a successful read does not prove future write permission. A scheduled local run later requires the Mac awake, connected, and the Codex app running; the schedule was enabled separately by the user-authorized cutover.
 
 From 2026-09-30, the scheduled publish task must attempt the post-publication AivisSpeech workflow in [CODEX_AUDIO.md](CODEX_AUDIO.md): start the local engine, generate the frozen target date, validate, publish audio to R2 through the existing workflow, and verify deployed playback. Audio failure preserves the text release but leaves audio incomplete and recoverable; it is no longer an optional task step. Trial mode still does not synthesize or publish recordings.
 
@@ -53,6 +53,7 @@ Use the existing author lease, persistent progress and publisher contract in ful
 1. Read actual JST time, `git status`, current branch and HEAD; `git fetch origin`. Fast-forward only a clean compatible checkout. Keep migration changes and daily output out of each other's publication commits.
 2. Read the full `origin/main` file inventory, progress tree and every registered `status.json`, lock content/blob SHA, request content/blob SHA, active publisher and latest main Pages runs. Paginate remote reads and reject truncated trees; 403 is not absence.
 3. Verify the current successful main run's build, deploy and post-deploy jobs. Download its `it-study-snapshot` and Pages artifact; compare sourceCommit, date coverage, totalDays, issueNumbers and full grammarLessons against the repository. Verify public snapshot and both report bytes with `scripts/verify-deployment.mjs` using expectations derived from the artifact, never from the public response itself.
+   For a retained Pages archive, use `node scripts/verify-deployment.mjs --prepare-archive PATH/TO/artifact.tar --snapshot PATH/TO/it-study-snapshot/study-index.json --commit FULL_SHA` to derive the same expectations without unpacking the site. Keep the full repository snapshot comparison and pass the result to the normal live verifier.
 4. Assemble real observations for the existing read-only planner:
 
    ```sh

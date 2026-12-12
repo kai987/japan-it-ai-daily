@@ -1,3 +1,5 @@
+import { cp } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { reportStudyOrder } from './scripts/report-study-order.mjs';
@@ -34,6 +36,24 @@ export default defineConfig({
   site: 'https://kai987.github.io',
   base: '/japan-it-ai-daily/',
   trailingSlash: 'always',
+  // In CDN builds the browser fixtures read recordings directly from public/.
+  // Avoid copying the entire MP3 archive into each temporary Pages build.
+  integrations: externalAudioOrigin ? [{
+    name: 'cdn-public-assets',
+    hooks: {
+      'astro:build:setup'({ updateConfig }) {
+        updateConfig({ environments: { client: { build: { copyPublicDir: false } } } });
+      },
+      async 'astro:build:generated'({ dir }) {
+        const assets = fileURLToPath(new URL('./public/', import.meta.url));
+        await cp(assets, dir, {
+          recursive: true,
+          force: false,
+          filter: path => !/^audio\/.*\.mp3$/i.test(path.slice(assets.length).replaceAll('\\', '/')),
+        });
+      },
+    },
+  }] : [],
   vite: {
     // Keep the linked CommonJS build dependency on Node's module loader.
     environments: {

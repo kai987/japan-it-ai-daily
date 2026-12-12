@@ -7,6 +7,7 @@ import type { CollectionEntry } from 'astro:content';
 import { localeRoot, type SiteLocale } from '../../lib/locale';
 import { pageCopy } from '../../lib/pageCopy';
 import { learningView } from '../../lib/learningView';
+import PersonalReview from '../PersonalReview.astro';
 import LessonAudio from '../LessonAudio.astro';
 import StudyBadge from '../StudyBadge.astro';
 import DictionaryLookup from '../DictionaryLookup.astro';
@@ -42,13 +43,14 @@ const grammarGroups = [
 
       {hasStructuredCards ? (
         <Fragment>
+          <PersonalReview locale={locale} date={lesson.id} />
           <section class="study-section" id="c-1-jlpt-vocabulary">
             <div class="study-section-heading">
               <div>
                 <div class="entry-kicker">C-1 · Vocabulary</div>
                 <h2>{copy.vocab}</h2>
               </div>
-              <p>{copy.dictionary}</p>
+              <p>{copy.dictionary} {locale === 'ja' ? '復習の記録はこのブラウザに保存されます。' : '复习记录保存在当前浏览器。'}</p>
             </div>
 
             {vocabGroups.map((group) => (
@@ -56,7 +58,8 @@ const grammarGroups = [
                 <div class="study-level-title"><span>{group.title}</span><small>{group.items.length} {locale === 'ja' ? '語' : '词'}</small></div>
                 <div class="study-card-grid">
                   {group.items.map((item: any) => (
-                    <article class="study-card vocabulary-card" data-study-kind={item.studyKind}>
+                    <article class="study-card vocabulary-card" data-study-kind={item.studyKind}
+                      id={`word-${item.identity}`} data-word-review={item.term}>
                       <header class="study-card-header">
                         <div>
                           <div class="study-term-line">
@@ -142,6 +145,12 @@ const grammarGroups = [
                           <p>{item.nuance}</p>
                         </div>
                       )}
+                      <div data-review-controls hidden role="group" aria-label={item.term}>
+                        <button type="button" data-grade="again">{locale === 'ja' ? 'もう一度' : '还不熟'}</button>
+                        <button type="button" data-grade="known">{locale === 'ja' ? '覚えた' : '记住了'}</button>
+                        <button type="button" data-grade="reset" hidden>{locale === 'ja' ? '記録を消す' : '清除记录'}</button>
+                        <output aria-live="polite"></output>
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -272,3 +281,13 @@ const grammarGroups = [
 
   <LessonAudio />
 </BaseLayout>
+
+<style>
+  [data-word-review] { scroll-margin-top: 100px; }
+  [data-word-review]:target { outline: 2px solid var(--accent); }
+  [data-review-controls]:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
+  [data-grade] { color: var(--accent-text); background: var(--accent-soft); padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: .86rem; cursor: pointer; }
+  [data-grade="reset"] { background: transparent; color: var(--muted); }
+  [data-grade]:hover { border-color: var(--accent); }
+  output { font-size: .84rem; color: var(--muted); }
+</style>

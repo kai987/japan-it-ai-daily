@@ -33,7 +33,7 @@ const references = [...study.vocabulary, ...study.grammar].map((item: any) => ({
     ))}
   </section>
 ))}
-<ReadingVocabulary items={study.readingVocabulary} locale={locale} />
+<ReadingVocabulary items={study.readingVocabulary} locale={locale} date={date} />
 <script>
   const marker = document.querySelector<HTMLElement>('[data-report-study-reference]');
   const article = marker?.closest('article.prose');

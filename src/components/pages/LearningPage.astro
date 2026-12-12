@@ -3,6 +3,7 @@ import { localeRoot, type SiteLocale } from "../../lib/locale";
 import { pageCopy } from "../../lib/pageCopy";
 const { locale } = Astro.props as { locale: SiteLocale };
 const copy = pageCopy.Learning[locale];
+import PersonalReview from '../PersonalReview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getStudyDay } from '../../../scripts/learning-review.mjs';
 import { getCollection } from 'astro:content';
@@ -22,6 +23,7 @@ const levels = [allLevels, 'N5/N4', 'N3', 'N2', 'N1', 'IT/AI'];
       <div class="eyebrow">JLPT + IT日本語</div>
       <h1>{copy.heading}</h1>
       <p>{copy.intro}</p>
+      <PersonalReview locale={locale} />
       <div class="learning-stats" aria-label={copy.statsAria}>
         <div><strong>{lessons.length}</strong><span>{copy.days}</span></div>
         <div><strong>{totalVocabulary}</strong><span>{copy.vocabulary}</span></div>

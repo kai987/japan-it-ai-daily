@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -36,15 +37,35 @@ function validateSnapshot(snapshot, commit, date) {
 // Build expectations from the artifact being deployed, NEVER from today's clock.
 // The existing study-index remains the only public learning snapshot.
 export function prepareExpectedRelease(dist, commit) {
+  return prepareFromFiles(path => readFileSync(join(dist, path)), commit);
+}
+
+// Read only the pinned Pages members. No archive path is written to disk.
+export function prepareArchivedRelease(archive, commit, snapshotFile) {
+  const options = { maxBuffer: 64 * 1024 * 1024 };
+  const members = execFileSync('tar', ['-tf', archive], options).toString().split('\n');
+  const readMember = path => {
+    const matches = members.filter(member => member === path || member === './' + path);
+    if (matches.length !== 1) throw new Error('Missing or duplicate Pages member: ' + path);
+    return execFileSync('tar', ['-xOf', archive, matches[0]], options);
+  };
+  const expected = prepareFromFiles(readMember, commit);
+  if (!snapshotFile || sha256(readFileSync(snapshotFile)) !== expected.snapshotHash) {
+    throw new Error('Independent study snapshot differs from Pages archive');
+  }
+  return expected;
+}
+
+function prepareFromFiles(read, commit) {
   if (!commitPattern.test(commit || '')) throw new Error('A full GITHUB_SHA or --commit is required');
-  const bytes = readFileSync(join(dist, 'study-index.json'));
+  const bytes = read('study-index.json');
   const snapshot = JSON.parse(bytes.toString('utf8'));
   validateSnapshot(snapshot, commit, snapshot.lastDate);
   const date = snapshot.lastDate;
   return validateExpectedRelease({
     version: 1, commit, date, snapshotHash: sha256(bytes),
     pages: [`daily/${date}/`, `ja/daily/${date}/`].map((path) => {
-      const html = readFileSync(join(dist, path, 'index.html'));
+      const html = read(path + 'index.html');
       if (!/<html\b/i.test(html.toString('utf8'))) throw new Error(`Not an HTML page: ${path}`);
       return { path, sha256: sha256(html) };
     }),
@@ -118,7 +139,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       const index = args.indexOf(name);
       return index < 0 ? undefined : args[index + 1];
     };
-    if (args.includes('--prepare')) {
+    if (args.includes('--prepare-archive')) {
+      if (!value('--prepare-archive') || !value('--snapshot') || args.includes('--prepare')) {
+        throw new Error('Supply --prepare-archive artifact.tar and --snapshot study-index.json');
+      }
+      console.log(JSON.stringify(prepareArchivedRelease(
+        value('--prepare-archive'), value('--commit') || process.env.GITHUB_SHA, value('--snapshot'),
+      )));
+    } else if (args.includes('--prepare')) {
       if (!value('--prepare')) throw new Error('--prepare requires a dist directory');
       console.log(JSON.stringify(prepareExpectedRelease(value('--prepare'), value('--commit') || process.env.GITHUB_SHA)));
     } else {

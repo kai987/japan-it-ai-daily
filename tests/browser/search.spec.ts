@@ -108,3 +108,29 @@ test('an unavailable title index still permits a complete full-text search', asy
   await expect(page.locator('.site-search-status')).toContainText('件の候補');
   await expect(page.locator(`.site-search-result[href*="/daily/${oldest.id}/"] mark`)).toContainText(phrase);
 });
+
+test('a second visit reuses verified months and replaces a damaged cached month', async ({ page }) => {
+  const root = '/japan-it-ai-daily/ja/';
+  const manifest = await (await page.request.get(root + 'search-index.json')).json();
+  const requests: string[] = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (manifest.shards.includes(path)) requests.push(path);
+  });
+  async function search() {
+    await page.goto(root + 'archive/');
+    await page.locator('.site-search-input').fill('Sandbox');
+    await expect(page.locator('.site-search-status')).toContainText('件の候補');
+  }
+  await search();
+  expect(requests.length).toBe(manifest.shards.length);
+  requests.length = 0;
+  await search();
+  expect(requests).toEqual([]);
+  await page.evaluate(async url => {
+    const cache = await caches.open('japan-it-ai-daily:search:v1');
+    await cache.put(url, new Response('damaged'));
+  }, manifest.shards[0]);
+  await search();
+  expect(requests).toEqual([manifest.shards[0]]);
+});
