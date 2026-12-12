@@ -1,0 +1,19 @@
+name: Build site and prepare Chromium
+description: Cache Playwright downloads and overlap browser setup with the Astro build.
+runs:
+  using: composite
+  steps:
+    - name: Restore Chromium downloads
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-shell-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+    - name: Build site and install Chromium dependencies
+      shell: bash
+      run: |
+        npx playwright install --with-deps --only-shell chromium &
+        browser_pid=$!
+        build_status=0
+        npm run build || build_status=$?
+        wait "$browser_pid"
+        exit "$build_status"

@@ -226,7 +226,9 @@ const estimateJapaneseSpeechSeconds = (text) => {
   }
 
   const speed = interviewTiming.speed;
-  const spokenSeconds = pronunciationUnits / (6.8 * speed);
+  // Calibrated on 540 speed-1.00 morioki answers through 2026-11-28.
+  // Pauses and fixed pre/post phonemes are accounted for separately.
+  const spokenSeconds = pronunciationUnits / (8.1 * speed);
   // generate-interview-audio.mjs uses 0.10s pre + 0.12s post phoneme length.
   return spokenSeconds + (pauseSeconds / speed) + 0.22;
 };

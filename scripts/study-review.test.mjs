@@ -3,7 +3,7 @@ import {cpSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'no
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {stringify} from 'yaml';
-import {buildStudyArchive,frequencyFor,issueNumbers,frequencyText,rankNewGrammar,reviewCount,reviewLimits,REVIEW_POLICY} from './learning-review.mjs';
+import {surfaceReading,buildStudyArchive,frequencyFor,issueNumbers,frequencyText,rankNewGrammar,reviewCount,reviewLimits,REVIEW_POLICY} from './learning-review.mjs';
 import {exportStudySnapshot} from './export-study-snapshot.mjs';
 import {readContent} from './content-files.mjs';
 const archive=buildStudyArchive();
@@ -213,4 +213,16 @@ test('historical and future grammar rank by earlier days and require a review us
  } finally {
    rmSync(root, { recursive: true, force: true });
  }
+});
+
+test('excerpt readings use the written form in both editions', () => {
+  for (const locale of ['zh', 'ja']) {
+    const items = archive.lessons['2026-12-12'][locale].readingVocabulary;
+    expect(Object.fromEntries(items.map(item => [item.form, item.reading]))).toMatchObject({
+      '取り込んで': 'とりこんで', '省略した': 'しょうりゃくした', '切り替え': 'きりかえ',
+    });
+  }
+  const item = { form: '取り込んで', term: '取り込む', reading: 'とりこむ' };
+  expect(() => surfaceReading('2026-12-13', item)).toThrow('must end in んで');
+  expect(surfaceReading('2026-12-13', { ...item, reading: 'トリコンデ' })).toBe('トリコンデ');
 });

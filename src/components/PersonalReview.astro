@@ -1,0 +1,88 @@
+---
+import { localeRoot, type SiteLocale } from '../lib/locale';
+const { locale, date } = Astro.props as { locale: SiteLocale; date?: string };
+const root = localeRoot(import.meta.env.BASE_URL, locale);
+---
+<section class="personal-review" data-personal-review data-lesson={date} data-root={root} hidden>
+  <details open>
+    <summary>{locale === 'ja' ? '今日の復習' : '今日复习'} <span data-due-count></span></summary>
+    <nav aria-label={locale === 'ja' ? '復習する語彙' : '待复习词汇'}></nav>
+  </details>
+</section>
+<script>
+  import { dueReviews, gradeReview, readReviews, reviewDay, reviewPrefix } from '../lib/personalReview';
+
+  const panel = document.querySelector<HTMLElement>('[data-personal-review]');
+  if (panel) {
+    const ja = document.documentElement.dataset.locale === 'ja';
+    const list = panel.querySelector('nav')!;
+    const count = panel.querySelector('[data-due-count]')!;
+    const cards = document.querySelectorAll<HTMLElement>('[data-word-review]');
+    const date = panel.dataset.lesson;
+    const render = () => {
+      const today = reviewDay();
+      const items = readReviews(localStorage);
+      const due = dueReviews(items, today);
+      panel.hidden = due.length === 0;
+      count.textContent = String(due.length);
+      list.replaceChildren();
+      for (const [id, item] of due) {
+        const link = document.createElement('a');
+        const fragment = '#' + encodeURIComponent(id);
+        link.href = document.getElementById(id) ? fragment : panel.dataset.root + 'japanese/' + item.date + '/' + fragment;
+        link.textContent = item.label;
+        list.append(link);
+      }
+      for (const card of cards) {
+        const item = items.get(card.id);
+        const controls = card.querySelector<HTMLElement>('[data-review-controls]')!;
+        controls.hidden = false;
+        controls.querySelector('button[data-grade="reset"]')!.toggleAttribute('hidden', !item);
+        const remaining = item ? item.due - today : 0;
+        const status = controls.querySelector('output')!;
+        if (!item) status.textContent = '';
+        else if (remaining <= 0) status.textContent = ja ? '今日復習' : '今天复习';
+        else status.textContent = ja ? remaining + '日後に復習' : remaining + ' 天后复习';
+      }
+    };
+    const refresh = () => {
+      try {
+        render();
+      } catch {
+        panel.hidden = true;
+        for (const controls of document.querySelectorAll<HTMLElement>('[data-review-controls]')) controls.hidden = true;
+      }
+    };
+    if (date) for (const card of cards) {
+      const controls = card.querySelector<HTMLElement>('[data-review-controls]')!;
+      controls.addEventListener('click', event => {
+        if (!(event.target instanceof HTMLButtonElement)) return;
+        const grade = event.target.dataset.grade;
+        const key = reviewPrefix + card.id;
+        try {
+          if (grade === 'reset') localStorage.removeItem(key);
+          else if (grade === 'again' || grade === 'known') {
+            const previous = readReviews(localStorage).get(card.id);
+            const next = gradeReview(previous, grade, card.dataset.wordReview!, date, reviewDay());
+            localStorage.setItem(key, JSON.stringify(next));
+          }
+          render();
+        } catch {
+          controls.querySelector('output')!.textContent = ja ? 'この端末に保存できませんでした' : '当前设备无法保存';
+        }
+      });
+    }
+    window.addEventListener('storage', event => {
+      if (!event.key || event.key.startsWith(reviewPrefix)) refresh();
+    });
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    refresh();
+  }
+</script>
+<style>
+  .personal-review { margin-block: 1.2rem; padding: 1rem; background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 12px; }
+  summary { cursor: pointer; font-weight: 700; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  nav :global(a) { padding: .4rem .7rem; border-radius: 8px; color: var(--accent-text); background: var(--accent-soft); overflow-wrap: anywhere; }
+</style>

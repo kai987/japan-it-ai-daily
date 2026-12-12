@@ -41,6 +41,8 @@ async function openReport(page: Page, locale: 'zh' | 'ja') {
   await page.waitForFunction(() => typeof (window as any).__audioRace?.resolve === 'function');
   const buttons = page.locator('.report-speech-button');
   await expect(buttons.nth(1)).toBeVisible();
+  // Keep both real clicks on the same target while the manifest is held.
+  await buttons.first().evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const release = async (withAudio = true) => {
     await page.evaluate(async (withAudio) => {
       const state = (window as any).__audioRace;
@@ -79,7 +81,9 @@ for (const locale of ['zh', 'ja'] as const) {
     test('same button cancels pending playback before the manifest resolves', async ({ page }) => {
       const { buttons, release } = await openReport(page, locale);
       await buttons.nth(0).click();
+      await expect(buttons.first()).toHaveAttribute('aria-busy', 'true');
       await buttons.nth(0).click();
+      await expect(buttons.first()).toHaveAttribute('aria-pressed', 'false');
       await release();
       expect(await page.evaluate(() => (window as any).__audioRace.audios.length)).toBe(0);
       expect(await page.evaluate(() => (window as any).__audioRace.spoken.length)).toBe(0);

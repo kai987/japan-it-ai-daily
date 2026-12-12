@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildSearchIndex, expandSearchReports } from './search-index';
+import { buildSearchIndex, expandSearchReports, shardDigest } from './search-index';
 import { createSearchLoader } from './search-loader';
 import { searchItems, searchItemsAsync } from './search';
 
@@ -82,6 +82,38 @@ describe('search loader', () => {
     ]);
     await loader.all(signal());
     expect(fetcher).toHaveBeenCalledTimes(4);
+  });
+
+  it('limits concurrent monthly downloads and preserves manifest order', async () => {
+    const urls = ['one', 'two', 'three', 'four', 'five'];
+    const reports = [...shards.values()].flatMap(shard => shard.reports);
+    let active = 0;
+    let peak = 0;
+    const loader = createSearchLoader('/index.json', async url => {
+      if (url === '/index.json') return Response.json({ ...manifest, shards: urls });
+      const index = urls.indexOf(String(url));
+      peak = Math.max(peak, ++active);
+      await new Promise(resolve => setTimeout(resolve, urls.length - index));
+      active--;
+      return Response.json({ version: 1, reports: reports.slice(index, index + 1) });
+    });
+    expect(await loader.all(signal())).toEqual(expandSearchReports(reports, manifest));
+    expect(peak).toBe(3);
+  });
+
+  it('refreshes the manifest on retry after a deployment changes a month', async () => {
+    const url = manifest.shards[0];
+    const month = shards.get('2026-09')!;
+    const hash = await shardDigest(JSON.stringify(month));
+    let manifestReads = 0;
+    const loader = createSearchLoader('/index.json', async path => {
+      if (path !== '/index.json') return Response.json(month);
+      const expected = ++manifestReads === 1 ? '0'.repeat(64) : hash;
+      return Response.json({ ...manifest, shards: [url], shardHashes: { [url]: expected } });
+    });
+    await expect(loader.all(signal())).rejects.toThrow('Stale search shard');
+    expect(await loader.all(signal())).toEqual(expandSearchReports(month.reports, manifest));
+    expect(manifestReads).toBe(2);
   });
 
   it('does not cache a response after dismissal, even if a fetch implementation ignores abort', async () => {

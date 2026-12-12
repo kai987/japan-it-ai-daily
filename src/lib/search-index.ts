@@ -3,6 +3,11 @@ import { getSafeExternalUrl } from './urls';
 import type { SiteLocale } from './locale';
 
 // Report metadata occurs once per report. Full prose is only in monthly shards.
+export async function shardDigest(text: string) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(bytes), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 export interface SearchReport {
   id: string;
   date: string;
@@ -20,6 +25,7 @@ export interface SearchManifest {
   recent: SearchReport[];
   titlesUrl?: string;
   shards: string[];
+  shardHashes?: Record<string, string>;
 }
 
 export type SearchTitleReport = Pick<SearchReport, 'id' | 'date' | 'title'> & {

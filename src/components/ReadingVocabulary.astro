@@ -2,18 +2,22 @@
 import type { SiteLocale } from '../lib/locale';
 import DictionaryLookup from './DictionaryLookup.astro';
 type Entry = { form: string; term: string; reading: string; meaning: string };
-const { items, locale } = Astro.props as { items: Entry[]; locale: SiteLocale };
+const { items, locale, date } = Astro.props as { items: Entry[]; locale: SiteLocale; date: string };
+const japaneseReport = `${import.meta.env.BASE_URL}ja/daily/${date}/`;
 ---
 {items.length > 0 && (
   <section class="study-level-group" data-reading-vocabulary>
     <h3>{locale === 'ja' ? '記事を読むための語彙' : '节选词汇'}（{items.length}）</h3>
     <dl>
-      {items.map(({ form, term, reading, meaning }) => (
-        <div>
+      {items.map(({ form, term, reading, meaning }, i) => (
+        <div id={`reading-${i}`} data-excerpt-form={form}>
           <dt lang="ja"><strong>{form}</strong>（{reading}）</dt>
           <dd>
             {form !== term && <span>{locale === 'ja' ? '辞書形' : '原形'} <span lang="ja">{term}</span>。 </span>}
             {meaning}
+            <a class="usage-link" href={`${japaneseReport}?studyFocus=${encodeURIComponent(form)}`}>
+              {locale === 'ja' ? '本文で見る' : '查看日文原句'}
+            </a>
             <DictionaryLookup word={term} reading={reading} locale={locale} context={{readingRole:'surface',surfaceForm:form}} />
           </dd>
         </div>
@@ -21,7 +25,40 @@ const { items, locale } = Astro.props as { items: Entry[]; locale: SiteLocale };
     </dl>
   </section>
 )}
+<script>
+  // Link only the first prose occurrence. Search and frequency deep links
+  // already own the text highlighting on their destination pages.
+  const article = document.querySelector('article.prose');
+  if (article && document.documentElement.dataset.locale === 'ja' && !location.search) {
+    const entries = article.querySelectorAll<HTMLElement>('[data-excerpt-form]');
+    const paragraphs = [...article.querySelectorAll(':scope > p')];
+    for (const entry of entries) {
+      const form = entry.dataset.excerptForm!;
+      const paragraph = paragraphs.find(p => p.textContent?.includes(form));
+      if (!paragraph) continue;
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        const start = node.data.indexOf(form);
+        if (start < 0 || node.parentElement?.closest('a,button,code')) continue;
+        const match = node.splitText(start);
+        match.splitText(form.length);
+        const link = document.createElement('a');
+        link.href = '#' + entry.id;
+        link.className = 'excerpt-link';
+        link.textContent = form;
+        match.replaceWith(link);
+        break;
+      }
+    }
+  }
+</script>
 <style>
+  [data-excerpt-form] { scroll-margin-top: 100px; }
+  [data-excerpt-form]:target { background: var(--accent-soft); outline: 4px solid var(--accent-soft); }
+  .usage-link { font-size: .86rem; margin-inline-start: .4rem; }
+  :global(.excerpt-link) { text-decoration: underline dotted; text-underline-offset: .22em; }
+
   dl > div { margin-block: 0.75rem; }
   dd { margin-inline-start: 0; }
 </style>

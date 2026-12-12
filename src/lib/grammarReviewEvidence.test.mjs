@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildStudyArchive, matcherFor } from '../../scripts/learning-review.mjs';
 import { makeGrammarKey } from '../../scripts/check-grammar-history.mjs';
+// Both language views come from the same immutable archive fixture.
+const archive = buildStudyArchive();
 const rules = JSON.parse(readFileSync(new URL('../../docs/grammar-history/identity-rules.json', import.meta.url), 'utf8'));
 const key = makeGrammarKey(rules);
 const match = pattern => matcherFor({ pattern }, 'grammar', rules, key);
@@ -32,7 +34,6 @@ test('means expression does not borrow a completed test-passing action', () => {
 });
 
 test('September 26 shared history rejects false evidence while preserving source counts and mirrors', () => {
-  const archive = buildStudyArchive();
   const day = archive.lessons['2026-09-26'];
   assert.equal(day.zh.vocabulary.length, 15);
   assert.equal(day.zh.grammar.length, 2);

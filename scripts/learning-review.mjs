@@ -155,6 +155,25 @@ function normalizedCard(card, locale, extra) {
   }
   return out;
 }
+// Published learning files are immutable audio inputs. Correct only the reviewed
+// excerpt readings, and only while the archived form and reading still match.
+const excerptCorrections = new Map([
+  ['2026-12-12/取り込んで/取り込む/とりこむ', 'とりこんで'],
+  ['2026-12-12/省略した/省略する/しょうりゃくする', 'しょうりゃくした'],
+  ['2026-12-12/切り替え/切り替える/きりかえる', 'きりかえ'],
+]);
+
+export function surfaceReading(date, { form, term, reading }) {
+  const corrected = excerptCorrections.get([date, form, term, reading].join('/')) ?? reading;
+  // Check visible okurigana without guessing how to pronounce the kanji stem.
+  const ending = form.normalize('NFKC').match(/[ぁ-ゖ]+$/u)?.[0];
+  const kana = corrected.normalize('NFKC').replace(/[ァ-ヶ]/gu, c => String.fromCharCode(c.charCodeAt(0) - 96));
+  if (ending && !kana.endsWith(ending)) {
+    throw new Error(`${date}: reading for ${form} must end in ${ending}, got ${reading}`);
+  }
+  return corrected;
+}
+
 function readingVocabularyFor(day, backfill, lexicalKey) {
   const recorded = backfill[day.date] ?? [];
   const zh = day.files.japanese.data.readingVocabulary ?? recorded.map(({ zh, ja, ...item }) => ({ ...item, meaning: zh }));
@@ -169,6 +188,9 @@ function readingVocabularyFor(day, backfill, lexicalKey) {
         || [item.meaning, mirror.meaning].some(meaning => typeof meaning !== 'string' || !meaning.trim())) {
       throw new Error(`${day.date}: invalid bilingual reading vocabulary at ${index + 1}`);
     }
+    const reading = surfaceReading(day.date, item);
+    zh[index] = { ...item, reading };
+    ja[index] = { ...mirror, reading };
     const identity = lexicalKey(item.term), form = clean(item.form);
     const chunk = day.corpus.find(chunk => chunk.sourceKind === 'report-body' && chunk.text.includes(form));
     if (!identity || evidence.has(identity) || !chunk) {

@@ -35,7 +35,7 @@ jobs:
           node-version: 24
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --prefer-offline
       - name: Load and validate publication request
         run: |
           git fetch --no-tags origin automation/daily-publish-request:refs/remotes/origin/automation/daily-publish-request
@@ -93,10 +93,8 @@ jobs:
         run: npm run audio:versions:check
       - name: Run unit tests
         run: npm test
-      - name: Build candidate
-        run: npm run build
-      - name: Install browser
-        run: npx playwright install --with-deps --only-shell chromium
+      - name: Build site and prepare Chromium
+        uses: ./.github/actions/build-browser
       - name: Fast report speech smoke
         run: npm run test:browser:speech-smoke
       - name: Full browser regression
