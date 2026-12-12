@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-12T04:00:10.355191+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-12-top-1",
+      "url": "https://zenn.dev/turing_motors/articles/60be102bac7cb4",
+      "source": "Zenn",
+      "topic": "分散GPU学習",
+      "capturedAt": "2026-12-12T03:51:20.544989+00:00",
+      "snapshotSha256": "ee317ae9c38e9994ea7326898fc5e3793ddea1edf7df6f23497394ffcec674f3",
+      "accessNote": "Full Japanese Zenn article mirrored into private original capture.",
+      "originalTitle": "富岳を超えて：1000GPU超の計算基盤「Gaggle Cluster 2」を構成する技術",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "The planned cluster uses 960 HGX B300 GPUs and 64 MI355X GPUs.",
+          "quote": "HGX B300 960基",
+          "locator": "Cluster 2 specifications",
+          "conditions": "Planned configuration, not benchmark results. Compare theoretical calculations at the stated precision and sparsity; boost-mode comparison alone gives no measured training duration.",
+          "usedIn": {
+            "zh": "Turing 公布了训练集群 Gaggle Cluster 2 的配置。",
+            "ja": "チューリングは、ペタバイト級の走行データを使う学習を創業当初から構想し、現在は自前の Gaggle Cluster 2 を計画しています。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "About 6.4 Tbps for B300 versus 3.2 Tbps for MI355X, by the stated number of links.",
+          "quote": "RoCEv2（Lossless Ethernet）",
+          "locator": "Cluster 2 specifications",
+          "conditions": "Planned configuration, not benchmark results. Compare theoretical calculations at the stated precision and sparsity; boost-mode comparison alone gives no measured training duration.",
+          "usedIn": {
+            "zh": "GPU 互联采用 RoCEv2 多平面网络。",
+            "ja": "GPU通信では RoCEv2 のマルチプレーンを使い、B300 は400 Gbpsを16本、MI355X は8本束ねます。",
+            "interview": "まずGPUの内訳を見ます。B300とMI355Xでは、同じRoCEv2でもノードに入る回線数が違います。それから、データの読み込みとGPU間通信を分けて測ります。ただし、記事の2.32 EFLOPSは疎性なしの理論値なので、富岳との比較だけで学習時間は決められません。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "2.32 dense FP16/BF16 theoretical EFLOPS versus Fugaku boost FP16 theoretical 2.15.",
+          "quote": "ブーストモード時2.15 EFLOPS",
+          "locator": "Calculation peak comparison",
+          "conditions": "Planned configuration, not benchmark results. Compare theoretical calculations at the stated precision and sparsity; boost-mode comparison alone gives no measured training duration.",
+          "usedIn": {
+            "zh": "公告按无稀疏性计算给出 FP16/BF16 理论峰值 2.32 EFLOPS，并和富岳加速模式下的 FP16 理论值 2.15 EFLOPS 比较。",
+            "ja": "疎性なしの FP16/BF16 理論ピークは2.32 EFLOPSです。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "从一个具体的机群分解配置、节点带宽和性能宣称，适合练习读算力公告。",
+            "ja": "GPUの数に加え、ノード内訳と通信経路まで見て、理論性能の説明を具体化できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-12-top-2",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/68087/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "AI運用",
+      "capturedAt": "2026-12-12T03:51:21.016565+00:00",
+      "snapshotSha256": "81fb763f7d5328c0569d4d2512141f73a6f7fe679f8596e3c3b4d10238600ea5",
+      "accessNote": "Full Japanese engineering blog case study captured.",
+      "originalTitle": "「配って終わり」にしない。データで回すサイバーエージェントの全社AI運用",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "Human resources records supply team membership; blank individual settings inherit common settings.",
+          "quote": "人事データを自動で取り込んで",
+          "locator": "Organization and usage settings",
+          "conditions": "Internal process example. The daily snapshots have daily timestamp granularity and the report does not quantify company-wide time savings.",
+          "usedIn": {
+            "zh": "CyberAgent 把人事系统提供的成员归属作为 AI 使用管理的起点。",
+            "ja": "サイバーエージェントは人事データを取り込んで、所属や異動を社内管理に反映しています。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "The UI distinguishes configured values from confirmed service application, and daily snapshot diffs are checked.",
+          "quote": "反映確認済み",
+          "locator": "Organization and usage settings",
+          "conditions": "Internal process example. The daily snapshots have daily timestamp granularity and the report does not quantify company-wide time savings.",
+          "usedIn": {
+            "zh": "管理界面将保存与实际生效分开。",
+            "ja": "設定値に応じて ChatGPT や Claude へ反映し、サービス側まで届くと「反映確認済み」と表示します。",
+            "interview": "まずGroupHubで対象の組織と利用上限を確認します。共通設定を引き継ぐ人もいるので、画面に保存した値だけでは判断しません。各サービスで反映確認済みになったかを見て、後で日次スナップショットの差分も確認します。ただし、差分では更新の分単位の時刻までは追えません。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "Agent-assisted administration is discussed, without a quantitative productivity outcome.",
+          "quote": "間接業務をAIエージェント",
+          "locator": "Future operations",
+          "conditions": "Internal process example. The daily snapshots have daily timestamp granularity and the report does not quantify company-wide time savings.",
+          "usedIn": {
+            "zh": "文章记录了 11 月推广和 20 多次学习活动，但未给出节省工时或生产力提升的定量结果。",
+            "ja": "記事は11月の展開と20回以上の学習機会を報告します。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "有了组织层的默认设置，还得知道每家服务最后执行了什么，尤其适合讨论异构平台的治理。",
+            "ja": "設定した値が各サービスで効くまでを追えるので、社内ツールの権限と監査を設計する題材になります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-12-top-3",
+      "url": "https://dev.classmethod.jp/articles/amplify-gen3-gentypes/",
+      "source": "DevelopersIO",
+      "topic": "フロントエンド型検査",
+      "capturedAt": "2026-12-12T03:51:20.434474+00:00",
+      "snapshotSha256": "5b534a8c7a0365537e6198733449abe349d3cbbd6d84fed14b6ac56df722c94d",
+      "accessNote": "Full Japanese example and diagnostics accessible.",
+      "originalTitle": "Amplify Gen3 でバックエンドの型を生成してフロントエンドで使ってみる",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "Generation derives TypeScript row and mutation types and relations from the database.",
+          "quote": "DB のテーブル定義を読み取って",
+          "locator": "Introduction",
+          "conditions": "Next.js 16.5.1 and TypeScript 7.0.2 on the author’s example. Runtime authorization and row-level security remain distinct.",
+          "usedIn": {
+            "zh": "Amplify Gen3 提供 gen-types，根据 PostgreSQL 的表定义生成一份 TypeScript 数据库类型。",
+            "ja": "Amplify Gen3 の gen-types は PostgreSQL の定義を読み、Database 型に Row、Insert、Update、Relationships を持たせます。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "The relational projection and QueryData let the type checker infer the response shape.",
+          "quote": "tenants(name)",
+          "locator": "Frontend usage",
+          "conditions": "Next.js 16.5.1 and TypeScript 7.0.2 on the author’s example. Runtime authorization and row-level security remain distinct.",
+          "usedIn": {
+            "zh": "原文让 Next.js 客户端使用生成的 Database 类型，再对含 tenants(name) 的查询使用 QueryData 得到结果类型。",
+            "ja": "記事では Next.js の createClient<Database> を使い、tenants(name) を含む取得結果を QueryData から推論します。",
+            "interview": "マイグレーションの後にgen-typesを回してから、画面の型検査をします。たとえばQueryDataで関連先の形まで取れますし、Insert型ならtenant_idを入れ忘れた時も気付けます。ただし、コンパイルが通っても利用者がその行を読めるかは分かりません。権限は別のテストで確認します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "All five intentional misuses produced compilation errors with the author’s setup.",
+          "quote": "5つともエラーになりました",
+          "locator": "Failure cases",
+          "conditions": "Next.js 16.5.1 and TypeScript 7.0.2 on the author’s example. Runtime authorization and row-level security remain distinct.",
+          "usedIn": {
+            "zh": "作者将错表名、错列名、缺少必填字段、可空列的错误用法和显式写入生成列分别交给 tsc，五种故意制造的错误都被报出。",
+            "ja": "検証では存在しないテーブルや列、必須 tenant_id の欠落、null の扱い、自動採番列への指定を試し、5件とも tsc が検出しました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "把可在提交前发现的数据库误用具体化，也能说明类型覆盖不到哪些故障。",
+            "ja": "DBの変更に伴って、画面のどの誤りが型検査で見つかるのかを具体例で確認できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-12-top-4",
+      "url": "https://dev.classmethod.jp/articles/202612-mitsuguchi-ssm-run-command-kensho/",
+      "source": "DevelopersIO",
+      "topic": "クラウド実行管理",
+      "capturedAt": "2026-12-12T03:51:20.508088+00:00",
+      "snapshotSha256": "7dfce953f4d4edbe987742756db7aa0e1c12f14991e19c15921555c2d8c912f9",
+      "accessNote": "Full Japanese experiment article including limitations captured.",
+      "originalTitle": "SSM Run Commandが「届かない・終わらない」とき、ステータスは何になるのか？実行タイムアウト・配信タイムアウト・キャンセル・停止中EC2で確かめてみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "The author kept EC2 and the command document constant, configured two 30-second timeouts and polled every ten seconds.",
+          "quote": "同じ EC2・同じドキュメント",
+          "locator": "Experiment conditions",
+          "conditions": "Single EC2 and fixed document, each condition exercised once. Ten-second polling bounds transitions. Cancellation was observed only for sleep.",
+          "usedIn": {
+            "zh": "SSM Run Command 的实验在同一台 EC2 上采用同一个 AWS-RunShellScript 文档。",
+            "ja": "同一の EC2 と AWS-RunShellScript で、実行が長引くケースと Agent に配信できないケースを比較しています。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "The observed delivery timeout was 51–62 seconds, distinguished from the execution timeout using target status details.",
+          "quote": "約51〜62秒後に切り替わりました",
+          "locator": "Delivery-timeout results",
+          "conditions": "Single EC2 and fixed document, each condition exercised once. Ten-second polling bounds transitions. Cancellation was observed only for sleep.",
+          "usedIn": {
+            "zh": "脚本超过执行时限时，实例级详情为 ExecutionTimedOut，整体为 Failed。",
+            "ja": "実行側で時間を超えると、対象の StatusDetails は ExecutionTimedOut で、コマンド全体は Failed でした。",
+            "interview": "コマンド全体の表示から、対象ごとの詳細に進みます。ExecutionTimedOutなら処理が時間内に終わらず、DeliveryTimedOutならAgentまで届いていません。記事は各条件一回の試験なので、送信時のエラーも確認します。画面のOnline表示はしばらく残るため、到達したかは別に確かめます。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "One run per condition. Stopped or missing instance IDs became send-time errors. Cancellation example limited to sleep.",
+          "quote": "1回ずつの測定",
+          "locator": "Limits",
+          "conditions": "Single EC2 and fixed document, each condition exercised once. Ten-second polling bounds transitions. Cancellation was observed only for sleep.",
+          "usedIn": {
+            "zh": "对停止的 EC2 或不存在的实例 ID，发送时就遇到 InvalidInstanceId。",
+            "ja": "停止中の EC2 や存在しない ID は、送信時点で InvalidInstanceId になりました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "两种超时的排查入口不同。先定位命令是否抵达实例，可以缩小排查范围。",
+            "ja": "全体の状態、対象ごとの詳細、送信エラーを分けると、どこで止まったか説明できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-12-top-5",
+      "url": "https://dev.classmethod.jp/articles/aurora-dsql-pitr/",
+      "source": "DevelopersIO",
+      "topic": "データ復旧",
+      "capturedAt": "2026-12-12T03:51:20.495921+00:00",
+      "snapshotSha256": "12315c32cbecad4b7fa8a3d6a6ee4893034e6a5d14f367157faf3f822767617c",
+      "accessNote": "Full Japanese recovery example, corroborated by the AWS launch announcement.",
+      "originalTitle": "[アップデート] Amazon Aurora DSQL でポイントインタイムリカバリを使って、任意の時点のデータを新しいクラスターに復元できるようになりました",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "PITR defaults off and accepts retention of one through 35 days. The author set seven days.",
+          "quote": "1 日から最大 35 日",
+          "locator": "Enable PITR",
+          "conditions": "Tokyo region and a manually recorded UTC time in a tiny three-row experiment. The observed transition to ACTIVE is not a production recovery SLA.",
+          "usedIn": {
+            "zh": "Amazon Aurora DSQL 可启用按时间点恢复。",
+            "ja": "Aurora DSQL はポイントインタイムリカバリを既定でオフにしており、有効にすると保持期間を1〜35日で指定できます。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Restoring a timestamp creates a distinct cluster without modifying the source.",
+          "quote": "新しいクラスターが作成されます",
+          "locator": "Recovery destination",
+          "conditions": "Tokyo region and a manually recorded UTC time in a tiny three-row experiment. The observed transition to ACTIVE is not a production recovery SLA.",
+          "usedIn": {
+            "zh": "写入之后有一行被更新、两行被删除。",
+            "ja": "その後、1行の値を変更して2行を削除し、記録した時点を指定しました。",
+            "interview": "PITRの保持期間を確認して、更新前のUTC時刻を指定します。新しいクラスターができたら、件数と更新前の値を照合します。それから接続先を切り替える手順を確認しますね。ただし、記事でACTIVEまで一分足らずだったのは三行の試験なので、本番の復旧時間は別に測ります。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "The three row experiment recovered both deleted rows and the prior quantity of the updated row.",
+          "quote": "削除した 2 行も復元されていました",
+          "locator": "Verify restored rows",
+          "conditions": "Tokyo region and a manually recorded UTC time in a tiny three-row experiment. The observed transition to ACTIVE is not a production recovery SLA.",
+          "usedIn": {
+            "zh": "新集群查询到完整的三行，修改过的数量也从 999 恢复到了 2。",
+            "ja": "検証では3行が戻り、変更した数量も999から元の2に戻りました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "演示给出了可复查的时间点、行数和字段值，也清楚展示了恢复创建新集群的边界。",
+            "ja": "復元時点の確定、復元後の照合、接続先の切り替えを別々の作業として捉えられます。"
+          }
+        }
+      ]
+    }
+  ]
+}
