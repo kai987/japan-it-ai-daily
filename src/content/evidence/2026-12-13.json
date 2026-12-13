@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "status": "reviewed",
+  "reviewedBy": "Codex local daily author",
+  "reviewedAt": "2026-12-13T01:16:13.110843+00:00",
+  "scope": "Five Japanese source articles within the locked JST window, with explicit boundaries for each evidence type. The evidence records original test conditions and distinguishes measurements from extrapolations.",
+  "articles": [
+    {
+      "articleId": "2026-12-13-top-1",
+      "url": "https://dev.classmethod.jp/articles/regrowth-2026-glue-data-catalog-business-context-aws-context/",
+      "source": "DevelopersIO",
+      "topic": "売上集計の定義",
+      "capturedAt": "2026-12-13T01:07:31.440531+00:00",
+      "snapshotSha256": "2b429bb337912600d1a13cb81113390daf2c273a362f4ab387ce47bfa972a79f",
+      "accessNote": "Synthetic EC orders, three retrieval settings, published SQL and answers. Not a model benchmark.",
+      "originalTitle": "Glue Data CatalogのBusiness ContextとAWS Contextを段階的に足して、エージェントの売上の答えがどう変わるかを試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "Fictional order rows with UTC dates were used throughout.",
+          "quote": "6,040行",
+          "locator": "題材",
+          "conditions": "Synthetic EC orders, three retrieval settings, published SQL and answers. Not a model benchmark.",
+          "usedIn": {
+            "zh": "同一批 6,040 行模拟电商订单，为什么报出含税、未税两套销售额，仍然都算错了？作者让 Claude Code 在三个阶段回答同样的问题。",
+            "ja": "11月の売上を尋ねると、エージェントは税込みと税抜きの金額を並べました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "With catalog terms the November net result matched the expected value.",
+          "quote": "11,473,040円",
+          "locator": "3つのStepの構成と結果",
+          "conditions": "Synthetic EC orders, three retrieval settings, published SQL and answers. Not a model benchmark.",
+          "usedIn": {
+            "zh": "第二轮把营业口径作为 Glue Data Catalog 术语关联到表和列。",
+            "ja": "次に、Glue Data Catalogの用語集で売上を定義し、表と列に結び付けました。",
+            "interview": "売上の計算と、目標を下回った後の報告手順を分けて考えます。記事では、Glueの用語集に従ってテスト注文を除き、日本時間で月を区切ると、売上は合いました。ただし、イエローの判定で何をすべきかは、経理部の文書を参照して初めて分かります。そこで月次報告のルールも検索できるようにします。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "The procedure supplied the department, approval and deadline.",
+          "quote": "95.6%でYellow",
+          "locator": "Step 2",
+          "conditions": "Synthetic EC orders, three retrieval settings, published SQL and answers. Not a model benchmark.",
+          "usedIn": {
+            "zh": "第三轮让 AWS Context 同时连接目录和存放财务部门月报规定的知识库。",
+            "ja": "AWS Contextにカタログと経理部の文書を別々の接続先として登録すると、目標1,200万円に対する達成率95.6％をYellowと判定し、翌月の第1営業日までに見通しを共有することや、報告前に承認を得ることまで答えられました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "能把月度销售额算错和缺少处置依据这两种问题分开排查，避免把所有偏差都归到模型上。",
+            "ja": "誤った集計を直す資料と、集計後に誰が動くかを決める資料を切り分けられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-13-top-2",
+      "url": "https://dev.classmethod.jp/articles/cloudformation-root-ebs-size-update-after-manual-expansion/",
+      "source": "DevelopersIO",
+      "topic": "クラウドの構成管理",
+      "capturedAt": "2026-12-13T01:07:31.290295+00:00",
+      "snapshotSha256": "0dae58d5e792719f8670dc073d7dba57e00ace1e1c91241e5ff3ae73af1a9491",
+      "accessNote": "Disposable EC2 test stack, standard change set, event and volume comparison. No OS resize test.",
+      "originalTitle": "ルート EBS を手動で拡張した後、CloudFormation の VolumeSize を実際の容量に合わせて更新してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "The root EBS was expanded manually before editing the template.",
+          "quote": "8 GiB から 10 GiB",
+          "locator": "検証構成",
+          "conditions": "Disposable EC2 test stack, standard change set, event and volume comparison. No OS resize test.",
+          "usedIn": {
+            "zh": "运维人员先将 EC2 根盘从 8 GiB 扩到 10 GiB，随后把 CloudFormation 模板补到 10 GiB。",
+            "ja": "ルートEBSはすでに10 GiBです。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "The change set allowed replacement and both physical IDs changed.",
+          "quote": "Replacement: Conditional",
+          "locator": "変更セット",
+          "conditions": "Disposable EC2 test stack, standard change set, event and volume comparison. No OS resize test.",
+          "usedIn": {
+            "zh": "变更集给出的 Replacement 值为 Conditional。",
+            "ja": "インスタンスのBlockDeviceMappingsにあるVolumeSizeだけを変更すると、変更セットにはReplacement: Conditionalと表示されました。",
+            "interview": "容量が同じでも、元のディスクが残るとは限りません。記事では、変更セットに条件付きの置換と出て、更新後にはインスタンスとルートボリュームの識別子が両方変わりました。私なら、スタックの削除時に残すという指定だけで安心せず、置換時の保持設定と、終了時にディスクを削除する設定を確認します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "Replacement and stack deletion use different retention settings.",
+          "quote": "UpdateReplacePolicy",
+          "locator": "旧 EC2",
+          "conditions": "Disposable EC2 test stack, standard change set, event and volume comparison. No OS resize test.",
+          "usedIn": {
+            "zh": "模板虽有 DeletionPolicy 的 Retain，更新中被换下的旧实例却归 UpdateReplacePolicy 管。",
+            "ja": "旧EC2にはDeletionPolicyでRetainを指定してありました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "它给出一套可直接用于变更评审的提问顺序，从替换提示一直追到旧盘去向。",
+            "ja": "更新を承認する前に、どの識別子と保持条件を控えておくべきかが具体的に分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-13-top-3",
+      "url": "https://dev.classmethod.jp/articles/ollama-mac-disable-cloud-server-json/",
+      "source": "DevelopersIO",
+      "topic": "ローカル推論の初期設定",
+      "capturedAt": "2026-12-13T01:07:31.306978+00:00",
+      "snapshotSha256": "de00077eaae8de451b3b5cc81833c9c5decd50fbb3aa76c1b4deaecbd9195888",
+      "accessNote": "Unsigned-in Mac app, two settings and a first-launch test. No network-wide measurement.",
+      "originalTitle": "Mac のアプリ版 Ollama のクラウド機能を初回起動から無効にできるのか試してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "The unsigned-in app started with cloud enabled when unconfigured.",
+          "quote": "macOS 26.6.2",
+          "locator": "検証環境",
+          "conditions": "Unsigned-in Mac app, two settings and a first-launch test. No network-wide measurement.",
+          "usedIn": {
+            "zh": "在没有登录账号的 Mac 上，云模型无法运行有不止一个原因。",
+            "ja": "Macに配布したアプリを利用者が初めて開いた時点で、どのモデルを選べるでしょうか。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "Preseeding the configuration changed the server log, model list and rejection reason.",
+          "quote": "Ollama cloud disabled: true",
+          "locator": "初回起動",
+          "conditions": "Unsigned-in Mac app, two settings and a first-launch test. No network-wide measurement.",
+          "usedIn": {
+            "zh": "再用从未启动过 Ollama 的环境，预先把 `~/.ollama/server.json` 中的 `disable_ollama_cloud` 设为 true。",
+            "ja": "別の未起動環境では、あらかじめホームディレクトリの `.ollama/server.json` で `disable_ollama_cloud` をtrueにしました。",
+            "interview": "拒否された理由まで見ます。サインインしていないMacでは、クラウドがオンでもログインを求められました。初回起動の前に設定ファイルで無効にすると、今度は機能が無効だと表示され、モデルの一覧からも消えました。ただし、設定画面でオンに戻せるので、これだけでは利用を禁止したことにはなりません。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "The setting was reversible through the GUI.",
+          "quote": "オンに戻せました",
+          "locator": "設定画面",
+          "conditions": "Unsigned-in Mac app, two settings and a first-launch test. No network-wide measurement.",
+          "usedIn": {
+            "zh": "作者从图形设置重新开启 Cloud，配置文件随后被改写，重启后也保留了新值。",
+            "ja": "設定画面でスイッチをオンに戻すと、ファイルの値が書き換わり、再起動後も変更が残りました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "同样是运行失败，比较失败原因就能分辨登录状态和功能开关，适合用来设计终端验收案例。",
+            "ja": "起動時の設定、利用者が変更できる範囲、モデルが応答しない理由を別々に検証できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-13-top-4",
+      "url": "https://dev.classmethod.jp/articles/kirocrew-v0150-pinned-memory/",
+      "source": "DevelopersIO",
+      "topic": "対話メモリの検証",
+      "capturedAt": "2026-12-13T01:07:31.304344+00:00",
+      "snapshotSha256": "46d6af874e2d1f5a9d96f51d9319bc2288ee32ffde473594693b4d1e8ee54f5f",
+      "accessNote": "Kiro Crew preview, manual compaction and edited Bot memory. The character limit is documented, not measured.",
+      "originalTitle": "[アップデート] Kiro Crew v0.15.0 で、会話の要約後もルールを渡し続ける「ピン留めメモリ」が使えるようになりました",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "Both chats preserved the rule in their summaries.",
+          "quote": "結果は同じです",
+          "locator": "手動で圧縮",
+          "conditions": "Kiro Crew preview, manual compaction and edited Bot memory. The character limit is documented, not measured.",
+          "usedIn": {
+            "zh": "Kiro Crew v0.15.0 增加了预览版置顶记忆。",
+            "ja": "Kiro Crew v0.15.0のプレビュー機能を試した筆者は、Botに返事の末尾を決まった言葉にするよう頼みました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "After the Bot memory edit, the prompt and reply showed the revised rule while the summary stayed old.",
+          "quote": "送信されたプロンプト",
+          "locator": "コンテキスト内訳",
+          "conditions": "Kiro Crew preview, manual compaction and edited Bot memory. The character limit is documented, not measured.",
+          "usedIn": {
+            "zh": "第二轮只改 Bot 保存的那份记忆，保留原有摘要，再运行 `/compact`。",
+            "ja": "そこで、要約には触れず、Botの記憶に保存した末尾の言葉だけを書き換えました。",
+            "interview": "要約にも同じルールが残っている場合は、返事だけを見ても区別できません。実際、ピン留めしないチャットでも同じ返事が出ました。そこで、Botの記憶にある末尾の言葉だけを変えて、もう一度圧縮します。要約が古いままでも、送信されたプロンプトと返事の両方に新しい言葉があるかを確かめます。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "The article attributes the total pinned memory limit to the documentation.",
+          "quote": "30,000 文字",
+          "locator": "制限事項",
+          "conditions": "Kiro Crew preview, manual compaction and edited Bot memory. The character limit is documented, not measured.",
+          "usedIn": {
+            "zh": "功能开关位于全局记忆一侧，这次修改的条目则属于具体 Bot。",
+            "ja": "使い始める際はグローバル記憶の設定で機能を有効にしますが、今回編集した記憶の保存先はBot側です。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "它演示了如何改造一个看似通过、实际无法区分两种解释的对照实验。",
+            "ja": "古い指示と新しい指示を意図的に区別すれば、返答がたまたま一致した可能性を検討できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-13-top-5",
+      "url": "https://qiita.com/tomoki-miso/items/4590307b3cf6250e2b64",
+      "source": "Qiita",
+      "topic": "開発支援ツールの利用分析",
+      "capturedAt": "2026-12-13T01:07:31.353979+00:00",
+      "snapshotSha256": "ca52eaa3b51b5f117ec5d8329a7cba21c41bef74c4456c9ca8600d0051e81770",
+      "accessNote": "Personal log analysis including subagents. File count and session count are distinct. No independent completeness check.",
+      "originalTitle": "Claude Code で使った skill をランキングにしてみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "Subagent logs account for 584 files, so files cannot stand in for sessions.",
+          "quote": "584 個",
+          "locator": "集計方法",
+          "conditions": "Personal log analysis including subagents. File count and session count are distinct. No independent completeness check.",
+          "usedIn": {
+            "zh": "想知道哪些 Claude Code 技能一直在用，数日志文件会先碰到一个问题。",
+            "ja": "作ったきり使っていないスキルと、意識しないうちに何度も呼ばれるスキルをどう見分けるか。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "364 of 395 invocations were tool calls initiated by Claude in the observed logs.",
+          "quote": "364（92%）",
+          "locator": "全体の数字",
+          "conditions": "Personal log analysis including subagents. File count and session count are distinct. No independent completeness check.",
+          "usedIn": {
+            "zh": "作者从用户消息里的命令名识别手动调用，从 Skill 工具记录提取自动调用，排除清屏、登录等基础操作。",
+            "ja": "手入力はユーザーのメッセージにあるコマンド名から、自動呼び出しはSkillツールの利用履歴から拾い、基本操作を除外しました。",
+            "interview": "分母はセッション数ではなく、スキルを呼んだ三百九十五回です。そのうち三百六十四回はツールの利用履歴から拾い、手入力とは分けて数えています。ただし、案件専用のスキルが半分以上を占めます。チームで導入を考えるなら、汎用のものに絞って、どの作業で繰り返し使われているかを見ます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "The general ranking excludes project-specific invocations and log completeness is unknown.",
+          "quote": "39種類・168回",
+          "locator": "汎用の skill",
+          "conditions": "Personal log analysis including subagents. File count and session count are distinct. No independent completeness check.",
+          "usedIn": {
+            "zh": "项目专属技能占去 227 次调用。",
+            "ja": "案件専用のスキルが上位を独占したため、筆者は汎用の39種類、計168回に絞って順位を出しました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "面试里谈工具普及率时，可以用这组数解释统计单位、样本边界和筛选条件怎样改变结论。",
+            "ja": "自動呼び出しの割合と、スキルを使ったセッションの割合を混同せずに説明できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
