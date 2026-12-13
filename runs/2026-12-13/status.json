@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "targetDate": "2026-12-13",
-  "stage": "publisher_queued",
+  "stage": "deploying",
   "sourceCommit": "a3cb4300df2d3d812dfb8a264878c0b8ad3c4f12",
   "sourceWindow": {
     "from": "2026-12-12T10:00:00+09:00",
     "to": "2026-12-13T10:00:00+09:00"
   },
   "createdAt": "2026-12-13T01:07:08.041Z",
-  "updatedAt": "2026-12-13T01:26:42.351Z",
+  "updatedAt": "2026-12-13T01:31:56.673Z",
   "completedArtifacts": [
     {
       "path": "runs/2026-12-13/checks.json",
@@ -55,11 +55,25 @@
       "blobSha": "b5d82462e372724bfb1044de405774b1f777edf1"
     }
   ],
-  "lastError": null,
-  "nextAction": "Wait exact publisher and main Pages, then verify public snapshot and report bytes",
+  "lastError": {
+    "phase": "main_pages",
+    "attempt": 1,
+    "step": "Run tests",
+    "message": "learning-audio-plan.test.mjs:7 exceeded 5000 ms (5249 ms)"
+  },
+  "nextAction": "Verify exact Pages rerun and live snapshot; reuse publisher commit, no further request.",
   "draftCommit": "59305fab629b39b15cfbef1a9a2f4610e3a4c0a0",
   "preflightRunId": 49050417347,
   "preflightWorkflowPath": ".github/workflows/deploy.yml",
   "requestCommit": "712ec27299fd56f1ac2e932f1636e00d7f3a86fe",
-  "requestBlob": "461d3035cd6b1d3377d88d3493a877ea357dee49"
+  "requestBlob": "461d3035cd6b1d3377d88d3493a877ea357dee49",
+  "publisherRunId": 49051106449,
+  "requestId": "codex-2026-12-13-9cff82a9-19b4-4574-a311-ec15f1c6497e",
+  "releaseCommit": "868c595635a6716002ba3d8cef8ed2ee026f074e",
+  "sixDraftBytesEqual": true,
+  "pagesRunId": 49051365346,
+  "pagesStatus": "completed",
+  "verifiedAt": "2026-12-13T01:30:06.036Z",
+  "pagesConclusion": "failure",
+  "resumeFrom": "deploying"
 }
