@@ -8,7 +8,7 @@
     "to": "2026-12-13T10:00:00+09:00"
   },
   "createdAt": "2026-12-13T01:07:08.041Z",
-  "updatedAt": "2026-12-13T01:37:47.221Z",
+  "updatedAt": "2026-12-13T01:44:58.698Z",
   "completedArtifacts": [
     {
       "path": "runs/2026-12-13/checks.json",
@@ -68,7 +68,7 @@
     }
   ],
   "lastError": null,
-  "nextAction": "Text and live snapshot verified. Persist audio pending before independent audio and one N1 handoff.",
+  "nextAction": "No further text action. Audio playback verified separately. No N1 lesson scheduled for this Sunday.",
   "draftCommit": "59305fab629b39b15cfbef1a9a2f4610e3a4c0a0",
   "preflightRunId": 49050417347,
   "preflightWorkflowPath": ".github/workflows/deploy.yml",
@@ -82,7 +82,7 @@
   "pagesStatus": "completed",
   "verifiedAt": "2026-12-13T01:37:14.426Z",
   "pagesConclusion": "success",
-  "resumeFrom": "deploying",
+  "resumeFrom": null,
   "label": "text",
   "runId": 49051365346,
   "url": "https://github.com/kai987/japan-it-ai-daily/actions/runs/49051365346",
@@ -250,5 +250,12 @@
     "date": "2026-12-13",
     "attempt": 1
   },
-  "site": null
+  "site": null,
+  "recoveredCi": {
+    "draftRunId": 49050417347,
+    "draftAttempts": 3,
+    "pagesRunId": 49051365346,
+    "pagesAttempts": 3,
+    "priorFailure": "Review audio plan exceeded Vitest 5000ms on attempts 1 and 2; same commits passed unchanged."
+  }
 }
