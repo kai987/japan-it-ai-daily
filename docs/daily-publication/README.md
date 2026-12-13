@@ -1,5 +1,7 @@
 # Daily publication: resumable generation and verified release
 
+Effective 2026-12-14, one independent Mac coordinator starts at 09:30 Asia/Tokyo. It waits for the weekday N1 cloud original, then runs the daily author, publisher, recording checks, N1 handoff, audio worker and playback verification in order. Earlier timer and Codex ownership instructions below are historical. The news interval is half-open. December 14 starts at December 13 10:00 JST and ends at December 14 09:30 JST. Later intervals run from 09:30 to 09:30. Preserve the registered interval on recovery.
+
 Effective 2026-09-22. This runbook extends, rather than relaxes, the existing content and publication rules. It covers failures **before the first content commit**, partial generation, validation failures and Pages failures. A successful code-only deployment is not a successful publication of a missing report.
 
 ## P0/P1 publication architecture (effective 2026-09-24)

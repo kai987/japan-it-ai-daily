@@ -1,5 +1,7 @@
 # Codex local daily task prompt
 
+Effective 2026-12-14, one independent Mac coordinator starts at 09:30 Asia/Tokyo. It waits for the weekday N1 cloud original, then runs the daily author, publisher, recording checks, N1 handoff, audio worker and playback verification in order. Earlier timer and Codex ownership instructions below are historical. The news interval is half-open. December 14 starts at December 13 10:00 JST and ends at December 14 09:30 JST. Later intervals run from 09:30 to 09:30. Preserve the registered interval on recovery.
+
 Status: local Codex heartbeat enabled by explicit user request on 2026-09-29. First scheduled production date: 2026-09-30, daily 10:00 Asia/Tokyo in the existing repository chat. The former ChatGPT daily task is paused. See CODEX_LOCAL.md for the cutover record.
 
 Use this prompt in the repository's Codex chat:

@@ -8,7 +8,7 @@ export { leaseActive, claimLease, renewLease, assertLease, releaseLease, leaseId
 // This module never generates news, weakens a content gate, or writes Git refs.
 export const POLICY = Object.freeze({
   recoveryFrom: '2026-09-22', timeZone: 'Asia/Tokyo',
-  dueHour: 10, recoveryGraceMinutes: 60, leaseMinutes: LEASE_POLICY.leaseMinutes,
+  cutover: '2026-12-14', dueHour: 9, dueMinute: 30, recoveryGraceMinutes: 60, leaseMinutes: LEASE_POLICY.leaseMinutes,
   progressBranch: LEASE_POLICY.branch,
   requestBranch: 'automation/daily-publish-request',
   requestPath: '.github/daily-publication-request.json',
@@ -38,10 +38,23 @@ export function tokyoClock(now) {
   }).formatToParts(new Date(instant(now))).map(p => [p.type, p.value]));
   return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
 }
+// A date owns its end boundary. The previous end is the next inclusive start,
+// including on the single 23.5-hour transition. Persisted checkpoints remain frozen.
+function cutoffMinutes(date) {
+  return date < POLICY.cutover ? 600 : POLICY.dueHour * 60 + POLICY.dueMinute;
+}
+export function sourceWindow(date) {
+  const end = day => {
+    const minutes = cutoffMinutes(day);
+    const two = n => String(n).padStart(2, '0');
+    return day + 'T' + two(Math.floor(minutes / 60)) + ':' + two(minutes % 60) + ':00+09:00';
+  };
+  return { from: end(addDay(validDate(date), -1)), to: end(date) };
+}
 export function dueDates(now, { from = POLICY.recoveryFrom, recovery = true } = {}) {
   validDate(from);
   const clock = tokyoClock(now);
-  const cutoff = POLICY.dueHour * 60 + (recovery ? POLICY.recoveryGraceMinutes : 0);
+  const cutoff = cutoffMinutes(clock.date) + (recovery ? POLICY.recoveryGraceMinutes : 0);
   const last = clock.minutes >= cutoff ? clock.date : addDay(clock.date, -1);
   const dates = [];
   for (let date = from; date <= last; date = addDay(date, 1)) {
@@ -63,7 +76,7 @@ export function initialCheckpoint(date, sourceCommit, now) {
   if (!SHA.test(sourceCommit)) throw new Error('Real sourceCommit required');
   return {
     schemaVersion: 1, targetDate: date, stage: 'registered', sourceCommit,
-    sourceWindow: { from: `${addDay(date, -1)}T10:00:00+09:00`, to: `${date}T10:00:00+09:00` },
+    sourceWindow: sourceWindow(date),
     createdAt: now, updatedAt: now, completedArtifacts: [], lastError: null,
   };
 }

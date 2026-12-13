@@ -1,10 +1,12 @@
 # Japan IT / AI Daily
 
+Effective 2026-12-14, one independent Mac coordinator starts at 09:30 Asia/Tokyo. It waits for the weekday N1 cloud original, then runs the daily author, publisher, recording checks, N1 handoff, audio worker and playback verification in order. Earlier timer and Codex ownership instructions below are historical. The news interval is half-open. December 14 starts at December 13 10:00 JST and ends at December 14 09:30 JST. Later intervals run from 09:30 to 09:30. Preserve the registered interval on recovery.
+
 A bilingual static site for Japanese IT/AI news, engineering interview preparation, and technical Japanese study.
 
 [Read the site](https://kai987.github.io/japan-it-ai-daily/) · [Content quality rules](docs/DAILY_CONTENT_QUALITY_RULES.md) · [Evidence workflow](docs/evidence/README.md)
 
-## Codex local daily task
+## Earlier local authoring setup
 
 Start with [AGENTS.md](AGENTS.md), the [local authoring and trial runbook](docs/automation/CODEX_LOCAL.md), and the [reusable task prompt](docs/automation/CODEX_DAILY_PROMPT.md). The local Codex daily task is enabled from 2026-09-30 at 10:00 Asia/Tokyo in the existing repository chat; the old ChatGPT daily task is paused. Keep the Mac awake, connected and Codex running. Daily content continues through the existing request-only publisher. Trial records distinguish existing-release validation from a newly generated and published report.
 

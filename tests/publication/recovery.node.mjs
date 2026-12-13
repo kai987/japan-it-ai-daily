@@ -12,7 +12,7 @@ const observed = extra => ({ now, inventory, ...extra });
 const verified = { ...run, conclusion: 'success', build: 'success', deploy: 'success', publicationVerification: 'success',
   snapshotSourceCommit: sha, snapshotDates: [date], grammarLessonDates: [date] };
 test('JST date is independent of UTC date', () => assert.equal(tokyoClock('2026-09-21T18:31:00Z').date, date));
-test('daily starts at 10; recovery waits until 11', () => {
+test('historical dates start at 10 with one hour of recovery grace', () => {
   assert.deepEqual(dueDates('2026-09-22T10:59:00+09:00'), []);
   assert.deepEqual(dueDates('2026-09-22T10:00:00+09:00', { recovery: false }), [date]);
   assert.deepEqual(dueDates('2026-09-22T11:00:00+09:00'), [date]);
@@ -138,3 +138,18 @@ test('failed daily plans preserve a resumable target, not a schedule-disable act
     assert.equal(Object.hasOwn(plan, 'is_enabled'), false);
   }
 });
+
+test('December cutover changes the boundary once and never double-counts an article', () => {
+  const day = '2026-12-14'
+  const span = d => initialCheckpoint(d, sha, now).sourceWindow
+  assert.deepEqual(span(day), { from: '2026-12-13T10:00:00+09:00', to: '2026-12-14T09:30:00+09:00' })
+  assert.equal(span('2026-12-13').to, span(day).from)
+  assert.equal(span(day).to, span('2026-12-15').from)
+  assert.equal(span('2026-12-15').to, '2026-12-15T09:30:00+09:00')
+  const due = (stamp, recovery = false) => dueDates(stamp, { from: day, recovery })
+  assert.deepEqual(due('2026-12-14T00:29:59Z'), [])
+  assert.deepEqual(due('2026-12-14T00:30:00Z'), [day])
+  assert.deepEqual(due('2026-12-14T01:29:59Z', true), [])
+  assert.deepEqual(due('2026-12-14T01:30:00Z', true), [day])
+  assert.deepEqual(due('2026-12-15T09:30:00+09:00'), [day, '2026-12-15'])
+})

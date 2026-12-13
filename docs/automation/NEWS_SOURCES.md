@@ -1,5 +1,7 @@
 # Preferred Japanese IT/AI sources
 
+Effective 2026-12-14, one independent Mac coordinator starts at 09:30 Asia/Tokyo. It waits for the weekday N1 cloud original, then runs the daily author, publisher, recording checks, N1 handoff, audio worker and playback verification in order. Earlier timer and Codex ownership instructions below are historical. The news interval is half-open. December 14 starts at December 13 10:00 JST and ends at December 14 09:30 JST. Later intervals run from 09:30 to 09:30. Preserve the registered interval on recovery.
+
 The user supplied this exact 20-name list on 2026-09-29 via the referenced “日本ITAI网站清单” conversation. This records the selected sources, not an assertion that every site was visited or every article verified in the migration trial. No private conversation transcript is stored here.
 
 | # | Source | Discovery focus |
