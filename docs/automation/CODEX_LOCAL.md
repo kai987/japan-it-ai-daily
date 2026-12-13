@@ -1,5 +1,7 @@
 # Codex local authoring and manual trial
 
+Effective 2026-12-14, one independent Mac coordinator starts at 09:30 Asia/Tokyo. It waits for the weekday N1 cloud original, then runs the daily author, publisher, recording checks, N1 handoff, audio worker and playback verification in order. Earlier timer and Codex ownership instructions below are historical. The news interval is half-open. December 14 starts at December 13 10:00 JST and ends at December 14 09:30 JST. Later intervals run from 09:30 to 09:30. Preserve the registered interval on recovery.
+
 ## Migration status and scope
 
 The rules and validation-only trial were prepared on 2026-09-29. Later that day, the user explicitly requested scheduler cutover for the next daily report. A local Codex heartbeat is now ACTIVE in the existing repository chat at daily 10:00 Asia/Tokyo, with its first allowed production date 2026-09-30. The old ChatGPT “日本 IT/AI 日报” was paused and its UI showed “一時停止中” with a resume button. N1 schedules and the disabled hourly IT recovery were not changed.
