@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-14T01:08:06.807200+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-14-top-1",
+      "url": "https://dev.classmethod.jp/articles/github-actions-codebuild-runner-cost/",
+      "source": "DevelopersIO",
+      "topic": "GitHub Actionsランナーの実測費用比較",
+      "capturedAt": "2026-12-14T09:41:03.929107+09:00",
+      "snapshotSha256": "105d438e5b1523d3eaa8e4a15a786ca1c39e9cc526d3f53afceff5200f568a4f",
+      "accessNote": "同じワークフローを両ランナーで実行し、2 リポジトリの matrix ジョブの起動待ちと実行時間から費用を計算した。別のリポジトリでは、同時実行を最大 3 ジョブにしても 7 台のランナーが起動することを確認した。",
+      "originalTitle": "CodeBuildでGitHub Actionsは安くなるか比較 | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "分単価は東京リージョンの CodeBuild Linux/Small が $0.005、GitHub の Linux 2-core が $0.006 だった。",
+          "quote": "東京リージョンで $0.005",
+          "locator": "L35 · 比較した条件と用語",
+          "conditions": "東京リージョンの Linux/Small と GitHub の Linux 2-core を使った 2 リポジトリの比較で、スペックは同一ではない。ジョブまたはビルドごとに分単位で切り上げる。リポジトリ A の GitHub 側は、表のジョブ別費用に幅がある。記事の本文では GitHub の 9 分と CodeBuild の 12 分を比較している。$0.006 はその比較での差である。延期された private リポジトリ向け self-hosted runner の $0.002/分は比較に含まれない。max-parallel の別例は 7 ジョブを最大 3 ジョブに制限したケースで、76 分は待機を含む推定課金時間、44 分はジョブごとに切り上げた実行時間の合計であり、差のすべてが順番待ちとはいえない。private リポジトリ向きという判断は、ジョブが IAM ロールの認証情報を使えるおそれに基づく著者の推奨である。",
+          "usedIn": {
+            "zh": "东京区域的 CodeBuild Linux/Small 每分钟收费 $0.005，GitHub Linux 2-core 则为 $0.006。",
+            "ja": "分単価は東京リージョンの CodeBuild Linux/Small が $0.005、GitHub の Linux 2-core が $0.006 でした。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "実測の起動待ちは CodeBuild-hosted runner で 24〜43 秒、GitHub-hosted runner で 2〜3 秒だった。CodeBuild では起動待ちも課金対象になる。",
+          "quote": "では 24〜43 秒でした。",
+          "locator": "L90 · 分単価の安さを起動待ちの課金が打ち消す",
+          "conditions": "東京リージョンの Linux/Small と GitHub の Linux 2-core を使った 2 リポジトリの比較で、スペックは同一ではない。ジョブまたはビルドごとに分単位で切り上げる。リポジトリ A の GitHub 側は、表のジョブ別費用に幅がある。記事の本文では GitHub の 9 分と CodeBuild の 12 分を比較している。$0.006 はその比較での差である。延期された private リポジトリ向け self-hosted runner の $0.002/分は比較に含まれない。max-parallel の別例は 7 ジョブを最大 3 ジョブに制限したケースで、76 分は待機を含む推定課金時間、44 分はジョブごとに切り上げた実行時間の合計であり、差のすべてが順番待ちとはいえない。private リポジトリ向きという判断は、ジョブが IAM ロールの認証情報を使えるおそれに基づく著者の推奨である。",
+          "usedIn": {
+            "zh": "实测 CodeBuild 托管运行器的启动等待时间为 24～43 秒，GitHub 托管运行器则为 2～3 秒，且 CodeBuild 会对启动等待计费。",
+            "ja": "実測の起動待ちは CodeBuild-hosted runner で 24〜43 秒、GitHub-hosted runner で 2〜3 秒でした。",
+            "interview": "分単価だけでは決めないほうがいいですね。CodeBuild は起動待ちの 24〜43 秒も課金対象で、ビルドごとに分単位で切り上げます。記事が比較に使った値では、2 リポジトリとも CI 1 回あたり $0.006 高くなりました。ただし、Small で短いジョブを動かした例で、GitHub 側の費用に幅があるリポジトリもあります。自分たちの実行履歴で試算しましょう。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "記事が比較に用いた値では、2 リポジトリとも CI 1 回あたり CodeBuild-hosted runner のほうが $0.006 高かった。",
+          "quote": "のほうが $0.006 高くなりました。",
+          "locator": "L53 · 分単価の安さを起動待ちの課金が打ち消す",
+          "conditions": "東京リージョンの Linux/Small と GitHub の Linux 2-core を使った 2 リポジトリの比較で、スペックは同一ではない。ジョブまたはビルドごとに分単位で切り上げる。リポジトリ A の GitHub 側は、表のジョブ別費用に幅がある。記事の本文では GitHub の 9 分と CodeBuild の 12 分を比較している。$0.006 はその比較での差である。延期された private リポジトリ向け self-hosted runner の $0.002/分は比較に含まれない。max-parallel の別例は 7 ジョブを最大 3 ジョブに制限したケースで、76 分は待機を含む推定課金時間、44 分はジョブごとに切り上げた実行時間の合計であり、差のすべてが順番待ちとはいえない。private リポジトリ向きという判断は、ジョブが IAM ロールの認証情報を使えるおそれに基づく著者の推奨である。",
+          "usedIn": {
+            "zh": "对于仓库 A，原文表格中 GitHub 的两个任务费用分别为 $0.024～$0.036 和 $0.018～$0.030。",
+            "ja": "リポジトリ A では、表の GitHub 側の費用はジョブ 1 が $0.024〜$0.036、ジョブ 2 が $0.018〜$0.030 と幅があります。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "准备把 GitHub Actions 迁移到 AWS 时，需要按每次 CI 的实际计费时间估算成本，避免只比较每分钟的价格。",
+            "ja": "GitHub Actions の実行環境を移す前に、分単価だけでなく、起動待ちを含む CI 1 回の費用を見積もるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-14-top-2",
+      "url": "https://dev.classmethod.jp/articles/claude-code-context-optimization-mod/",
+      "source": "DevelopersIO",
+      "topic": "Claude Codeの履歴圧縮とキャッシュ最適化",
+      "capturedAt": "2026-12-14T09:41:06.254332+09:00",
+      "snapshotSha256": "701dc1f98f1bb8043f1aafbf8d05235d6116a962f7d149ae43bc98b386eaec47",
+      "accessNote": "mod 導入前後の作業ログで、トークン量、API 単価での換算費用、キャッシュヒット率、turn の所要時間、effort の分布を比較し、別の記録ストアで判定役の待ち時間を集計した。",
+      "originalTitle": "キャッシュを壊さずClaude Codeの履歴を圧縮するmod作ってみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "長い作業では、読み込んだファイルやコマンド出力がたまって会話履歴が増える。",
+          "quote": "会話履歴が膨らみます。",
+          "locator": "L9 · はじめに",
+          "conditions": "Claude Opus 5.5 だけを使った CLI 対話の turn から外れ値を除き、導入前 3,302 リクエストと導入後 7,393 リクエストを比較した。費用は API 単価でのメインモデルのみの換算で、実請求額でも判定役などを含む総費用でもない。タスクや期間が異なり、圧縮と effort 調整の効果も分離していない。判定役の待ち時間は直近 500 turn のうち応答した 334 turn が対象で、中央値は 2.33 秒、90 パーセンタイルは 4.76 秒だった。1 リクエストで終わる turn は中央値が 4.81 秒から 12.24〜14.25 秒に延びた。",
+          "usedIn": {
+            "zh": "长时间使用 Claude Code 工作时，读取的文件和命令输出会不断积累，使对话历史越来越长。",
+            "ja": "Claude Code で長い作業を続けると、読み込んだファイルやコマンドの出力がたまり、会話履歴が増えます。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "直近の完了作業だけを要約した実例では、キャッシュを書き直す範囲が 21,760 トークンから 414 トークンになった。",
+          "quote": "21,760 トークンから 414 トークン",
+          "locator": "L114 · キャッシュの損益で圧縮するかを決める",
+          "conditions": "Claude Opus 5.5 だけを使った CLI 対話の turn から外れ値を除き、導入前 3,302 リクエストと導入後 7,393 リクエストを比較した。費用は API 単価でのメインモデルのみの換算で、実請求額でも判定役などを含む総費用でもない。タスクや期間が異なり、圧縮と effort 調整の効果も分離していない。判定役の待ち時間は直近 500 turn のうち応答した 334 turn が対象で、中央値は 2.33 秒、90 パーセンタイルは 4.76 秒だった。1 リクエストで終わる turn は中央値が 4.81 秒から 12.24〜14.25 秒に延びた。",
+          "usedIn": {
+            "zh": "在一个只总结最近已完成工作的实例中，需要重写缓存的内容从 21,760 个令牌缩减到 414 个。",
+            "ja": "直近の完了作業だけを要約した実例では、キャッシュを書き直す範囲が 21,760 トークンから 414 トークンになりました。",
+            "interview": "毎回まとめて圧縮したほうがお得とは限りません。Opus 5.5 の 1 時間 TTL では書き込み単価が読み込みの 40 倍なので、直近だけを縮める場合でも、再書き込み費用と今後の読み込みで浮く費用を比べます。記事ではメインモデルの平均換算費用が 31.1% 減りました。実際の請求額ではありません。ただし、effort の調整やタスクの違いもあるので、圧縮だけの効果は分かりません。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "導入後はメインモデルの 1 リクエストあたりの平均換算費用が 31.1% 減った。実請求額の差ではなく、圧縮だけの効果でもない。",
+          "quote": "換算費用は 31.1% 減",
+          "locator": "L164 · 導入前後の費用とトークン量の比較／全体の比較",
+          "conditions": "Claude Opus 5.5 だけを使った CLI 対話の turn から外れ値を除き、導入前 3,302 リクエストと導入後 7,393 リクエストを比較した。費用は API 単価でのメインモデルのみの換算で、実請求額でも判定役などを含む総費用でもない。タスクや期間が異なり、圧縮と effort 調整の効果も分離していない。判定役の待ち時間は直近 500 turn のうち応答した 334 turn が対象で、中央値は 2.33 秒、90 パーセンタイルは 4.76 秒だった。1 リクエストで終わる turn は中央値が 4.81 秒から 12.24〜14.25 秒に延びた。",
+          "usedIn": {
+            "zh": "引入 mod 后，主模型每次请求的平均换算费用下降了 31.1%。",
+            "ja": "導入後はメインモデルの 1 リクエストあたりの平均換算費用が 31.1% 減りました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "长时间使用 Claude Code 开发时，需要减少重复输入，同时避免频繁改写历史导致缓存重建费用上升。",
+            "ja": "Claude Code の長い会話を整理するとき、履歴の圧縮によってキャッシュの再書き込み費用が増えるのを防ぐためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-14-top-3",
+      "url": "https://dev.classmethod.jp/articles/snowflake-alert-serverless-credit-review/",
+      "source": "DevelopersIO",
+      "topic": "Snowflake定期アラートのサーバーレス化",
+      "capturedAt": "2026-12-14T09:40:57.892245+09:00",
+      "snapshotSha256": "e1078755ab89e3594578b0e472610ffa1e601696d1058bfe83d4d9cdd6af3a83",
+      "accessNote": "時間別の消費、クエリ履歴、アラート一覧、起動・停止履歴を突き合わせた。切り替え後は消費履歴を集計し、実在しないユーザー名で 5 回のログイン失敗を発生させ、約 3 分後の通知と ALERT_HISTORY の TRIGGERED を確認した。",
+      "originalTitle": "Snowflake の定期アラートをサーバーレスにして、クレジット消費を見直してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "対象ウェアハウスでは、切り替え前の 7 日間の全 168 時間でコンピュートクレジットの消費があった。",
+          "quote": "7日間の168時間すべてで消費がありました。",
+          "locator": "L79 · 毎時一定のクレジット消費に気づく",
+          "conditions": "日時とウェアハウス名・アラート名は仮名だが、クレジットと秒数は実測値。切り替え前の 1 日約 6.7 クレジットは共用ウェアハウス全体の値で、切り替え後も他処理に 1 日 0.07〜0.15 クレジット残った。他処理が常時動く環境でも同様に削減できるとは限らない。8 時間の 99 回がすべて CONDITION_FALSE でも、検知対象がなかったのか、所有者ロールから対象が見えなかったのかは区別できない。",
+          "usedIn": {
+            "zh": "切换前的 7 天内，目标虚拟仓库在全部 168 个小时里都有计算额度消耗。",
+            "ja": "対象のウェアハウスでは、切り替え前の 7 日間の全 168 時間でコンピュートクレジットの消費がありました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "調べた 1 時間では、12 回すべてのウェアハウス稼働が起動から停止まで 61.2〜62.0 秒だった。",
+          "quote": "12回とも61.2〜62.0秒でした。",
+          "locator": "L246 · ウェアハウスのクレジット消費を調べる／起動から停止までの時間",
+          "conditions": "日時とウェアハウス名・アラート名は仮名だが、クレジットと秒数は実測値。切り替え前の 1 日約 6.7 クレジットは共用ウェアハウス全体の値で、切り替え後も他処理に 1 日 0.07〜0.15 クレジット残った。他処理が常時動く環境でも同様に削減できるとは限らない。8 時間の 99 回がすべて CONDITION_FALSE でも、検知対象がなかったのか、所有者ロールから対象が見えなかったのかは区別できない。",
+          "usedIn": {
+            "zh": "在调查的一个小时内，虚拟仓库共启动 12 次，每次从启动到停止都用了 61.2～62.0 秒。",
+            "ja": "調べた 1 時間では、12 回すべてのウェアハウス稼働が起動から停止まで 61.2〜62.0 秒でした。",
+            "interview": "まず時間別の消費を見て、クエリ履歴とウェアハウスの起動・停止履歴を照合します。記事で詳しく調べた 1 時間では、クエリは平均 0.31 秒でしたが、AUTO_SUSPEND が 60 秒で、12 回とも起動から停止まで約 1 分かかっていました。ただし、これはそのウェアハウスでの観測です。他の処理ですでに稼働している環境では、同じ削減幅は見込めないことがあります。切り替え後に残る共用分も分けて計算しましょう。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "切り替え前の共用ウェアハウス全体の消費から、切り替え後に残ったウェアハウスの消費とサーバーレスアラートの消費を差し引くと、削減は 1 日あたり約 6.4〜6.5 クレジットだった。",
+          "quote": "1日あたり約6.4〜6.5 クレジットの削減",
+          "locator": "L437 · 切り替え後のクレジット消費",
+          "conditions": "日時とウェアハウス名・アラート名は仮名だが、クレジットと秒数は実測値。切り替え前の 1 日約 6.7 クレジットは共用ウェアハウス全体の値で、切り替え後も他処理に 1 日 0.07〜0.15 クレジット残った。他処理が常時動く環境でも同様に削減できるとは限らない。8 時間の 99 回がすべて CONDITION_FALSE でも、検知対象がなかったのか、所有者ロールから対象が見えなかったのかは区別できない。",
+          "usedIn": {
+            "zh": "从切换前共享仓库的日总消耗中，扣除切换后仓库的剩余消耗和无服务器告警自身的消耗，得到每天约 6.4～6.5 个计算额度的净节省量。",
+            "ja": "切り替え前の共用ウェアハウス全体の消費から、切り替え後に残ったウェアハウスの消費とサーバーレスアラートの消費を差し引くと、削減量は 1 日あたり約 6.4〜6.5 クレジットでした。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "发现 Snowflake 在夜间持续消耗计算额度时，可以通过查询历史和启停记录找出那些执行很短、计费却很长的定期任务。",
+            "ja": "利用者が少ない夜間にも発生する Snowflake の消費を調べ、監視の間隔を変えずに削減できる費用を見つけるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-14-top-4",
+      "url": "https://dev.classmethod.jp/articles/mcp-skills-extension-claude-code/",
+      "source": "DevelopersIO",
+      "topic": "MCP経由でClaude Codeのスキルを配布",
+      "capturedAt": "2026-12-14T09:41:01.345377+09:00",
+      "snapshotSha256": "c2f78e20b873560157dbab1619eaaa4467fa351a3fe0ed1366982b95c7288b83",
+      "accessNote": "S3 に置いた見本の PR レビュー用 skill について skills/list と resources/read の応答を確認し、個人プランの Claude Code 2.1.340 から明示的に呼び出して、開いていた PR をレビューした。",
+      "originalTitle": "MCP サーバーから Claude Code に skill を配る Skills extension の仕組みと使い方 | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "プラグインでチームの手順を配る場合、手順の変更には新版の配布と利用者側の更新が必要になる。",
+          "quote": "全員に更新してもらうことになります。",
+          "locator": "L9 · はじめに",
+          "conditions": "実機確認は個人プランの対話セッションで、付属ファイルのない見本 1 個が対象。機能は記事時点でパブリックベータで、Claude Code 2.1.332 以降が必要。記事が列挙する非対応環境には、クラウドセッション、claude -p、claude remote-control のサーバーモード、GitHub Actions、Agent SDK、Desktop アプリに登録したサーバー、クラウドプロバイダー経由の接続、独自の ANTHROPIC_BASE_URL、apiKeyHelper、ANTHROPIC_AUTH_TOKEN、HIPAA または zero data retention を設定した組織、feature flag の取得を止めた環境、記事記載の下限より前のモデルが含まれる。Team・Enterprise の直接接続では managed settings の disableDirectMcpSkills を false にし、connector 経由では Owner が Skills over MCP を有効にする。auto モードでは分類器が読み込みを判断し、Manual と acceptEdits では確認が出る。Allow this version で確認を省けるのはファイル変更までで、コマンドによる明示呼び出しでは確認不要。allowed-tools などの記事に列挙された frontmatter は無視され、! コマンドも動かない。",
+          "usedIn": {
+            "zh": "通过插件分发团队操作流程时，每次修改流程都需要发布新版插件，并让使用者完成更新。",
+            "ja": "プラグインでチームの手順を配る場合、変更のたびに新版を配布し、利用者にも更新してもらう必要があります。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "著者は個人プランでログインした Claude Code 2.1.340 を使い、S3 に置いた見本の skill 1 個を MCP サーバー経由で読み込んだ。",
+          "quote": "した Claude Code 2.1.340 を使いました。",
+          "locator": "L128 · Claude Code で配った skill を読み込む",
+          "conditions": "実機確認は個人プランの対話セッションで、付属ファイルのない見本 1 個が対象。機能は記事時点でパブリックベータで、Claude Code 2.1.332 以降が必要。記事が列挙する非対応環境には、クラウドセッション、claude -p、claude remote-control のサーバーモード、GitHub Actions、Agent SDK、Desktop アプリに登録したサーバー、クラウドプロバイダー経由の接続、独自の ANTHROPIC_BASE_URL、apiKeyHelper、ANTHROPIC_AUTH_TOKEN、HIPAA または zero data retention を設定した組織、feature flag の取得を止めた環境、記事記載の下限より前のモデルが含まれる。Team・Enterprise の直接接続では managed settings の disableDirectMcpSkills を false にし、connector 経由では Owner が Skills over MCP を有効にする。auto モードでは分類器が読み込みを判断し、Manual と acceptEdits では確認が出る。Allow this version で確認を省けるのはファイル変更までで、コマンドによる明示呼び出しでは確認不要。allowed-tools などの記事に列挙された frontmatter は無視され、! コマンドも動かない。",
+          "usedIn": {
+            "zh": "作者使用个人方案登录 Claude Code 2.1.340，通过 MCP 服务器读取了存放在 S3 中的一个示例技能。",
+            "ja": "著者は個人プランでログインした Claude Code 2.1.340 から、S3 に置いた見本の skill 1 個を MCP サーバー経由で読み込みました。",
+            "interview": "まず配布先と承認の条件を確認します。GitHub Actions や claude -p では、設定を変えても使えません。記事は個人プランの対話画面で、S3 上の付属ファイルのないスキル一つを試した例です。Manual と acceptEdits では通常は読み込みの確認が出ますが、コマンドで明示的に呼び出すと出ません。配布元を絞り、更新時も内容を確認しましょう。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "記事が列挙する非対応環境では、設定を変えても MCP の skill は使えない。",
+          "quote": "設定にかかわらず MCP の skill を使えません",
+          "locator": "L264 · Claude Code で skill を有効にする設定と制約／skill が読まれない環境",
+          "conditions": "実機確認は個人プランの対話セッションで、付属ファイルのない見本 1 個が対象。機能は記事時点でパブリックベータで、Claude Code 2.1.332 以降が必要。記事が列挙する非対応環境には、クラウドセッション、claude -p、claude remote-control のサーバーモード、GitHub Actions、Agent SDK、Desktop アプリに登録したサーバー、クラウドプロバイダー経由の接続、独自の ANTHROPIC_BASE_URL、apiKeyHelper、ANTHROPIC_AUTH_TOKEN、HIPAA または zero data retention を設定した組織、feature flag の取得を止めた環境、記事記載の下限より前のモデルが含まれる。Team・Enterprise の直接接続では managed settings の disableDirectMcpSkills を false にし、connector 経由では Owner が Skills over MCP を有効にする。auto モードでは分類器が読み込みを判断し、Manual と acceptEdits では確認が出る。Allow this version で確認を省けるのはファイル変更までで、コマンドによる明示呼び出しでは確認不要。allowed-tools などの記事に列挙された frontmatter は無視され、! コマンドも動かない。",
+          "usedIn": {
+            "zh": "按文章发布时的说明，MCP 技能在 Claude Code 中处于公开测试阶段，要求 Claude Code 2.1.332 或更高版本。",
+            "ja": "記事掲載時点では、MCP の skill は公開ベータで、Claude Code 2.1.332 以降が必要です。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "团队经常修改代码审查或问题登记流程时，可以评估集中分发技能是否比反复发布插件更适合现有开发环境。",
+            "ja": "チームの作業手順が頻繁に変わる場合に、プラグインを毎回配り直さずに更新できる環境を判断するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-14-top-5",
+      "url": "https://dev.classmethod.jp/articles/amplify-gen2-session-revoke/",
+      "source": "DevelopersIO",
+      "topic": "Amplify Gen3のセッション取り消し検証",
+      "capturedAt": "2026-12-14T09:41:00.746490+09:00",
+      "snapshotSha256": "1fc340af827f38c7e908538300d935f313f54a5aead78bd2401ee62c98f54526",
+      "accessNote": "ローカルで Postgres の認証テーブル、JWT の sid と 900 秒の有効期限、listUserSessions が返したセッション ID と 7 日後の期限を確認した。AWS 環境では revokeUserSessions の後、再読み込み時に invalid_credential が出てサインイン画面に戻ることを確認した。",
+      "originalTitle": "Amplify Gen3 の認証で、管理者がセッションを取り消すとどうなるか試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "Gen2 は Cognito のトークン方式で、Gen3 は Better Auth によるサーバー側のセッション方式になった。",
+          "quote": "Cognito のトークンベースでの認証でしたが",
+          "locator": "L8 · 冒頭（Gen2 と Gen3 の認証の違い）",
+          "conditions": "直接の観測は AWS にデプロイした検証アプリのユーザー A と notes のデータ API が対象。約 30 秒後の再読み込みで失敗したが、拒否が始まった厳密な時刻までは測定していない。30 秒以内はデプロイ先についての文書上の挙動で、ローカルには適用されない。Gen2 の取り消し済み JWT が有効と判定され得るという記述は、署名と有効期限を検証する JWT ライブラリについてであり、すべての API が受け付けるという意味ではない。",
+          "usedIn": {
+            "zh": "Amplify Gen2 使用 Cognito 的令牌认证方式，Gen3 则改用 Better Auth 在服务器端管理会话。",
+            "ja": "Amplify Gen2 は Cognito のトークン方式でしたが、Gen3 は Better Auth によるサーバー側のセッション方式になりました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "AWS にデプロイした環境では、管理者が全セッションを取り消してから約 30 秒後にページを再読み込みすると、メモを取得できずサインイン画面に戻った。",
+          "quote": "約30秒待ってからページを再読み込みしたところ",
+          "locator": "L534 · セッションを取り消してみる／セッションを取り消す",
+          "conditions": "直接の観測は AWS にデプロイした検証アプリのユーザー A と notes のデータ API が対象。約 30 秒後の再読み込みで失敗したが、拒否が始まった厳密な時刻までは測定していない。30 秒以内はデプロイ先についての文書上の挙動で、ローカルには適用されない。Gen2 の取り消し済み JWT が有効と判定され得るという記述は、署名と有効期限を検証する JWT ライブラリについてであり、すべての API が受け付けるという意味ではない。",
+          "usedIn": {
+            "zh": "在部署到 AWS 的环境中，管理员撤销用户的全部会话后，作者等待约 30 秒再刷新页面，发现无法获取备忘录，并返回登录页面。",
+            "ja": "AWS にデプロイした環境では、全セッションの取り消しから約 30 秒後にページを再読み込みすると、メモを取得できずサインイン画面に戻りました。",
+            "interview": "メモが画面に残っていても、失敗とは限りません。AWS 上で revokeUserSessions を使い、約30秒後に再読み込みすると invalid_credential が返りました。ただし、拒否が始まった時刻は測っていません。ローカルでは発行済みの JWT が満了まで有効なので、AWS にデプロイした環境でデータを取り直して確認しましょう。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "記事によると、ローカルのバックエンドでは、セッションを取り消しても発行済みの JWT は満了まで受け付けられる。有効期間の 15 分は取り消し時点ではなく、発行時点から数える。",
+          "quote": "有効期限（15分）まで受け付けるので",
+          "locator": "L444 · セッションを取り消してみる／AWS にデプロイする",
+          "conditions": "直接の観測は AWS にデプロイした検証アプリのユーザー A と notes のデータ API が対象。約 30 秒後の再読み込みで失敗したが、拒否が始まった厳密な時刻までは測定していない。30 秒以内はデプロイ先についての文書上の挙動で、ローカルには適用されない。Gen2 の取り消し済み JWT が有効と判定され得るという記述は、署名と有効期限を検証する JWT ライブラリについてであり、すべての API が受け付けるという意味ではない。",
+          "usedIn": {
+            "zh": "据文章说明，本地后端在会话撤销后仍会接受尚未过期的 JWT；15 分钟的有效期从签发时起算，而非从撤销时起算。",
+            "ja": "記事によると、ローカルのバックエンドは、取り消し後も発行済み JWT が満了するまで受け付けます。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "设计强制退出功能时，需要确认管理员撤销会话后，已经签发的 JWT 还能在多长时间内访问数据 API。",
+            "ja": "管理者がサインイン状態を取り消したあと、発行済みの JWT でデータにアクセスできる時間を正しく把握するためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
