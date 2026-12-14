@@ -1,0 +1,472 @@
+{
+  "targetDate": "2026-12-14",
+  "sourceWindow": {
+    "from": "2026-12-13T10:00:00+09:00",
+    "to": "2026-12-14T09:30:00+09:00"
+  },
+  "previousTop5": [
+    {
+      "title": "Glue Data CatalogのBusiness ContextとAWS Contextを段階的に足して、エージェントの売上の答えがどう変わるかを試してみた",
+      "source": "DevelopersIO",
+      "topic": "売上集計の定義",
+      "url": "https://dev.classmethod.jp/articles/regrowth-2026-glue-data-catalog-business-context-aws-context/",
+      "articleId": "2026-12-13-top-1",
+      "originalTitle": "Glue Data CatalogのBusiness ContextとAWS Contextを段階的に足して、エージェントの売上の答えがどう変わるかを試してみた",
+      "why": "誤った集計を直す資料と、集計後に誰が動くかを決める資料を切り分けられます。"
+    },
+    {
+      "title": "ルート EBS を手動で拡張した後、CloudFormation の VolumeSize を実際の容量に合わせて更新してみた",
+      "source": "DevelopersIO",
+      "topic": "クラウドの構成管理",
+      "url": "https://dev.classmethod.jp/articles/cloudformation-root-ebs-size-update-after-manual-expansion/",
+      "articleId": "2026-12-13-top-2",
+      "originalTitle": "ルート EBS を手動で拡張した後、CloudFormation の VolumeSize を実際の容量に合わせて更新してみた",
+      "why": "更新を承認する前に、どの識別子と保持条件を控えておくべきかが具体的に分かります。"
+    },
+    {
+      "title": "Mac のアプリ版 Ollama のクラウド機能を初回起動から無効にできるのか試してみた",
+      "source": "DevelopersIO",
+      "topic": "ローカル推論の初期設定",
+      "url": "https://dev.classmethod.jp/articles/ollama-mac-disable-cloud-server-json/",
+      "articleId": "2026-12-13-top-3",
+      "originalTitle": "Mac のアプリ版 Ollama のクラウド機能を初回起動から無効にできるのか試してみた",
+      "why": "起動時の設定、利用者が変更できる範囲、モデルが応答しない理由を別々に検証できます。"
+    },
+    {
+      "title": "[アップデート] Kiro Crew v0.15.0 で、会話の要約後もルールを渡し続ける「ピン留めメモリ」が使えるようになりました",
+      "source": "DevelopersIO",
+      "topic": "対話メモリの検証",
+      "url": "https://dev.classmethod.jp/articles/kirocrew-v0150-pinned-memory/",
+      "articleId": "2026-12-13-top-4",
+      "originalTitle": "[アップデート] Kiro Crew v0.15.0 で、会話の要約後もルールを渡し続ける「ピン留めメモリ」が使えるようになりました",
+      "why": "古い指示と新しい指示を意図的に区別すれば、返答がたまたま一致した可能性を検討できます。"
+    },
+    {
+      "title": "Claude Code で使った skill をランキングにしてみた",
+      "source": "Qiita",
+      "topic": "開発支援ツールの利用分析",
+      "url": "https://qiita.com/tomoki-miso/items/4590307b3cf6250e2b64",
+      "articleId": "2026-12-13-top-5",
+      "originalTitle": "Claude Code で使った skill をランキングにしてみた",
+      "why": "自動呼び出しの割合と、スキルを使ったセッションの割合を混同せずに説明できます。"
+    }
+  ],
+  "articles": [
+    {
+      "url": "https://dev.classmethod.jp/articles/github-actions-codebuild-runner-cost/",
+      "source": "DevelopersIO",
+      "title": "CodeBuildでGitHub Actionsは安くなるか比較 | DevelopersIO",
+      "publishedAt": "2026-12-13T20:25:02.188000+09:00",
+      "bodySha256": "105d438e5b1523d3eaa8e4a15a786ca1c39e9cc526d3f53afceff5200f568a4f",
+      "htmlSha256": "a2f5e5bd0849a3868e08f09385a9ba91004929899e88292a1398f41bb4ad6a22",
+      "capturedAt": "2026-12-14T09:41:03.929107+09:00",
+      "captureFile": "candidate-157.txt",
+      "articleId": "2026-12-14-top-1",
+      "topic": "GitHub Actionsランナーの実測費用比較",
+      "access": "full",
+      "accessNote": "2つのリポジトリで同じCIを比較し、CodeBuildは分単価が17％安くても、起動待ちの課金を含めると1回あたりの費用はほぼ変わらないことを示している。"
+    },
+    {
+      "url": "https://dev.classmethod.jp/articles/claude-code-context-optimization-mod/",
+      "source": "DevelopersIO",
+      "title": "キャッシュを壊さずClaude Codeの履歴を圧縮するmod作ってみた | DevelopersIO",
+      "publishedAt": "2026-12-13T17:21:44.489000+09:00",
+      "bodySha256": "701dc1f98f1bb8043f1aafbf8d05235d6116a962f7d149ae43bc98b386eaec47",
+      "htmlSha256": "9d0aeddbcafbdd20442a63dc83a9112b5925b2fddf352426edffcf992c542ddd",
+      "capturedAt": "2026-12-14T09:41:06.254332+09:00",
+      "captureFile": "candidate-204.txt",
+      "articleId": "2026-12-14-top-2",
+      "topic": "Claude Codeの履歴圧縮とキャッシュ最適化",
+      "access": "full",
+      "accessNote": "キャッシュの再利用と履歴圧縮の損益を考慮する拡張を自作し、導入前後のログで、キャッシュヒット率を維持しながら1リクエストあたりの換算費用が31％減ったと報告している。"
+    },
+    {
+      "url": "https://dev.classmethod.jp/articles/snowflake-alert-serverless-credit-review/",
+      "source": "DevelopersIO",
+      "title": "Snowflake の定期アラートをサーバーレスにして、クレジット消費を見直してみた | DevelopersIO",
+      "publishedAt": "2026-12-14T06:00:24.326000+09:00",
+      "bodySha256": "e1078755ab89e3594578b0e472610ffa1e601696d1058bfe83d4d9cdd6af3a83",
+      "htmlSha256": "f9c16897857fb4f9f1ee04e21cb1437880b93d3c825cfa4f2079d074380f2d80",
+      "capturedAt": "2026-12-14T09:40:57.892245+09:00",
+      "captureFile": "candidate-006.txt",
+      "articleId": "2026-12-14-top-3",
+      "topic": "Snowflake定期アラートのサーバーレス化",
+      "access": "full",
+      "accessNote": "時間別のクレジット消費、クエリ履歴、ウェアハウスの起動・停止履歴を突き合わせて定常消費の原因を特定し、設定変更の手順と前後の実測値を示している。"
+    },
+    {
+      "url": "https://dev.classmethod.jp/articles/mcp-skills-extension-claude-code/",
+      "source": "DevelopersIO",
+      "title": "MCP サーバーから Claude Code に skill を配る Skills extension の仕組みと使い方 | DevelopersIO",
+      "publishedAt": "2026-12-13T22:50:22.647000+09:00",
+      "bodySha256": "c2f78e20b873560157dbab1619eaaa4467fa351a3fe0ed1366982b95c7288b83",
+      "htmlSha256": "0c32145089bed1638cbacd2832555debbacdfdec56a674807b35e2192df73a45",
+      "capturedAt": "2026-12-14T09:41:01.345377+09:00",
+      "captureFile": "candidate-090.txt",
+      "articleId": "2026-12-14-top-4",
+      "topic": "MCP経由でClaude Codeのスキルを配布",
+      "access": "full",
+      "accessNote": "Skills extensionを実装し、配布したスキルを個人プランのClaude Codeから呼び出せることを確認している。サーバー側に必要なメソッドとクライアント側の設定・制約も具体的に扱う。"
+    },
+    {
+      "url": "https://dev.classmethod.jp/articles/amplify-gen2-session-revoke/",
+      "source": "DevelopersIO",
+      "title": "Amplify Gen3 の認証で、管理者がセッションを取り消すとどうなるか試してみた | DevelopersIO",
+      "publishedAt": "2026-12-13T23:38:30.377000+09:00",
+      "bodySha256": "1fc340af827f38c7e908538300d935f313f54a5aead78bd2401ee62c98f54526",
+      "htmlSha256": "911c536b184e04268c7c96accb4307a643efdcd41a8af88249003a5bba700ae6",
+      "capturedAt": "2026-12-14T09:41:00.746490+09:00",
+      "captureFile": "candidate-074.txt",
+      "articleId": "2026-12-14-top-5",
+      "topic": "Amplify Gen3のセッション取り消し検証",
+      "access": "full",
+      "accessNote": "Gen2のCognitoによるトークンベース認証とGen3のBetter Authによるセッションベース認証の違いを整理し、管理者によるセッション取り消し時の挙動を実機で確認している。"
+    }
+  ],
+  "discovery": [
+    {
+      "name": "Qiita",
+      "requestedUrl": "https://qiita.com/",
+      "observedAt": "2026-12-14T09:40:56.390852+09:00",
+      "results": [
+        {
+          "url": "https://qiita.com/",
+          "sha256": "a3d4230fd76846bca496016ba87d76add2ac1bb793a4485dc7defbcb50345f47",
+          "status": 200
+        },
+        {
+          "url": "https://qiita.com/popular-items/feed",
+          "sha256": "48d8bfd68165cb617f4ad61c92ac8c5652caa84f492ee15f1dc7b61e415052fa",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Zenn",
+      "requestedUrl": "https://zenn.dev/",
+      "observedAt": "2026-12-14T09:40:56.395365+09:00",
+      "results": [
+        {
+          "url": "https://zenn.dev/",
+          "sha256": "b8ab23e108f7dfb7edd427cb911dbfbdccf03defb92e57387dfcfdf596853543",
+          "status": 200
+        },
+        {
+          "url": "https://zenn.dev/feed",
+          "sha256": "d2294b8bae14ae765feb9d02d39efbae9422c9634e92eab740e197d8a7edb39f",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Publickey",
+      "requestedUrl": "https://www.publickey1.jp/",
+      "observedAt": "2026-12-14T09:40:56.395532+09:00",
+      "results": [
+        {
+          "url": "https://www.publickey1.jp/",
+          "sha256": "331faf17a1e35b9c28525e92375a5c81ebb002ca4d66fd103cca105842d95045",
+          "status": 200
+        },
+        {
+          "url": "https://www.publickey1.jp/atom.xml",
+          "sha256": "2e0c4c9a3b78cf9b0942e89ff1ac09396434f20470462e0c2e99494a9cc3f2a6",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "ITmedia AI+",
+      "requestedUrl": "https://www.itmedia.co.jp/aiplus/",
+      "observedAt": "2026-12-14T09:40:56.395980+09:00",
+      "results": [
+        {
+          "url": "https://www.itmedia.co.jp/aiplus/",
+          "sha256": "5954c72b166b933f81a01d3592577face1f523699d3666f753018a700283f831",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "@IT",
+      "requestedUrl": "https://atmarkit.itmedia.co.jp/",
+      "observedAt": "2026-12-14T09:40:56.396413+09:00",
+      "results": [
+        {
+          "url": "https://atmarkit.itmedia.co.jp/",
+          "sha256": "53bf1de0f42874db8e4df2d86fcb3d294438cac6f1cc1a3326bbd61e1ff3d36d",
+          "status": 200
+        },
+        {
+          "url": "https://rss.itmedia.co.jp/rss/0.91/ait.xml",
+          "sha256": "ddba034a8910426199af5d3ecf4d2020526c4b135f0c38ce614123b9e2a8b8a9",
+          "status": 200
+        },
+        {
+          "url": "https://rss.itmedia.co.jp/rss/1.0/ait.xml",
+          "sha256": "9adcbfeb266e3514a54d15d96e7963e88b47634ff8c40620dd0f030bbdd13a30",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "CodeZine",
+      "requestedUrl": "https://codezine.jp/",
+      "observedAt": "2026-12-14T09:40:56.396826+09:00",
+      "results": [
+        {
+          "url": "https://codezine.jp/",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    {
+      "name": "gihyo.jp",
+      "requestedUrl": "https://gihyo.jp/",
+      "observedAt": "2026-12-14T09:40:56.396959+09:00",
+      "results": [
+        {
+          "url": "https://gihyo.jp/",
+          "sha256": "276e99f8dba346771a55bc207d602476cc4f6a0df2035413a8134141f6ee5da9",
+          "status": 200
+        },
+        {
+          "url": "https://gihyo.jp/feed/rss1",
+          "sha256": "a0eda567553c0c47f5f9a3207fff414f072ba032306af36af29cf025c5098930",
+          "status": 200
+        },
+        {
+          "url": "https://gihyo.jp/feed/rss2",
+          "sha256": "5f86b4f5c2b1274db366dc0a5ff04dca967dcbc31000b4e21261b00d409ca6b0",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "DevelopersIO",
+      "requestedUrl": "https://dev.classmethod.jp/",
+      "observedAt": "2026-12-14T09:40:56.568170+09:00",
+      "results": [
+        {
+          "url": "https://dev.classmethod.jp/",
+          "sha256": "23f0b4015c619a325d833940d19fe8c8eb37811fca7467579182097429bca0b8",
+          "status": 200
+        },
+        {
+          "url": "https://dev.classmethod.jp/feed/",
+          "sha256": "3f61e294a8f20a2d5b730ae1e4c6d62d20c53a4bb0c955148ffdbe33e580216c",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "TechFeed",
+      "requestedUrl": "https://techfeed.io/",
+      "observedAt": "2026-12-14T09:40:56.576396+09:00",
+      "results": [
+        {
+          "url": "https://techfeed.io/",
+          "sha256": "26d989548e2e927aaa353f70f8dbb2d359c6b94f55e81ea8818389394f7bc31d",
+          "status": 200
+        },
+        {
+          "url": "https://techfeed.io/feeds/categories/all",
+          "sha256": "a5009687e8b928c5d6517939cefdaa88a7454a864eb34567302d4af63d4b0df9",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Hatena Technology",
+      "requestedUrl": "https://b.hatena.ne.jp/hotentry/it",
+      "observedAt": "2026-12-14T09:40:56.653763+09:00",
+      "results": [
+        {
+          "url": "https://b.hatena.ne.jp/hotentry/it",
+          "sha256": "94fabdfc6f67c8fe2a95e593cae916fdfc3c70744c7967bdad57d989416afbb2",
+          "status": 200
+        },
+        {
+          "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+          "sha256": "5330ec6f03cef159ab3b56cbbc53c92324f7eb6537754eec53821dd751036663",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "ASCII AI",
+      "requestedUrl": "https://ascii.jp/",
+      "observedAt": "2026-12-14T09:40:56.758302+09:00",
+      "results": [
+        {
+          "url": "https://ascii.jp/",
+          "sha256": "2f8c86edb99d05556126b66cea005455f79d2fdedcc3a4a40896ced24e8023ab",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "AINOW",
+      "requestedUrl": "https://ainow.ai/",
+      "observedAt": "2026-12-14T09:40:56.802744+09:00",
+      "results": [
+        {
+          "url": "https://ainow.ai/",
+          "sha256": "c9731ff5881931ccbf6d46b4baa075fbd2f26532e07e5318a42700b46527e6c1",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Ledge.ai",
+      "requestedUrl": "https://ledge.ai/",
+      "observedAt": "2026-12-14T09:40:56.821823+09:00",
+      "results": [
+        {
+          "url": "https://ledge.ai/",
+          "sha256": "78356953d1d87d61ef0e2b2de5bed1bb05326359e361ae505c37162bd4220b42",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "CyberAgent Developers Blog",
+      "requestedUrl": "https://developers.cyberagent.co.jp/blog/",
+      "observedAt": "2026-12-14T09:40:56.884349+09:00",
+      "results": [
+        {
+          "url": "https://developers.cyberagent.co.jp/blog/",
+          "sha256": "93546a482ebd6f546f37aab381b3680dedab9175aa2b54874b39cfdd5901c3c7",
+          "status": 200
+        },
+        {
+          "url": "https://developers.cyberagent.co.jp/blog/feed/",
+          "sha256": "2a43f973b115a148ff8a6f589dbfde11592f166a3903b2a78903cb9da5e2a915",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "LINE Yahoo Tech Blog",
+      "requestedUrl": "https://techblog.lycorp.co.jp/ja/",
+      "observedAt": "2026-12-14T09:40:56.927092+09:00",
+      "results": [
+        {
+          "url": "https://techblog.lycorp.co.jp/ja/",
+          "sha256": "b1c14e820e73a265a0f86f026259747d0fd3523102765796b57346bd7e01da26",
+          "status": 200
+        },
+        {
+          "url": "https://techblog.lycorp.co.jp/ja/feed/index.xml",
+          "sha256": "d43615377fc693b5b41146cba95b380f5ba390b2d9b2a922af4eeb300d5821b1",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Mercari Engineering",
+      "requestedUrl": "https://engineering.mercari.com/",
+      "observedAt": "2026-12-14T09:40:56.960590+09:00",
+      "results": [
+        {
+          "url": "https://engineering.mercari.com/",
+          "sha256": "6a9e8c862e2033db4980bd460554f95d8ec71c479ca143109d5c0e752695c83d",
+          "status": 200
+        },
+        {
+          "url": "https://engineering.mercari.com/blog/feed.xml",
+          "sha256": "f636e125c66cd2cc65b580ea8f3beb6fcb338104f5ce00b5ed266a969f85867d",
+          "status": 200
+        },
+        {
+          "url": "https://engineering.mercari.com/en/blog/feed.xml",
+          "sha256": "8fac76675653d5d250b45bc000341c7c51325f6de2fdd39e8416f8fb39426415",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "SmartHR Tech Blog",
+      "requestedUrl": "https://tech.smarthr.jp/",
+      "observedAt": "2026-12-14T09:40:56.986747+09:00",
+      "results": [
+        {
+          "url": "https://tech.smarthr.jp/",
+          "sha256": "295a5833b51e9b51d3a6147f82ff6c7cbdb4da5a0bd61740bae51ebff9d5a1bc",
+          "status": 200
+        },
+        {
+          "url": "https://tech.smarthr.jp/feed",
+          "sha256": "8caea8a8f8a6ba77dadeb3592422ad6f4eb46852e925be80d9172a0d4f68e36c",
+          "status": 200
+        },
+        {
+          "url": "https://tech.smarthr.jp/rss",
+          "sha256": "030a53dd794841a7b6b2883f125c416c0fc44b4529d7d08c43d7615f158dc4f5",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "LayerX Engineering Blog",
+      "requestedUrl": "https://tech.layerx.co.jp/",
+      "observedAt": "2026-12-14T09:40:57.014854+09:00",
+      "results": [
+        {
+          "url": "https://tech.layerx.co.jp/",
+          "sha256": "21ddedd5dd5afe633183d1008fe65106905e7eb69e2b3b3383a493e88aba4f2f",
+          "status": 200
+        },
+        {
+          "url": "https://tech.layerx.co.jp/feed",
+          "sha256": "b5ba2e79fead2a4c4957731f45d21bea810a19df7c064f5c61eb3d0995cf9908",
+          "status": 200
+        },
+        {
+          "url": "https://tech.layerx.co.jp/rss",
+          "sha256": "0c11977ce933f3fdd0acd364f2e07aa484fe635656cb8067abf9cba2bc9f77bc",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "DeNA Engineering",
+      "requestedUrl": "https://engineering.dena.com/blog/",
+      "observedAt": "2026-12-14T09:40:57.137509+09:00",
+      "results": [
+        {
+          "url": "https://engineering.dena.com/blog/",
+          "sha256": "a48d9e0c133b587f79b3d5495a0ee78c31684600634e03addbd92dd5b436f70d",
+          "status": 200
+        },
+        {
+          "url": "https://engineering.dena.com/blog/index.xml",
+          "sha256": "093113892b2a88918a4b344997923a8b0b783176141419475c8caab276ac10be",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Money Forward Developers Blog",
+      "requestedUrl": "https://moneyforward-dev.jp/",
+      "observedAt": "2026-12-14T09:40:57.213295+09:00",
+      "results": [
+        {
+          "url": "https://moneyforward-dev.jp/",
+          "sha256": "3ab7c2bcc2eed8e752e1b0b16c0adef0c2d90e555eb98c76272ac2f3c8ea5fc4",
+          "status": 200
+        },
+        {
+          "url": "https://moneyforward-dev.jp/feed",
+          "sha256": "ed491aa1551259e3382e1e0efd5cf2456d9e0bdc57b2f7a9502baffe05aaece9",
+          "status": 200
+        },
+        {
+          "url": "https://moneyforward-dev.jp/rss",
+          "sha256": "42d63b47bf61ab190047830c8608d4a7ed60a1cc795f5ce02aafd6f9da5d31c6",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}
