@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { getJapaneseArticleTitle } from '../../lib/articleTitles';
 import { readStructuredInterview } from '../../../scripts/structured-interview.mjs';
-
+import { parseInterview, parseReview } from '../../../scripts/interview-audio-content.mjs';
 
 import type { CollectionEntry } from 'astro:content';
 import type { SiteLocale } from '../../lib/locale';
@@ -20,7 +20,12 @@ const canonicalInterview = readStructuredInterview(report.id);
 const canonicalSpeech = canonicalInterview ? {
   interview: canonicalInterview.interview.flatMap((item) => [item.question, item.answer]),
   review: canonicalInterview.review.map((item) => item.question),
-} : undefined;
+} : {
+  // Share the recording parser so display typography and review hints never
+  // become part of the lookup key on pre-structured reports.
+  interview: parseInterview(report.body ?? '', { legacyOnly: true }).map((item: { text: string }) => item.text),
+  review: parseReview(report.body ?? '', { legacyOnly: true }),
+};
 const normalizeLeadReportTitle = (value: string) => value
   .normalize('NFKC')
   .replace(/^[🇯🇵🇨🇳\s]+/gu, '')

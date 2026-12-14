@@ -49,3 +49,18 @@ for (const locale of ['zh', 'ja'] as const) {
     expect(suffixes.some(suffix => state.urls[0].endsWith(suffix))).toBe(true);
   });
 }
+
+for (const locale of ['zh', 'ja'] as const) {
+  test(`${locale}: legacy interview and review controls use the exact recorded text`, async ({ page }) => {
+    await page.addInitScript(lang => localStorage.setItem('site-language', lang), locale);
+    for (const day of ['2026-09-11', '2026-09-12', '2026-09-15']) {
+      const loaded = page.waitForResponse(response => response.url().endsWith('/' + day + '/interview-manifest.json'));
+      await page.goto('/japan-it-ai-daily/' + (locale === 'ja' ? 'ja/' : '') + 'daily/' + day + '/');
+      const manifest = await (await loaded).json();
+      const expected = [...manifest.interview, ...manifest.review].map(item => item.text.replace(/\s+/g, ' ').trim());
+      const buttons = page.locator('.report-speech-button');
+      await expect(buttons).toHaveCount(13);
+      expect(await buttons.evaluateAll(list => list.map(b => b.getAttribute('data-speech')))).toEqual(expected);
+    }
+  });
+}
