@@ -1,6 +1,6 @@
 {
   "date": "2026-11-04",
-  "generatedAt": "2026-11-04T03:05:13.448Z",
+  "generatedAt": "2026-12-14T09:35:38.350Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "話者分離で二人の発言が一人にまとまったとき、どこから調べますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "70bbf16d0474b3d4c39e9990b25eabef0440d895c7435779413b0ce966a87c2b",
-      "audioSha256": "773aca169ba8572fe7a73d603057a8f10d985cafb8c02099f8a8e55a8ab1f3f6",
-      "durationSeconds": 5.606
+      "audioHash": "8fa39629f5bb2343153cbbf34c8424a8066e0507607f61b047d674eeb21a5d10",
+      "audioSha256": "b024a4068254d3010d0e5140894573abf7fb6ce0dfed3b75f93ebe9e90788010",
+      "durationSeconds": 5.548
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まず録音を聞いて二人の声が入っているか確かめ、話者が明確な区間に印を付けます。記事では十区間から作った三十断片のうち、二十九は埋め込みだけで区別できました。そこで平均リンク法に替え、発話時間の長い二群を採用すると、問題の録音で正解区間の成績が上がりました。ただし、最初から二人と分かる条件なので、人数が未知なら別の正解データで確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "8616f36b230a65df5edce9367fc031a801403e37d6385a693a46a7f5f3ee4db1",
-      "audioSha256": "153e89b2357a4d741eb0c15874296cd4e39fc1d1885ffd3ae0b01c29087a3b8f",
-      "durationSeconds": 28.73,
+      "audioHash": "29c2e96639d6b7eedd04e397b4ea0f5e6c4ae208bb484999976e6fe8b28aa6e2",
+      "audioSha256": "07d66b41663b5c5772f30da4454d5f6892440ba608bbe27cc2158bba5c016e27",
+      "durationSeconds": 28.316,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "Cache Componentsへの移行でビルドエラーが続いたら、どの順に直しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "ca2bece3daf17e50ee54f51e1c23ff40e0ba3c67ce3b159f4d35dbe797192fee",
-      "audioSha256": "89918f7fc9473390c3ee2639384221e49f1b36a01f62c7ab818f1a2ddd0c17e4",
-      "durationSeconds": 5.56
+      "audioHash": "d3487dae8f62dba143407ac0fee2d567305255f48dfdbf2c8ca278e855f93e05",
+      "audioSha256": "3d55f04562214b69637dea0f590eac54c1d381acb95ed9b5e8efa736c4a0e435",
+      "durationSeconds": 5.592
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まず機能を有効にする前に、バージョン更新だけで出る型エラーを直します。次に古いルート設定を外し、プリレンダリングで止まったルートを一つずつ見ます。記事では現在時刻を読む部分やセッションを読む部分をサスペンスの内側へ移しました。ただしタグの再検証では古い値が残る場合もあるので、投稿後にいつ表示が変わるかも確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "9ca4a1c799d08f85f38e267e82a68485464470202d39229776bcda9161c86b9b",
-      "audioSha256": "d003fea65ab29992f970d6d062a21549ba768a230dfd4035998c6c51177b03be",
-      "durationSeconds": 25.856,
+      "audioHash": "1ecd1d8db718e3388a989a79e46d442eab3b06d01d273e86d8c84a347b170b7c",
+      "audioSha256": "422b96a762e4a75ab2f681ee1d57f91f5d9479af38181644c2e5d8b9176924f4",
+      "durationSeconds": 25.787,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "CloudFrontのVPCオリジンを検討するとき、遅延はどう比較しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "a6fdf8e97f0ca3fb95d737f441fe73fe1e861204f99f642843a2736835f7aa1e",
-      "audioSha256": "e29b495d533041c9c7759bc33551fcde4c7b5f9f5fa96134a4791c6a5532d338",
-      "durationSeconds": 5.781
+      "audioHash": "9d812934321790864402079af67b5c8929b04b79b3fa36bc1f7efbdb4b30d265",
+      "audioSha256": "2f73e6538161557af95a2ba0096274d0d21f45428ec5d462a13675892cf2c63a",
+      "durationSeconds": 5.767
     },
     {
       "index": 3,
       "type": "answer",
       "text": "公開と内部のロードバランサーを用意し、オリジン側のプロトコルとオリジンシールドの有無を別々に変えます。記事ではキャッシュを止め、固定応答の成功ログを地域別に集計しました。東京と遠方ではシールドの効果に差がありました。ただし計測はクラウドフロントの応答キューまでなので、利用者側の体感やエラー率も必要なら自分の環境で調べます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9763e524044b8b0ab3bb9f18f8ac1f91b6b86e3a106bb35522032c8452f6d2e0",
-      "audioSha256": "56ccf802434819954bf7854d426d0762ef9a4506bce2e1ff9a56b177db4eff3f",
-      "durationSeconds": 26.528,
+      "audioHash": "1e03bd0df0f467deb1c7026461daab5b8db287eaace0f32177207eb7715cdefc",
+      "audioSha256": "eddc7cc371d8040222330adecc51da7633bda8812ae517e4d11ae15387312c3d",
+      "durationSeconds": 26.435,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "S3の大きなファイルがGuardDutyの上限を超えた場合、どう処理を分けますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "2a5da1ebb9e014ba7bbd4dbab8249b87e4dfdb25fef299c5f26c550a73c3c397",
-      "audioSha256": "0452c3e70df3f0889be9a503f9b1b41f07d41c881b957b0b70ed236530c8974e",
-      "durationSeconds": 5.601
+      "audioHash": "3aee60e7dc25c151eb1b3af738d149cdf47b8dd7a1e39771abc9d7267038942f",
+      "audioSha256": "633125279620f0d505c824a73a1c5f238621fd5b25b4224bf90b0e91e3e19803",
+      "durationSeconds": 5.906
     },
     {
       "index": 4,
       "type": "answer",
       "text": "記事の検証では、百ギビバイトちょうどは処理され、一バイト超えるとスキャンが飛ばされました。タグだけでは理由を区別できないので、イベントブリッジの結果からサイズ超過を読み取り、別の処理へ送ります。時間を測るなら分割アップロードの終了時刻を起点にします。ただし、記事の所要時間は数回の検証値なので、運用の待ち時間をそのまま決めず、自分の条件でも計測します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "c3b61b13e8f8fe412d18cd1c79fb5d91df08fe52ee518936efa4f18ff7e60be9",
-      "audioSha256": "73911ec37902ff3d5064e1b298e9d16c0a9e1a71649db1fae75b0aa04a0b7172",
-      "durationSeconds": 28.107,
+      "audioHash": "572d180dc3ca2d58adee2b6337bf0b0c0b695fae80cb294c0e345b5c56298f7d",
+      "audioSha256": "d4483259104a8f306033da734581159b4c5851771154339a3fe42793268e3d07",
+      "durationSeconds": 27.921,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Aurora MySQLとの接続で耐量子の鍵交換が使われたか、どう確かめますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "90388df5f081298d8e4a2a299094ff003d537c216096fa74c03857ce0617990d",
-      "audioSha256": "c98bdf7c059f01c0e19da296cf4d38571aa57cfee052632852aede9114616c02",
-      "durationSeconds": 6.777
+      "audioHash": "9081f70be8798d13edeaa0c884aa85528878867b11dc32eebebc8917dfe7123a",
+      "audioSha256": "277ccc43256401c7bb26db759d7f72ff1d241df04975ee5f7e5a9f0956a9dcc7",
+      "durationSeconds": 6.692
     },
     {
       "index": 5,
       "type": "answer",
       "text": "記事のように、まずクライアントの提示グループをハンドシェイクログで見ます。そのうえでサーバーが選んだグループを、応答と接続後のオーロラの状態値の両方で確かめます。コレット二十七からの検証では、既定のパラメータで混合方式が選ばれました。ただし検証の接続設定は暗号化を要求するだけで証明書を確認しないので、実運用の相手確認は別に試験します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "5faa2e8df71a6131024d7d2a3a07d9db4036f387e995f76fd7950156761781e9",
-      "audioSha256": "c19baf3681d1042f07c03598775afc72a201c400214a94c9fa15b7ea7f1c7341",
-      "durationSeconds": 27.874,
+      "audioHash": "16c89a5a956db0585eb66fa256826281c6aa9edda7472b7ed99fb13296a721b8",
+      "audioSha256": "1f4bd35935c53998dda25d66c82d2ed1ace428b83f81d788538b2de4c84707bf",
+      "durationSeconds": 28.043,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "症状を見たあと、どの工程を先に確認しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "268caf4ae44f1a2d310e822e1a4e76ff4ff28fc3979e1f8b0c679567cc39d45c",
-      "audioSha256": "6d6be7dfab9d4b670e4ee10fa4ac6b52e8e5abf96860d743751b699c017118da",
-      "durationSeconds": 4.118
+      "audioHash": "71ef77b843e4c7cab69d294577c48d67323355810175013d84bd4a510402d348",
+      "audioSha256": "387f5805d4be4af1618ef797a621310e905dc41f12d01769da609ba5be8a957a",
+      "durationSeconds": 4.214
     },
     {
       "index": 2,
       "text": "測定の数値を運用へ持ち込む前に、何を確かめますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "0498b5256674908414a1abaa5c52d9f7d8b5e7d6a53eb3ebf1922686bcf6814c",
-      "audioSha256": "ba232ea25c6cc9d1df6cc5695e07379b752c4b7cec0db9c6fb896639152fb891",
-      "durationSeconds": 4.759
+      "audioHash": "bd29af49639d80865922c6ef189311fbf0728ff5df3639d0b8614914ecaddc78",
+      "audioSha256": "210c6897bd50b9bbad3f44f8341a6e40bb47f7aeca2a227397c3abaf24732386",
+      "durationSeconds": 4.689
     },
     {
       "index": 3,
       "text": "クライアントの対応一覧に方式があれば、実際に使われたと言えますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "5d3e41a22c9622cc74d4f1047ef20be8e2fe5e984d765a5a5698806727e7ae5a",
-      "audioSha256": "662f24804d4c28433f7b4fc5cae880cb7b6097f8dae798372e6259db0fa8743b",
-      "durationSeconds": 5.525
+      "audioHash": "7600c0e5d41de13829b0a7ac0940ef323cf94c838ac614550d5c8ce3359e039e",
+      "audioSha256": "ceb6955930c2848b5525d733e12b84a0dd2ee4ad8ddc89bd254dad08c1b0a421",
+      "durationSeconds": 5.491
     }
   ],
   "durationPolicy": {
@@ -154,10 +154,10 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-11-04T03:05:15.690Z"
+  "durationMeasuredAt": "2026-12-14T10:29:12.293Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-13",
-  "generatedAt": "2026-12-13T01:39:24.814Z",
+  "generatedAt": "2026-12-14T10:18:28.578Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -29,8 +29,8 @@
       "type": "question",
       "text": "売上の集計は合っているのに、目標未達のときの対応を答えられません。何を追加しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "635b9ec23eb9800df93b6e23a6c3d01008c499dbbb06f070289ca5a59eb4ba74",
-      "audioSha256": "be91555133676ecde357dbd6da251a2eb8f13dd2540b6cf66b530feb3563aba6",
+      "audioHash": "4b1952b08bbad5f73c01cea8b6588645c73f860a5b8df411aea3b5dce41930f8",
+      "audioSha256": "48083236a3371ec8a7fdc63346685490a8d4aed3dd73c8b02748233fb35f4178",
       "durationSeconds": 7.243
     },
     {
@@ -38,9 +38,9 @@
       "type": "answer",
       "text": "売上の計算と、目標を下回った後の報告手順を分けて考えます。記事では、Glueの用語集に従ってテスト注文を除き、日本時間で月を区切ると、売上は合いました。ただし、イエローの判定で何をすべきかは、経理部の文書を参照して初めて分かります。そこで月次報告のルールも検索できるようにします。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "76de445bcd074c27b759a36cf4299efd5fe88175a1b66f0bf586f8704a465b41",
-      "audioSha256": "f3ab6015f17314b998e7e694e157f0dafd446f52a1ec61048286e89f77e1c3c0",
-      "durationSeconds": 23.691,
+      "audioHash": "d90fa9ebad26a9eab7433d2dd27bc70bb3cdaf029bc72c69a94e2be98a5d418d",
+      "audioSha256": "edf4bf9a96303e65cf4a56666bf70093d3d4c6635d707cf412c3cbe4c8622b7c",
+      "durationSeconds": 23.844,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "手動で広げたルートディスクにテンプレートの容量を合わせるとき、何に注意しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "8019a9664fc30331742f94e9b85d4da184fe9f6416130eb1cea5bc6115580859",
-      "audioSha256": "308f7e168e772293b528fc062e7a91c89001942c7d39d2e4bfd0b803b9bf08e4",
-      "durationSeconds": 6.244
+      "audioHash": "d4409356f74e6ef7708a7c3ccdd08ad648a5a76086cf7629e6211a5bf836bc92",
+      "audioSha256": "6d864a1b5b381308db4d05be7b0b2cdad624cf14f4e6ac4fc0f5f529b2b72629",
+      "durationSeconds": 6.359
     },
     {
       "index": 2,
       "type": "answer",
       "text": "容量が同じでも、元のディスクが残るとは限りません。記事では、変更セットに条件付きの置換と出て、更新後にはインスタンスとルートボリュームの識別子が両方変わりました。私なら、スタックの削除時に残すという指定だけで安心せず、置換時の保持設定と、終了時にディスクを削除する設定を確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "de272c5c31c150555bc5eee1061f485ac8667872143d0b6ab70a9e33f3c1c043",
-      "audioSha256": "bece1f652f1c6f0772046ec83a5ea559a34dab24f1dcc5adb534ed849726fdcf",
-      "durationSeconds": 22.909,
+      "audioHash": "c43fd956023d70ff5e0b0341a0b786f31279db9128a4187cef6fa55a69a9ab2a",
+      "audioSha256": "3aa9e1b695355399557fc96c6149b5dacadebaa52d290128b1ceb0330d33beed",
+      "durationSeconds": 22.877,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "Ollamaでクラウドのモデルを実行できなければ、クラウド機能は無効だと言えますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "d36cb6a3ae9b1abb4a97c89d76daf5991ebb040b1efede2bbe6c83db6b1c3a76",
-      "audioSha256": "053b9af02b68640170fee0bfdda9a5dd54c1df7ceb056920158e4f215bfe24f7",
-      "durationSeconds": 5.873
+      "audioHash": "da43cf426408a2176fc9e5a314164c591b1833bb39bb44b357557a54ecee06a0",
+      "audioSha256": "1192607c00c216475705d7064c3b18fe554778e66a32bfabb0cff4864919e8fb",
+      "durationSeconds": 5.908
     },
     {
       "index": 3,
       "type": "answer",
       "text": "拒否された理由まで見ます。サインインしていないMacでは、クラウドがオンでもログインを求められました。初回起動の前に設定ファイルで無効にすると、今度は機能が無効だと表示され、モデルの一覧からも消えました。ただし、設定画面でオンに戻せるので、これだけでは利用を禁止したことにはなりません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9d0c54514969a1172c38a996f5c517687267d26bb5f68473d3b65f8c98af6bfc",
-      "audioSha256": "3227e5eabccf1399154ea8017b1db5c658f70ff79f0b5a8193d7b8f3b361b65c",
-      "durationSeconds": 21.091,
+      "audioHash": "1f5718f4e7f74d9abc08a96ee4a97b99e1960dd7e8b904f7f52b6187ab5dbe3d",
+      "audioSha256": "a10d2dbfa0c79c95533739e102428996b64d9b84680acf826825eddba1baf92c",
+      "durationSeconds": 21.257,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "会話を圧縮した後、ピン留めした記憶が届いたことをどう確かめますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "152f7daf1c09734fa029b4a7996c0836ffa8745a79a0e67c8fce5245135271f4",
-      "audioSha256": "f73d4e6a6b7d87595faa1c8e8b339e5923b3f8c047c206285be9809f343ced7e",
-      "durationSeconds": 5.303
+      "audioHash": "8f68a0163a42ea112846980962e18201934e6b47a18dc8ea65249f52a9bf2a29",
+      "audioSha256": "4312e2f587b04debfe71fdfc29ff50727a279451bad2ac33663b616ca5e8a5ee",
+      "durationSeconds": 5.455
     },
     {
       "index": 4,
       "type": "answer",
       "text": "要約にも同じルールが残っている場合は、返事だけを見ても区別できません。実際、ピン留めしないチャットでも同じ返事が出ました。そこで、Botの記憶にある末尾の言葉だけを変えて、もう一度圧縮します。要約が古いままでも、送信されたプロンプトと返事の両方に新しい言葉があるかを確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "97d6bc5784bc47ebe8e1b69c6b496b525c53c1847d8286fff6ac7fe2c0c2b01b",
-      "audioSha256": "e4fa6701518cc00a7fd5cfea413e8bf73b5b61479b06d23d1c7de86587b19dad",
-      "durationSeconds": 22.742,
+      "audioHash": "fd1e9b0426811ddc7da47e673c10c973eb2518f5081df245974eb43cf677541f",
+      "audioSha256": "164d6d86c7bbb2b8333eb9133e4e3203d61ed78a0809eb9795abe21b2f93ee43",
+      "durationSeconds": 22.838,
       "durationStatus": "warn"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "スキルの自動呼び出しが九割を超えたという結果を、チームにどう説明しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "b8bed160e53aac5dd1af7e61e55878a8cbc8eec474db165b3f668194f8e7aaf8",
-      "audioSha256": "bdd1f2e8bc5cc0cd50d402f8f144b4d91b3a3011f022e92800222747f5cb482e",
-      "durationSeconds": 5.977
+      "audioHash": "76ae86db59f911da9f41a3155615baff8c7f361fc625ad6ca5f0b536102e8f75",
+      "audioSha256": "a938d6ff06a84025284309488f3eb0de0d6d3d486940f665a650ab24203b9fb8",
+      "durationSeconds": 5.873
     },
     {
       "index": 5,
       "type": "answer",
       "text": "分母はセッション数ではなく、スキルを呼んだ三百九十五回です。そのうち三百六十四回はツールの利用履歴から拾い、手入力とは分けて数えています。ただし、案件専用のスキルが半分以上を占めます。チームで導入を考えるなら、汎用のものに絞って、どの作業で繰り返し使われているかを見ます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "6ce45f066745d2f315d3a46f29dfb9e4673c99c147e7f61de18fe5d2ee0a6f41",
-      "audioSha256": "d8ebf5a20585056f9382fb6ff4d14d4c826eff4adf484236fc8526568009744f",
-      "durationSeconds": 22.602,
+      "audioHash": "6ed900eb2ee81a00d89426178ab7c7504543185ec94d3d362f0cb26b3e64dbb4",
+      "audioSha256": "6236a224771ee53778104e814840ff140fd2baf7513094c1ac8999122745f898",
+      "durationSeconds": 22.545,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "月初の注文が前月に入ってしまうとき、最初に何を調べますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "3e331721e7062c0a99ad190962b4f38bbbb296c81e699096fe92ffcf90fb5786",
-      "audioSha256": "ee9b99abd19232e45fcf3b4939bcb593a5adcee73b6703a9a8bc0cc8978d0c5a",
-      "durationSeconds": 5.536
+      "audioHash": "1efeb202af3e11f1f9ba5daa822031fb53f38107e21edefc91b86f95c2b7cdcd",
+      "audioSha256": "27b3d7861273dc95a724e3a01d95d3b4d34291da69c28b79cd8e5b0d23c955e3",
+      "durationSeconds": 5.433
     },
     {
       "index": 2,
       "text": "更新後の容量が変わらなくても、何を見比べる必要がありますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "25983eaf056cd1e77d46db8b24c7e15dd5a72d9a0b5226d1dbfd76d234800ac6",
-      "audioSha256": "7e68ab1744357cdcd9d41194bfb548d0fee59e95a09b6b64b9c4e4ec790989c7",
-      "durationSeconds": 5.336
+      "audioHash": "df14ab9893353ceb9f14a114a32e9a08a938d882cf3c7674e7e70713f061b753",
+      "audioSha256": "1e47e8e2add262ea23a0e1b983ba42be11c3e09e8290111c692977b67864424b",
+      "durationSeconds": 5.247
     },
     {
       "index": 3,
       "text": "記憶を書き換えるときに、要約をそのままにしたのはなぜですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "028cf09594934b3665d4607f22150b18ded1ac1c284655f8ffe7978f10962c58",
-      "audioSha256": "9fc9955e1ff09149efd4df52994080c3daaaa97ce5b3beba781458d905d9aa2d",
-      "durationSeconds": 4.967
+      "audioHash": "040bc9f2069ac16f2427aa902d6ee0110043a08ace7158eddae022c823586cb2",
+      "audioSha256": "25421a064d33bf18619fb88dcb455311a1f1235cc4d3ff77d3441e2b97b67ec2",
+      "durationSeconds": 4.91
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-13T01:39:26.883Z"
+  "durationMeasuredAt": "2026-12-14T10:29:35.773Z"
 }

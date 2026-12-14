@@ -1,6 +1,6 @@
 {
   "date": "2026-11-05",
-  "generatedAt": "2026-11-05T01:24:59.032Z",
+  "generatedAt": "2026-12-14T09:36:50.707Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "クラウドAIにログを渡す前に、どのように機密を伏せますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "e99b36a04e5c289aaf1eda9bb1322d73ec826968f84f4cff069e359bebb1683b",
-      "audioSha256": "cb4e9196cdc0d20f191c7383550e6af6e70d1e258c657a954ab36f1cfcdb0483",
-      "durationSeconds": 4.734
+      "audioHash": "c8f641239bc7285c375af1017927ba51e0dc119488f7d83508fabedb09b8eaee",
+      "audioSha256": "e9419e4f140109dfe03306cad25d35cea9e2819726cd934f76d9c66259ca85f2",
+      "durationSeconds": 4.666
     },
     {
       "index": 1,
       "type": "answer",
       "text": "ログを手元で変換し、キーは種類の分かるダミーにします。接続先には同じ値を追える短い印を付け、元のログは外へ出しません。記事では利用者名を固定していたため、名前が変わると漏れました。そこで今の名前をコマンドで取得し、パスや端末の表示を置換します。ただし別の利用者や未知の形式は対象外なので、送る前に差分も確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "49cc3024fa3d66bc5e3584f8751f19263ba4ac1b93e41ac12ef313ab11d7417e",
-      "audioSha256": "daeb921baec46f53711986b2c3520aec706294e72500337e3c56e3ad33a2cad0",
-      "durationSeconds": 27.818,
+      "audioHash": "b662e8316c02d80549f3137ec791b1669c6d5b45108dbfb43f96ae5378713095",
+      "audioSha256": "61eec6325d054aaae74e0788b0e931fe0e6c3bb5999102f75df89d141edb06b2",
+      "durationSeconds": 27.643,
       "durationStatus": "ideal"
     },
     {
@@ -48,8 +48,8 @@
       "type": "question",
       "text": "AIが画面を変更したとき、表示が崩れていないかをどう確かめますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "6dfd808ef48c00e7010c603f188cc660203579512503d7646692bb0c90c2b9f1",
-      "audioSha256": "6bb9641238077170df1bd750759f58640d201721bdd60138b50144cb8363bcc7",
+      "audioHash": "5413fc4aeb58d87ede587a8bfc8ff8919e4beab0352e8bffd7e60dbd9d2edf02",
+      "audioSha256": "32e6a5e2db407880554bcb5aa34d3c9eefba054b6023a2417e14186305f1e59e",
       "durationSeconds": 5.572
     },
     {
@@ -57,9 +57,9 @@
       "type": "answer",
       "text": "まず同じ条件で変更の前と後を撮ります。記事の方法では、アニメーションを止めて乱数と時刻を固定し、遅延読み込みも撮影前に発火させます。そのうえで、ピクセルの差分で場所を探し、画像の構造がどれだけ似ているかをスコアで見ます。ただし静止画では操作できるかまでは分からないので、入力や画面遷移は別のテストで確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "bb4ca6e980d98243411ff01194f8e2e2322cd432ad43a5a9f52595d7908b26e6",
-      "audioSha256": "978129a6e938bdb071a09a22d36b9c44fb7febdcb68e62318be1cbc5b6abc55d",
-      "durationSeconds": 25.61,
+      "audioHash": "df15966e865182382cd715b72cc87ba08393d5cf0df4ea46d8ea8b1d0d4ba297",
+      "audioSha256": "79ffe52e2cf77d26bc2ef0a491f57e0622b9d1513dfb5a0bc71dd795ea40f9ab",
+      "durationSeconds": 25.369,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "生成したテーブル定義を複数のデータベースで検査するなら、何を見ますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "dcc312fa63d499daeb7e3c0e7e97cb5e14f888bf74bc9035bf27f72556f43a26",
-      "audioSha256": "ac6621dc6c7ca6b2927c4493bb990b283ad7c104d9f5b6d7a58d16a3d5f74a27",
-      "durationSeconds": 5.851
+      "audioHash": "ae759e0b07e0885fdc3afc18a608c6d59baceab8cfdfa0ea1802d08122e83ec6",
+      "audioSha256": "3014dbe734f057212d8d0f6eafac87353e1603abca3c5210b6e531050352c174",
+      "durationSeconds": 5.78
     },
     {
       "index": 3,
       "type": "answer",
       "text": "生成したテーブル定義を、方言ごとのデータベースで実際に流します。記事では、子が親より先に作られたうえ、外部キーも親と型が合っていませんでした。参照先から作り、循環する場合は対応するデータベースで制約を後から追加します。ただしマリアディービーで通っても本番のマイエスキューエルで同じとは限らないので、対象の版でも確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "93960660c12362a7530b176ac82accb20f4b97c8412a9f745eda5305fbde3097",
-      "audioSha256": "2272529cb38244ce714e9f447102f27140a787b93af76aea60ab5f0739193f1f",
-      "durationSeconds": 26.029,
+      "audioHash": "015f5690fd0ff1b627abc8c6895850a054f7dfc40ba4cbf8ec25d0cb7a32be5d",
+      "audioSha256": "8493b07b2975f35b06e2df87ce3065c2cdc396ab787a5e5e13b3bef14f29cf9e",
+      "durationSeconds": 25.656,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "端末への更新を途中で止めたいとき、どんな設定を組み合わせますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "a127c32c1ca1ddddbfe94d3144b9336791dd3523d94b429a8e93ad7045f0d5cb",
-      "audioSha256": "4ad4fff1b8594db968a3af2764346db20f81990907afa4152c5755a82feca35e",
-      "durationSeconds": 5.409
+      "audioHash": "e93f8be38fefed77b38dd48356b3e4f1868d4ba4b2b2c367f863920ca0a5bc11",
+      "audioSha256": "cd98061fa2bc40131eb19b547190e8305b79b3c27f7019e855ee626ad0d1698f",
+      "durationSeconds": 5.432
     },
     {
       "index": 4,
       "type": "answer",
       "text": "失敗率の条件と、端末へ配る速さを一緒に決めます。記事では毎分十台に絞ると、未開始の十件を取り消せました。制限を外すと判定より先に百台へ届き、止まった端末はありませんでした。また、タイムアウトは実行を始めてから数えます。ただし仮想端末の試験なので、実機で開始後に止める方法や、接続しない端末の扱いは別に設計します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "b097cb52a0c8d9f90177c5757d4f76cdb5e393f65099f0c4aba843ee3d869f6e",
-      "audioSha256": "26ee370302adbc8052ab247f3849b3f2e62c1c6c69b7d6a19b37a04488378ef2",
-      "durationSeconds": 28.05,
+      "audioHash": "b3c32e407d956d8bd63a0e37f4dffbbaf0f33863e564d3e35a06a1377fee3c6a",
+      "audioSha256": "680b5c5c22664fdb551997b41ea2c40114b6b385a337445e2e8dd7c216de7042",
+      "durationSeconds": 27.899,
       "durationStatus": "ideal"
     },
     {
@@ -105,8 +105,8 @@
       "type": "question",
       "text": "Athenaで並列の更新が失敗したとき、どのように再試行しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "1ac5c5e7a8947fd084a9890b9d008954e7767b40cfe2519d56fb79662493651a",
-      "audioSha256": "737c75747e07b79aaeadfe1ee084acf591c7b00c16658fbb10827b42ad8e232f",
+      "audioHash": "39ec23737212dd9c2109303db4f9a591c9560bdfc9e389449530c17ef6d7f122",
+      "audioSha256": "1f1ce33dd6ac5968f5c8e24afb8f767174224b03a0c2288e3679eba8c66a4fbd",
       "durationSeconds": 5.247
     },
     {
@@ -114,9 +114,9 @@
       "type": "answer",
       "text": "まず実行結果を取り、アイスバーグの確定時の競合かを確認します。記事ではエラーの欄が空なら、状態が変わった理由も調べました。競合と分かれば、待ち時間にばらつきを入れ、失敗した更新だけを送り直します。すでに変えた行を条件から外して、最後は反映された行数を数えます。ただし、同じ処理を繰り返せない更新には、そのまま使えません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "4c21546337293956a768bccd91f0ecf1f7dfa69c76a403f2fbfc4a5af933efef",
-      "audioSha256": "bdd8c58d9043c2ef508f87c4682e5fe7bee89843f846ad50a4a1c87ae9bf1408",
-      "durationSeconds": 26.841,
+      "audioHash": "86073cf148571f32f85dbf29809947c49759b9e3021721a4969c226e0b27d384",
+      "audioSha256": "7c35619d3598229e8d0f16253cc79cfe35394cdc4b35be5a98e641c4600bee71",
+      "durationSeconds": 26.876,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "変化の前後を比較するとき、何をそろえますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "dadffc5444c37ee8e4b1b338ea93f44a7f307aefc59ff73c4d55297291bd9b03",
-      "audioSha256": "50b7472d12596f7dc525c3f5e23e80366d0aed81f5ca718f4afc59ae18134452",
-      "durationSeconds": 4.016
+      "audioHash": "7e0fdd74276260f4d094e2e60d4275c45442f4af097966398928e26be83274c0",
+      "audioSha256": "17d3bbcb61096d97b3363f9697d454fa220ee8fcb9a1ff7dcb9e848b3543a928",
+      "durationSeconds": 4.028
     },
     {
       "index": 2,
       "text": "出力や受付を確認したあと、何を確かめますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "79aba15a0da657db99ee3e44da6d77203dc6497e0559a0e37f6bc1c935298bc5",
-      "audioSha256": "8b3ada21a0e7033ee21816da343899559469314ca3ff393a38f2499eafc7125e",
-      "durationSeconds": 4.469
+      "audioHash": "dc06be29d327d9657d3295e8d591d89acff83c46fdceefb06e0e3e0f602e1937",
+      "audioSha256": "9ee0159363f266994bc1048e6566322778a1241e8a8eb526168035dffe1e9208",
+      "durationSeconds": 4.573
     },
     {
       "index": 3,
       "text": "再試行や中止の範囲は、何を基準に決めますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "b6b42c7000189da98ccb0a848c7047a08429e1ca5bba096eb33fe94a843b73d0",
-      "audioSha256": "2b7791068c60d5b149d2ca9aa12fc38cf05886f90f14c6a838d7f864e27835c2",
-      "durationSeconds": 4.12
+      "audioHash": "908174c93662a1ae29ab9e7bc5c5ec62244da228d1092ad7538fbbd73876b607",
+      "audioSha256": "e87e8fab4a6d63cdae0681ed04c05a643b520981b53e701c6b126e1218e2c594",
+      "durationSeconds": 3.981
     }
   ],
   "durationPolicy": {
@@ -154,10 +154,10 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-11-05T01:25:00.726Z"
+  "durationMeasuredAt": "2026-12-14T10:29:12.832Z"
 }

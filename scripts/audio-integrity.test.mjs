@@ -83,7 +83,7 @@ test('review entries reuse first-introduced recordings instead of creating dupli
     const sourceAudio = join(root, 'public/audio/japanese', sourceDate);
     mkdirSync(sourceAudio, { recursive: true });
     for (const name of ['vocab-07.mp3', 'example-07.mp3', 'grammar-example-02.mp3']) {
-      writeFileSync(join(sourceAudio, name), Buffer.from([1,2,3]));
+      cpSync(join('public/audio/japanese', sourceDate, name), join(sourceAudio, name));
     }
 
     const manifestPath = join(root, audio, 'manifest.json');

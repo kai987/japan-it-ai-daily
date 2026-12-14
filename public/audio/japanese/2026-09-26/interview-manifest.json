@@ -1,6 +1,6 @@
 {
   "date": "2026-09-26",
-  "generatedAt": "2026-09-26T17:55:47.111Z",
+  "generatedAt": "2026-12-14T08:44:18.985Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "顔付きの音声エージェントを業務画面に組み込むとき、Live Avatarの仕様から何を設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "fd683e0d1f60806290d224251baef17c2289ad0506479a1ec4e10b42bfc4ce61",
-      "audioSha256": "a807612d97cbbc8c93e6c58f6e0a62df9673f577cb295a707372d5fe515b23aa",
-      "durationSeconds": 7.035
+      "audioHash": "0eb376c3f5f8def071cb56f5ed578da3f6723675a2a42cceff5ff1c221519734",
+      "audioSha256": "0d6be8397f22eceee890a653445428c9c5b3fd5d220b479de3c40204e2ad74c2",
+      "durationSeconds": 7.083
     },
     {
       "index": 1,
       "type": "answer",
       "text": "会話の応答と外部ツールの完了を別の状態として扱います。Live Avatarは非同期のツール呼び出し中も対話を継続し、97言語で口の動きを同期します。ただし連続対話は現時点で数分程度です。長時間利用を前提にせず、結果待ちの表示と失敗時の音声・文字への切り替えを検証します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "e14ba07275fef6f265d6b87e7a7b729cd0ecd152cab4a8a81667a5745478f4bf",
-      "audioSha256": "3fe488a70626703628932de4e9f2d867e46764ae8ec985ec0d7e3ef388131259",
-      "durationSeconds": 23.834,
+      "audioHash": "a9954c54542c053c979b58d0ddc66fc15fbfb128ed95108c3cb26127426a7953",
+      "audioSha256": "393d29ab1531056a87eef9b1ed850f6b28cd0ff0a1f50a51812ab0ff67fb115b",
+      "durationSeconds": 23.756,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "UnityのMeta VR Glasses対応を、発売前の開発計画にどう取り入れますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "6f3cdec8e843fc281bbd2b21259bab31c11e5389831941d79039d0aa2b97aa2d",
-      "audioSha256": "3a03e579412794e09537b72f0b4a5c2e5b88a088015e193f3c5b6d777434836a",
-      "durationSeconds": 6.233
+      "audioHash": "06fe30e084902933050862027b075323509a910e00aa52b63c23ac98a50ba470",
+      "audioSha256": "4a2d72f33309ddf63976e45a407c1dc0dcd2f84d73d3cc1e59be319e8b49954d",
+      "durationSeconds": 6.303
     },
     {
       "index": 2,
       "type": "answer",
       "text": "発売前の準備と実機での合格判定を分けます。UnityはMeta VR Glassesを即日サポートし、CLIとSDK内のAIツールを組み合わせて開発できます。ただし一般発売は2027年春の予定です。編集画面で操作を試せても、装着時の見え方や入力の安定性は実機で別に確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "3cb2ce50d4d17558b858e6e6b823ba4c66467f70ae26d391fa5ef39a883d8e5a",
-      "audioSha256": "58169dc43932d92b58dbc60c9e3660e46c7046a814b4c1415520d37e02347e67",
-      "durationSeconds": 24.914,
+      "audioHash": "42aa89534fd9752d1875da3a386a1988aec9552ee3ee8c21cbc4758b541e955e",
+      "audioSha256": "0e5020ab804ef30054672b89db053629e756e3300609b2d6c6ee0549c1ce53f9",
+      "durationSeconds": 24.881,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "分散したGPUでロボットを動かす実証では、どの比較が必要ですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "aba864a58632ae64671a91261673a6e5b18e0696d5f8e00c74eb5b3e9783490b",
-      "audioSha256": "c07ddec9e5c19dc6273bfde8012a2e108c3b3322d6143f4d888bade64151e8ea",
-      "durationSeconds": 5.734
+      "audioHash": "aabb29ffe286fd579ec7ef94bb4e6825243d07eecc07828ae57cbc332d8193b4",
+      "audioSha256": "7bda0aa36936242af35a1df6df9e31a0ca4b5d09f2ad5dc752b3bded93836531",
+      "durationSeconds": 5.572
     },
     {
       "index": 3,
       "type": "answer",
       "text": "学習の短縮効果と遠隔推論の応答を分けて測ります。KDDIなどの実証は大阪堺と多摩をAPNでつなぎ、GPU仮想化で分散資源を利用します。推論は端末内から500キロ以上離れた配置まで比較します。ただし実証開始の発表であり、効果はまだ確定していません。遅延だけでなく作業成功率も確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "c9de2e2073ffb1ffdcaabf4108f904dbbe5d7203c4e0f1d5bc4d687ed004dd50",
-      "audioSha256": "4365537fc200ac055afb1a946045ee06f45a7c90044b262b8d9aaaf0a1545daf",
-      "durationSeconds": 25.991,
+      "audioHash": "9710fa7cb6055c9086c1b2757e5fbe738bc804ab8407f162674d33ea6a8aef6e",
+      "audioSha256": "2479fd2c7d27a19aed76d9d4a34dfffa36da3ec40a196afd9425840355aaa979",
+      "durationSeconds": 26.01,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "今回のPHPセキュリティ更新で、依存先の担当者に何を確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "dbd431c6138ccb2d5e6cffd0b2144e2271c8fd04406a7bcbd8ebc105c219b709",
-      "audioSha256": "f1546dab6f71b49805c7bc8800d2043a2d09f1a5496a4c7574a3e48eda82d977",
-      "durationSeconds": 6.175
+      "audioHash": "4c2b19afcff39e28ab4b3c79346f84433093648b4e0d5b6cf3547977700535c6",
+      "audioSha256": "e7a8765191c83d4e95c30099bd6cfde7d05c2523d1703008649910c34a897397",
+      "durationSeconds": 6.208
     },
     {
       "index": 4,
       "type": "answer",
       "text": "バージョン番号に加え、実際に使う機能と設定を確認します。今回のPHP更新には、HTTPリダイレクト時の認証情報漏えいと、FPMのIPv6クライアント制限の修正が含まれます。ただし8.2系のサポートは2026年末までです。更新後の接続テストと、後継版への移行計画を分けて管理します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "1c9fa271d7134fea5a558c88453063e973e62bf45f9e014aaad5d8824abcb9be",
-      "audioSha256": "cda6fe68fad81750887ac317241eacbd0aa2a13485ffec886b2fedd8c9e497a5",
-      "durationSeconds": 25.232,
+      "audioHash": "5450cfebb3d1091e717678a33f6c667b88907c2a37496fa7c2bee1e544326a4d",
+      "audioSha256": "6a58c3ebbe40cbf351a69ec54bf3658193e68514afdc3fb0a60d8b09da7b1d6a",
+      "durationSeconds": 25.367,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "「セキュリティ疲れ」の調査を、運用画面の改善にどう生かしますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "e94e2a143f5f0e30a1fb14ca0fb2618ca34f1d268dca1387e1d42f66abe74f9a",
-      "audioSha256": "49466ae9e4b9fb9f9e08dd7fb552463049711c0a9dba2ff2e315ecef09075123",
-      "durationSeconds": 4.98
+      "audioHash": "330209d2a8500ca69c6551911e23e2aaaedd13e18d132c48efa53d26f38c0091",
+      "audioSha256": "29d07b1b76f2e4a2d69b4b27f368ed4195685c3ec13c68dcb7405cc4350ad211",
+      "durationSeconds": 4.899
     },
     {
       "index": 5,
       "type": "answer",
       "text": "割合と調査対象をセットで読みます。TD SYNNEXの調査は、従業員300人以上で複数製品を使う企業の410人が対象で、75.4％が疲弊感を示しました。ただし全企業へ一般化はできません。自社では通知の優先順位と引き継ぎの流れを可視化し、初動にかかる時間で改善を確かめます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "dc39509937e9079158b1a9a368b11d90b09b8a0491fef0f98dd6adca1b29343e",
-      "audioSha256": "d79debcc3989d311accd0e43d4f089133edfb84d491eeb69fec7eae21a86276a",
-      "durationSeconds": 24.602,
+      "audioHash": "41d1a3b44daf9375c13fb3824006d1132d3b19c689d524fec5500912886afe26",
+      "audioSha256": "6c3d6c2b783dc6fecfbd588d29a9523dd7d6c4d94fb5b79aae7c382336a6b57e",
+      "durationSeconds": 24.299,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "Live Avatarで、会話が続くことと業務処理が完了したことを分ける理由は何ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "b1d5338f6b75d28f5c84f80b37fe2f0cc2a0e27e973df14225275a1ef5df2098",
-      "audioSha256": "68382c2415d2c62e632e2359fb7a7748cd9f57b12f3364fb7d5175fa98718065",
-      "durationSeconds": 6.5
+      "audioHash": "ade62b1a53398c77e0960397309f70ad70d649c206cbb41e9b6aaebfd4b07dcf",
+      "audioSha256": "43a17037acea82d9bd1c59bad6cb71bfebb9b23c49863090e78159602d707435",
+      "durationSeconds": 6.489
     },
     {
       "index": 2,
       "text": "分散GPUの実証で、学習と推論を別々に測る理由は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "b98995eadfa776776c1567a9f0d8a66547819289a50c477d4afc0f42d0d5e204",
-      "audioSha256": "ce76ae34bb9dce12553c0c9e0aafedff1a74e953bb1a6debf6f221a26ec42fe4",
-      "durationSeconds": 5.943
+      "audioHash": "49afb2ebb17bf0e00150718265549d4e8a5cae7304f39831226eb4cc2c7eb26a",
+      "audioSha256": "634b51f0bf981b1d3d0e23c3c85dbba3491513d1926562217bc369538dc411ea",
+      "durationSeconds": 5.978
     },
     {
       "index": 3,
       "text": "セキュリティ疲れの75.4％を説明するとき、どの条件を添えるべきですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "9369fbdfa690a86db9b75990577cff9a150664b86c693e0a1a13e69892d5e0bd",
-      "audioSha256": "085c3d3cf53e27f1a0c88d0bb3ef7b427a214b2e2c4a05e11c08c9621286e7d2",
-      "durationSeconds": 6.722
+      "audioHash": "e752232f7f651937f8ab57857040c2941ccaa64f3011ee8faa04cb645c1ea660",
+      "audioSha256": "d38078af0e4736002c220c4b94be72ffbc268b3b7b45077bd16b6e1febdd89b5",
+      "durationSeconds": 6.594
     }
   ],
   "durationPolicy": {
@@ -154,10 +154,10 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-09-26T17:55:48.151Z"
+  "durationMeasuredAt": "2026-12-14T10:28:48.615Z"
 }

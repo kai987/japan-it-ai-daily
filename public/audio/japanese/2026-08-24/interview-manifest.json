@@ -1,6 +1,6 @@
 {
   "date": "2026-08-24",
-  "generatedAt": "2026-09-07T12:10:37.232Z",
+  "generatedAt": "2026-12-14T10:21:01.971Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -31,107 +31,107 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-09-18T13:50:56.560Z",
+  "durationMeasuredAt": "2026-12-14T10:28:29.450Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "社内チャットをAIへ接続するとき、操作権限をどう決めますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "378559f159484460f910cfda6d7c66b8dbfd6def43eba4f337b402e73e791c78",
-      "durationSeconds": 5.27,
-      "audioSha256": "8cf72e8f7bd54209dedfb008050eed9347029fc71bb733af85001f657a7dac75"
+      "audioHash": "f568c2062172a8f28ca23967c2d54220cc107636055a882a24fb182add07a761",
+      "durationSeconds": 5.212,
+      "audioSha256": "b217fb3762505387ea7f75950c89fa9eed46088a3e7baf5f797221feb0b606fc"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "取り消し可能性と影響範囲で分けます。記事ではSlackの検索をallow、送信をask、予約投稿やcanvas作成をdenyにしています。settings.jsonで実行を制限し、CLAUDE.mdには理由を書きます。ただし未指定の操作が確認になるかはモード次第です。必ず確認する操作はaskへ明示し、接続範囲と設定理由も記録します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "b6589251f6c4601d6a0586b226666a989e34af2c412c22d121f015c91ca0ad8c",
-      "durationSeconds": 27.147,
+      "audioHash": "801a759f81df56111c337f3f77f72cc6f58e0484a72567865387ce70b8ac6df6",
+      "durationSeconds": 27.022,
       "durationStatus": "ideal",
-      "audioSha256": "bd0db28c5fc857b0e13c6ab3d48a1328a084bf240fb8eb930bd9a7008b146d5a"
+      "audioSha256": "7ea090fb0ac3901213a0b4c9226beaf6dfb5322fb239b49544c3bff18654ed93"
     },
     {
       "index": 2,
       "type": "question",
       "text": "チャットからAIに開発を任せる仕組みで、チーム協業をどう改善しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "4fb90d0856d9579125e230a6b61bd897e643d3e85a5f0ad8050e5cbe4ceeccde",
-      "durationSeconds": 5.734,
-      "audioSha256": "b964fd4dc9b9ce11e96eed0e5f7a5e879eb427627e8133d10c6459abcfbd82a0"
+      "audioHash": "50a3a5931b2437870939fb2f2b378c541371dd2d00367e83679d23c02720aae8",
+      "durationSeconds": 5.769,
+      "audioSha256": "35b50bdc8575e6d8fb57aa322c0482d7918e5abf061700a98ffd65ef37570659"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まず、依頼の背景と途中の判断を、チーム全員が追えるようにします。Slack CodeのデモではCode Channelで修正を進め、色の判断はデザイナーへ確認し、Canvasに作業文書を残します。ただし公開デモで、品質向上の比較結果ではありません。会話の共有だけで完了にせず、差分と表示結果を確認し、誰が公開を判断するかも決めます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "aafff4f2fb88bc7a21a1abe19b29f31d85b695b260e167413c4fcd2667631bf7",
-      "durationSeconds": 26.644,
+      "audioHash": "7485ce2dd5e8f18bf71fdd63fee280204f13ba99cf8d0bc02f57999f1c180050",
+      "durationSeconds": 26.493,
       "durationStatus": "ideal",
-      "audioSha256": "b6702d0b406ac95bbed6f9cd97bf9331671b84ac6ffff13a1cfb7e7c50777b21"
+      "audioSha256": "5c6b21322f36cab10ffe831c9081d9abd54d39941bc030f4242d5eb48b7c84e9"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Node.jsからBunへの移行を判断するとき、何を確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "dd0610e8a4e1f03ee7197184f2d763d2453ece471276440c865d13201d7e0777",
-      "durationSeconds": 5.188,
-      "audioSha256": "a36fdfbafb633d011d1f4cf2e861d1ea8ec2111c0f6bc957ffe97abd00700aad"
+      "audioHash": "a35014d92f625ff2806f685871dadc8c8569e7f0910afeaaa43f7049a9b590e2",
+      "durationSeconds": 5.186,
+      "audioSha256": "cbc5b0f920f3d765d6a6c56fd2edb249983be0f25923097287088cdcf572bd56"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まず、既存のテストと監視が動くことを先に確認します。Bun 1.4ではPlaywright、vitest、OpenTelemetryの対応が進み、App RouterのSSRで起きるメモリ保持も修正されています。ただしNode.jsと完全互換ではありません。アイドルCPUの五分の一も特定条件なので、自社のSSRを長時間動かし、メモリとテスト結果を比較します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "24730192734ccee5e30132e5ded31d753ba4d4f17887deaab027d2e671c7fff0",
-      "durationSeconds": 26.635,
+      "audioHash": "fba8b45a30cf66f2e48120b27822c600aa7185fb39a30faa11f61e7f02efff40",
+      "durationSeconds": 26.832,
       "durationStatus": "ideal",
-      "audioSha256": "e21d811a760e9775980a3ebe22265278933bc83ff061c1e8b64ac7f4da42b6af"
+      "audioSha256": "53629a43485580e815fa3367adb46d5f552a349c818fac9e5109e1c647c1511f"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AIサービスの使用量異常に対して、リセットだけで対応完了と考えますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "ee0eb44ecd53ee278a5b2ed21ca115eeb62f7951e11b921745f72bdd0c8c9085",
-      "durationSeconds": 5.862,
-      "audioSha256": "fdb40dcf09430207cd3219b05fd1a1c73880a4d2ee410de4a5514c01a897038c"
+      "audioHash": "29d4780cbb344dc8b7d857c3e939be0a960575a0444746557aa711f0b12599d2",
+      "durationSeconds": 5.866,
+      "audioSha256": "34ee68c3c30b6f2ff4f6ad7f5dda2315a55229f1ccf768d8a37a8e045a1b6105"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "利用を戻す対応と、原因の修正は分けます。Codexの記事は、有料プランを日本時間8月25日午前六時ごろにリセットする予定と、過剰消費の三つのパターンを調べる話です。ただし原因の詳細や改善率は公表されていません。対象と時刻を記録し、修正後に同じ作業で消費を確認します。予定の発表だけを完了の証拠にはしません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "1b91f488b0352bde80d1a5437223bee06fbfcd08310631c6d6b1762843b9458d",
-      "durationSeconds": 27.491,
+      "audioHash": "7a72358104d13a8c11e9219ed47e34f8329fb26f533a7782ea02434db1bc2063",
+      "durationSeconds": 27.552,
       "durationStatus": "ideal",
-      "audioSha256": "1c8af9d73bb80702058f20c24f7947eca28a8f3b04e8151cefdb80878dfb8c07"
+      "audioSha256": "b7aa5a9cdf47922ff1dd47b08e9f167861cd2fccd364897cd1239f4c4413f8b5"
     },
     {
       "index": 5,
       "type": "question",
       "text": "AI投資を増やしても成果が出ない場合、何を見直しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "9d2119728e8088f46890bcc0498726e7f912606629c59844372d582bde3278cc",
-      "durationSeconds": 4.747,
-      "audioSha256": "45ee55a832c623a0087cbe89ab21840520c9c7a458443031844ada6a4a1f3293"
+      "audioHash": "0c263503a259a9135125cb37b918a0e92b6b10372ae920fa7a92315aec7e0981",
+      "durationSeconds": 4.724,
+      "audioSha256": "b7835f11600eace6a83aaeb7b07738ce02252509f83a04e85f02b54341e014ad"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "ツールだけでなく、仕事の分担と学習支援を見直します。Pulse of Changeでは、日本の投資拡大意向は78%でも、全社的な成果の実感は13%でした。ただし日本の経営層百人への回答で、因果関係を証明した調査ではありません。従業員の自力学習への依存も踏まえ、支援と役割を変えた後に生産性と負担の両方を確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "67c68c321d4ddb463014d83ec780c3c82c3578fc7c80427e51edce71265c3b21",
-      "durationSeconds": 27.641,
+      "audioHash": "d06da1a79e45ec593f7fa85aed670ada3451b17aa295ede9ee947acbd4a54bc0",
+      "durationSeconds": 27.389,
       "durationStatus": "ideal",
-      "audioSha256": "76c42ca8fee21d3a5deaac80a445da4aec75e48c14823d46fcd0dca34b11514a"
+      "audioSha256": "c807433a6f5466b80e8f0bc5f3f55232b2498301910720f18d5f1179e8c3bd24"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "CLAUDE.mdに禁止と書けば、permissionsは不要ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "2820d344ded419bb40ef30dc29bb9e5f2ca77b19534e0b4580d71ef2ea25d554",
-      "durationSeconds": 4.293,
-      "audioSha256": "c50ef28cfc519905c4ead01c5b4af7d7569763ec88333ef6aea25bfedbed2fa1"
+      "audioHash": "c7ebed0fb9e455e69e417872a5c3fd4c84727f5c0354dc04551bf12ff0612a18",
+      "durationSeconds": 4.434,
+      "audioSha256": "bfb72a4aeb9e7686aae4872b4e37e77e9daa6cdf510f411c40cf27c5a62862fc"
     },
     {
       "index": 2,
       "text": "BunのアイドルCPUが五分の一なら、自社SSRも同じ割合で下がりますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "d8b480b419ff800080ed95131078ee383d75c5215462647dbf65656fc94c8ac4",
-      "durationSeconds": 6.095,
-      "audioSha256": "7d49dc350d172b9f7e8d71c883611cbd562b4d013a7beceb495980f2351a3f42"
+      "audioHash": "1b907795e1903b42e712bc09574c5d2854deedd9fcf42541246d3c90dc4ed3ae",
+      "durationSeconds": 6.187,
+      "audioSha256": "046cd36a933e6f724b7c1b82046944b6b6101d9d0b9b8f2b28e0f7da60da673e"
     },
     {
       "index": 3,
       "text": "日本のAI成果13%は、全企業の監査済み利益率ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "51bd018e1bb2e59823ffa9349c60f86cb619cfc1e0b6fcd212ef2df7349c7736",
-      "durationSeconds": 5.676,
-      "audioSha256": "a1e4ac73fb892acadf6d2adca9542b4385a69fdd0160d60d75fe23c8160ad6c0"
+      "audioHash": "bd25fd23ddeb76752067d4abf5dd5131871441ce2c9350691f671b4616f980ce",
+      "durationSeconds": 5.723,
+      "audioSha256": "10a811e58fc9c3ec118a2f5c3e7f304a3bddeb8bf7b84780775b12538d9ba72a"
     }
   ]
 }

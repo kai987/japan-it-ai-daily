@@ -1,6 +1,6 @@
 {
   "date": "2026-09-03",
-  "generatedAt": "2026-09-07T13:21:08.351Z",
+  "generatedAt": "2026-12-14T10:23:19.026Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -31,107 +31,107 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-09-18T13:51:00.628Z",
+  "durationMeasuredAt": "2026-12-14T10:28:35.418Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "秘密情報をGitへ入れなければ、AI開発環境は安全ですか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "ed72a7ad2fc32a2820cc2820797a38ec3a135c121718c363231d6f77151a154d",
-      "durationSeconds": 5.339,
-      "audioSha256": "aeeb5aa628a493f86218698f1058d4b3412796fd3a1db6105bcb12e1e95efb38"
+      "audioHash": "5ac0ec6a0ddf41551a991ec374b4442c76dd876d575e002476f8b791e82d4abb",
+      "durationSeconds": 5.305,
+      "audioSha256": "4b85f3dc0aef8d5aba95593d44c817a2689dc5637cc7b00ff51acd2ee9d03d7d"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "読み取り経路を確認します。Nxの事件では、汚染されたパッケージが認証済みのAI CLIを使い、端末内の情報探索をさせました。gitignoreではこのアクセスを止められません。Agentへ渡す範囲をworkspaceに絞り、認証情報は別に管理します。ただし環境変数へ移すだけでは同じ処理から読める場合があります。更新後は、許可と拒否の記録も見ます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "8c09f89a7c251401429b6972ce6a331da7dfe7e33f5b0a7a8484b449bd53f633",
-      "durationSeconds": 28.167,
+      "audioHash": "7ae14a7bd5fe2ec6ae92897f4f3485d089c5262df8cd91a53f71c32f7781b978",
+      "durationSeconds": 28.398,
       "durationStatus": "ideal",
-      "audioSha256": "e7a92b4e1eb83b68dd586e7b732e2ecfe4125407bdbfcad2280c2270c3fa0bc4"
+      "audioSha256": "0ec82d4bd9a6780118c35d42dfdce0e587a157d7c7067c65d3346cae07ec4415"
     },
     {
       "index": 2,
       "type": "question",
       "text": "運用AIの調査結果を、自動修復へつなぐには何が必要ですか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "e760e256bda443f7a28a346e9855bdfeea13a6e1c47573e283bd905822e8f713",
-      "durationSeconds": 5.41,
-      "audioSha256": "72e0f812c543a607b8d93ed50506a5ec1bc47f72fa9e16314c3856d1d66fb0d6"
+      "audioHash": "dbd5b8bf1fcce4ec677999d11e8f41243fa3098edb531970961d418bfdf1f555",
+      "durationSeconds": 5.374,
+      "audioSha256": "74be440c350387c9d06bfac2efefa0c0a017c565bbce261a02584e68b0f43874"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "原因の根拠と、変更できる範囲を結び付けます。Bits Infrastructure Operationsは、監視データや構成、コードから、Kubernetesの再起動の繰り返しを許可範囲で扱うプレビューです。ただし検知できたことと、直ったことは別です。変更後のエラー率と処理状態を読み直し、悪化した場合の停止と戻し方を用意します。記録から効果を確かめて範囲を広げます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "5c1eb3757c4f86d33e687dff80012eb499daeda1dd5f448bac069e0b2f1d58f1",
-      "durationSeconds": 27.377,
+      "audioHash": "c2315952f4cc66f157033f06f38493237f5523b54fb6963731833d27a775d8a9",
+      "durationSeconds": 27.77,
       "durationStatus": "ideal",
-      "audioSha256": "995b6a334f519f57cc2de114d1d37103c110f0e5d84c883b2048c6d80a1833b4"
+      "audioSha256": "f5a67341be4b5e7ef716c0fa86dc920015b18fc38ac0774dcd46542f8fcc7caf"
     },
     {
       "index": 3,
       "type": "question",
       "text": "新モデルの単価が同じなら、そのまま置き換えてよいですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "1fe8ad0233bbbcb0048544b2cfbddbfd11a5653f650d445a4dc981e2a4455a84",
+      "audioHash": "66e51c5ededb319c1542ebb2f496acd4a19a9b726f3a7851d1d2d8debd13c0f1",
       "durationSeconds": 4.562,
-      "audioSha256": "d3d42a49f915709f34eafd5c5ca7f92aa9fce61d0f86bad60de4ecca8db0aaae"
+      "audioSha256": "9746edb060922ce7ba76b0b42f82632aa9ab55261d8d21d9282069e72418293c"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "同じ仕事で使うtokenと、完了までの時間を確かめます。Gemini 3.8 Flashは単価を据え置く一方、複雑な課題では推論やツールの反復が増えると説明しています。ただし高いeffortがすべての仕事に必要とは限りません。3.7も比較に残し、effortを変えて品質と総費用を見ます。基準を満たした処理だけを移し、追加の計算が成果につながっているか確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "286848cb0041222cd9b5e72f5b025c44631f690509ff099c2d4df18af5a7d89f",
-      "durationSeconds": 28.931,
+      "audioHash": "4db67aa2a77fd6e395a04b36e6c02b30c481d7cae86abbe5c30c9877400b00aa",
+      "durationSeconds": 28.861,
       "durationStatus": "ideal",
-      "audioSha256": "28e9e5d8c2d2fdce1b1d05f03b56d577501cba383e3df67737da8ee616818ed7"
+      "audioSha256": "788679dacec933fc22931a40595ae0320857e2fc609e4771a3ee72f5a8878a8b"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AIの営業提案を、業務ルールに沿って実行するにはどうしますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "ecbb90ad8642649c69569cb9c9ce385fb711a73a7cc27ed19afd9d02b29f55c5",
-      "durationSeconds": 4.98,
-      "audioSha256": "3b47e8742ecb36b5124acc926e159e8f3dcaa92fa21bfd046c6587bf1b6ad46e"
+      "audioHash": "e2aa31133d571395a251fe140aa03501dcfa721966a3708ebc2dac7af445b96f",
+      "durationSeconds": 4.992,
+      "audioSha256": "790f5242cc3492d32305fe9bac56a80fd1eb37671823acc47ff021232a010d56"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "提案を作る部分と、実行を認める規則を分けます。Claudeforceは三十七の営業スキルを備え、Salesforce経由で既存の業務フローを使います。値引き案でも、説明と承認条件は別に確認します。ただし接続しただけで提案内容が正しくなるわけではありません。参照した商談情報を確かめ、下書きと送信を区別し、実行結果をCRM側で確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "58f4009a8389e36733cb0eaefcfbd72d7a0f4efc27050dc2da4a0a05441cdfe7",
-      "durationSeconds": 27.828,
+      "audioHash": "e424c273d637cb0de0fb30aa7dcdf0a1a0dcde315ed31b0ca69dc8410e397ed2",
+      "durationSeconds": 28.216,
       "durationStatus": "ideal",
-      "audioSha256": "bb73965bb398a61d66d21918c5a2ba5ee5897f0534e07dce50746d6afea77e14"
+      "audioSha256": "6f41f40d319d8515522138020d8e54ef8e977f38687e0107c9fbf102b829f9ce"
     },
     {
       "index": 5,
       "type": "question",
       "text": "クラウド間の専用接続を選ぶとき、帯域以外に何を見ますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "c7c502d29615dcaf28540759d80abade34e7bf7943f3609362619413f046eb2c",
-      "durationSeconds": 5.223,
-      "audioSha256": "061bac5c2261a8ef7c52d84f6cd9248832d86866f1a2c2a2173e74c76e987220"
+      "audioHash": "61e9ba82bfe8ac2e232b2b674cd2c5b05599d4aad873d259d0e75866d4ee83f8",
+      "durationSeconds": 5.281,
+      "audioSha256": "7a495d46d23d60d28928d5fc107357075ed43747533cd4598d4fad4d5e5d92e3"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "遅延、転送費、障害時の責任を見ます。AWSとAzureのInterconnectは、共通APIで接続の構築や運用を簡素化する仕組みです。ただし最大百Gbpsは、アプリが常に出せる速度ではありません。利用地域と提供段階を確認し、実際のデータ量で往復時間を測ります。閉域でもアクセス権は別に必要なので、どの処理が何を読めるかも整理します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "d477608bd2f12497c51f3b7a07001af7529c34028007fa6bf8babc04380d2b1a",
-      "durationSeconds": 28.666,
+      "audioHash": "41006c0ec4819719a122d2f469b2ed5c93a23fbbc24e14c49046c478455ffce8",
+      "durationSeconds": 28.701,
       "durationStatus": "ideal",
-      "audioSha256": "93b3ba6de9f48722ef5fb72107c9b0b8b33c2ce7fb2016986f5ff2830e270eff"
+      "audioSha256": "d0dbd9ea34d7cd37a6b39e34f42ee0b70890153000452e85521810ce835c11fb"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "認証済みのCLIを、なぜ実行境界で管理しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "775b8794e057cb43e3800fafa0ecad35cb283892d9d64b4d5ee4c28c6a4e159e",
-      "durationSeconds": 4.539,
-      "audioSha256": "7f27a493dae27fdd77e078981997dd71a194951c12d69ed43c3566df253114cf"
+      "audioHash": "287c2205ecb50290723b98d939963d419ced7e1cf2532ae1481d317a9083b599",
+      "durationSeconds": 4.608,
+      "audioSha256": "43312853e9823b791cf96bac141454e4887d394e28f09bf9569b3daba721f788"
     },
     {
       "index": 2,
       "text": "最大値や単価据え置きを、どう解釈しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "69589c9d15dc06998b284f91b1d3dac56b18fd93e763fb311ebc0470b651a22b",
-      "durationSeconds": 3.819,
-      "audioSha256": "4fbcb3eb18f8ee5bd4be72d3e93152e8a6fe7122affae8de776d0f73066ef08f"
+      "audioHash": "c7eb0825c61e9a33754d96c39001d92d340f6e3a678e5515096ce9f6e1761316",
+      "durationSeconds": 3.877,
+      "audioSha256": "53577da5a1de13b53582a873980d6254d16ab87e04dc0072f25f287639bf83bd"
     },
     {
       "index": 3,
       "text": "AIの提案を実行へつなぐ前に何を決めますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "6bd516ba75d29470baa34421eef24bd27929a4f21908c7a40f415a5b2d8d5424",
-      "durationSeconds": 4.062,
-      "audioSha256": "1ac11afc103cd4fd961412b026807955bc449507387b832aebc6dc13b9a38e22"
+      "audioHash": "286a2ef88c3fa8c5f342767fe7d10b1790c53ef7cd39c6f2ccd04475e3a4248c",
+      "durationSeconds": 4.074,
+      "audioSha256": "ba7381bc0846c83337208eaa4711c9a3554f9442ab92ca2423d725f96da45a00"
     }
   ]
 }

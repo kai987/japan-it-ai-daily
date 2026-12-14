@@ -39,40 +39,54 @@ for (const locale of ['zh','ja']) {
       }
     }
   });
-  test(`${locale}: reselected reviews play the original versioned recording`, async ({page}) => {
-    await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
-    await page.addInitScript(() => {
-      const play = HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play = function () {
-        (window as any).__reviewAudio = this;
-        return play.call(this);
-      };
-    });
-    await page.route(/--[a-f0-9]{64}\.mp3$/, async route => {
-      const bytes = await readImmutableAudioFixture(route.request().url());
-      await route.fulfill({body:bytes,contentType:'audio/mpeg'});
-    });
-    const lessonManifest = page.waitForResponse(r => r.url().endsWith('/2026-09-18/manifest.json'));
-    await page.goto(`${root}japanese/2026-09-18/`);
-    const manifest = await (await lessonManifest).json();
-    expect(manifest.items.some((item: { term: string }) => item.term === '秘匿する')).toBe(false);
-    const button = page.locator('[data-study-kind="review"] button[data-vocabulary-term="秘匿する"][data-speech-kind="example"]');
-    await button.click();
-    await expect(button).toHaveAttribute('data-audio', /\/2026-08-19\/example-09(?:--[a-f0-9]{64}\.mp3|\.mp3\?v=[a-f0-9]{64})$/);
-    await expect.poll(() => page.evaluate(() => (window as any).__reviewAudio?.currentTime ?? 0)).toBeGreaterThan(0);
-    await button.click();
-    await expect(button).toHaveAttribute('aria-pressed','false');
+  for (const mode of ['current', 'legacy'] as const) {
+    test(`${locale}: reselected reviews play the original versioned recording (${mode})`, async ({page}) => {
+      await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
+      await page.addInitScript(() => {
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () {
+          (window as any).__reviewAudio = this;
+          return play.call(this);
+        };
+      });
+      await page.route(/--[a-f0-9]{64}\.mp3$/, async route => {
+        const bytes = await readImmutableAudioFixture(route.request().url());
+        await route.fulfill({body:bytes,contentType:'audio/mpeg'});
+      });
+      // Model a cached lesson manifest from before review reselection.
+      // Keep the first-introduced manifests and actual MP3s intact.
+      if (mode === 'legacy') {
+        await page.route(/\/2026-09-(?:18|21)\/manifest\.json$/, async route => {
+          const response = await route.fetch();
+          const json = await response.json();
+          for (const key of ['items', 'grammar']) {
+            json[key] = json[key].filter((item: { studyKind?: string }) => item.studyKind !== 'review');
+          }
+          await route.fulfill({ response, json });
+        });
+      }
+      const lessonManifest = page.waitForResponse(r => r.url().endsWith('/2026-09-18/manifest.json'));
+      await page.goto(`${root}japanese/2026-09-18/`);
+      const manifest = await (await lessonManifest).json();
+      expect(manifest.items.some((item: { term: string }) => item.term === '秘匿する')).toBe(mode === 'current');
+      const button = page.locator('[data-study-kind="review"] button[data-vocabulary-term="秘匿する"][data-speech-kind="example"]');
+      await button.click();
+      await expect(button).toHaveAttribute('data-audio', /\/2026-08-19\/example-09(?:--[a-f0-9]{64}\.mp3|\.mp3\?v=[a-f0-9]{64})$/);
+      await expect.poll(() => page.evaluate(() => (window as any).__reviewAudio?.currentTime ?? 0)).toBeGreaterThan(0);
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed','false');
 
-    await page.goto(`${root}japanese/2026-09-21/`);
-    const grammar = page.locator('.grammar-card[data-study-kind="review"]')
-      .filter({has:page.getByRole('heading',{name:'～べきだ',exact:true})})
-      .locator('[data-speech-kind="grammar-example"]');
-    await grammar.click();
-    await expect(grammar).toHaveAttribute('data-audio', /\/2026-09-10\/grammar-example-01(?:--[a-f0-9]{64}\.mp3|\.mp3\?v=[a-f0-9]{64})$/);
-    await expect.poll(() => page.evaluate(() => (window as any).__reviewAudio?.currentTime ?? 0)).toBeGreaterThan(0);
-    await grammar.click();
-    await expect(grammar).toHaveAttribute('aria-pressed','false');
-  });
+      await page.goto(`${root}japanese/2026-09-21/`);
+      const grammar = page.locator('.grammar-card[data-study-kind="review"]')
+        .filter({has:page.getByRole('heading',{name:'～べきだ',exact:true})})
+        .locator('[data-speech-kind="grammar-example"]');
+      await grammar.click();
+      await expect(grammar).toHaveAttribute('data-audio', /\/2026-09-10\/grammar-example-01(?:--[a-f0-9]{64}\.mp3|\.mp3\?v=[a-f0-9]{64})$/);
+      await expect.poll(() => page.evaluate(() => (window as any).__reviewAudio?.currentTime ?? 0)).toBeGreaterThan(0);
+      await grammar.click();
+      await expect(grammar).toHaveAttribute('aria-pressed','false');
+    });
+  }
   test(`${locale}: lessons omit excerpt vocabulary while reports retain it`, async ({page}) => {
     await page.addInitScript(lang => localStorage.setItem('site-language',lang),locale);
     for (const date of ['2026-12-04', '2026-12-07']) {

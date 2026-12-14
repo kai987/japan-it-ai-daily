@@ -1,6 +1,6 @@
 {
   "date": "2026-10-05",
-  "generatedAt": "2026-10-05T01:58:44.148Z",
+  "generatedAt": "2026-12-14T08:57:17.640Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "書類の照合モデルを変えるとき、何を確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "04507b610b058e67ec4c1530d5f3ab2445176085370db6620f847301c8b80b36",
-      "audioSha256": "6d391705ab5a504bf2e16f8add0e806b33adb569d59fd7d5a0fbba1a1fad0f08",
-      "durationSeconds": 4.341
+      "audioHash": "a2c08508d02fbb76cfe4f2c305de362483d340130e5248a1ffbef1e04610da0d",
+      "audioSha256": "fe349588195f075d755ed9b8f49c2c8186013cbde3291d785b3cba694a0b6aa2",
+      "durationSeconds": 4.329
     },
     {
       "index": 1,
       "type": "answer",
       "text": "同じ項目でも、文字列の完全一致と意味の一致を分けて評価します。Clefの記事では107ケースを使い、曖昧な日付を除いた意味の判定は106件です。Jev用の閾値0.8を流用すると見逃しが増え、下げると誤検知も増えます。質問の言語と人へ回す条件を固定し、費用も合わせて比べます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "d139977e63998e002d7a7ee6a60f9300da3aab1b029c9ede32e45f8ac9c15c06",
-      "audioSha256": "d47eb5f635657a3afa0eefbb184bbba6a72c4d77cdda7feacfb75650788dcf5a",
-      "durationSeconds": 24.182,
+      "audioHash": "e6889edace07bd1d2b9dde4fab5010298afe379548129645915f191feeaad125",
+      "audioSha256": "81d3b19c5c6372a4b304f1dd6eff21ffb1570594f1b774cc975216ba91365282",
+      "durationSeconds": 24.141,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "自動セキュリティレビューの対象を、どう絞りますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "3919c6bd43c432e9fe48875ef334f0db1c38607a55faf852578fb2c5203eb748",
-      "audioSha256": "64a444c7aaa8a166c8514cd6e8441d561c89793ba81026c334da4f4e6fe3265c",
-      "durationSeconds": 3.622
+      "audioHash": "05446e275a4dfd8d79dea182c218f72de0b6119ad74508c44da1ea041db134d0",
+      "audioSha256": "527e805c2d196a95d45582d4a5f54fa1b3f9387e58545c2caa73a98a92220538",
+      "durationSeconds": 3.654
     },
     {
       "index": 2,
       "type": "answer",
       "text": "実行したいイベントと対象を分けて設定します。Security Agentの記事では、mainのレビュー準備完了と、security-.*のラベル追加を別グループにしています。条件はグループ内で全て満たし、グループ間はどれか一つで起動します。正規表現は名前全体へ一致させ、ドラフトと対象外PRも試します。コメント対応は非公開リポジトリなので、公開側に同じ動作を期待しません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "7bce3783a41f12d0b58506fbe5b466780daef095c3fe2aec1b3610549a52cb48",
-      "audioSha256": "2404ac2444d5f1fffa32f36bbc5947ced3474e02e887fd828b2236f03f2dc427",
-      "durationSeconds": 28.861,
+      "audioHash": "bfe1f49b05a9bd63d9afc3e643a2be1d0ff8c4229a2fa8dde121427b350e1c99",
+      "audioSha256": "99afc5f91dd76496d0f12686ff683b3a21aab2a90beecd3e30de4d0e450cffbd",
+      "durationSeconds": 28.855,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "クラウドの予算通知を設計するとき、何に注意しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "3970558784d9b53f86591326e4d15843241f9cb77db9f74c174e4def0e0c91a6",
-      "audioSha256": "f05ab678390c20c6c3cb741424f99c79fc4023464b28e0d3da483040c45b4b64",
-      "durationSeconds": 4.527
+      "audioHash": "1dd7c2fed70547c72217aa507dd512123787c0a79c5481a430597809bf589887",
+      "audioSha256": "d9431195db38dbdab8da13023404270dbd00dd04efb12b233e61b8ec7065af02",
+      "durationSeconds": 4.492
     },
     {
       "index": 3,
       "type": "answer",
       "text": "通知基準と遅れを確かめます。Snowflakeの記事はACCOUNT_ROOT_BUDGETに通知処理を登録し、ACTUALで実消費75％を指定しています。予測消費とは別です。1クレジットの検証では75％と100％が遅れて届きました。実環境でも受信時刻を測り、即時停止を保証する仕組みとは考えません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "6257714652a1946412f3c383020711822fdda4c66f51a075bbd3b87d1bccd9dc",
-      "audioSha256": "2fdcd342ec9be0925e2c14e79d657d5b7d0c82afe759d4dcb3175f35ead334b7",
-      "durationSeconds": 25.079,
+      "audioHash": "3fa932e4d4b180226cfc3a5b34e3aa4f0e10da3051a1d5ae1663e8566d592e8c",
+      "audioSha256": "df6cafecce8883e18c3da62261e316f147a940f68be6d7df1c5ead35e49ac91a",
+      "durationSeconds": 25.494,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "複数のAIへ開発を依頼するとき、どう引き継ぎますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "a2356f8a66cd4ef07c89d8f6b9cc34a30e3a0a59c4b4d2d5e80794d48c2c24b4",
-      "audioSha256": "4b902976decca8aa45b08ea63a69dcb325b0771098d5e97a613a0dcf1aed5921",
-      "durationSeconds": 4.515
+      "audioHash": "fad0bb1f66bf5667c299b834ac7a38593fca86a9387346bc840a6c9345a6c637",
+      "audioSha256": "e3656b287abf3e81fe5da911f7de5f8485609d2943d32895ec9d36ab5715f342",
+      "durationSeconds": 4.585
     },
     {
       "index": 4,
       "type": "answer",
       "text": "指示と進捗を分け、成果で完了を確かめます。dotsの記事はREADMEとREVIEWを固定commitで渡し、PROGRESSは成果ブランチで更新します。同じSlackスレッドで受付を確認し、成果commitを別環境で試します。60分は著者の停滞の目安で、完了時間の保証ではありません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "15a7ff99ecd343f1bd762b94039b991d65e30a5b3da90af26d954c3a4f0fad94",
-      "audioSha256": "4512a4d4fa2d070f78c771d3ddfde78f2ede643dde1fdd1e624ee76aaace9838",
-      "durationSeconds": 22.383,
+      "audioHash": "91d0df9e9c534dabd7128e756257a0ba5f8221bf04557b7508d6932d046e858b",
+      "audioSha256": "7f7e125e610cbea793a5d019059728defb03171908ce31838d17826c8d8d5466",
+      "durationSeconds": 22.337,
       "durationStatus": "warn"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "小型モデルの比較結果を、どう導入判断へ使いますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "13af7f2f65029b53717e15b5af6ca949d3fd24b1f75d38107da04012e1ab66cb",
-      "audioSha256": "8ac37d17524f62cfbdcf6ee7567a476d4c7585c088b84001dac6156c207bc086",
-      "durationSeconds": 4.539
+      "audioHash": "af4356c1f481f00871b10218d4725906303013d47d836e15fb675cd28ecebf10",
+      "audioSha256": "fef549944bf9e25ae01174b4610685108f8efc02d6f471b7a76b1e5144364599",
+      "durationSeconds": 4.527
     },
     {
       "index": 5,
       "type": "answer",
       "text": "速度だけでなく、出力型と評価条件を確認します。JeffとKevの記事では、同じ3090でもCUDA Graphsの有無が違います。分類250問とスコアを含む300問も分けて読みます。誤検知率は4988件と500件で分母が違い、Kevの全件時間も換算です。同じ入力と実行条件で測り直し、未対応の型や見逃しを確認して選びます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "894e2e6ffd17b1af71cc344d5f9ca855523e39809e79cdfb37282141ee561f66",
-      "audioSha256": "25d384a1bbe9829966d5c1ee7430299876e70bdb29af05f8e647930921d84874",
-      "durationSeconds": 29.291,
+      "audioHash": "6eca02a13eeb8c48e4690bdc07a0e7d8ddc722794d111528c36f544365e97f45",
+      "audioSha256": "52855c3c2f2eee35dfe3de492104bd73079aa1cb99a017f46cf189c9daaae06e",
+      "durationSeconds": 29.778,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "二つの正答率を、そのまま比べてもよいですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "d56094b7818fcd06f2c56a0d635916066dcb17a96bfcafda7b295ca95f56b4f0",
-      "audioSha256": "2910810e2a2910813e26ea4531bec04f06154838143a9b88e4b699f532799847",
-      "durationSeconds": 4.085
+      "audioHash": "978ed47babce105a51243dd8a20ad60920dc23fcc457c2c589856a02d78c76f0",
+      "audioSha256": "fa0efa2b11f73697fccdd54eda0e36f460591cf6fd8fce7aeb71a2d2ab1bd745",
+      "durationSeconds": 4.063
     },
     {
       "index": 2,
       "text": "設定した条件が、思った意味で動くかをどう確かめますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "d08eecd8f8696edd9ce871360a2945424ed574da476b328e064db403558e296b",
-      "audioSha256": "e6d83c3fca5d28e5acf44ac979ee8352b01306081b13ad28ac58b1db84911c07",
-      "durationSeconds": 4.794
+      "audioHash": "ade3d72b5fda4289c0b6af68b97a4398e50fecbc097b444d482cddee9a644348",
+      "audioSha256": "eb34e3a10b33908d62a51d8a862b80069db56e6e728b5c23e981210d66b03498",
+      "durationSeconds": 4.817
     },
     {
       "index": 3,
       "text": "依頼の送信ができたら、仕事は完了していますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "1200adaf2b0b1f62945977d95fe66b1409e5860b7ef6bc5d14f60c7e273856bd",
-      "audioSha256": "4b7b6d1d8d7f11f8fd4bc70f1ea1ad6df00c942162fc9b0c4e898f16a3e9be36",
-      "durationSeconds": 4.132
+      "audioHash": "a95568a7126618961297078d18fa7d3804b618542f6dd987ef66ac5a3f80a92e",
+      "audioSha256": "4d45fdf76a80c673e916165b7102a34e50e09b1b63054c1ffbf1332eea49c702",
+      "durationSeconds": 4.086
     }
   ],
   "durationPolicy": {
@@ -154,10 +154,10 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-10-05T01:58:54.048Z"
+  "durationMeasuredAt": "2026-12-14T10:28:54.058Z"
 }

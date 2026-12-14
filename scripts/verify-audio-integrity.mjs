@@ -1,3 +1,4 @@
+import { DEFAULT_MP3_FORMAT, verifyReleaseMp3 } from './audio-cache.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
@@ -61,6 +62,11 @@ export const collectAudioAssets = (root) => {
     const audioDir = `public/audio/japanese/${date}`;
     const interview = JSON.parse(read(`${audioDir}/interview-manifest.json`));
     const learning = JSON.parse(read(`${audioDir}/manifest.json`));
+    for (const manifest of [learning, interview]) {
+      if (!Object.entries(DEFAULT_MP3_FORMAT).every(([key, value]) => manifest.format?.[key] === value)) {
+        throw new Error(date + ': invalid audio manifest format');
+      }
+    }
     const expectedInterview = (interview.interview ?? []).map((item) => normalize(item.text));
     const expectedReview = (interview.review ?? []).map((item) => normalize(item.text));
     assertSame(interview.date, date, `${date} interview date`);
@@ -116,6 +122,7 @@ export const collectAudioAssets = (root) => {
       const path = `japanese/${audioDate}/${filename}`;
       const bytes = readFileSync(join(root, 'public/audio', path));
       if (!bytes.length) throw new Error(`${path}: empty recording`);
+      verifyReleaseMp3(bytes, path);
       const actualHash = digest(bytes);
       if (sha256 !== undefined && sha256 !== actualHash) throw new Error(`${path}: manifest file SHA-256 mismatch`);
       assets.set(path, { sha256: actualHash, size: bytes.length, sourcePath: path });

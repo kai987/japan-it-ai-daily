@@ -1,6 +1,6 @@
 {
   "date": "2026-10-24",
-  "generatedAt": "2026-10-24T01:47:20.305Z",
+  "generatedAt": "2026-12-14T09:22:38.978Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "表示が遅い画面を、どの指標と構成から調べますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "55f019e6074dc12397076295e884287a3acfdcbe76faff51962595b126ee1a43",
-      "audioSha256": "a8dabccb566d76b005e938176d1c008bca2ef2604c4379e89fac6a81d17e7bba",
-      "durationSeconds": 4.376
+      "audioHash": "ab48e7a8258f126c73e700aa719835ac27103bc55086a2ccce11e39e227cb5ef",
+      "audioSha256": "7eccf37b9ec512eb4395c3c21d11616e4411e2b73409b1a1e3ceb2937019fc63",
+      "durationSeconds": 4.434
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まず、最初の応答と、内容を受け取り終える時間を分けます。記事ではSuspenseで画面の枠を先に返すため、TTFBだけでは待ち時間を捉え切れませんでした。関数を東京へ移し、41回のAPI呼び出しを2回にまとめています。ただし、約10回のcurl計測はHTMLの受信までで、描画時間ではありません。実際の画面も測ります。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "1bec41f413b7d3d688665b527ae28dc934e6d4fbfb31b0acd82bafb52ff6ed40",
-      "audioSha256": "6f29e1570e43b22f12c7e767d059bedeb352629013f53b28b893a6b9517aa90c",
-      "durationSeconds": 25.903,
+      "audioHash": "878d33cf98046c19e97f96263eb01c7cccc9f2b0f70dcbfa4e276a5b61b7fab9",
+      "audioSha256": "6141869ddd8bac85332a21d8563bc165fe6144067baf554e91fc3b70553d2e2e",
+      "durationSeconds": 26.261,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "AIの並行開発で、テスト環境の衝突をどう防ぎますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "9d47878e6656a6bd03297d03950334892397ab423642d95170bf897ce9371479",
-      "audioSha256": "28eb1e82f198928c982b2d1eb64c8aae66c37eb9d06b4c6902b95a1539cc7dc9",
-      "durationSeconds": 5.012
+      "audioHash": "c0ce66d57963fd4f2a1a5cc35b04b8462fb1f06bc207cc7505cc44a771ed3a60",
+      "audioSha256": "2fbcec2ab6f5277c126842af7fc76b91870e1055a7d555e8bc3b11cfe0f194ae",
+      "durationSeconds": 5.014
     },
     {
       "index": 2,
       "type": "answer",
       "text": "作業フォルダーと、テストが使う共有資源を分けて考えます。記事ではworktreeを分けても同じSupabaseを使い、固定の認証ユーザーが消え得る状態でした。専用のテストデータを用意し、保存前後のRecord IDを比較して対象を確かめます。排他制御や環境の分離も検討します。ただし、記事では複数workerの失敗が残り、削除元も未特定です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "40ae0b00c0c7b843c9f7268aae9d7d7dfc7e83c19aba774a97fe689946e1d0e5",
-      "audioSha256": "a31b74ce60867e5d052ea15760613da5db49694ddcaad01e3b07c530657eda94",
-      "durationSeconds": 26.321,
+      "audioHash": "69b9a05950dadecef13c6acb8a2c8af1524d22eaa016f4a297e42b95a3f31372",
+      "audioSha256": "bf6a26bad118a64d62443224e061fcdb3ecfa09b0e9951b02dedbb6f6547dacc",
+      "durationSeconds": 26.415,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "AIレビューの費用を下げるとき、何から調べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "1df40c8766286cac2318c6390f545bb4f4e80b445ebf98bc7e8b51fad298aa72",
-      "audioSha256": "575af0d373c8c329056b2d946129adac94e457b97fc6692325b79e9e7dcbf927",
-      "durationSeconds": 4.283
+      "audioHash": "978e6820beb4145d257b57e9af4460f1717d1355ac4e7eead1c3853653956c04",
+      "audioSha256": "9b505e72c09651906bcb06049b13b2bc21371794e35b2fd2518ff6bd971efd87",
+      "durationSeconds": 4.236
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まず、最初の呼び出しで、共通の文脈が本当にキャッシュから読まれるか調べます。記事ではOpenCodeが日付や作業場所を共通部分に混ぜていたため、ブロックを分けて保存位置を見直しました。ただし、費用の68％減はモデルや呼び出し回数の変更も含みます。安さだけでなく、重大な問題を見つけ続けているかも確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "05cea6ae06f1d8e602e28beea4dc703ecbc7824080c36c17ce76107e246c52d2",
-      "audioSha256": "96c48e78be55bc293ec605eb13f82cbf10c05dff6812f888b58e262be4aefe6d",
-      "durationSeconds": 25.647,
+      "audioHash": "946f306745fc5570412e700a65fd1b376d51a4467af6894a36604b7e5346914f",
+      "audioSha256": "a0bb4641c40359ed0073592d6d9321399a164d46d204d370d9d870a5ed2bb738",
+      "durationSeconds": 25.736,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "重いブラウザー計算をWorkerへ移すとき、何を確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "e00e1646880799d90edaf3da225c2a911651be7b4dc6ef0e123be24edae86a70",
-      "audioSha256": "6cb164e88c299ad0d547d39b2e5a9b73867ef4483b245444078340e4c0d76eaa",
-      "durationSeconds": 4.864
+      "audioHash": "f138ba0f9d02c3f69ecc981c22035a8e174ee974c783746f87a5400cd49601a4",
+      "audioSha256": "4b74c445c798c111ef2da6ff01035d33788942b39f22f31965ec7c4841f9a07b",
+      "durationSeconds": 4.829
     },
     {
       "index": 4,
       "type": "answer",
       "text": "計算と描画を分けたうえで、近似の精度と実測した処理時間を確認します。記事では約1万6千粒のSPHを一つのWeb Workerで計算し、重力は256個の球殻に分けて近似しています。ただし、1ステップ約30ミリ秒は一台の16コアPCでの値です。条件の異なる端末でも操作と描画の応答を測ります。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "d25c0eb85ad7b645fb4469e6f105d2ce670e2d14ee823f52a42c1769d1fcf803",
-      "audioSha256": "6a744d973ff0acda3b5de28e11ab79687636cacda8ea550f8288134bf734a27a",
-      "durationSeconds": 26.467,
+      "audioHash": "aaad8b66d36c274e7729dc50e7d5c7002766363d8352ac9f0de21e278c824826",
+      "audioSha256": "983e045a3af788737c40cd02132a51d0e75b8b523ffbeab18929ae7cad55b1af",
+      "durationSeconds": 26.562,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "LCPの改善が本当に効いたか、どう確かめますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "2c3dbec8a8ebb0f1a154d0b4cf23556d5328b7e12d500cd34c1cd6f053968c2a",
-      "audioSha256": "2111197d99e86c31f2f92754d542f883b3de48827cbdcec65899b1e5347d7b1e",
-      "durationSeconds": 4.42
+      "audioHash": "5407bcb49cd2f55c18ccfcb7b1aa8b26981b96ab9147ed7e564afcd48a325fde",
+      "audioSha256": "d763ebf2dc32d3ebd9251cf8073f6034563e9098195bbd4e3bcdf46163f1d663",
+      "durationSeconds": 4.362
     },
     {
       "index": 5,
       "type": "answer",
       "text": "診断の警告が消えたかと、実際の指標が変わったかを分けます。記事ではフォントのCSSを非同期にしてもLCPは変わらず、日本語のWebフォントを外した後、4ページを各3回測って2.6秒でした。先頭画像の優先読み込みなども段階的に行っているため、フォントだけの効果とは断定しません。実際の端末と利用者の値も必要です。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "2c2c5ac1227ba406dd8fd24c57c6948ca474a3f08c439b520ddcfccd10472b13",
-      "audioSha256": "4ffe6f1b10141e2308d323e33ca5bbc975317b0f97bc22042d7436ecfad95718",
-      "durationSeconds": 25.701,
+      "audioHash": "62395d8d8906c1376bf2c5f0dd1dd140e63961ed627813bedd466f8584401160",
+      "audioSha256": "af76bb8c3bd1f2bfd6397acc81a6ec6b5e0f77affd371a3d8e765381bd29bb50",
+      "durationSeconds": 25.984,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "TTFBとLCPを、それぞれ何の判断に使いますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "1b9da8dc2cb60fbf5401f5f5d78040eb91633844ec6ce4580a580481294f5b34",
-      "audioSha256": "7e4deb399de7ddbb36a7b2d6e671b5ba9519e1aa52b02179f785cfd5e54fc6c4",
-      "durationSeconds": 4.91
+      "audioHash": "2e7b8f4dd1ddebea19db23522c07fc662b35b90354d585bf1e06b5c48753b7e2",
+      "audioSha256": "f5cb976335a22d69c340377c63771afe9c33d3f52750d7a4d98719833a62181a",
+      "durationSeconds": 4.794
     },
     {
       "index": 2,
       "text": "並行実行やキャッシュでは、何を同じものとして扱うべきですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "8a366e065298fe58cef484037a4cc77be8cfced86af75c4989b8f7009377d751",
-      "audioSha256": "3c9c1e8bdb7d6ba1aff81c3e53ce2bea780ed3363cd1bf905a0b0b5eaa56ef02",
-      "durationSeconds": 5.049
+      "audioHash": "935537fc78f4180935b49eb1484d9ae089cb727646950a18a163dcd6cce7faef",
+      "audioSha256": "d041afa13b6116770b4ea66ab628b4c596044c606c1693ac5645573ffb6e882b",
+      "durationSeconds": 5.084
     },
     {
       "index": 3,
       "text": "速く安くなった結果から、正しさも保たれたと言えますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "0090733e1ccced66968fb63c841a08626deef104af51c6095791cf0448754486",
-      "audioSha256": "319eeb2c7a8027fa3e600e2d98feb1ba37208409bc9e1fa24974d8d49ba97a7d",
-      "durationSeconds": 4.91
+      "audioHash": "f14feba7877b62ca8f0ea66d0e41046d0ed34c8c4ec3b68547840dc8f1da3cc2",
+      "audioSha256": "f038a8c849623da66c2dbb435eaf05549ad71329c81669c4fcb6da82ea229d57",
+      "durationSeconds": 4.841
     }
   ],
   "durationPolicy": {
@@ -154,10 +154,10 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-10-24T01:47:26.157Z"
+  "durationMeasuredAt": "2026-12-14T10:29:05.704Z"
 }

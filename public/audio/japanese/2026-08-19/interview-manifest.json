@@ -1,6 +1,6 @@
 {
   "date": "2026-08-19",
-  "generatedAt": "2026-09-07T11:27:16.481Z",
+  "generatedAt": "2026-12-14T10:20:29.383Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -31,107 +31,107 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-09-18T13:50:54.442Z",
+  "durationMeasuredAt": "2026-12-14T10:28:26.445Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIが多くの脆弱性を挙げたとき、どれから対応しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "2927a512769ef7b5d90aef3e4ee1b5ab3c810170cc3dc947ffa802d9cf514e2c",
-      "durationSeconds": 4.641,
-      "audioSha256": "9a18cd017b60a67e22ea25a8ddd6dbaa05e2422d3667bee6259a8e684f4e1c75"
+      "audioHash": "54a74c4d810391cd6da11f794125f4f7ce0f4b4560a547dd3e5fc56e1de9bbec",
+      "durationSeconds": 4.595,
+      "audioSha256": "3c319a531a7440fd006d1c72e78149537e124734c2f2104c6dc16cf442496213"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "実際の環境で影響するかを確認して優先順位を付けます。ContinuumはIAMポリシーやネットワークの露出を使い、サンドボックスで検証した結果を開発側へ返す構想です。ただし本体はPreviewで、Codexなどとの統合は予定です。検出数だけで評価せず、重大と判断した理由と再現の根拠をレビューします。既存コード向けの利用とも分けます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "008eebdb04350e760b9b1d92f2644b8992ee41d076f455b3abd823a03f6a8ab3",
-      "durationSeconds": 26.586,
+      "audioHash": "738ec0180a6cf80996e9fa046bb2fbe6d1553d451aa57d63792ac0803e1e936f",
+      "durationSeconds": 26.297,
       "durationStatus": "ideal",
-      "audioSha256": "89fb4be917e75960e939e936b68b87d2dc9f0a3e1e662223d95038c4a5958783"
+      "audioSha256": "3d59ba3da8bd58127e8083b5ec7711b4bf95a6308c78bfa7ee846ea118324cad"
     },
     {
       "index": 2,
       "type": "question",
       "text": "エージェントにサンドボックスがあれば、生成物も安全ですか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "10cb6cc723ea2525ab191cf9cafed1f4fcdfbcd2585dfe7c8ef7cc081abba87f",
-      "durationSeconds": 4.516,
-      "audioSha256": "4c5f4cea84f2b4110093b2bc416e4bb2559a638aa03ab544446af1ee3d1fa892"
+      "audioHash": "2ec855d7a7c2b8a94cadd8465b0633c2ed22e16b8985d53ca597aa18140937de",
+      "durationSeconds": 4.62,
+      "audioSha256": "8950d9cc7228e7a7037ec3003d40b4694406f9a566398d5fcdf6da10a0c1a44b"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "保護される実行経路を確認する必要があります。ZedはSeatbeltやBubblewrapでterminalとfetchを制限します。ただし、通常の編集やLSPは対象外です。生成されたbuild.rsを外のターミナルで動かせば、別の経路で実行されます。指示だけに頼らず、書き込み先と後で実行する道具の両方を確認します。隔離は保護の一層と考えます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "e87d85be6c2d95797a702018740314a849e5ff7ba747c75fd91e9cfb5d0e27d5",
-      "durationSeconds": 27.818,
+      "audioHash": "58277c6ab0c277fbec9619c700a4e0be353da3f874334d4eda8c1c8a3031e9a5",
+      "durationSeconds": 27.804,
       "durationStatus": "ideal",
-      "audioSha256": "9d7ce783dc8792bc7a916e0018c4c56d1377784a174eb70e4e58f8fa0c11f980"
+      "audioSha256": "eee7cd451ced8bfe96695d845966b2a0309cd8595d3546a0768cf17758827590"
     },
     {
       "index": 3,
       "type": "question",
       "text": "外部APIを使うAIアプリには、必ずMCPを入れますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "38b36a2e477240437112db2cb5c8ce22fec442928296d04a9c9a3d618aac880c",
-      "durationSeconds": 5.224,
-      "audioSha256": "aea41a04afeeb1a3c90f87bece6ccab080497f5a72594fc980a22f709c6be775"
+      "audioHash": "6201068d3b4043468f4b770e44c0924e079c34f1b0a42a1912cb42032c65f9df",
+      "durationSeconds": 5.212,
+      "audioSha256": "f85d01db1d14dfc514b4b8f9410d34d99c7cfe100ef7359d21bceab8f8d8f75f"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "同じツールをどこまで共有するかで判断します。一つのアプリなら直接APIでも十分ですが、複数のHostで使うならMCPの共通化に価値があります。EMAは企業IdPでサーバーへのアクセスを管理します。ただし、GitHubなど下流の認証情報は別です。接続数だけで決めず、利用者と保守の範囲を整理します。各APIの仕様変更への追従も残ります。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "52611098e468fba5da441fc16be969778ae798112b1ea96dfc1f2742d4be0d4d",
-      "durationSeconds": 27.814,
+      "audioHash": "150de78b3f1cc6f2db8ccc758fe226a4fb070dc6bf4be0ff26be8f86207c101b",
+      "durationSeconds": 27.84,
       "durationStatus": "ideal",
-      "audioSha256": "0bb29464beab806a9cbf6fd38ca24937e084f71612cbb3a136238064db8b4fe5"
+      "audioSha256": "05eb29d7c2590075260280fea47bac238cc2eaf74b60f14565df5f0ca3ee07d4"
     },
     {
       "index": 4,
       "type": "question",
       "text": "バックエンドの監視だけでは分からない画面の障害を、どう調べますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "b5d7bccf92dc3fabddca514d5d4828fc1d7f7d26e49b0be5f1d29a273b2de343",
-      "durationSeconds": 5.107,
-      "audioSha256": "eff86f6f2b3aa0a9b9c1fec90fb69dd173be0dff6d8b21275745d7ffbb37a837"
+      "audioHash": "425a309d57fbccdaab5ee2c5ca9e4955827bbfe50d605321b6a1beaa262c9d29",
+      "durationSeconds": 5.177,
+      "audioSha256": "873e796fdf09298c1f86f1d77024eaa4041067be66dc5afbe70971d114f3c906"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "利用者の操作とサーバー側の処理をつなげて調べます。Wantedly HireはRUMで画面遷移や操作を見て、Datadog APMのトレースと組み合わせています。企業ごとに使い方が異なるため、同じ画面でも条件を揃えて確認します。記事には時間短縮の実測はないので、原因を追えたかと調査時間を別に記録します。監視の統合は担当間の連携にも役立ちます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "6518af5ec3ddfb40cab0484b1196662d4838af7752ac77342ba8d371bc8b48f0",
-      "durationSeconds": 27.435,
+      "audioHash": "e2833fc521ed53a2856c31ba0f26d33dc1703740781ce50ab40695e1e3a314e6",
+      "durationSeconds": 27.456,
       "durationStatus": "ideal",
-      "audioSha256": "c17448f96af15d834b1bf27ded89019071f8c598ed33026ca3b3c0668b571201"
+      "audioSha256": "33283d410bc34e005fd3d4dfd730995b927f41e07aa9e36f3cf4409714021dbe"
     },
     {
       "index": 5,
       "type": "question",
       "text": "機密データを外部で計算するとき、FHEは何を変えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "22010f5081396688fdcf2d929e5faf79591aaa37cfbe9eceea4c3edf1c913904",
+      "audioHash": "0522d06b05fd50c9f4f71cfc10dbb45d2e767b213912bc44d157736bf6b6edeb",
       "durationSeconds": 5.072,
-      "audioSha256": "9d8d145b454d007ecef425e3b6c725325c3e60c4e5e59b7bd7dd6b06216d59d2"
+      "audioSha256": "f7b35ef1bb10ba6407c279f0d4ff4e3d99f78f65c99cfe22b2a08f0655db3956"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "計算する側に平文を見せず、暗号化したまま演算する選択肢になります。HEIRはPythonで秘密にするデータを指定し、FHE向けにロジックを変換します。Kitsuneの異常検出も応用例です。ただし開発段階で、記事に遅延や費用の比較はありません。対象の演算を変換できるかと、必要な性能を確かめて選びます。秘密にしたい入力も先に決めます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "68b5909edcf89060091b68a0e5f67d8099f17d335b0d7032df8869f8732e6f87",
-      "durationSeconds": 27.074,
+      "audioHash": "ca89665c8c9c4b76d2e5882eeca3f50ae69e68eece54717cba0e1e0a7e66bc9c",
+      "durationSeconds": 27.03,
       "durationStatus": "ideal",
-      "audioSha256": "66a318197c08e5ea551af661d9ec82dacad3bd1eabb427698d5428eb00470f58"
+      "audioSha256": "e025f0de73067c070406df5427b224e3d0d04825d3f4f7300d30f37b20107a6b"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "Zedの隔離がある場合、どの経路が対象外ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "bb3b82ca30cd3f5011e7a782eb6d9d6b4048ee0d9aea2a7927fabcf2e519173f",
-      "durationSeconds": 4.12,
-      "audioSha256": "e1fadb28ce1229f72afa1f2828939dbaf1f146bda5aa7f4d06c893d5230ea899"
+      "audioHash": "85a19d5571310e3218e1602180054e709500e98dd98df04e85a5e9278bfc38a5",
+      "durationSeconds": 4.097,
+      "audioSha256": "af0c31a658cb75ba03ad7e8ae510154ff9234210e8207af9c666352a3d30bce6"
     },
     {
       "index": 2,
       "text": "MCPを入れると下流APIの認証情報は不要ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "9f5156f30e1997096dd3a32091e27331d6f1fe0edeaae4c1c462f86ed813736e",
-      "durationSeconds": 4.736,
-      "audioSha256": "64907125572f0a479eb6a816839a819512171ef3e5125f0b86f442982b3670cd"
+      "audioHash": "98fae3f08d435e213f89d5ac63a65818cc8388ac885274cb3361fe8e3f001b47",
+      "durationSeconds": 4.678,
+      "audioSha256": "16734e5211c54ea16738dd8fe5b8fd449c6a18d96a4ff84c844a9b25f797db2b"
     },
     {
       "index": 3,
       "text": "HEIRの応用例から、平文と同じ性能だと言えますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "0d496fe328b384056043d4bfb4052c6af0cb0a6d596af97ea8232eff7f52f046",
-      "durationSeconds": 4.19,
-      "audioSha256": "0c52220e5c8c85abb2aa88c53ec2c293815224f5f93b050cf61bb621e13d17c4"
+      "audioHash": "82588b2937195bcefd95a3fe29a5c400c0d21b906069a35c586f739f33dc5a37",
+      "durationSeconds": 4.26,
+      "audioSha256": "822052d795615707d5a5300b67ad3356c2cc410c6022b83570e64d7d9c51ab45"
     }
   ]
 }

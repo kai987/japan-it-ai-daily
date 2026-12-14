@@ -1,6 +1,6 @@
 {
   "date": "2026-09-05",
-  "generatedAt": "2026-09-07T13:33:34.615Z",
+  "generatedAt": "2026-12-14T10:24:46.020Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -31,107 +31,107 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-09-18T13:51:01.433Z",
+  "durationMeasuredAt": "2026-12-14T10:28:36.570Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIの概念実証で成果が出ないとき、何を見直しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "e52f314e732743cb8b650a36ddc5dd9b3dcc5d0861cc9f4f98b92e0e14d6db74",
-      "durationSeconds": 4.91,
-      "audioSha256": "f93e477bdcdf33a668e6ac48f0b96a1d7bdba903d5917535607be41d87613f75"
+      "audioHash": "44d30036ed45d93f07e9fbcca9b58b8e8d15f8b7a338e4be6266732c8661f914",
+      "durationSeconds": 4.829,
+      "audioSha256": "457eb60d16b669db6dc46af536a667e5134af295362619074188f948d5e53944"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "AIに向く部分を選び直します。関電工の積算では、用語や書式の違いはAIで扱い、類似案件の呼び出しと金額計算はロジックにしました。算出手法の八～九割が従来のルールで、概算を数十分へ短縮した事例です。ただし、この割合は精度ではありません。既存案件と比べ、抽出ミスと計算ミスを分けて確認し、現場の例外も改善へ戻します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "a04bac29dafaf5e8f11c09e2c5ccd270299befb5ec9a125b8044e931eb74207c",
-      "durationSeconds": 28.131,
+      "audioHash": "74742b16d8c2063873114e13fa159cc11994a1ca33e1a6975049e6af7ad30c06",
+      "durationSeconds": 27.954,
       "durationStatus": "ideal",
-      "audioSha256": "bb659184864d469aba4b94a9f0a624597edccd28e73d3a4dd9609c751dbec769"
+      "audioSha256": "75ecda53e075c1c041c109670cd1f6ee41c1d186bddabc888657054550cc83a1"
     },
     {
       "index": 2,
       "type": "question",
       "text": "AIサービスが学習に使わないなら、顧客データを送ってよいですか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "c75f6e538f88f0e634546f353188bdd5f65f7260dc9e800c28acdb324be34201",
-      "durationSeconds": 5.2,
-      "audioSha256": "8e62f9e7a956453c9fb4d5cb669fe3367403ffcdcb98fa0fdda37f612b287a94"
+      "audioHash": "4c90f664dfc5dd9a2e25a627ebd0adee59e1750a0d246ae9b8252e59c5797d82",
+      "durationSeconds": 5.282,
+      "audioSha256": "ba648a2a5c9ff001922ab6c8615368a8d3e0c54c65d583cd2f69e78cddf78478"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "学習利用だけでは判断できません。RIZAPの事例では、削除したファイルは学習されないとしても、事業者の社員が閲覧できたかは確認中でした。保管、閲覧、学習は別の条件です。認めた送信先と項目を決め、私用AIへ送らない運用にします。誤送信時は、削除の表示だけで終えず、送信範囲と事業者側の扱いを確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "91d3f866d244a4b6b53d27e37282d2ebb1d3d90b9aefa48c7b7fcf17b1091cd9",
-      "durationSeconds": 26.049,
+      "audioHash": "051973b2c4393cd1681316baeae32ab3ef9bf0ed3ce88411f5875f894e0469d4",
+      "durationSeconds": 26.121,
       "durationStatus": "ideal",
-      "audioSha256": "aef172bfe395535315c8c51c09dbe069710299bcf1b6eb53759105e9dee581b4"
+      "audioSha256": "de8135bd516bf1bc43d67cd284eab24b00ef4e638db3354b295ecab22f817933"
     },
     {
       "index": 3,
       "type": "question",
       "text": "セキュリティ修正の完了を、どう判断しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "2809812f6b294d66cc29eddbe1c41ffe2c29b9f68ebc2ac06ddc685cfed5cdda",
-      "durationSeconds": 3.561,
-      "audioSha256": "446511cb914cb1f1c336df5f87dd2b33a4497b74ac6f8d8a740e2d595123f911"
+      "audioHash": "50705e992e07bb5123d6a70c3e30b947afa6dc79ddd65144371e340c513e870a",
+      "durationSeconds": 3.656,
+      "audioSha256": "42c0431d4ed01b17a69b0f002477fc08057e53549a9bc52e99ab9869cadcf242"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "配備したことに加え、問題が再現しなくなったかを確認します。共同書簡は、修正できない重要システムにも代替防御を適用し、その効果を検証するよう求めています。ただし本来の業務を止めない条件も必要です。対象の弱点を再試験し、正常な処理も通るかを確かめます。AIの生成した修正でも同じ基準を使い、結果を共有し、次の対応を速くします。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "143d355b2d6fe7748ec31ac135acf885e1a970f8ca7bc120187d42c248a54c0b",
-      "durationSeconds": 28.213,
+      "audioHash": "d99e4657907221d6936b5288302e93abd51a43ed514069d32b64d5519f17a6bb",
+      "durationSeconds": 28.492,
       "durationStatus": "ideal",
-      "audioSha256": "d080d84c7e024f9bc856785a5ce78fd76a3d05222d4cd393c7d3e07ea1290503"
+      "audioSha256": "f7dbbc752a2865b7faf45725e69935c979766b754b9056121d409eaeddf8099d"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AIツールを無人実行へ組み込むとき、確認待ちをどう扱いますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "b2c5078d68e39dead0c17ceab1e3cceaa681760c4c561b10e329ad217718bdd0",
-      "durationSeconds": 5.363,
-      "audioSha256": "0c2c3da296bae6d9a0775befc8dd06862a65c8a5f70bfa4ec6af6989504cafc3"
+      "audioHash": "78a00d239b2eaf0eb229636653678f6061009fbdf683b4ca5a904bb185d13819",
+      "durationSeconds": 5.407,
+      "audioSha256": "2149e660c6feca1201b6c145773a517615b70144ec687358c93df768c903d9dc"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "確認が必要なら、勝手に進めず止めます。Claude Codeのpermission-prompts noneは、確認が必要な操作を拒否し、元の権限モードの判断は残します。管理設定を読めない場合も起動を拒否する修正が入りました。ただし更新では機能の取り消しもあります。正常な処理と拒否すべき操作を両方試し、設定が効かないまま続行しないことを確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "5d8b9e356f591b74ad98fdb4a7c65dd52b99f2058b115925098be01e899dee22",
-      "durationSeconds": 26.27,
+      "audioHash": "f04f1af6550bd58af2ae6f3d1568ce1b00ae173741eb7d0d69fc75075178fa62",
+      "durationSeconds": 26.189,
       "durationStatus": "ideal",
-      "audioSha256": "4478d30e67ce090e734ab19b96965919200dfec31945907056b3927303c0d012"
+      "audioSha256": "003eb0677e5e79d055328ce1d6cc99fdb45b8e5e1f2029b1e9fe60608cdf3566"
     },
     {
       "index": 5,
       "type": "question",
       "text": "人と同じDBロールを使うAIだけ、操作を制限できますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "dc05b819a0148a577c443e978e0c51d746e536085f03284673db2ecff4c82070",
-      "durationSeconds": 5.003,
-      "audioSha256": "b06be4f9491d308cf0feec545f3b805b7550f58cbed51295fce076d1ecd856ac"
+      "audioHash": "c32ad4653dc8f97949801742e0bbb02318389b7ed3534b49fad73d031a290531",
+      "durationSeconds": 5.096,
+      "audioSha256": "a1b53b0c0e35d1da9a891ea439dd98d55ecbf1bdb4272aac5fea7db93725a4dc"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "SnowflakeのRSSなら、Agentの会話だけ権限の上限を追加できます。実験では同じ利用者とロールで、本番へのINSERTはCoCoで拒否され、ワークシートでは成功しました。RBACの権限が増えることはありません。ただしdata writeは建表を含まず、変更後は新しい会話が必要です。直接のSQLだけでなく、許可したプログラム内部の権限も見ます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "dbf88afbcca2498c2c6a37f37e6dc3a39e1f6fa6b5c73128741f98b62964c0a9",
-      "durationSeconds": 28.446,
+      "audioHash": "40de2582daca1f01f02f66277c5a0e6f27dd73011b570242502dde608dc1d0b0",
+      "durationSeconds": 28.167,
       "durationStatus": "ideal",
-      "audioSha256": "61769014f9272e2a1dc6d237555c0614ea2e8c016ae019eaf5c0f18dc489718a"
+      "audioSha256": "a9f4d26bb571763fd191a109c8990dc13edc451e0884e4a82685d00d2eb559d6"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AIとロジックをどう分担させますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "897ebc3bcdbce6951a9ef57d3923891e817e13dd7e4e316a446e278a65fc3df3",
-      "durationSeconds": 3.111,
-      "audioSha256": "2fc8b7ffc5d2a44b1047100bcbfe7dbe8ac2093198b6eeaa08dcbea7140be6b6"
+      "audioHash": "f7669a33610f537589ddeeba1a7e53b582ca7637ed6f8cf5eeeb85856a848c2b",
+      "durationSeconds": 3.099,
+      "audioSha256": "01e549ba4b397a4de6d8039f0812c40b9239fe331303dc8beaeafee81bd52419"
     },
     {
       "index": 2,
       "text": "学習利用なしという回答で、何がまだ分かりませんか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "ace1955cf46740ccd5aee474a16567e87b7bf68caec5b59d080c3a47a1f5d27b",
-      "durationSeconds": 4.446,
-      "audioSha256": "08eb1586cfdcf14f149b048ede03ccd3d504b65c81629bb05979c82415d58a05"
+      "audioHash": "073ace825bc7bd77bfde00548b9ef67e77d539451c2973fdd1a8ff6f6f07f534",
+      "durationSeconds": 4.387,
+      "audioSha256": "977648d21d5ed22b62ec555cccb5a1aed58d7c0a89d19876becf33b39819431a"
     },
     {
       "index": 3,
       "text": "権限制限のテストは何を比較しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "05069a2eef2d4dff370787e4f66b55297d5ce4d4b8c11af6dc7e7c923147c4bd",
-      "durationSeconds": 3.575,
-      "audioSha256": "72da34561ccf2fa6fde5cb6b23826b28fba318e5576d2a004c29760bc73df18a"
+      "audioHash": "2357936b09c2c0ac2d78af0ffd4f96163a3cb7124e9b383dd00fa25d6c92cef1",
+      "durationSeconds": 3.598,
+      "audioSha256": "88b515610d98a31a32134d26f9c845a40b1275c58f817a2399a499aaf8cbc199"
     }
   ]
 }

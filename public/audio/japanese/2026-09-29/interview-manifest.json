@@ -1,6 +1,6 @@
 {
   "date": "2026-09-29",
-  "generatedAt": "2026-09-29T09:09:31.581Z",
+  "generatedAt": "2026-12-14T08:48:18.131Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -31,30 +31,30 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-09-29T09:09:32.616Z",
+  "durationMeasuredAt": "2026-12-14T10:28:50.509Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIエージェント開発で、ハーネスを単なるツール導入と区別するには何を見ますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "8276b654ec27243a2b9d2db968ba835ce20935526114ef1a135b7c4458a9cd0b",
-      "audioSha256": "fb722d353cf6ddffc0e1b48f39bdb118a407cf6ece0a17bd34bbc14961e221a5",
-      "durationSeconds": 7.347
+      "audioHash": "4fd9a8f2089e118a09bda44072eaab3af22a1a7262cccb8d73279ada86f1c584",
+      "audioSha256": "59dae1ced6d72d2c12df9558a0afa0c9dd175684a09a7c898b8b4911c32cc560",
+      "durationSeconds": 7.73
     },
     {
       "index": 1,
       "type": "answer",
       "text": "上流設計からデプロイまでを一つの流れとして扱えるかを見ます。記事ではハーネスエンジニアリングに、テスト・性能検証、セキュリティやコンプライアンス、ヒューマン・イン・ザ・ループまで含めています。ただし「日本企業ではほぼ皆無」はアナリストの見解で、採用率の実測値ではありません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "37753ef46621e0ad9d0b78122fad83052ae5f33682e2d48867c6e9118763286f",
-      "audioSha256": "80d6ffb4d69ef00a66de754ee7edc2dd7e85617ae70821562a07bca5fd8d65ce",
-      "durationSeconds": 23.798,
+      "audioHash": "99ecf3daa3688bac7848ce78dd450f3f353c2b867f189155ac1e45d803b0fc9a",
+      "audioSha256": "bf15f6d2b3ffb2eb619a46c08031d76e331c8a6cbd04919ad306b543d224ff56",
+      "durationSeconds": 23.603,
       "durationStatus": "warn"
     },
     {
@@ -62,18 +62,18 @@
       "type": "question",
       "text": "AI生成コードをブラックボックスとして扱える範囲を、どう決めますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "530d28764d1db3fd49392464b01b67c95d1ddfae4c9d4c9f68a81f48e8950424",
-      "audioSha256": "66041dbb5610c6b8b674362b524797f3052c89b0507bdb7719147979da2be1c9",
-      "durationSeconds": 5.921
+      "audioHash": "abb2098f3826c59ea6bf0719ea558325174d5f20b3278ae8698b8ea5a6466b6d",
+      "audioSha256": "5a643726dda56431aa9f7045c4062647e9ae34a26a86da44508f50828c8b5a6f",
+      "durationSeconds": 5.816
     },
     {
       "index": 2,
       "type": "answer",
       "text": "壊れたときの影響範囲で線を引きます。記事では使い捨てのプロトタイプと本番コードを分け、本番ではLint、E2Eテスト、fuzzer、自動コードレビューなどのガードレールを重ねています。ただしテストが通るだけでは十分とは限らず、ガードレール自体が失敗を検出できるかも確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "6f4d3dce79765b4a61b8f81f062fbe7cd7d5873cd2fc9e439bf154cabaf999d5",
-      "audioSha256": "40770376a68b4b434a1aab4513cbd93834965489408faa95b26236fb2b7ab961",
-      "durationSeconds": 24.243,
+      "audioHash": "b5ea5acbb28cc4c395ec371944c185d9ee6643b298f720ecf5ed715435d0e0bc",
+      "audioSha256": "20d5546b240d9ed19eee37d3b2a9b00de3fb2d18c6af8e04589e8ea048221ce0",
+      "durationSeconds": 24.427,
       "durationStatus": "ideal"
     },
     {
@@ -81,18 +81,18 @@
       "type": "question",
       "text": "DevSecOpsで攻撃者思考をCI/CDに落とし込むとき、何から始めますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "d2a6d06109d365d64875b86b6cdca615d85a8abd751ba2fc31e3a031928fc6f8",
-      "audioSha256": "a615d6aff84674564fb9c5085a4befbea85310b21631d88983ea1959f0b5966c",
-      "durationSeconds": 7.442
+      "audioHash": "bf80497e7d991e761e2e7810c62886f057019056b0904c88348dc8c8350bffb4",
+      "audioSha256": "f66b7db46872d7bc7c5fbe04f9e8ad68719929a1b56c20586889856c592204cf",
+      "durationSeconds": 7.662
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まず自分たちのシステムを攻撃側の視点で内部テストし、起こり得る失敗から逆算します。記事では70の分散開発チームがあった環境で、内部テストを基にCI/CDへセキュリティコントロールを組み込みました。ただしこれは本人の実務経験であり、70チームに対する効果測定のベンチマークではありません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "7fa073236c35d114adaef0a488d319139074887873a318e1a633a3df1649a73b",
-      "audioSha256": "74864d99d8d8a5b1006a81cde7e16b0f20eacf565b1b32401c2f58a65eb29b9d",
-      "durationSeconds": 26.599,
+      "audioHash": "6bf43a84faa22f6db5408af656ffd490cab5b9d362e8f6b95dd82c6bcfe42b30",
+      "audioSha256": "fc844346dc9ff86334458818ec0aad18fcaf3f74cc6096937eb4568dce56c031",
+      "durationSeconds": 27.162,
       "durationStatus": "ideal"
     },
     {
@@ -100,18 +100,18 @@
       "type": "question",
       "text": "閉域WindowsでサーバなしMFAを導入するなら、どの運用リスクまで確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "622a0e3782bc4ab011cb4731a5f52660be3f2e6220937675d9eb542cca4f49a3",
-      "audioSha256": "22376b4d20043f54ddaa3be94dee8efa0213983c00c42329caa3806f1d798948",
-      "durationSeconds": 7.244
+      "audioHash": "9382b1c7e7e46302d0b791e1189bea63d3a4ce4c24aa34eecff2dd44eec314a8",
+      "audioSha256": "5d63eab4bd6c2b682f2ebf150d25f95962b4561aae231b900b5a78db0828df7c",
+      "durationSeconds": 7.266
     },
     {
       "index": 4,
       "type": "answer",
       "text": "FIDO2キーと端末ソフトでログオンを完結できるかだけでなく、紛失時の回復まで確認します。記事のYubiOn FIDO Logon StandaloneはAAL3要件に適合する構成やリカバリコード、マスターキーを示しています。ただしAAL3は掲載された製品側の説明で、独立した認証試験を本稿が実施したわけではありません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "03b9fdd224245b1057d90e63d1b2bd137725003c7dc0912ee8addcb96281f56a",
-      "audioSha256": "fd035ca49c0d4f1f634058d1e86efb54f5fb69a76b2cb25119ac46dc161259f1",
-      "durationSeconds": 27.52,
+      "audioHash": "27e5e5a4ee06ac435318db210702ebbcc9c84a4f955adf9399475cc2e9407a0c",
+      "audioSha256": "f389fc709a1ffecb5148407ec882d581ec7a0e1627dafee2d620a5a7fbfb7998",
+      "durationSeconds": 27.559,
       "durationStatus": "ideal"
     },
     {
@@ -119,18 +119,18 @@
       "type": "question",
       "text": "F-Droid 2.0の刷新を、見た目以外の設計変更としてどう説明しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "538270220e81981e2626ac4dac63f571545afca06afceefad9f23d0846e73842",
-      "audioSha256": "ed3436e57b1b14d413cd4657b3935a04a9ab68624ec6d56271586c4b5f3dbcce",
-      "durationSeconds": 7.233
+      "audioHash": "4cecb0e3bcdf98261a55d2e03ca6b6916392fbfd483026a9134ea49d0f78785f",
+      "audioSha256": "7f322cb5dca590476f697c5a2fa28dc4852a6dccb368a58970c353f504f4f220",
+      "durationSeconds": 7.14
     },
     {
       "index": 5,
       "type": "answer",
       "text": "KotlinとJetpack Composeへの移行だけでなく、検索と更新の経路を見ます。記事ではCJK検索、pre-approval API、自動更新を導入し、一方でAndroid 6と初期版のワイプ機能を外しました。つまり刷新には互換性の代償があり、更新前に依存機能を確認する必要があります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "c8990c98b11ecade2d7270937b6ec0918e031d2735adfc0732dde54b6c68e2df",
-      "audioSha256": "a7e0de016cf5e8a622175ff26dbb1758e107ea75a7ac0319d2b12de0d8fb10db",
-      "durationSeconds": 26.621,
+      "audioHash": "ad82038b36863ad19d95e6dbee9b49484ef361d85f0f0398c35ec6fb9f94f313",
+      "audioSha256": "f960706be39f0f7825cda1975c430c34cf30321ea9494ddf1df6d256ef263319",
+      "durationSeconds": 26.63,
       "durationStatus": "ideal"
     }
   ],
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AIエージェントの生産性を上げるとき、実行基盤と生成コードの品質をどう一緒に管理しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "79de4e64f3e8fa90a30699e1286617d9f5b0c80b9f78dc0dd6a05cabba86ef3a",
-      "audioSha256": "0bade0419da3c285deb5808fd4d9eb9ce1f756ae95fc2ccbdcf9c64289c44763",
-      "durationSeconds": 8.522
+      "audioHash": "353463bd8f2d65bfcb11857105c173e76aad6c48bccc8ffdebf3708c586f5fed",
+      "audioSha256": "8138e200fb80f5aa0da8fcf261ebb8dad532b2c6925472dfc194d435621375e8",
+      "durationSeconds": 8.986
     },
     {
       "index": 2,
       "text": "セキュリティ設計で、攻撃への備えと認証運用をどの証拠で確認しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "39a891891da104f736d379f2b2b1f59516458a22b2fd40c4bf41a0ce4e551882",
-      "audioSha256": "5adad3f367b308791d691816dd87bf60266198bc8993ef2f5fb0916f995e269a",
-      "durationSeconds": 7.221
+      "audioHash": "037396e1a00a01be41df39ba9012c2b6689ecd6a2c4ee10efaefd3f3bd2b75fd",
+      "audioSha256": "266680d11bd42779c88824ad44b9c5d6dc05059c7cbcb013db1372a35664ef9a",
+      "durationSeconds": 7.126
     },
     {
       "index": 3,
       "text": "大きな刷新で新機能だけを見ると、どんな互換性リスクを見落としますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "808176e547ac5c5849f914b7d829df74035228a5fbcb7c1d4fda58f836972bdd",
-      "audioSha256": "10298069db40c5d9c39fdffed2583f0e2147aec7a96140716e746be0d21d8d1e",
-      "durationSeconds": 6.639
+      "audioHash": "2f76d5a8f61d723adc7b9bb20ed480554e47fb51ce855a7cfe2fd5093787667c",
+      "audioSha256": "9dd24e91428f042383107cfeb2d21fb069909fb3e56fc60124cc24885b0f9c88",
+      "durationSeconds": 6.524
     }
   ]
 }

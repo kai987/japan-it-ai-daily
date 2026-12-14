@@ -1,6 +1,6 @@
 {
   "date": "2026-09-02",
-  "generatedAt": "2026-09-07T13:20:10.299Z",
+  "generatedAt": "2026-12-14T10:22:37.296Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -15,7 +15,7 @@
   },
   "format": {
     "container": "mp3",
-    "sampleRate": 24000,
+    "sampleRate": 44100,
     "bitrate": "96k",
     "channels": 1
   },
@@ -31,107 +31,107 @@
       34
     ],
     "hardSeconds": [
-      22,
+      18,
       40
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-09-18T13:51:00.194Z",
+  "durationMeasuredAt": "2026-12-14T10:28:34.876Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "権限の仕様が変わる更新を、どう確認しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "349cbf0007e6a22c1c26957693e89c044ed104e679ff19b41d3ab7f45955c325",
-      "durationSeconds": 4.039,
-      "audioSha256": "dc4551ae3e39c36b084a5f86dd46a34207d6e542200a1b92feb317ee976e9dce"
+      "audioHash": "4c05ac428219b5f784da2e822763bc2cffddff0808e3ee921b6acc8e83570845",
+      "durationSeconds": 4.062,
+      "audioSha256": "69c68f5e3fca06b309fc23b4aa096d307ecf38c4200ba0b98b01087ed2b26d70"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "設定の場所と、許可・拒否の動作を比べます。Claude Codeでは、プロジェクトのbypassPermissionsが無視され、複合コマンド内のask漏れも修正されました。ただし管理設定や起動時の指定は別です。自動処理が確認待ちになる箇所を調べ、必要な操作だけを通す設定にします。単純なコマンドだけでなく、リダイレクトや設定の再読み込み後も拒否が効くか確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "84366398e4090f8bde9997583179b289184c18f793d2d971cc70443df83181d4",
-      "durationSeconds": 27.605,
+      "audioHash": "8cb669baef55ca788e90437b0b72a5c8adb522183f9cded57242beb6da2fed86",
+      "durationSeconds": 27.445,
       "durationStatus": "ideal",
-      "audioSha256": "bed6f6a23ae4c2c19ba41350a9898d2918da08d0d22341645a02a8b8610422e1"
+      "audioSha256": "428c6a839c9a4e04ddf1dd044dab34882c5594c9c43f7a7fff6c80d3c2f1e107"
     },
     {
       "index": 2,
       "type": "question",
       "text": "別のAIモデルにレビューさせれば、品質は保証できますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "362c89534ceff823a76ab085c2aeb9db68e3acb19a687ab1d0d9e3447692137d",
-      "durationSeconds": 4.597,
-      "audioSha256": "d230005752a896717c7058bcdce771bfe3cfc5380ad467219691d2fb3907beba"
+      "audioHash": "b516c414a58478f9b9b4c355eee9e91bfe9f77dd8d8eadef3f11e19a99135ce5",
+      "durationSeconds": 4.62,
+      "audioSha256": "5f0f52c33b23d883ed73c8d245b2fbe3fa51afe447c537cb0050fe1d41ff2e1d"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "見方を増やす助けになりますが、保証にはしません。VS CodeのRubber Duckは、Copilot Agent Hostから別モデルへ意見を求める実験機能です。計画の段階で前提を問い直せば、後の手戻りを減らせる可能性があります。ただし二つの意見が一致しても正しいとは限りません。指摘を仕様とテストで確かめ、追加の確認にかかる時間も含めて使い方を決めます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "5454ad49f5abd51c08b1ec18b6d049c31e635bf06ef5bf35bfc22e456c9a46d4",
-      "durationSeconds": 27.506,
+      "audioHash": "7204bbdddc9f29cbe814bd65cb2ac1bef39936566c4ebab8b2487a9a09eb0003",
+      "durationSeconds": 27.637,
       "durationStatus": "ideal",
-      "audioSha256": "047e8c3ac2f4461c80978fac1311fb112feebdf13eb90cd36f0fa54c8f2cd26a"
+      "audioSha256": "0b3a8d71dcfd62c5c7253b80f42a258579bc0d30e2ae034d0d9546290eb28aee"
     },
     {
       "index": 3,
       "type": "question",
       "text": "新しいモデルでキャッシュが効くか、どう確かめますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "1e26846ffc50ea34a5f3f6e67309393c6c2f12566afab5d4a1eae4da57af1cbe",
-      "durationSeconds": 4.155,
-      "audioSha256": "efc4cd5f828ff6f22c3ba45b51be24d0873dbbdce0cafc2fbdafb24364be1d67"
+      "audioHash": "ea7241753cfc3ca0f2f59531bfa5bc18948c67cda3ea78bea646bb256160ced7",
+      "durationSeconds": 3.993,
+      "audioSha256": "9e11a93c82ab47cbe96550d1f3e3dca71b98ee7e481f06a10a91377293adeae7"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "同じ入力を送り、書き込みと読み取りのtokenを見ます。Fable 5.1ではsystemの695tokenが初回に書き込まれ、次の要求で読み取られました。377tokenへ減らすと命中せず、最小512という条件も確認しています。ただし一組の測定で全業務の削減率は出せません。実際の入力で再利用率と期限切れを調べ、保持や費用の条件も確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "6a825e71d0be8fdbe8b8f5c9d8f648508841f5f7635dbd8544191e91ccdc24e9",
-      "durationSeconds": 29.941,
+      "audioHash": "32ff53d7925bdd90d8c57181c50172689e8f479ae3392a321a3f20f5b38c8573",
+      "durationSeconds": 29.753,
       "durationStatus": "ideal",
-      "audioSha256": "ef733f510a5728c1f3f551f3108ea7d0ccfa662c79f5a4f6ef73d4f8274cf1fd"
+      "audioSha256": "df1256f6452f650344439b88231eb36231622a52dbf612a9202a87a0cbf54494"
     },
     {
       "index": 4,
       "type": "question",
       "text": "データウェアハウスをAIに操作させるとき、スキルは何を担いますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "2532b897fc48867033ebc8fe20ceea3b3e624a8cadce3044a447890adcbe2b0b",
-      "durationSeconds": 5.142,
-      "audioSha256": "2263787fb6f90e29b52db6ad7113cb86ec93099f7d38f43ec49139e474d4e8f4"
+      "audioHash": "f966564f140aa81d4286d7daede769fcee947de00b7530385b3a068679aa7ae7",
+      "durationSeconds": 5.184,
+      "audioSha256": "5ac47be018ffec7cf163eaa3276b462b789c4714c3b32f5418e8033d196cc3ec"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "製品の知識と注意点を伝えます。RedshiftのスキルにはPostgreSQLとのSQLの違いや、ProvisionedとServerlessの説明があり、実際のAPI呼び出しはMCP側が担います。ただしスキルを読めば権限や集計が正しくなるわけではありません。対象の表と集計の粒度を確認し、実行前にSQLと変更範囲を見ます。結果は既知の集計と比べます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "f829f3c2913a479b60c6cc8600e2ae514008276fe448b5bc9c4517d5a10ab593",
-      "durationSeconds": 28.478,
+      "audioHash": "a14b5cc35864a3124860201b7586956be2a1a513e197f1e28cf14862e6b5abea",
+      "durationSeconds": 28.455,
       "durationStatus": "ideal",
-      "audioSha256": "4f83b3ce40d8737761f657f80b45062927d80f4bc7fee4ed1cf6a8364170d83c"
+      "audioSha256": "ea59e6d37f1871226c8423cc86aef65cde3d261352c1ded694cba4d18be1f1c9"
     },
     {
       "index": 5,
       "type": "question",
       "text": "MCPとA2Aを、どのように使い分けて考えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "c6be9f9b30aa3d27b485b77eb22e4e08c6a427af951fe0bcb1e500a5cc81d64e",
-      "durationSeconds": 4.864,
-      "audioSha256": "9545b7058772c0b9785b435603bf7dc866453c20743cd0304ce1f5b974a9f9a1"
+      "audioHash": "e0bdab56f32d013d52bc6f9afc5c367c478146f16fec4e74a68e02a452199443",
+      "durationSeconds": 4.49,
+      "audioSha256": "1327de1a1f9f702701b60b952f426ae2cab669732da632c199b8c764d09d44a8"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "ツール接続と、エージェントへの委譲を分けます。MCPは外部ツールやデータの利用、A2Aは相手の能力を知り、別のエージェントへ仕事を渡すための仕組みです。A2Aは商取引専用ではなく、決済のx402とも別です。ただし標準を採用しても、自社の権限やデータ形式は残ります。委譲する範囲と完了条件を決め、失敗時の責任も確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "33b1e9a3beae3ee64665286d66212be546e6704bba757a39c991f4f83f1cc922",
-      "durationSeconds": 28.781,
+      "audioHash": "5d94e492a8e78ffcc54f2c771cafc0778a664d9403e67b1198b573c94b50f4e4",
+      "durationSeconds": 28.352,
       "durationStatus": "ideal",
-      "audioSha256": "cfd2edb6d5e81b627bf0ee591b67f13ff6e47efaad9cb12a3c63c09f8dcf8d06"
+      "audioSha256": "61a4c14733b50c06496d5d48ecae44774eec8e3de6b0ccea0c48a060dffeb11a"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "権限修正を検証するとき、単純な成功例以外に何を見ますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "d19a387f1e8245ee59ddc07fc8ad57b523c4d8311a213a32a62511764be3360a",
-      "durationSeconds": 5.363,
-      "audioSha256": "4ee4bf07148407e7b8287fa4202669f1d7fc2c89222efd8c07bc9193edc00eaa"
+      "audioHash": "001bf431ef8031d0b95731d85abec58b76e03c13224c78dda58c70a2dc502722",
+      "durationSeconds": 5.374,
+      "audioSha256": "25a9b53b59e88189673fa7323d35dc744cc7106a8b38b497f04f973b83849529"
     },
     {
       "index": 2,
       "text": "cacheとeffortの測定で、どこまで結論を出せますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "17e5cb8d2b3d4935f02c968bb89b03a400a43ee4580a6d39c5656781e3ad5fe0",
-      "durationSeconds": 4.341,
-      "audioSha256": "85427fc58d211f458741e6ba704f6eec5a5e5ab01232fbb4c644271bcd42c4fb"
+      "audioHash": "8b67a16d4bb8594b9afd4bbc60f8027998a11bb0a135572f2e75f84ad1f566ea",
+      "durationSeconds": 4.376,
+      "audioSha256": "5e0f64684669d69d2c78fb7fca66aaebfb190c91e069265b9d656038ac946a9e"
     },
     {
       "index": 3,
       "text": "skill、MCP、A2Aの役割は何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "ce78dde054ba644bf2c265217d5acb0d0dfe8bc62a8acb69468ff9c2f2d7e6a3",
-      "durationSeconds": 4.307,
-      "audioSha256": "0b034c4da99a8e412496ff9212c6bd7470f4259474abe0100b89a2b4637e09de"
+      "audioHash": "12e759158837b04d9f7f116c0ea2ff3d0c4834ca5987c34e5d610a9333eabe75",
+      "durationSeconds": 4.074,
+      "audioSha256": "46e26fce7f9cdbc179166910d8948aeb9b213dd42514b8651ef34ee590ec2720"
     }
   ]
 }

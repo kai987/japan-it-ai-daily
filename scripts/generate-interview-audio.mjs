@@ -86,7 +86,7 @@ const synthesisSettings = () => ({
   volumeScale: 1.0,
   prePhonemeLength: 0.10,
   postPhonemeLength: 0.12,
-  outputSamplingRate: 24000,
+  outputSamplingRate: DEFAULT_MP3_FORMAT.sampleRate,
   outputStereo: false,
 });
 
@@ -103,7 +103,7 @@ const synthesize = async (text) => {
   query.volumeScale = settings.volumeScale;
   query.prePhonemeLength = settings.prePhonemeLength;
   query.postPhonemeLength = settings.postPhonemeLength;
-  if ('outputSamplingRate' in query) query.outputSamplingRate = settings.outputSamplingRate;
+  query.outputSamplingRate = settings.outputSamplingRate;
   if ('outputStereo' in query) query.outputStereo = settings.outputStereo;
 
   const synthesisUrl = new URL(`${ENGINE_URL}/synthesis`);
@@ -121,7 +121,7 @@ const encodeMp3 = (wav, outputPath) => {
   const tempPath = join(tmpdir(), `aivis-interview-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.wav`);
   writeFileSync(tempPath, wav);
   try {
-    const result = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tempPath, '-map_metadata', '-1', '-ac', '1', '-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', '96k', outputPath], { encoding: 'utf8' });
+    const result = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tempPath, '-map_metadata', '-1', '-ac', '1', '-ar', String(DEFAULT_MP3_FORMAT.sampleRate), '-codec:a', 'libmp3lame', '-b:a', DEFAULT_MP3_FORMAT.bitrate, outputPath], { encoding: 'utf8' });
     if (result.status !== 0) throw new Error(result.stderr || 'ffmpeg 转码失败');
   } finally {
     rmSync(tempPath, { force: true });

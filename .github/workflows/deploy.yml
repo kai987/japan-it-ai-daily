@@ -16,6 +16,7 @@ jobs:
     outputs:
       expected_release: ${{ steps.release.outputs.expected }}
     permissions:
+      actions: read
       contents: read
       pages: write
     runs-on: ubuntu-latest
@@ -87,6 +88,30 @@ jobs:
           path: ./dist/study-index.json
           if-no-files-found: error
           retention-days: 30
+      - name: Wait for R2 before publishing a bulk recording format change
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        timeout-minutes: 50
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # A single change of the generator and the MP3s must not expose
+          # a new catalog until all immutable media have reached R2.
+          if git diff --quiet HEAD^ HEAD -- scripts/audio-cache.mjs ||
+             git diff --quiet HEAD^ HEAD -- 'public/audio/**/*.mp3'; then
+            exit 0
+          fi
+          for attempt in {1..140}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sync-r2-audio.yml/runs?head_sha=$GITHUB_SHA&branch=main&event=push" \
+              --jq '.workflow_runs | max_by(.id) | .conclusion // .status // "waiting"')
+            case "$state" in
+              success) exit 0 ;;
+              waiting|pending|requested|queued|in_progress|waiting_for_review) sleep 20 ;;
+              *) echo "::error::R2 publication ended in $state"; exit 1 ;;
+            esac
+          done
+          echo "::error::No successful R2 publication for this commit"
+          exit 1
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Upload artifact
