@@ -1,3 +1,6 @@
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { buildStudyArchive } from './learning-review.mjs';
 import { reviewAudioCardsForDate } from './learning-audio-plan.mjs';
@@ -47,4 +50,32 @@ test('latest day exposes review cards to the audio generator when present', () =
   const date = archive.lastDate;
   const plan = reviewAudioCardsForDate(process.cwd(), date, archive);
   expect(plan.vocabulary.length + plan.grammar.length).toBeGreaterThan(0);
+});
+
+test('reuses unchanged YAML without leaking track order across edits or different roots', () => {
+  const root = mkdtempSync(join(tmpdir(), 'audio-source-order-'));
+  const source = '2026-09-20';
+  const date = '2026-12-14';
+  const card = { term: '図表', reading: 'ずひょう', exampleJa: '図表を見る。' };
+  const lesson = { lessons: { [date]: { ja: {reviewVocabulary:[{...card, firstIntroducedDate:source}]} } } };
+  const save = (dir, list) => {
+    const path = join(dir, 'src/content/japanese-ja');
+    mkdirSync(path, { recursive: true });
+    writeFileSync(join(path, source+'.md'), '---\nvocabulary: '+JSON.stringify(list)+'\n---\n');
+  };
+  const word = dir => reviewAudioCardsForDate(dir,date,lesson).vocabulary[0].word;
+  const other = join(root,'second');
+  const filler = {...card, term:'表現'};
+  try {
+    save(root,[card,filler]);
+    save(other,[filler,card]);
+    expect(word(root)).toBe('vocab-01.mp3');
+    expect(word(other)).toBe('vocab-02.mp3');
+    save(root,[filler,card]);
+    expect(word(root)).toBe('vocab-02.mp3');
+    save(root,[filler]);
+    expect(() => word(root)).toThrow(/source vocabulary not found/);
+  } finally {
+    rmSync(root, {recursive:true,force:true});
+  }
 });

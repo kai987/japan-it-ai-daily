@@ -1,16 +1,21 @@
 import { buildStudyArchive } from './learning-review.mjs';
 import { readContent } from './content-files.mjs';
 
+// A historical sweep repeatedly reads the same source days. Reuse parsing only
+// for byte-identical content, and release the cache with the archive.
+const parsedByArchive = new WeakMap();
 const pad = (value) => String(value).padStart(2, '0');
 
 export function reviewAudioCardsForDate(root, date, archive = buildStudyArchive(root)) {
   const day = archive.lessons?.[date]?.ja;
   if (!day) throw new Error(`${date}: study archive entry not found`);
+  if (!parsedByArchive.has(archive)) parsedByArchive.set(archive, new Map());
+  const parsed = parsedByArchive.get(archive);
   const sourceLessons = new Map();
   const sourceTrack = (item, kind, fields) => {
     const sourceDate = item.firstIntroducedDate;
     if (!sourceLessons.has(sourceDate)) {
-      sourceLessons.set(sourceDate, readContent(root, 'japanese-ja', sourceDate).data);
+      sourceLessons.set(sourceDate, readContent(root, 'japanese-ja', sourceDate, parsed).data);
     }
     // The recording numbers follow authored order, which survives display reordering.
     const index = sourceLessons.get(sourceDate)[kind].findIndex(card =>
