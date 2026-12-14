@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T02:03:25.039Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 24000,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "CI の費用を下げたいので、GitHub Actions を CodeBuild に移そうと思います。分単価だけで判断してもいいですか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "2e4b621d75fa55b084c36b10a01f9599a803249defa0e79a8d1af49230d3db70",
+      "audioSha256": "36f9c7533381c77a7d873497fc3cb3f14ed623fb270ed228f4d5b710ae3b1846",
+      "durationSeconds": 8.505
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "分単価だけでは決めないほうがいいですね。CodeBuild は起動待ちの 24〜43 秒も課金対象で、ビルドごとに分単位で切り上げます。記事が比較に使った値では、2 リポジトリとも CI 1 回あたり $0.006 高くなりました。ただし、Small で短いジョブを動かした例で、GitHub 側の費用に幅があるリポジトリもあります。自分たちの実行履歴で試算しましょう。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "c40091aebab99148dc0522f98fcb1168da9237094178c916a71c60e4afceb2df",
+      "audioSha256": "25c38f20633e259b27545c6ae8663b31bedf609be58eb50c549aea06bf6ce51c",
+      "durationSeconds": 27.873,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "Claude Code の履歴が長くなったら、毎回まとめて圧縮したほうがお得でしょうか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "36648c26f1a10f1d0eb4917ea93b0da0a3f38ebea36a09411a4040768bf856eb",
+      "audioSha256": "1f7ad6f434c00393cbe550cd30e707dc23004e0f4d56c4b16ba40a571aa7b0bc",
+      "durationSeconds": 6.012
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "毎回まとめて圧縮したほうがお得とは限りません。Opus 5.5 の 1 時間 TTL では書き込み単価が読み込みの 40 倍なので、直近だけを縮める場合でも、再書き込み費用と今後の読み込みで浮く費用を比べます。記事ではメインモデルの平均換算費用が 31.1% 減りました。実際の請求額ではありません。ただし、effort の調整やタスクの違いもあるので、圧縮だけの効果は分かりません。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "7c77b580103f444bac04174634ea16b78325e84de4d4ee8b1e7749b546306b08",
+      "audioSha256": "2e037cba0b9bf6f015403d8b5ecde14438ca9f76518c41bdbf7fedcdfe08d82e",
+      "durationSeconds": 30.638,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "Snowflake で夜間も毎時ほぼ同じ量のクレジットを消費しています。どこから調べますか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "4600589504db39d3b7e181e61e82b40838c4c55a6ae41b67aa36b58d85fffc6d",
+      "audioSha256": "ed2b844c5cd223cdd172e1fb8515c56255ca11a7a1841e17546bfb2a87589268",
+      "durationSeconds": 7.01
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "まず時間別の消費を見て、クエリ履歴とウェアハウスの起動・停止履歴を照合します。記事で詳しく調べた 1 時間では、クエリは平均 0.31 秒でしたが、AUTO_SUSPEND が 60 秒で、12 回とも起動から停止まで約 1 分かかっていました。ただし、これはそのウェアハウスでの観測です。他の処理ですでに稼働している環境では、同じ削減幅は見込めないことがあります。切り替え後に残る共用分も分けて計算しましょう。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "69f5390f8f7e9fcd385ec01c56f40facd108448e1fcfa47cb7a4897047d39993",
+      "audioSha256": "159379b90ac0713c1932263de4de32181eb98bc50e2f0d0ac886ef8287bb4c4a",
+      "durationSeconds": 31.324,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "チームの PR レビュー手順を MCP で配りたいのですが、導入前に何を確認しますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "6bdef420df29408f66b706df1f9b5cf5633f831cc058c343356f68acbed47eae",
+      "audioSha256": "4cd5ca1f9e4fb012540f1a2fe241de1d84a464df8adfb83f7269d47844490896",
+      "durationSeconds": 7.184
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "まず配布先と承認の条件を確認します。GitHub Actions や claude -p では、設定を変えても使えません。記事は個人プランの対話画面で、S3 上の付属ファイルのないスキル一つを試した例です。Manual と acceptEdits では通常は読み込みの確認が出ますが、コマンドで明示的に呼び出すと出ません。配布元を絞り、更新時も内容を確認しましょう。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "32710025425d3e1e18287ab122f0ab82c87edca10b2cb9622869c03b179d58c4",
+      "audioSha256": "f2a334e224e9806580d94cb4877db78d4f1247876eb6cef4b4e5743f86dc7ac2",
+      "durationSeconds": 26.64,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Amplify Gen3 で管理者がセッションを取り消したのに、画面にメモが残っています。取り消しに失敗したのでしょうか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "3cb69759d5461b10e1c63829c193f5f48fd634f34fa3dcffdae694ced0b400be",
+      "audioSha256": "1a929b81c936b03a3c3de4978c7412a138751d2ac371a11d88ccb2588e9f0102",
+      "durationSeconds": 8.445
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "メモが画面に残っていても、失敗とは限りません。AWS 上で revokeUserSessions を使い、約30秒後に再読み込みすると invalid_credential が返りました。ただし、拒否が始まった時刻は測っていません。ローカルでは発行済みの JWT が満了まで有効なので、AWS にデプロイした環境でデータを取り直して確認しましょう。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "8f5289fdabcb05ab46ce76288727154c1b7423e69c82c0f20b06769ab14ee0f2",
+      "audioSha256": "48e54ee634ebe3db47b6373c660529b5ac82a54416b011ad157e0792d8731cf6",
+      "durationSeconds": 25.112,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "max-parallel で同時実行数を最大 3 つに制限したのに、CodeBuild で 7 台のランナーが起動したのはなぜだと考えられますか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "d815b3941068b3805359d037ea469e09034cab7ee1863aaf27bdf6c0784cfcba",
+      "audioSha256": "452da5b1fee2faaec98b74d70ba164e118bd8b3ca01c9e4f6eb52d9aa496c100",
+      "durationSeconds": 9.68
+    },
+    {
+      "index": 2,
+      "text": "mod の導入後、キャッシュヒット率と短いやり取りの所要時間はどう変わりましたか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "ade03c3477e77d65fe918f1e298ba14e7c8a0d0d1eee759432acef27fb75ef18",
+      "audioSha256": "aaa1c3beb0a43f4147bfc79c32cc7c24bdf085cf904fd13699791067161272b4",
+      "durationSeconds": 6.625
+    },
+    {
+      "index": 3,
+      "text": "サーバーレス化のあと、ALERT_HISTORY で 99 回すべて CONDITION_FALSE なら、監視は正常だと判断できますか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "ad7a51f09437e5fdac12b8a4ca5828dea94631682d9c64d681bc16f43a2bcbba",
+      "audioSha256": "bacfc83e00c0deff02d49e0ceb2e2d8eed758ca5af49075d8e1021c02c02ac28",
+      "durationSeconds": 8.531
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-14T02:03:28.952Z"
+}
