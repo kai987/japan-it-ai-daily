@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-15T09:16:59.449360+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-15-top-1",
+      "url": "https://zenn.dev/chikoski/articles/wasi-0-3-stream-intro",
+      "source": "Zenn",
+      "topic": "WASI 0.3のストリーム",
+      "capturedAt": "2026-12-15T09:40:31.409468+09:00",
+      "snapshotSha256": "e4381610fb1ac8464eb43cf510f881860baa69cb4b7d89ab5e867e32eb80f7a9",
+      "accessNote": "著者はrustc 1.100.1、wasm32-wasip3、wit-bindgen 0.63.0、wac-cli 0.12.1、wasm-tools 1.258.0、Node.js v23.6.1、jco 1.43.0、preview3-shim ^0.15.0でサンプルを動かし、5件のexecution受信後にmapperとrunnerのクローズおよびteardownのログを確認した。ログは行の途中で混ざった。",
+      "originalTitle": "RustとJavaScriptで学ぶWASI 0.3のstream入門",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "ゲストにサンプル数の上限を渡さず、JSホストが読み取りを終える設計にした。",
+          "quote": "上限サンプル数を渡さず",
+          "locator": "L98 · 全体のコンポーネント構成",
+          "conditions": "WASI 0.3の例は正常転送とホストからの途中クローズに限る。処理途中のエラー通知やキャンセル処理は未実装で、stream自体はエラーを運ばない。Node.jsでは--experimental-wasm-jspiが必要だった。",
+          "usedIn": {
+            "zh": "这个基准测试没有向 Rust 客体组件传入样本数上限，而是由 JavaScript 宿主决定何时停止读取。",
+            "ja": "ゲストに上限サンプル数を渡さず、JavaScriptホストが読み取りを終える設計です。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "ホストはexecutionフェーズを5件受け取ってbreakし、イテレータのreturnを通じて読み取り端を閉じた。",
+          "quote": "フェーズのサンプルを5件受信したところで",
+          "locator": "L259 · ホスト側での受信とストリームのクローズ",
+          "conditions": "WASI 0.3の例は正常転送とホストからの途中クローズに限る。処理途中のエラー通知やキャンセル処理は未実装で、stream自体はエラーを運ばない。Node.jsでは--experimental-wasm-jspiが必要だった。",
+          "usedIn": {
+            "zh": "宿主收到5个 execution 阶段的样本后执行 break，通过迭代器的 return 方法关闭读取端。",
+            "ja": "ホストはexecutionフェーズの結果を5件受け取ると、breakで読み取りを打ち切って、イテレータのreturnを通じて読み取り端を閉じました。",
+            "interview": "ホストでexecutionの結果だけを数え、5件でbreakします。イテレータのreturnが読み取り端を閉じ、mapperが上流の読み取り端を破棄すると、runnerはwrite_oneで未送信の要素を受け取って停止します。最後にwhenIdleで後処理を待ちます。ただし、ログではrunner側は6件で、途中のエラー通知やキャンセル処理は未実装です。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "ホストはwhenIdleで、mapperからrunnerへクローズが伝わった後のteardown完了まで待てる。",
+          "quote": "ゲスト側の後処理完了まで待てます",
+          "locator": "L354 · まとめ",
+          "conditions": "WASI 0.3の例は正常転送とホストからの途中クローズに限る。処理途中のエラー通知やキャンセル処理は未実装で、stream自体はエラーを運ばない。Node.jsでは--experimental-wasm-jspiが必要だった。",
+          "usedIn": {
+            "zh": "mapper 检测到下游关闭后丢弃上游读取端，runner 通过 write_one 返回的未发送样本感知关闭并执行 teardown。",
+            "ja": "ホストはawait _util.whenIdle()で、ゲストのteardownが完了するまで待てます。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "如果你正在设计持续输出数据的异步接口，这个案例可以帮助你理解如何让接收方决定停止时机，同时避免把接收延迟算进业务处理时间。",
+            "ja": "非同期で計測結果を受け取るとき、必要な件数に達したら上流の処理も停止し、リソースを解放できるようにするためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-15-top-2",
+      "url": "https://dev.classmethod.jp/articles/snowflake-semantic-view-many-to-many-aggregation/",
+      "source": "DevelopersIO",
+      "topic": "Snowflakeの多対多集計",
+      "capturedAt": "2026-12-15T09:40:31.902556+09:00",
+      "snapshotSha256": "7b85abafe583410b427ecc729f6bdec6894049ab9b963dc888f347147fd09a71",
+      "accessNote": "著者はEnterprise試用環境（AWS東京、10.42.101）でdirectとbridge tableを比較し、キー宣言、LOD metrics、USING、YAML、Snowsight、CoCoも確認した。FACTSのみではbridgeが8行、directが7行で、顧客に一致しない注文がbridgeで残った理由は未確認。USINGは多対多をたどらない対照では経路の差が出たが、Emailで絞るとエラーなしで両経路が同じ値を返した。",
+      "originalTitle": "Snowflake のSemantic Viewsで多対多のリレーションシップを定義して、集計の重複排除と注意点を確認してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "通常のJOINでは、複数の行に一致した注文の金額が重複して集計される。",
+          "quote": "相手側の行数だけ行が増え",
+          "locator": "L16 · 多対多のリレーションシップの概要",
+          "conditions": "2026年11月18日のSnowflakeプレビュー検証。重複排除はメトリクスのグループ内の話で、FACTSのみでは結合による増行を除かない。公式ドキュメントでは、多対多をたどるクエリでLODメトリクスやUSINGで経路を指定するメトリクスは非対応とされる。ただし、検証ではEmailで絞ったUSING付きクエリがエラーにならず、紹介者経路が購入者経路と同じ値を返した。また、キー宣言は実データの一意性と照合されない。",
+          "usedIn": {
+            "zh": "普通 JOIN 会让一笔匹配多行的订单金额被重复计入汇总。",
+            "ja": "通常のJOINでは、複数の行に一致した注文の金額が重複して集計されます。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "Webでは通常のJOINが725.00・6件だったのに対し、Semantic Viewsは同じチャネル内の重複を除き425.00・4件を返した。",
+          "quote": "725.00、6 件",
+          "locator": "L353 · 試してみた／素の JOIN と比べる",
+          "conditions": "2026年11月18日のSnowflakeプレビュー検証。重複排除はメトリクスのグループ内の話で、FACTSのみでは結合による増行を除かない。公式ドキュメントでは、多対多をたどるクエリでLODメトリクスやUSINGで経路を指定するメトリクスは非対応とされる。ただし、検証ではEmailで絞ったUSING付きクエリがエラーにならず、紹介者経路が購入者経路と同じ値を返した。また、キー宣言は実データの一意性と照合されない。",
+          "usedIn": {
+            "zh": "Web 渠道在普通 LEFT JOIN 下的金额为725.00，计入了6条连接结果；Semantic Views 去除同一渠道内的重复后，金额为425.00，共4笔订单。",
+            "ja": "Webの集計は通常のJOINで725.00（結合結果6行）、Semantic Viewsでは425.00（重複を除いた4注文）でした。",
+            "interview": "今回のプレビュー検証では、Semantic ViewsでWeb内の重複は除けました。ただし、注文1と2はWebとEmailの両方に入ります。そこで、NULLグループを含むチャネル別の合計1,724ではなく、ディメンションを外して求めた全注文の1,424を分母にします。キーの宣言は実データと照合されないので、一意性も別に確認します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "同じ注文が複数チャネルに属するため、NULLグループ（999.00）を含むチャネル別集計の全行の和1,724.00はディメンションなしの総額1,424.00と一致せず、総額を分母とする割合には使えない。",
+          "quote": "全注文の合計を超えます",
+          "locator": "L359 · 試してみた／素の JOIN と比べる",
+          "conditions": "2026年11月18日のSnowflakeプレビュー検証。重複排除はメトリクスのグループ内の話で、FACTSのみでは結合による増行を除かない。公式ドキュメントでは、多対多をたどるクエリでLODメトリクスやUSINGで経路を指定するメトリクスは非対応とされる。ただし、検証ではEmailで絞ったUSING付きクエリがエラーにならず、紹介者経路が購入者経路と同じ値を返した。また、キー宣言は実データの一意性と照合されない。",
+          "usedIn": {
+            "zh": "Semantic Views 按渠道汇总的所有结果行合计为1,724.00，其中包括未匹配促销的 NULL 组（999.00）。",
+            "ja": "一致するプロモーションがない注文のNULLグループ（999.00）も含め、Semantic Viewsのチャネル別集計の全行を足すと1,724.00になります。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "如果你的报表需要按渠道统计订单金额，这次对照实验能帮助你区分连接产生的重复记录与订单本身跨渠道归属造成的重复计算。",
+            "ja": "注文とプロモーションを結合したレポートで、売上の二重計上や割合の分母の誤りを防ぐためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-15-top-3",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/68336/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "Cloud KMSによる認証・認可の引き継ぎ",
+      "capturedAt": "2026-12-15T09:40:28.874119+09:00",
+      "snapshotSha256": "7adbc580df2f0b585686018fc98d0a4819ed539809e5e404f254e64150c370b7",
+      "accessNote": "著者はECDSA署名と公開鍵キャッシュのGoコードを提示し、Signerをインターフェースにしてメモリ上の鍵に差し替えられる構成を説明した。障害試験や性能測定を実施したという記載はない。",
+      "originalTitle": "Cloud KMS で実現する、アプリとセキュアブラウザの認証認可の仕組み | CyberAgent Developers Blog",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "アプリのアクセストークンやCookieはセキュアブラウザから見えず、ログイン状態は自動では共有されない。",
+          "quote": "アプリのログイン状態はセキュアブラウザに引き継がれません",
+          "locator": "L34 · セキュアブラウザとは",
+          "conditions": "Goの実装例は署名と検証の構成を示すもので、比較表の速度は当該システムの実測として示されていない。期限などは呼び出し側が検査し、重要操作の前にはユーザーとの紐付けも確認する。公開鍵が未取得なら検証にもKMSが必要になる。",
+          "usedIn": {
+            "zh": "安全浏览器看不到应用持有的访问令牌和 Cookie，因此不会自动共享应用的登录状态。",
+            "ja": "アプリのアクセストークンやCookieはセキュアブラウザから見えず、ログイン状態は自動では共有されません。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "本人を再確認して発行した短命なOTTを原子的に消費し、操作と期限を絞った署名付きトークンに交換する。Go例のKMS呼び出しには2秒のタイムアウトを設ける。",
+          "quote": "サーバーは OTT を消費し",
+          "locator": "L79 · 段階 2：OTT を「署名付きの認可トークン」に交換する",
+          "conditions": "Goの実装例は署名と検証の構成を示すもので、比較表の速度は当該システムの実測として示されていない。期限などは呼び出し側が検査し、重要操作の前にはユーザーとの紐付けも確認する。公開鍵が未取得なら検証にもKMSが必要になる。",
+          "usedIn": {
+            "zh": "应用再次确认用户身份后，签发短期有效的一次性令牌（OTT），通过网址交给浏览器。",
+            "ja": "アプリで本人を再確認して短命なOTTを発行し、ブラウザにはURLで渡します。",
+            "interview": "アプリで本人を再確認して、短命なOTTだけをURLで渡します。サーバーで原子的に一度だけ消費し、操作と期限を絞った署名付きトークンに交換してCookieで渡します。Cloud KMSのECDSA署名なら、取得済みの公開鍵でローカルに検証できます。ただし、初回の鍵取得と署名にはKMSが必要です。署名とは別に期限を確認し、重要な操作の前にはユーザーとの紐付けも確かめます。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "同じ鍵バージョンの公開鍵は初回検証で取得し、成功時だけTTLなしで保持するため、取得失敗後は次のリクエストで再試行できる。",
+          "quote": "成功したときだけキャッシュする",
+          "locator": "L284 · 公開鍵のキャッシュ",
+          "conditions": "Goの実装例は署名と検証の構成を示すもので、比較表の速度は当該システムの実測として示されていない。期限などは呼び出し側が検査し、重要操作の前にはユーザーとの紐付けも確認する。公開鍵が未取得なら検証にもKMSが必要になる。",
+          "usedIn": {
+            "zh": "同一密钥版本的公钥在首次验证时获取，只在成功后缓存且不设 TTL，因此获取失败后下一次请求仍可重试。",
+            "ja": "同じ鍵バージョンの公開鍵は初回の検証時に取得し、成功時だけTTLなしで保持するため、失敗後は次のリクエストで再試行できます。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "如果原生应用必须把敏感操作交给系统浏览器处理，这个方案能帮助你在不传递完整登录凭据的前提下，设计短期授权和密钥管理流程。",
+            "ja": "ネイティブアプリからブラウザへ移る際に、再ログインの負担を抑えながら、漏洩時に使われる権限を限定するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-15-top-4",
+      "url": "https://zenn.dev/dmmdata/articles/dmm-metadata-management",
+      "source": "Zenn",
+      "topic": "大規模データ基盤のメタデータ管理",
+      "capturedAt": "2026-12-15T09:40:30.094905+09:00",
+      "snapshotSha256": "2877f834ba2db93d75299c2476fc674788e238ca5481f23ab36a19eb9ff50f74",
+      "accessNote": "著者は4チームで整備中のモノレポについて、catalogとdomain・cross-domainの構成、YAMLの型、差分CI、担当レビュー、STGから本番への配信手順を紹介した。Jaffle Shopは説明用の例で、実データの検証結果ではない。",
+      "originalTitle": "60超の事業・約6,500テーブルを支えるDMMのデータ基盤、OKFとモノレポでメタデータ管理を始めました",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "DMMの全社BigQuery基盤は60超の事業を対象とし、論理データ容量は約10PB、約8兆レコード、約6,500テーブルで、日々の取り込みパイプラインは約2,000本ある。",
+          "quote": "約8兆レコード・約6,500テーブル",
+          "locator": "L19 · はじめに",
+          "conditions": "DMMの導入は進行中。差分CIでは変更箇所を検査し、不明項目のunknownを認める。generatedとverifiedは別で、説明欄の一本化は著者の本命案にとどまり、セマンティックレイヤーの適用範囲も未確定。",
+          "usedIn": {
+            "zh": "DMM 的全公司 BigQuery 平台覆盖60多个业务，逻辑数据量约10 PB、约8万亿条记录、约6,500张表，每天运行约2,000条数据接入流水线。",
+            "ja": "DMMの全社BigQuery基盤には60を超える事業のデータが集まり、論理データ容量は約10PB、約8兆レコード、約6,500テーブルに達します。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "テーブルメタデータと業務知識を分けてモノレポに置き、パスごとの担当チームの代表者1名の承認でマージできる運用にした。",
+          "quote": "該当チームの代表者1名が承認すればマージできる",
+          "locator": "L300 · 複数チームで腐らせないための現実的な運用／1. PRは誰でも出せるが、レビュー責務はCODEOWNERSで分ける",
+          "conditions": "DMMの導入は進行中。差分CIでは変更箇所を検査し、不明項目のunknownを認める。generatedとverifiedは別で、説明欄の一本化は著者の本命案にとどまり、セマンティックレイヤーの適用範囲も未確定。",
+          "usedIn": {
+            "zh": "团队把表元数据与业务知识分开放进同一个代码仓库，按路径指定负责团队，由相关团队的一名代表批准即可合并。",
+            "ja": "テーブルメタデータと業務知識をモノレポ内で分け、パスごとの担当チームの代表者1名が承認すればマージできる運用にしました。",
+            "interview": "DMMでは、CODEOWNERSでパスごとに担当を決め、担当チームの代表者1名が承認した変更をマージします。ただし、そのまま本番には出しません。sync_to_agentがtrueのものだけをSTGで確認し、Release PRをマージしてタグを付けてから本番に同期します。Context Setは本番で使えないため、同期先はGCSです。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "DMMではContext Setを本番にまだ使えないため、配信対象だけをGCSへ同期し、STGで確認してRelease PRをマージした後にタグを切って本番へ反映する。",
+          "quote": "プレビュー機能は本番環境で使えない",
+          "locator": "L321 · 複数チームで腐らせないための現実的な運用／2. 配信フラグと Release Please で、AIに読ませるものを守る",
+          "conditions": "DMMの導入は進行中。差分CIでは変更箇所を検査し、不明項目のunknownを認める。generatedとverifiedは別で、説明欄の一本化は著者の本命案にとどまり、セマンティックレイヤーの適用範囲も未確定。",
+          "usedIn": {
+            "zh": "由于 DMM 暂时不能在生产环境使用预览中的 Context Set，团队只将标记为可分发的文件同步到 GCS，先在 STG 验证，合并发布 PR 后打标签并同步至生产环境。",
+            "ja": "DMMではプレビュー中のContext Setを本番に使えないため、配信対象だけをGCSへ同期しています。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "如果多个数据团队正在为分析 AI 整理业务知识，DMM 的实践提供了一种兼顾目录结构、审核责任和分阶段发布的方法，也展示了尚未解决的维护问题。",
+            "ja": "複数チームが管理するテーブルの仕様と分析上のルールを、利用者やAIが一貫して参照できるようにするためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-15-top-5",
+      "url": "https://zenn.dev/makadam1a/articles/ael-typescript-monorepo-design",
+      "source": "Zenn",
+      "topic": "AELによる設計ルールの検証",
+      "capturedAt": "2026-12-15T09:40:30.784971+09:00",
+      "snapshotSha256": "f6217c06073ee260d7490f28f8c9ecd0fd6cb4a8c38a8b8e9438c91c99280826",
+      "accessNote": "著者は禁止import、相対import、テストのロック粒度、ローカルフックの挙動を確かめた。ael reconcileでは127 owned / 0 unowned、strict・depthでは541/541、GitHub ActionsのCIでは約2秒（19 entities、541シンボル、33 verifiers）と報告した。",
+      "originalTitle": "AEL（Agentic Engineering Language）を 個人開発のリポジトリに導入してみた。",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "設計文書だけでは、コーディングエージェントが依存制約を見落としたり、テストの条件を緩めたりする場合があった。",
+          "quote": "設計上の約束が意図せず破られる",
+          "locator": "L12 · はじめに",
+          "conditions": "個人開発のTypeScriptモノレポでのAEL 0.2.0の結果。541/541は公開シンボルのカバレッジで、ロジックの正しさではない。AELは関数本体をロックせず、テストを実行せず、暗黙依存や未対応言語も対象外。ローカルフックは本番採用せず、CIとCODEOWNERSによるレビューを強制点とした。",
+          "usedIn": {
+            "zh": "只靠设计文档时，编程智能体有时会漏看依赖限制，或在测试失败后放宽断言。",
+            "ja": "設計文書だけでは、コーディングエージェントが依存制約を見落としたり、テストの条件を緩めたりする場合があります。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "ドメイン層からDBスキーマを読むimportを1行追加すると、ael checkはexit 1となり、設計判断の理由と却下案も表示した。",
+          "quote": "禁止依存を破ったときのエラー出力",
+          "locator": "L105 · 禁止 import 時のエラー出力",
+          "conditions": "個人開発のTypeScriptモノレポでのAEL 0.2.0の結果。541/541は公開シンボルのカバレッジで、ロジックの正しさではない。AELは関数本体をロックせず、テストを実行せず、暗黙依存や未対応言語も対象外。ローカルフックは本番採用せず、CIとCODEOWNERSによるレビューを強制点とした。",
+          "usedIn": {
+            "zh": "作者在领域层加入一行直接导入数据库模式的代码后，ael check 以退出码1结束，并显示设计理由及已经否决的替代方案。",
+            "ja": "ドメイン層からDBスキーマを読むimportを1行追加すると、ael checkはexit 1となり、設計判断の理由と却下案も表示しました。",
+            "interview": "まずimportの経路を確認します。AEL 0.2.0のinternalは仕様上の依存宣言を検査するので、strictでも相対パスでの越境を見逃しました。そこで呼び出し側にforbidsを明記します。ただし、パッケージ名経由の未公開サブパスは検知できず、package.jsonのexportsで制限します。テストはVitestで別に実行します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "AEL 0.2.0ではinternal指定だけだと実コードの相対importを通常・strict両方のcheckが見逃した。明示的なforbidsを追加すると、この越境を検知できた。",
+          "quote": "も exit 0 で検知されずに通過しました",
+          "locator": "L609 · 5. ハマりポイント／1. visibility = \"internal\" と相対 import",
+          "conditions": "個人開発のTypeScriptモノレポでのAEL 0.2.0の結果。541/541は公開シンボルのカバレッジで、ロジックの正しさではない。AELは関数本体をロックせず、テストを実行せず、暗黙依存や未対応言語も対象外。ローカルフックは本番採用せず、CIとCODEOWNERSによるレビューを強制点とした。",
+          "usedIn": {
+            "zh": "AEL 0.2.0 的 internal 约束针对 uses 等规格中的依赖声明。",
+            "ja": "AEL 0.2.0のinternalはusesなど仕様上の依存宣言を検査するもので、実コードの相対importは通常とstrictのどちらのael checkでも検知されませんでした。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "如果你使用编程智能体维护 TypeScript 项目，这次违规实验能帮助你判断哪些设计约束可以交给静态检查，哪些仍需要测试、包配置和人工审核。",
+            "ja": "コーディングエージェントが設計上の禁止事項を見落としたり、重要なテストを変更したりしたときに、レビュー前に検知するためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
