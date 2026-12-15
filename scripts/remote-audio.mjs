@@ -23,17 +23,17 @@ export async function inspectRemoteAssets(assets, base, fetcher = fetch, {
   await Promise.all(Array.from({ length: Math.min(8, queue.length) }, async () => {
     while (queue.length && !fatalError) {
       const [path, expected] = queue.shift();
-      const target = new URL(path, url);
+      const target = new URL(expected.url || path, url);
       const immutable = expected.sourcePath && path === versionedAudioKey(expected.sourcePath, expected.sha256);
       // Immutable playback URLs must be checked exactly as browsers request
       // them. A cache-busting query is used only for legacy mutable keys.
-      if (!immutable) target.searchParams.set('v', expected.sha256);
+      if (!immutable && !expected.url) target.searchParams.set('v', expected.sha256);
       try {
         for (let attempt = 1; attempt <= attempts; attempt += 1) {
           let issue;
           let retryError;
           try {
-            const response = await fetcher(target, { signal: AbortSignal.timeout(timeoutMs) });
+            const response = await fetcher(target, { redirect:'error', signal: AbortSignal.timeout(timeoutMs) });
             if (response.status === 404 || response.status === 410) {
               issue = { path, kind: 'missing', message: `${path}: HTTP ${response.status}` };
               await response.body?.cancel();
@@ -58,6 +58,7 @@ export async function inspectRemoteAssets(assets, base, fetcher = fetch, {
           }
           if (attempt === attempts) {
             if (retryError) throw retryError;
+            if (expected.url) throw Error('Shared source verification failed: '+issue.message);
             issues.push(issue);
           } else await sleep(delayMs * 2 ** (attempt - 1));
         }

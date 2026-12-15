@@ -1,4 +1,5 @@
 <script>
+  import { sourceUrl } from '../lib/recordingSource.mjs';
   import { configuredAudioAssetUrl, localAudioAssetUrl, versionAudioAssetUrl } from '../lib/audioUrl';
   import { createSpeechPlayback, fetchAudioManifest } from '../lib/speechPlayback';
 
@@ -16,7 +17,8 @@
         for (const items of [manifest?.interview, manifest?.review]) {
           for (const item of Array.isArray(items) ? items : []) {
             if (typeof item?.text === 'string' && typeof item?.audio === 'string' && /^[\w-]+\.mp3$/.test(item.audio)) {
-              map.set(normalize(item.text), versionAudioAssetUrl(configuredAudioAssetUrl('japanese', reportId, item.audio), item.audioSha256));
+              map.set(normalize(item.text), sourceUrl(manifest, reportId, item.audio, item.audioSha256)
+                || versionAudioAssetUrl(configuredAudioAssetUrl('japanese', reportId, item.audio), item.audioSha256));
             }
           }
         }

@@ -1,4 +1,5 @@
 <script>
+  import { sourceUrl } from '../lib/recordingSource.mjs';
   import { jlptReading } from '../lib/jlptReading';
   import { configuredAudioAssetUrl, localAudioAssetUrl, versionAudioAssetUrl } from '../lib/audioUrl';
   import { resolveLearningRecordingAsset, type LearningManifest } from '../lib/learningAudio';
@@ -23,7 +24,8 @@
       reading: button.dataset.vocabularyReading, text: button.dataset.speech || '',
     });
     if (!asset) return null;
-    const url = versionAudioAssetUrl(configuredAudioAssetUrl('japanese', asset.audioDate || date, asset.file), asset.sha256);
+    const url = sourceUrl(manifest, asset.audioDate || date, asset.file, asset.sha256)
+      || versionAudioAssetUrl(configuredAudioAssetUrl('japanese', asset.audioDate || date, asset.file), asset.sha256);
     const preferred = button.dataset.speechKind === 'word'
       ? jlptReading(manifest, asset.sha256, button.dataset.vocabularyReading) : undefined;
     if (preferred) button.dataset.audioFallback = url;

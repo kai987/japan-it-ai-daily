@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { publicationLinks } from './reuse-audio.mjs';
 import { versionedAudioKey } from '../src/lib/audioVersion.mjs';
 
 export const managedMp3Key = (key) => /^japanese\/\d{4}-\d{2}-\d{2}\/[\w-]+\.mp3$/.test(key);
@@ -15,7 +16,7 @@ export function immutableAudioAssets(assets, includeLegacy = false) {
     const sourcePath = expected.sourcePath || path;
     if (!managedMp3Key(sourcePath)) throw new Error(`Invalid local audio source: ${sourcePath}`);
     const value = { ...expected, sourcePath };
-    if (includeLegacy) result.set(sourcePath, value);
+    if (includeLegacy && !expected.url) result.set(sourcePath, value);
     result.set(versionedAudioKey(sourcePath, expected.sha256), value);
   }
   return result;
@@ -25,6 +26,7 @@ export function immutableAudioAssets(assets, includeLegacy = false) {
 // their legacy names, and old pages keep working through those original keys.
 export function stageAudioAssets(assets, staging, root = process.cwd()) {
   for (const [key, expected] of assets) {
+    if (expected.url) throw Error('Never upload external audio');
     const sourcePath = expected.sourcePath || key;
     if (!managedMp3Key(key) || !managedMp3Key(sourcePath)
       || (key !== sourcePath && key !== versionedAudioKey(sourcePath, expected.sha256))) throw new Error('Invalid staged audio mapping');
@@ -42,6 +44,7 @@ export function stageAudioAssets(assets, staging, root = process.cwd()) {
 
 export function stageChangedAudio(changedPaths, staging, root = process.cwd()) {
   const audio = new Map();
+  const shared = new Map();
   let manifests = 0;
   for (const path of new Set(changedPaths)) {
     if (!path.startsWith('public/audio/')) continue;
@@ -50,6 +53,13 @@ export function stageChangedAudio(changedPaths, staging, root = process.cwd()) {
     if (key.endsWith('.mp3')) {
       const bytes = readFileSync(join(root, path));
       if (!bytes.length) throw new Error(`${key}: empty recording`);
+      const dir = dirname(join(root,path));
+      if (!shared.has(dir)) shared.set(dir,publicationLinks(dir));
+      const link = shared.get(dir).get(key.split('/').at(-1));
+      if (link) {
+        if (link.sha256!==digest(bytes)) throw Error('Changed shared audio '+key);
+        continue;
+      }
       audio.set(key, { size: bytes.length, sha256: digest(bytes), sourcePath: key });
     } else {
       mkdirSync(dirname(join(staging, key)), { recursive: true });

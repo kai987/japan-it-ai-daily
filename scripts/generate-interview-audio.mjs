@@ -1,9 +1,9 @@
 import { annotateAudioFileVersions, synchronizeAudioFileVersions } from './audio-file-versions.mjs';
 import { parseInterview, parseReview } from './interview-audio-content.mjs';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { createReuse, encodeMp3 } from './reuse-audio.mjs';
+import { basename, join, resolve } from 'node:path';
 import {
   AUDIO_CACHE_VERSION,
   DEFAULT_MP3_FORMAT,
@@ -84,8 +84,6 @@ const synthesisSettings = () => ({
   speedScale: INTERVIEW_SPEED,
   intonationScale: 1.0,
   volumeScale: 1.0,
-  prePhonemeLength: 0.10,
-  postPhonemeLength: 0.12,
   outputSamplingRate: DEFAULT_MP3_FORMAT.sampleRate,
   outputStereo: false,
 });
@@ -101,8 +99,6 @@ const synthesize = async (text) => {
   query.speedScale = settings.speedScale;
   query.intonationScale = settings.intonationScale;
   query.volumeScale = settings.volumeScale;
-  query.prePhonemeLength = settings.prePhonemeLength;
-  query.postPhonemeLength = settings.postPhonemeLength;
   query.outputSamplingRate = settings.outputSamplingRate;
   if ('outputStereo' in query) query.outputStereo = settings.outputStereo;
 
@@ -115,17 +111,6 @@ const synthesize = async (text) => {
   });
   if (!response.ok) throw new Error(`synthesis failed: HTTP ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
-};
-
-const encodeMp3 = (wav, outputPath) => {
-  const tempPath = join(tmpdir(), `aivis-interview-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.wav`);
-  writeFileSync(tempPath, wav);
-  try {
-    const result = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tempPath, '-map_metadata', '-1', '-ac', '1', '-ar', String(DEFAULT_MP3_FORMAT.sampleRate), '-codec:a', 'libmp3lame', '-b:a', DEFAULT_MP3_FORMAT.bitrate, outputPath], { encoding: 'utf8' });
-    if (result.status !== 0) throw new Error(result.stderr || 'ffmpeg 转码失败');
-  } finally {
-    rmSync(tempPath, { force: true });
-  }
 };
 
 const pad = (value) => String(value).padStart(2, '0');
@@ -223,6 +208,7 @@ for (const date of targetDates) {
   const manifestPath = join(outputDir, 'interview-manifest.json');
   const previousManifest = readJsonIfExists(manifestPath);
   const previousRecords = previousAudioRecords(previousManifest);
+  const reuse = createReuse(root, date, { ...voiceFingerprint, name: speaker.name, style: style.name }, previousManifest);
   previousAudioRecordsCache = previousRecords;
   const legacyConfigMatches = legacyManifestMatchesConfig(previousManifest);
 
@@ -247,17 +233,26 @@ for (const date of targetDates) {
       && previous.text === text
     );
 
-    if (isReusableAudio({
+    // Preserve previously published speech after the switch to engine-default padding.
+    const preserved = !force && legacyConfigMatches && previous?.text === text && existsSync(path)
+      && previous.hash === createAudioTaskHash({scope, text, voice: voiceFingerprint, format: DEFAULT_MP3_FORMAT,
+        synthesis: { ...synthesisSettings(), prePhonemeLength: .10, postPhonemeLength: .12 } });
+    if (preserved || isReusableAudio({
       force,
       filePath: path,
       expectedHash,
       previousHash: previous?.hash,
       legacyMatches,
     })) {
+      reuse.retained(file,path);
       skipped += 1;
       if (legacyMatches) migrated += 1;
       console.log(`SKIP ${file}${legacyMatches ? '  [cache migrated]' : '  [hash match]'}`);
-      return { audioHash: expectedHash, reused: true };
+      return { audioHash: preserved ? previous.hash : expectedHash, reused: true };
+    }
+    if (await reuse.copy(file, path, text, INTERVIEW_SPEED)) {
+      skipped += 1;
+      return { audioHash: expectedHash, reused: false };
     }
 
     console.log(`${existsSync(path) ? 'REGEN' : 'GEN  '} ${file}  ${text}`);
@@ -335,6 +330,7 @@ for (const date of targetDates) {
     review: manifestReview,
   };
   annotateAudioFileVersions(manifest, join(root, 'public', 'audio', 'japanese'));
+  reuse.attach(manifest);
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
   console.log(`完成 ${date}：生成/更新 ${generated} 个，跳过 ${skipped} 个，迁移 hash ${migrated} 个。`);
   totalGenerated += generated;

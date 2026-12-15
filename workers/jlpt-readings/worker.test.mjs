@@ -38,3 +38,20 @@ test('each daily reading is backed by an approved range',()=>{
     assert.equal(clips[sha][2],length);
   }
 });
+
+import { resolveClip } from './catalog.mjs';
+import { validJlptPath } from '../../scripts/jlpt-catalog.mjs';
+
+test('v2 resolves only pinned shards and matching text plus byte hashes',async()=>{
+  const text='めんじょ';
+  const bytes=Buffer.from('changed');
+  const binding='ebf2802cd28d91f373ad021fc8a6d5c524457b8bf2ef5e8279539fbfd99c502c';
+  const key='ebd211b86d6c3740ce3769941e290f6928a86515b973ab21ff2b3fa38b743be7';
+  const sha='6ed1affb8bfd752a41a09d22ac9186623f804f42e3981eebbd784f486a9c9711';
+  const path='v2/'+binding+'/'+key+'--'+sha+'.mp3';
+  assert(validJlptPath(text,path,sha));
+  assert(!validJlptPath(text+'う',path,sha));
+  assert(!validJlptPath(text,path,key));
+  assert.equal(await resolveClip(key,key,sha,()=>assert.fail('untrusted shard')),undefined);
+  await assert.rejects(resolveClip(binding,key,sha,async()=>new Response(bytes)),/Invalid index/);
+});

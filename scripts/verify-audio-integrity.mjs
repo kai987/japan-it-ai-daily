@@ -1,3 +1,4 @@
+import { checkedSource } from './reuse-audio.mjs';
 import { DEFAULT_MP3_FORMAT, verifyReleaseMp3 } from './audio-cache.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -49,6 +50,7 @@ export const collectAudioAssets = (root) => {
     .filter((name) => /^\d{4}-\d{2}-\d{2}\.md$/.test(name) && name.slice(0, 10) >= policy.from).sort();
   if (!dates.length) throw new Error('No report dates to verify');
   const assets = new Map();
+  const references = new Map();
   const assetsByDate = new Map();
   const pendingDates = [];
   let browserTtsCards = 0;
@@ -106,6 +108,21 @@ export const collectAudioAssets = (root) => {
     }
 
     browserTtsCards += learning.items.filter((item) => item.playback === 'browser-tts').length;
+    for (const m of [learning,interview]) {
+      const used = new Set();
+      for (const row of [...m.items??[],...m.grammar??[],...m.interview??[],...m.review??[]]) {
+        const origin = row.audioDate || date;
+        for (const [field,text] of [['word',row.reading||row.term],['example',row.exampleJa],['audio',row.text]]) {
+          const file = row[field];
+          if (!file) continue;
+          const url = checkedSource(m, origin, file, row[field+'Sha256'], text);
+          const key = origin+'/'+file;
+          if (origin!==date && references.get(key)!==url) throw Error('Inconsistent review source '+key);
+          if (url) { references.set(key,url); used.add(key); }
+        }
+      }
+      if (used.size!==Object.keys(m.reuse??{}).length) throw Error('Orphaned reuse metadata');
+    }
     const recordingAssets = [
       ...interview.interview.map((item) => ({ audioDate: date, filename: item.audio, sha256: item.audioSha256 })),
       ...interview.review.map((item) => ({ audioDate: date, filename: item.audio, sha256: item.audioSha256 })),
@@ -125,7 +142,8 @@ export const collectAudioAssets = (root) => {
       verifyReleaseMp3(bytes, path);
       const actualHash = digest(bytes);
       if (sha256 !== undefined && sha256 !== actualHash) throw new Error(`${path}: manifest file SHA-256 mismatch`);
-      assets.set(path, { sha256: actualHash, size: bytes.length, sourcePath: path });
+      const url = references.get(audioDate+'/'+filename);
+      assets.set(path, { sha256: actualHash, size: bytes.length, sourcePath: path, ...(url ? {url} : {}) });
       dateAssets.add(path);
     }
     assetsByDate.set(date, dateAssets);

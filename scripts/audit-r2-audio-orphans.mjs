@@ -3,6 +3,7 @@ import { join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { versionedAudioKey } from '../src/lib/audioVersion.mjs';
+import { publicationLinks } from './reuse-audio.mjs';
 import { managedMp3Key } from './audio-publication.mjs';
 
 const MANAGED_PREFIX = 'japanese/';
@@ -19,12 +20,17 @@ export function listLocalAudioKeys(root = process.cwd()) {
   const base = join(root, 'public', 'audio');
   const keys = [];
   const walk = (dir) => {
+    const shared = /^\d{4}-\d{2}-\d{2}$/.test(dir.split(sep).at(-1)) ? publicationLinks(dir) : new Map();
     for (const name of readdirSync(dir)) {
       const full = join(dir, name);
       const stat = statSync(full);
       if (stat.isDirectory()) walk(full);
       else if (stat.isFile()) {
         const key = normalizeKey(relative(base, full).split(sep).join('/'));
+        if (shared.has(name)) {
+          if (createHash('sha256').update(readFileSync(full)).digest('hex')!==shared.get(name).sha256) throw Error('Invalid shared copy');
+          continue;
+        }
         keys.push(key);
         if (managedMp3Key(key)) {
           const hash = createHash('sha256').update(readFileSync(full)).digest('hex');

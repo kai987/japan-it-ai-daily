@@ -6,3 +6,8 @@ preview_urls = false
 [[r2_buckets]]
 binding = "AUDIO"
 bucket_name = "jlpt-morioki-audio"
+
+[assets]
+directory = "./indices"
+binding = "INDICES"
+run_worker_first = true
