@@ -35,10 +35,13 @@ jobs:
           node-version: 24
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --prefer-offline
       - name: Load and validate publication request
         run: |
           git fetch --no-tags origin automation/daily-publish-request:refs/remotes/origin/automation/daily-publish-request
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            test "$(git rev-parse origin/automation/daily-publish-request)" = "$GITHUB_SHA"
+          fi
           git show origin/automation/daily-publish-request:.github/daily-publication-request.json > /tmp/daily-publication-request.json
           node scripts/daily-publisher.mjs validate /tmp/daily-publication-request.json >/dev/null
           node scripts/daily-publisher.mjs env /tmp/daily-publication-request.json >> "$GITHUB_ENV"
@@ -76,7 +79,7 @@ jobs:
       - name: Audit dependencies
         run: npm audit --audit-level=high
       - name: Verify publication state machine
-        run: node --test tests/publication/recovery.node.mjs tests/publication/request.node.mjs tests/publication/publisher-origin.node.mjs
+        run: node --test tests/publication/recovery.node.mjs tests/publication/request.node.mjs tests/publication/publisher-origin.node.mjs tests/publication/browser-proof.node.mjs
       - name: Type check
         run: npm run check
       - name: Verify content integrity
@@ -94,15 +97,28 @@ jobs:
       - name: Run unit tests
         run: npm test
       - name: Build candidate
-        run: npm run build
-      - name: Install browser
-        run: npx playwright install --with-deps chromium
-      - name: Fast report speech smoke
-        run: npm run test:browser:speech-smoke
-      - name: Full browser regression
-        run: npm run test:browser
+        run: GITHUB_SHA="$DRAFT_COMMIT" npm run build
       - name: Strip CDN-hosted MP3 from artifact
         run: npm run audio:strip-dist
+      - name: Verify exact draft browser coverage
+        id: proof
+        run: node scripts/browser-proof.mjs reuse /tmp/daily-publication-request.json
+      - name: Restore Chromium downloads
+        if: steps.proof.outputs.reused != 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-shell-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+      - name: Install browser
+        if: steps.proof.outputs.reused != 'true'
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Fast report speech smoke
+        if: steps.proof.outputs.reused != 'true'
+        run: npm run test:browser:speech-smoke
+      - name: Full browser regression
+        if: steps.proof.outputs.reused != 'true'
+        run: >-
+          npm run test:browser -- --grep-invert '(?:^|[ /])speech-smoke[.]spec[.]ts(?:[: ]|$)'
       - name: Verify CSP
         run: npm run security:check
       - name: Commit and fast-forward main
@@ -114,6 +130,8 @@ jobs:
           }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          test "$(git ls-remote origin refs/heads/automation/daily-publish-request | cut -f1)" = "$(git rev-parse origin/automation/daily-publish-request)"
+          git diff --exit-code --quiet
           git add --pathspec-from-file=/tmp/daily-publication-paths.txt
           git diff --cached --quiet && { echo "request produces no publication change"; exit 1; }
           git commit -m "content: publish verified Japan IT/AI daily $TARGET_DATE" \
