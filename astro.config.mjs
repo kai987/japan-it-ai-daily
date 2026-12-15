@@ -72,7 +72,7 @@ export default defineConfig({
         "form-action 'none'",
         "img-src 'self' data: blob:",
         "font-src 'self' data:",
-        `media-src 'self'${externalAudioOrigin ? ` ${externalAudioOrigin}` : ''}`,
+        `media-src 'self' https://kai-jlpt-readings.kai987.workers.dev${externalAudioOrigin ? ` ${externalAudioOrigin}` : ''}`,
         "connect-src 'self' https://kai987.github.io",
         "worker-src 'none'",
         "manifest-src 'self'",

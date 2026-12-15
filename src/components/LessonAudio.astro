@@ -1,4 +1,5 @@
 <script>
+  import { jlptReading } from '../lib/jlptReading';
   import { configuredAudioAssetUrl, localAudioAssetUrl, versionAudioAssetUrl } from '../lib/audioUrl';
   import { resolveLearningRecordingAsset, type LearningManifest } from '../lib/learningAudio';
   import { createSpeechPlayback, fetchAudioManifest } from '../lib/speechPlayback';
@@ -12,6 +13,7 @@
 
   function markBrowserSpeech(button: HTMLButtonElement) {
     delete button.dataset.audio;
+    delete button.dataset.audioFallback;
     button.dataset.audioProvider = 'browser-tts';
     button.title = document.documentElement.lang.startsWith('ja') ? 'ブラウザーの日本語音声で朗読' : '浏览器日语朗读';
   }
@@ -22,10 +24,14 @@
     });
     if (!asset) return null;
     const url = versionAudioAssetUrl(configuredAudioAssetUrl('japanese', asset.audioDate || date, asset.file), asset.sha256);
-    button.dataset.audio = url;
+    const preferred = button.dataset.speechKind === 'word'
+      ? jlptReading(manifest, asset.sha256, button.dataset.vocabularyReading) : undefined;
+    if (preferred) button.dataset.audioFallback = url;
+    else delete button.dataset.audioFallback;
+    button.dataset.audio = preferred || url;
     button.dataset.audioProvider = 'aivis';
     button.title = `AivisSpeech · ${manifest.voice?.name || 'AivisSpeech'}${manifest.voice?.style ? ` · ${manifest.voice.style}` : ''}`;
-    return url;
+    return button.dataset.audio;
   }
   buttons.forEach(markBrowserSpeech);
   const manifestReady = (async () => {

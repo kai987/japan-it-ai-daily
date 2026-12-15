@@ -88,17 +88,24 @@ export function createSpeechPlayback(options: PlaybackOptions = {}) {
     }
   };
 
-  const playAudio = (button: HTMLButtonElement, text: string, url: string, request: number) => {
+  const playAudio = (button: HTMLButtonElement, text: string, url: string, request: number, original?: string) => {
     if (!isCurrent(request, button)) return;
     const audio = new Audio(url);
     activeAudio = audio;
     setActive(button);
     let fallbackStarted = false;
+    const timeout = original ? window.setTimeout(() => fallback(), 6000) : undefined;
+    audio.addEventListener('playing', () => clearTimeout(timeout), { once: true });
     const fallback = () => {
       if (fallbackStarted || !isCurrent(request, button) || activeAudio !== audio) return;
       fallbackStarted = true;
+      clearTimeout(timeout);
       activeAudio = null;
       audio.pause();
+      if (original && original !== url) {
+        playAudio(button, text, original, request);
+        return;
+      }
       options.onRecordingError?.(button);
       speakFallback(button, text, request);
     };
@@ -121,7 +128,7 @@ export function createSpeechPlayback(options: PlaybackOptions = {}) {
     let url: string | null = null;
     try { url = await recording(); } catch { /* Use browser speech on invalid/unavailable manifests. */ }
     if (!isCurrent(request, button)) return;
-    if (url) playAudio(button, text, url, request);
+    if (url) playAudio(button, text, url, request, button.dataset.audioFallback);
     else speakFallback(button, text, request);
   };
   // Remains registered after bfcache restores so every pagehide stops playback.

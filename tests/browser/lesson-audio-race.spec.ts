@@ -166,3 +166,20 @@ test('mobile lesson loading preserves button dimensions and can be cancelled', a
   await expect(buttons.nth(0).locator('[data-audio-loading]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('reviewed full reading prefers JLPT and falls back to the original recording on failure', async ({ page }) => {
+  const requested: string[] = [];
+  await page.route(/\.mp3(?:\?|$)/, async route => {
+    requested.push(route.request().url());
+    await route.abort();
+  });
+  await page.goto('/japan-it-ai-daily/japanese/2026-12-15/');
+  const button = page.locator('.speech-button[data-speech-kind="word"]').first();
+  await expect(button).toHaveAttribute('data-audio-fallback', /vocab-01(?:--[a-f0-9]{64}\.mp3|\.mp3\?v=[a-f0-9]{64})$/);
+  const backup = await button.getAttribute('data-audio-fallback');
+  const first = await button.getAttribute('data-audio');
+  expect(first).toMatch(/^https:\/\/kai-jlpt-readings\.kai987\.workers\.dev\/v1\/[a-f0-9]{64}\.mp3$/);
+  await button.click();
+  await expect(button).toHaveAttribute('data-audio-provider', 'browser-tts');
+  expect([...new Set(requested)]).toEqual([first, backup]);
+});

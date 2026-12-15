@@ -1,7 +1,9 @@
 /** Never infer a vocabulary recording from its current display index. */
 type RecordingVersions = { wordSha256?: string; exampleSha256?: string };
 export type LearningManifest = {
-  voice?: { name?: string; style?: string };
+  voice?: { name?: string; style?: string; styleId?: number; speakerUuid?: string; modelVersion?: string };
+  settings?: { wordSpeed?: number; intonationScale?: number };
+  format?: { container?: string; sampleRate?: number; channels?: number; bitrate?: string };
   items?: ({ term: string; reading: string; exampleJa: string; word?: string | null; example?: string | null; playback?: string; studyKind?: 'new' | 'review'; identity?: string; firstIntroducedDate?: string; audioDate?: string } & RecordingVersions)[];
   grammar?: ({ pattern?: string; exampleJa: string; example?: string | null; playback?: string; studyKind?: 'new' | 'review'; identity?: string; firstIntroducedDate?: string; audioDate?: string } & RecordingVersions)[];
 };
