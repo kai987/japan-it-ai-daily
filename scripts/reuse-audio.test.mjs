@@ -1,4 +1,16 @@
-import { it,expect } from 'vitest';
+import { it,expect,vi } from 'vitest';
+// Routing tests run in content-only jobs too. Isolate the external decoder,
+// retaining the real digest, minimum duration and RMS checks.
+vi.mock('node:child_process', async importOriginal => ({
+  ...await importOriginal(),
+  execFileSync: (binary, args, options) => {
+    expect(binary).toBe('ffmpeg');
+    expect(args).toContain('-xerror');
+    expect(args).toContain('s16le');
+    expect(options.input).toEqual(bytes);
+    return Buffer.alloc(44100, 16);
+  },
+}));
 import { readFileSync } from 'node:fs';
 import { dailyHistory, library } from './speech-library.mjs';
 import { digest } from './jlpt-catalog.mjs';
