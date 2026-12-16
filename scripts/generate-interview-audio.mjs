@@ -1,7 +1,8 @@
 import { annotateAudioFileVersions, synchronizeAudioFileVersions } from './audio-file-versions.mjs';
 import { parseInterview, parseReview } from './interview-audio-content.mjs';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { renderQueue } from './speech-queue.mjs';
 import { createReuse, encodeMp3 } from './reuse-audio.mjs';
 import { basename, join, resolve } from 'node:path';
 import {
@@ -88,8 +89,8 @@ const synthesisSettings = () => ({
   outputStereo: false,
 });
 
-const synthesize = async (text) => {
-  const queryUrl = new URL(`${ENGINE_URL}/audio_query`);
+const synthesize = async (text, endpoint = ENGINE_URL) => {
+  const queryUrl = new URL(`${endpoint}/audio_query`);
   queryUrl.searchParams.set('text', text);
   queryUrl.searchParams.set('speaker', String(STYLE_ID));
   const queryResponse = await fetch(queryUrl, { method: 'POST' });
@@ -102,7 +103,7 @@ const synthesize = async (text) => {
   query.outputSamplingRate = settings.outputSamplingRate;
   if ('outputStereo' in query) query.outputStereo = settings.outputStereo;
 
-  const synthesisUrl = new URL(`${ENGINE_URL}/synthesis`);
+  const synthesisUrl = new URL(`${endpoint}/synthesis`);
   synthesisUrl.searchParams.set('speaker', String(STYLE_ID));
   const response = await fetch(synthesisUrl, {
     method: 'POST',
@@ -216,6 +217,11 @@ for (const date of targetDates) {
   let answerIndex = 0;
   let reviewIndex = 0;
   let generated = 0;
+  let seconds = 0;
+  const queue = [];
+  const managed = requestedDate && !force && !generateAll && process.env.AIVIS_SESSION_FD
+    && process.env.AIVIS_SERIAL !== '1' && ENGINE_URL === DEFAULT_ENGINE_URL && STYLE_ID === DEFAULT_STYLE_ID;
+
   let skipped = 0;
   let migrated = 0;
   const manifestInterview = [];
@@ -257,7 +263,12 @@ for (const date of targetDates) {
 
     console.log(`${existsSync(path) ? 'REGEN' : 'GEN  '} ${file}  ${text}`);
     try {
-      encodeMp3(await synthesize(text), path);
+      if (managed) {
+        queue.push({text, path, voice:voiceFingerprint, settings:synthesisSettings()});
+      } else {
+        encodeMp3(await synthesize(text), path);
+        seconds += readFileSync(path).length/12000;
+      }
       generated += 1;
       return { audioHash: expectedHash, reused: false };
     } catch (error) {
@@ -304,6 +315,14 @@ for (const date of targetDates) {
     });
   }
 
+  if (queue.length) {
+    const scratch = execFileSync('git',['rev-parse','--path-format=absolute','--git-path','speech-cache/'+date],{encoding:'utf8'}).trim();
+    mkdirSync(scratch,{recursive:true,mode:0o700});
+    const stats = await renderQueue(queue,synthesize,scratch);
+    console.log('AIVIS_COUNT_JSON='+JSON.stringify(stats));
+  } else if (process.env.AIVIS_SESSION_FD) {
+    console.log('AIVIS_COUNT_JSON='+JSON.stringify({count:generated,seconds}));
+  }
   const changed = generated > 0 || migrated > 0 || !previousManifest;
   const manifest = {
     date,

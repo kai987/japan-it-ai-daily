@@ -240,6 +240,7 @@ for (const date of targetDates) {
   const manifestItems = [];
   const manifestGrammar = [];
   let generated = 0;
+  let seconds = 0;
   let skipped = 0;
   let migrated = 0;
 
@@ -279,6 +280,7 @@ for (const date of targetDates) {
     try {
       const wav = await synthesize(text, kind);
       encodeMp3(wav, path);
+      seconds += readFileSync(path).length/12000;
       generated += 1;
       return expectedHash;
     } catch (error) {
@@ -383,6 +385,7 @@ for (const date of targetDates) {
     });
   }
 
+  if (process.env.AIVIS_SESSION_FD) console.log('AIVIS_COUNT_JSON='+JSON.stringify({count:generated,seconds}));
   const changed = generated > 0 || migrated > 0 || pruned > 0 || !previousManifest;
   const manifest = {
     date,
