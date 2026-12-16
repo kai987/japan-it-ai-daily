@@ -1,6 +1,6 @@
 {
   "date": "2026-10-08",
-  "generatedAt": "2026-12-14T09:01:18.628Z",
+  "generatedAt": "2026-12-16T04:19:50.090Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIエージェントへ作業を委任するとき、処理の深さをどう調整し、確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "03390b7ca219e3c0d0b1cf1e1d91f2947414f995a91312a6161171ff515e3b66",
-      "audioSha256": "7a231d6e02bb8a6fceb3e2c4c4f35acefb8c01e94a825c5bffaf6d5ea3960e24",
-      "durationSeconds": 6.547
+      "audioHash": "40eee00571917f03a0efa197dab414e48cbf679f23c301d077371da32e4b6fc5",
+      "audioSha256": "ba58f4f5a9872221b38d21ac2567a023f2308160c1c31660b720631815743218",
+      "durationSeconds": 6.505
     },
     {
       "index": 1,
       "type": "answer",
       "text": "作業に合わせて調整しますが、指定した設定と実際の品質を分けて確認します。Claude Codeでは、Agentのeffortで処理の深さを指定できます。ただし、記事の実験ではultraは拒否され、自己申告も指定と一致しない例がありました。実行記録と子エージェントのメタデータで設定を確かめ、成果物の正しさは別に評価します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "596f3601e09ffffd9b34d9042a861593dd343316c5b278a637bd7e463fa1514e",
-      "audioSha256": "3599110b2001e9926838b31dbfc48f307a95a3de7cf8b63e948fb974893cdc23",
-      "durationSeconds": 25.204,
+      "audioHash": "49b5bec2c059b64f776fef4a1b4a54dd1e65884b2d254322471d961cd3ecadcc",
+      "audioSha256": "c4a44086f59d32ed1997795b56498a370fc22655a0e3efe08181c3c0bd49871f",
+      "durationSeconds": 25.13,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "複数のAWSアカウントで、共通AMIの状態をどう管理しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "41f3711dfcd4fcacb599718e56c4c44a408b4a9be0cdef21f25614d9c8ee78a5",
-      "audioSha256": "7748c654a983089fc3c300deb2eab497ebbdf3aa264223f85323c1fe4cbd1ebe",
-      "durationSeconds": 5.409
+      "audioHash": "06b711a41e1abb93df00c70ea7ce924d96b8d39bc71940197e782824209e04ed",
+      "audioSha256": "335ce4402881c535d2c01cfe322717bc1b785661de8491e6dd1f7ad9bfee3b54",
+      "durationSeconds": 5.381
     },
     {
       "index": 2,
       "type": "answer",
       "text": "所有者が状態を管理し、利用側はその情報を確認して使います。記事ではec2:SharedTag/を付けたタグが別アカウントにも見え、利用側の変更と削除はAccessDeniedになりました。承認済みから非推奨への変更も約5秒で見えましたが、一回の観測です。タグが付いたことと起動を禁止できることは別なので、利用前に状態を判定する処理も設けます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "e5b37b237f41a0148bd84ca5395249082d39a0da4572a6665e4e1cd6c2b1583d",
-      "audioSha256": "288a09966ea8a5e6425adb1d50da3942443ecd735a82644b1729077d97152ee4",
-      "durationSeconds": 27.852,
+      "audioHash": "cfdc1e79315717f7b2596e97750bfc30c6f02606f1b11fc2c1d3c81af6c66385",
+      "audioSha256": "6a9c748f43950599668968aa574cde2107251105f36cd3fd284ce5d9ebd15655",
+      "durationSeconds": 27.533,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "LTE回線の機器へVPNで接続できても、配下の端末に届かない場合は何を確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "578ed48e75662b7cc8f1f5cdffb96306306d019c343da704cb0d6591138457da",
-      "audioSha256": "e13e43555bc2963056805953b46073063d6ac16a59ca459c5adf21387337cb14",
-      "durationSeconds": 8.08
+      "audioHash": "fb497b150f21a37ac55c3728f664f221b82e6ffd3dc97776a0008536afdb52e1",
+      "audioSha256": "5aea9eb3e27e8390dc162c6127ef522412c37898cb7269eded493d0e69ca1bd3",
+      "durationSeconds": 8.176
     },
     {
       "index": 3,
       "type": "answer",
       "text": "トンネルの接続と、その先への経路を分けて調べます。RUT956の記事では、Lightsailをハブにして、AllowedIPsへVPN用とLAN用の両方の範囲を設定しました。PersistentKeepaliveは25秒です。LAN端末への通信とカメラ映像も確認しています。ただし短い接続試験なので、長期の安定性は別に確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "b51f593aa723b83c23eb6cd020cd507f29030bc8d5adeecf8b5d1a43f71464ae",
-      "audioSha256": "60d8645b8f9878269b2674d4ba1d51885c9d563e4b928d274d5b9a9d41a6d8f1",
-      "durationSeconds": 25.428,
+      "audioHash": "f03da79ce16b3f2aac0fe3d3af2209ac8fddf8eb518619ff89bf1aaac57b2c9e",
+      "audioSha256": "d2203963246de73b5c3446134f3523b7b465aca8d8b5f3704a4614cf779d0d76",
+      "durationSeconds": 25.6,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "東京のAPIへ送ったAI処理が、日本国内で実行されたとどう確かめますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "c1297064992c03c9d8234d55929c0020c367534441747e9064072ad7ffec906e",
-      "audioSha256": "ba77f8417d0840594016da6d54df4772ead52e4a539599020c8019cbfcf0e479",
-      "durationSeconds": 6.408
+      "audioHash": "078dfecaa0d5f749e6621d1837925a79870cb0db297ad0b0b6f24593cc736b0b",
+      "audioSha256": "8db8417be3f269c4db6f62928512e32917a42032a6fea2b46c0d5fb750d1f9e0",
+      "durationSeconds": 6.426
     },
     {
       "index": 4,
       "type": "answer",
       "text": "接続先だけで判断せず、実行記録を見ます。Haiku 5.5の記事では、東京からConverseを呼んでも、JPとGlobalで実行先が異なりました。CloudTrailのinferenceRegionでは、JPは東京、Globalは米国東部でした。リソースARNは両方とも東京なので、それだけでは判断できません。一回の観測を保証にせず、地域の条件に合わせて選びます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "92c8d351a44d89dafe2e1113531b5838383e14d22f2b8b503fd4a8e3c05e355b",
-      "audioSha256": "cac75148639dd179f172af0b4788f5edc865528424c72009029bfa424ec53287",
-      "durationSeconds": 27.621,
+      "audioHash": "cad8aee71bc443a0aa1d6d47b4dcbd9197cacf042c15ace3e6c9738bfd957a9d",
+      "audioSha256": "9a7f9ae6eb8f20abece0f147e2fbdfe23036e93a1a90d72d74bd077c19070fe1",
+      "durationSeconds": 27.82,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Next.jsで初期JavaScriptを減らすとき、遅延読み込みのどこに注意しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "ff4b0fc908967a730acc4581a81912bafe3b0f697b9f9781baccb79acd822e77",
-      "audioSha256": "671954319a936cdc7c25f182d0df15eac7e01ec01348bd643b7a93ca970c3dc1",
-      "durationSeconds": 6.268
+      "audioHash": "c5ab86ad5618c0e3ca59c0bbf33d9335d33e84722e03d72b69ae493656757bbc",
+      "audioSha256": "4eac72515287f6f1350e3c008e0d346b055ba6c68baa2405c108b30c08c1765e",
+      "durationSeconds": 6.322
     },
     {
       "index": 5,
       "type": "answer",
       "text": "分割しただけでなく、必要になるまでマウントしないことを確認します。記事ではnext/dynamicを使っても、閉じたダイアログが常時マウントされていました。useMountAfterFirstOpenで初回だけ遅らせ、閉じるときの約200ミリ秒のアニメーションは残しています。ただし初回の待ち時間や古いチャンクの404は残ります。ダイアログ内で失敗を受け止め、入力を守ります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "472bdbb9cd6b52eb7b7a437f1123c6faacb942d91f440e4e5b8dfe0c2b2a58cb",
-      "audioSha256": "f576ad701a156b61f05e5ed06cf7d8a94c09e7c477885724f86181f37e6b5e59",
-      "durationSeconds": 27.84,
+      "audioHash": "cfb10d2edd03b5167adac42e6a50acaf980068480933c1a54ef0be5a939a8bf0",
+      "audioSha256": "9daac76df79807ee7ec6d5c4ed08dad7a9ff7b6aac7e695f29b0bb94cc414a51",
+      "durationSeconds": 27.794,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "設定やラベルを確認しただけで、結果も正しいと言えますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "6c4659323a712c6673e44e79d36fbc636b1bd8ebc5c64b87aa697bd28f68d530",
-      "audioSha256": "5c9d99adb1c7429ff329018c892404fe4d7557a04b972adb73f2cd351d0bf13d",
-      "durationSeconds": 4.759
+      "audioHash": "4b67892eb2c09df5df10177d13301e3f84a11fb2753ceee6327e1a5b419814bc",
+      "audioSha256": "b3ea40ae69eefe35361526499ea36ea45afd7a4490870fef39b5292711a791d4",
+      "durationSeconds": 4.702
     },
     {
       "index": 2,
       "text": "入口への接続と、その先の実行結果をどう切り分けますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "38d3a528792270e532d66802c574b2f9358f345922b415fc3ea4ebecbd10ee63",
-      "audioSha256": "777e6b65f7cf967caa2825a7e49341f8d2dce255505542cafe2d1b8e2435cb54",
-      "durationSeconds": 5.17
+      "audioHash": "8e97290b2a3c9035e73f36f717e5c2975fc910bc1b671d3b06b570bd4758a47b",
+      "audioSha256": "4e58ecb09c48d3ef0f2eb614bb80b8bd49e056d153257d40e63d867179afb413",
+      "durationSeconds": 5.277
     },
     {
       "index": 3,
       "text": "初期JSの削減結果を比較するとき、何を揃えますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "21004aff36e61573bc8c7ac6eab72ee031e18c008cd5eccbb742adfd8421277b",
-      "audioSha256": "f23bfeadcdd6a85d047cc5129dc04cc2164d1262b4d3f1910117f72c1608ca9c",
-      "durationSeconds": 4.829
+      "audioHash": "c0f5fc659fb4799381c8e74c95a5e28ec56a3e54767f41b760abe37942cf7247",
+      "audioSha256": "5597f64f5425b1128c32931344efd3f80d4dd01e86dc15e709cf193eb585f268",
+      "durationSeconds": 4.937
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:55.822Z"
+  "durationMeasuredAt": "2026-12-16T04:20:13.123Z"
 }

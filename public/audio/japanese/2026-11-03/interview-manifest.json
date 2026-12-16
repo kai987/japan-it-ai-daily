@@ -1,6 +1,6 @@
 {
   "date": "2026-11-03",
-  "generatedAt": "2026-12-14T09:34:21.950Z",
+  "generatedAt": "2026-12-16T04:19:50.116Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "大きなAIスキルを、非エンジニアが使う画面へ移すとき、何を設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "8a4cdc3ba7454972568c8491ea76f4b53e10476c1bde08f6d6a4f075b7aabcf2",
-      "audioSha256": "2b3b76aed430f8a3ec6364e5bc08a8c4c83de125a1a0769691b56a953c43b4f0",
-      "durationSeconds": 5.957
+      "audioHash": "d9fc75790da831aa42d98985e242f55a82ca6ebe088e0e953d11725bd6b59dc5",
+      "audioSha256": "cede13aa28ade87176b090c8f809316e0ca4c4f83830f89e5e400f5fd1ee40d4",
+      "durationSeconds": 6.06
     },
     {
       "index": 1,
       "type": "answer",
       "text": "大きなスキルは起動部分とライブラリに分け、Figmaのテキストノードから元のファイルを復元します。長い戻り値をAIに書き写させず、Pythonが保存された全文を直接読み、件数とハッシュを照合する点が大切です。ただし、実行環境の入れ替わりや古い読み取りは別の問題なので、実行単位の確認と再開手順を用意し、ライブラリの編集権限も絞ります。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "d49fb5c5599420f108bf3695de18783870163518be446229681e75d99030bc27",
-      "audioSha256": "3a16589ff14ee554a29df54ea1c13877a4b5e7daee7ce153c736b71ef3d277d4",
-      "durationSeconds": 27.421,
+      "audioHash": "504b9c33cbca16b2c897cf9996c501bdbb32a87037612bd449f2754796ee88fe",
+      "audioSha256": "23cdc747cfb2ad61639761be34b41df76bf522b97b774831fe7c414e20f5c21c",
+      "durationSeconds": 27.246,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "開発工程ごとにAIモデルを選ぶなら、どのように比較しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "1c3cd6db6af6efd4c7a835cd3279d43cea7667ee2b2f50198bd675a31e0f7453",
-      "audioSha256": "6f19897a3d53e781c6ced569ebb047d7feff60125b4014d398b1ea142a4d4405",
-      "durationSeconds": 5.235
+      "audioHash": "1982ac5ab6eecdf372012f60a1a2f0730ff09d7cfd0986165184d5e13bdd69d5",
+      "audioSha256": "a5a50c4fccf1903717671af00ec62056b21a569e2a55f5a7b5725205ffb25d98",
+      "durationSeconds": 5.198
     },
     {
       "index": 2,
       "type": "answer",
       "text": "実装と上流の文書作成を分けて比べます。記事では、小さな実装9題はmedium以上で満点でしたが、大きな既存コードの計画や仕様では差が出ました。隠しテストと変異テストを使い、文書は採点表で複数回確認しています。ただし、各工程の入力は著者の確定版なので、AIが書いた仕様の漏れが実装へ及ぼす影響までは測れていません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "8b92221358faa4bebad43c30d53dcc6c25bc5e10b81b23b3b1feab45013e704c",
-      "audioSha256": "b04aaee67c7877fa18018daa412445d386194109c7104e7080b7890aaef13664",
-      "durationSeconds": 27.004,
+      "audioHash": "c9cf27502e18a6116c307ef380238b97d3d966b63f721124ae9a587bf227f437",
+      "audioSha256": "cb32326bf03050c92f75bbae3e47b704655c20f1538bcaa71fbfc6fe8401f03a",
+      "durationSeconds": 26.671,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "WebViewのモーダルとネイティブUIが重なる問題を、どう解決しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "f913bbeb00ab045a1a2f67796237e52a0845036fc5b7f95c8802f04ba04ef981",
-      "audioSha256": "b8abcaa9f38aa0dac27492067c9b4608c1f15a29724eee5d0d194ff055542331",
-      "durationSeconds": 5.557
+      "audioHash": "337f3242452762ba2914cfe42e6bfcc7aaafee63f6890496c643d76c499b807a",
+      "audioSha256": "1a07cd867ba2fc49cff9c05886dbae8dfe8f9b73018145d1b4960afd9eff78d7",
+      "durationSeconds": 5.564
     },
     {
       "index": 3,
       "type": "answer",
       "text": "CSSの重なり順だけでは、別レイヤーのUIKitのタブバーを覆えません。記事のProjectionは、操作できない間だけネイティブUIの画像をDOMへ置き、操作可能になったら本物へ戻します。撮影とデコードを先に済ませ、つなぎ画像を使って空白や二重表示を防ぎます。ただし画像の間は操作できないので、切り替え条件とタップの復帰を実機で確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "c713d15fb2ef1e7a20ad4efe364d57ee7cfb06bf3d050cf256648c3299a69e68",
-      "audioSha256": "e96ce78a0c564ba22e24d8c5ef7e9d73138b66b824577f6bac69824c25cbcb7a",
-      "durationSeconds": 26.83,
+      "audioHash": "028f58d97bbaad7ac08081d675be9b9283d3fc670adf7142b0da5b1f68ddcf86",
+      "audioSha256": "51884bf418fd9d5c41060b63146b9a66552ee2e147d9260941fc15e477a2e2a2",
+      "durationSeconds": 27.011,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "ストリーム変換の失敗を、どの単位で扱うか説明してください。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "2324df70e93664e91c359169c841294c961e410cd9a6f002792d620695c87053",
-      "audioSha256": "05ba3f6a8e8e1e77ad1edd9043b1536791b487aa9baa0d8a721b7992d1a7665e",
-      "durationSeconds": 4.945
+      "audioHash": "18d908793f06dac6c698336b6bbc103c8c40d0185fb7ba89e6a5fbf8b3d697c1",
+      "audioSha256": "524e4444233d7430d35799600f5165184696e34762eb39a27913dcfe556d2493",
+      "durationSeconds": 4.989
     },
     {
       "index": 4,
       "type": "answer",
       "text": "レコードごとの失敗と、関数全体の例外を分けます。Firehoseの検証では、ProcessingFailedは該当データをエラー側へ残しましたが、Lambdaが例外で落ちると同じバッチの正常データも巻き込まれ、初回と再試行で4回呼ばれました。Droppedは今回の有効なバックアップにだけ残っています。ただし各条件一回の結果なので、保存設定と再処理の単位を自分の構成でも確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "4956a2933e6cd56d88329b909d300719771744f609ebcb244b0a45209b9f28fa",
-      "audioSha256": "5fa5a08bec00d0bd33b4afb9e1f82bd153fb3eefffc876470cdc1f85a4634995",
-      "durationSeconds": 29.34,
+      "audioHash": "cd9e4b507b5878dba7f49fab6ab7b2fd42d57e1d934c3f00d8ee9182a997d321",
+      "audioSha256": "78a49e0819212a9ccaa25751787b0a78e267868c00c48e1eb051f3b2a0dd084d",
+      "durationSeconds": 29.309,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "CIで依存アクションのSHA固定を強制すれば、十分でしょうか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "47dc3de6b971eae8a51f8d5d844a9d42ac1d1604542aa5a451346ac1cb9c7b11",
-      "audioSha256": "508b36d9d255d86fa6eb8204ce920b8590b69572dd5c9080a050c4c1b9c3c546",
-      "durationSeconds": 5.305
+      "audioHash": "e3f8e67e3cb2dd73aaf238e61a0e8430a534c51da553f759e12fddc90494b754",
+      "audioSha256": "0153e54f7ac4d38837ba3eb88e33acf52918ace5add07f068fb5fa8b269918ad",
+      "durationSeconds": 5.303
     },
     {
       "index": 5,
       "type": "answer",
       "text": "強制が届く範囲と、依存を更新する仕組みを分けて考えます。記事では、外側をSHA固定したcomposite actionでも、内部のタグ参照で止まりました。actions.lockへ依存を登録したワークフローは内部も通りましたが、未登録のものは失敗したままです。ただし組織や外部の再利用ワークフローは未検証なので、自分の依存関係で確認し、新規登録と更新のレビューも続けます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "fcb78a327c433aa8d161781bd079abf267ef4847e79a8d89e7177241e7c5f406",
-      "audioSha256": "61868e78e20c7719a209c11e4f5d0c9db5b2013c76e0e793be5a555bd01b2b5c",
-      "durationSeconds": 29.118,
+      "audioHash": "86867e1e9021422e4591fd98d27014838db5f3e33954ab601d55bf4b024437a4",
+      "audioSha256": "ab77c9b2319e609dba619b1a17494888f1f721d6032b3db84d89fabc7fd832b9",
+      "durationSeconds": 28.891,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "文字やコミットが一致していれば、更新と実行の安全性も保証できますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "2adf6cc87eb968b182e1670c7414b7fde778ae3c16993aadd2af780cc4e73d6c",
-      "audioSha256": "d127e3b3296be233523bab4a821804dd02f1704ba23ed6eb03d565dcdba92ec3",
-      "durationSeconds": 5.862
+      "audioHash": "9bb813a96552859ee37e4759c310f2ecd5bedb6d5cf6aa37e50a41db7de8cf7a",
+      "audioSha256": "cb341962251772e8fb97a2fcd6c6d5716de400562ec0bc93df5e1b2ebd266503",
+      "durationSeconds": 5.773
     },
     {
       "index": 2,
       "text": "一回の成功や平均値だけで、運用の判断をしてよいでしょうか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "c4cde0a61bcbcbc0664811b0ca470044ce9a49cad9ede0490cc4300f8c13e68f",
-      "audioSha256": "84a071cc9f1c933ffd03bc065e2576c4f2a1837fc0be907ebf1060c9cf2f0146",
-      "durationSeconds": 4.957
+      "audioHash": "404629fcb3af2e946c1652aa04955f4282e34a31d82820b661777b873c90e660",
+      "audioSha256": "cd11f76417e9c3d2afdb6681cc9d07e11c3128b9ca9c0b6540174f42c35b46b0",
+      "durationSeconds": 4.989
     },
     {
       "index": 3,
       "text": "Projectionで画像を使う間、何を確認しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "39cb84fa2f42d83e3e9119856f7d889f1518eefe0f0d9027e81d61cd81ed8983",
-      "audioSha256": "17b59ba552991c5d0518550d6d6e60306ebe5ea92417af0661e17aa0036ed8b5",
-      "durationSeconds": 4.26
+      "audioHash": "93bc53c039f86d4eb5d7637eb843f58de060b62cf8ab8604eecc8b7409b296f8",
+      "audioSha256": "d8c347dac924a5723513ac25fa59e2bd7d90aa94a3a73d040ddb16019b5286a6",
+      "durationSeconds": 4.284
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:11.709Z"
+  "durationMeasuredAt": "2026-12-16T04:20:22.763Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-10",
-  "generatedAt": "2026-12-14T09:42:22.376Z",
+  "generatedAt": "2026-12-16T04:19:50.123Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "日本語の問い合わせを判定モデルで振り分けるとき、公開評価の点数をどう使いますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "34f75e6740caa2a46f1fbbc1da206e0f20576129f1e367b7e4cac4963cf0cd57",
-      "audioSha256": "2101fd21557e7170970dd5edea87085cf2fd10e9dbf63dc2ffe92dadf23c014f",
-      "durationSeconds": 6.559
+      "audioHash": "473107e44a26c6b0fa7a2d1802b836158fb380c4b06a5d253ffcc20a31ffd7e9",
+      "audioSha256": "d79d09bb3f70cf5eed099db62df649842ea14ea792d40c069701b86cacac3f62",
+      "durationSeconds": 6.714
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まずS1MBで候補を絞り、処理できなかった件数も見ます。温度スケーリングでS1MBのECEは下がりましたが、同じ温度をbench_jaに使って悪化した例もあります。選択肢を並べ替えたときのflip rateも別に測ります。ただし業務データは対象外なので、自社の問い合わせで確かめてから、人に回す基準を決めます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "21c35c6386bb0d1ed205073de62ba9d490d1cb9afb1aad86d7eb401d0846a952",
-      "audioSha256": "e571d14aa0afc1d8d5f9c4a11e9c0a1ce828eb50ef6d9c2bf4f211002da1843d",
-      "durationSeconds": 24.536,
+      "audioHash": "5f2bea86638f9b93fe7812f7f13c14d8985304f29f79ea4c63559f9daa19c957",
+      "audioSha256": "822fffc2ae3b3f24afbffd9d0e3d44228fb1d8e27d0b1b378056e4b85209e375",
+      "durationSeconds": 24.425,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "既存テストがすべて通る場合、境界の検証が十分かどうかをどう確かめますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "e45007dcbf68eed5fb677e99f670c88e9e010aee0b1bbe1c2f9444b0177fd971",
-      "audioSha256": "d8a4e59f40428f7593fcc7e24dfc14bdbcf5867ac413b476fd901d0103da11b1",
-      "durationSeconds": 6.245
+      "audioHash": "c23cada7d181a63836baf494bc0a6fc13c0634931c5fe0bd15c2e9babefffefc",
+      "audioSha256": "1a2e082bf6754c06809934a99aa153dac5b4154c821b1e29aa3d48234c876866",
+      "durationSeconds": 6.217
     },
     {
       "index": 2,
       "type": "answer",
       "text": "StrykerJSで比較演算を少し変え、Vitestの断言が違いに気づくかを見ます。記事のkstRelativeTimeでは十一個のテストがあっても、六つの境界変更が残りました。そこで、ちょうど四十八時間前のように、結果が分かれる入力を足します。ただし等価な変異もあるので、期待する表示は仕様に照らして決めます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "95bd856dfa5fe110c62515d349280bf95448cb7d390979cc8c349a685b858a23",
-      "audioSha256": "6966c5afd0a6a831ef78c36e149d518c789598fb376efa00f120c681b23437fb",
-      "durationSeconds": 24.211,
+      "audioHash": "ee28ca015cae0c0e8b29bf4dc4feda026f2540bfb1ff7a187482dcda754cc3ee",
+      "audioSha256": "e0c8e756710a670b676f6f0899fc0654eaf4d1f38318ebd296d07cbf187cd05d",
+      "durationSeconds": 24.242,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "App Routerでリンクを押してから画面が切り替わらないとき、何を比較しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "adea586bffe1ea6cf43153322ce171be1b0e8fa8b8b298b6d0609bac02cb6b3b",
-      "audioSha256": "5430a3c4a525c0fa11c5dce94f9d54d76063f437e4eefc85dc9b1222b9991ee8",
-      "durationSeconds": 5.721
+      "audioHash": "d9dd6f19d75f87e892a02988fce498f045304b291e55c94e78e4506aae0b98fc",
+      "audioSha256": "5f21b20244b62c40b53431b5cde81069b1b752dde085008aa7f0d613e65ad8b1",
+      "durationSeconds": 5.747
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まず本番ビルドで、クリック時にRSCペイロードが届いているかを見ます。Suspenseの代替表示も、応答に含まれたまま未取得ならすぐには出せません。Cache ComponentsでApp Shellを先に出せるか試します。ただし記事ではCloudflareとOpenNextの組み合わせで移行に手間がかかったので、認証の読み取りも確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "5d848b4720ceac04095f4a16994032516065e540e63d478febe9732e1fa02368",
-      "audioSha256": "72aca50f2f54156649834fc4eb19b6bf28abf843323a15798052664b94be4791",
-      "durationSeconds": 23.927,
+      "audioHash": "aadf4fdbc3b4ec84bcd1f5a6153dccda64785b06ec26c9c33f087f86a66c5f1f",
+      "audioSha256": "93f13eaebc2d15b47dfaf9fb8385e590790678c70965a4faa07279fc5a2be791",
+      "durationSeconds": 23.85,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "候補を全件評価する関連記事APIで、順位を維持して処理を軽くするにはどうしますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "49ff849e9cfc1d08029ba648cd3d8a5bafc67e8ae91bc187b6d904854081ea6f",
-      "audioSha256": "880cbdb3df512797408dcc57895358b0d0442204201a56a1a25194aaa1f91962",
-      "durationSeconds": 6.791
+      "audioHash": "fa7f29ecb8177de9b008a6985570456204c80f884f9f078c3af9967ad4a2bd2e",
+      "audioSha256": "6de3dba7ab8f6a742244a0b4598a0eeae9c767c8165bca77ac280f06db8932f2",
+      "durationSeconds": 6.922
     },
     {
       "index": 4,
       "type": "answer",
       "text": "SQLAlchemyで判定に使う列だけをRowとして読み、選んだIDだけモデルにします。INで取り直した行は、最初に選んだ順に戻します。記事ではInstanceEvents.loadで生成数を数え、後ろにある正規の要約が選ばれることも確かめました。ただし応答時間はデプロイ直後の実測なので、負荷が続いた場合は別に測ります。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "94219c70b77e0a562c24a5fed375fd9e1280ad5f080f1b53497e350726d09ec1",
-      "audioSha256": "e7e00ed6df8d97ece9e17f7606895e334cb1cab1c7aa9d91b0bbf95827500827",
-      "durationSeconds": 24.981,
+      "audioHash": "bbd373bce815d901ec40c387d1660094362e31899e1434863081797d75f91105",
+      "audioSha256": "c9a959f7180ae54d5b02fa2e16aede15f39b429c79e079339345cb03911b92f0",
+      "durationSeconds": 24.947,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "CADからWeb表示に取り込んだ穴の寸法が正しいか、どこを調べますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "46840c68ed249013715bbc55402fe3f6084c2d9dabc61dc6782d9ccb8702584f",
-      "audioSha256": "4ae38169243ae7b4e80effd56cdc2132d35c9808e00e9cc07104d415b2974731",
-      "durationSeconds": 5.63
+      "audioHash": "f24f7e7a81ec31eaba778a6c12ff2aed157ffb04997090a49c555ae326ca7b73",
+      "audioSha256": "b0ef4c2f66f5c9974a03a5aabf008a8624c64df756e98a250a33db26049804c9",
+      "durationSeconds": 5.616
     },
     {
       "index": 5,
       "type": "answer",
       "text": "外寸の分かる板をcascadioで変換して、STEPの座標がメートルになるかを確かめます。記事ではtol_linearが元モデルのミリ単位で効き、円筒の半径はTM_brep_facesから取れました。ただし検証は使われた版の限られた形状です。別形式を受け付けるときも、外寸と出力された属性を実物に照らします。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "2f807352585e9702b656916ceed6ca6bd0ee22000f1dd85b6491ff70f7f67159",
-      "audioSha256": "93fb72addce547caf141027bb4db61d6e14ce0b046e99e8e233156499d8158b1",
-      "durationSeconds": 24.299,
+      "audioHash": "86fedee4a008308c40f3ee4a907f99a5fb84360b89880cffe1911ba45afcf365",
+      "audioSha256": "11b98f718a43de42db3187986e78cc0cc4e54e068a16b9412dd0886d10c09592",
+      "durationSeconds": 24.398,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "評価の数字がよく見えても、分母や対象を確かめたいのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "3cbf0b1fe7067af89302643a31704ad5bfbe18de342f31ffa62612afd70b1b82",
-      "audioSha256": "92cdcc98bc6e9f10dcc2db87e733bd3123708fedc106a8f4bb2f5b11fd3f2838",
-      "durationSeconds": 5.607
+      "audioHash": "56a1d7dc135fc3a814f6de401ac84a130d65d63f10d6ecd23e41cdc6b0298d40",
+      "audioSha256": "ab14fe92b611087bad0728ec71e6f54af3d55b6a416fe6ba44e5e7c44fdd592d",
+      "durationSeconds": 5.512
     },
     {
       "index": 2,
       "text": "画面遷移と関連記事APIでは、必要な情報をどの段階で取得しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "4cf7d2ef95f355d89e37ea3873a0d3c97fa8edb5841b23e8f1b121306988b7e4",
-      "audioSha256": "8795f640ea66c2040b6225566afec64fe4e630e76c5c53cd957344349fd6fd35",
-      "durationSeconds": 6.175
+      "audioHash": "4ca2881b8382b5c95a1c5f67d1503588a86167a8eafed57a0e2949fde34579cd",
+      "audioSha256": "89844c8148e7e35a52b6cd1b9bab74bec4fcff415f8d685f068d38b8b7bce3c1",
+      "durationSeconds": 6.113
     },
     {
       "index": 3,
       "text": "変換したモデルが正しいかを、表示以外の何で判断しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "ad08d89e5c7c539964b083a22be43ffebdd70c4e55a3988f5dca1fad552458b2",
-      "audioSha256": "6bbf6766278434038f333b182cf0982b1cc5dfbeb6dbec650fa5f550bc9834db",
-      "durationSeconds": 4.887
+      "audioHash": "40d1c195eea4e851598289356f0c48061f6732db78d9332793238ae63f3910fb",
+      "audioSha256": "9094da30b348073f20b57fd447d90cb00e64a8ddfceddce583a71601be728b37",
+      "durationSeconds": 4.963
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:16.020Z"
+  "durationMeasuredAt": "2026-12-16T04:20:25.549Z"
 }

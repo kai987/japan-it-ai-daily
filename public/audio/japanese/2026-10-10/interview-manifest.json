@@ -1,6 +1,6 @@
 {
   "date": "2026-10-10",
-  "generatedAt": "2026-12-14T09:03:48.230Z",
+  "generatedAt": "2026-12-16T04:19:50.092Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIエージェントの安全チェックが失敗したとき、どう扱いますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "b875abf1d4107c8e0a474cc7ecea663cacb9d3f853f99b4a61dd91c2dfc07bc2",
-      "audioSha256": "f6c56a81e3333654085fa169fd6a4834e8abeb340999edfc67c84ca596d18a8e",
-      "durationSeconds": 4.908
+      "audioHash": "5f4a2e22e282693800f9e42cd1697fe23b75f94f4fab33494c2a8b2a77ad40fb",
+      "audioSha256": "2187097346766fdd2498518f93bb720e4ba39904b5a5ff8f20aef1b1902dc0c7",
+      "durationSeconds": 4.989
     },
     {
       "index": 1,
       "type": "answer",
       "text": "安全チェック自体が失敗した場合も、操作を止める設計にします。記事ではフックに onFailure を block に設定し、終了コード1でもプロンプトを止めています。ただし、止まった場合も本体の終了コードは0でした。終了コードだけで成功とせず、応答や実行結果も確かめます。起動失敗や時間切れは未検証なので、別に試します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "33a1f5646271a011f9c98790dcdc696d44e1cddde50b5308afaad6ecd0f1cfb7",
-      "audioSha256": "b1c4177323dc74e263a725b7cce881c68c3c1da8076ea33395f4b24c23bbf845",
-      "durationSeconds": 24.793,
+      "audioHash": "66fcc56e5ef7cf6688547ffd215ed5975b88e31adf4cc616b87deabd6559223a",
+      "audioSha256": "d2ae5192eb2ecb4a486fefcf00a81807609fab9ea80a2e1dd6d0e0a83e438c99",
+      "durationSeconds": 24.816,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "プロンプトキャッシュの値下げ効果は、どう評価しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "d6c5d579306a3ee6d86933737895e88e9ec93a211190950750cf7180a4b2641b",
-      "audioSha256": "a11a9ace3981242bdc32648d24b97134d11e8a91cb73702867703bd63f9c2230",
-      "durationSeconds": 3.819
+      "audioHash": "75997a224b74c78e11600864135aee370261e4ef7368fbc8c358355625a34d88",
+      "audioSha256": "838d37e0f85cbca07db7783841fb11ccff8a272594d62e911693abb7488cf783",
+      "durationSeconds": 3.971
     },
     {
       "index": 2,
       "type": "answer",
       "text": "読み取り単価と、会話全体の費用を分けて見ます。記事では cachePoint を置き、約1万6400トークンの固定文書で20問を続けています。読み取り単価は半額でも、全体の削減は約2割でした。初回の書き込み費用や有効期間、再利用量も含めて計算します。この条件の結果なので、回答品質まで向上したとは言えません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "2eca37ab3a5da7f82f450cb30d5cfd301e72af1563d41873437a844a5093fc9a",
-      "audioSha256": "3a76bdab00528186fbfab0bbc53e009f787fb07009b432a7d6833bedffd27211",
-      "durationSeconds": 26.005,
+      "audioHash": "ed9caee7d264653e405483e271a2ce043997a1ed936a59021a61f5e950957f78",
+      "audioSha256": "4a8ff57b009440663b16c25b2fb68210e2240d3b60ff78dfc0122ad9ff564d15",
+      "durationSeconds": 26.07,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "非同期処理で、return await を残す理由は何ですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "b47bc19672db171022d378578df8f0901629d8227dd66e8cd725898e52ab4fc7",
-      "audioSha256": "4ed4c377837f42295e09eedecbbd5179e472871a43cf9afe61c034d5f631e623",
-      "durationSeconds": 4.132
+      "audioHash": "f83597c69ec22e7720d029933e9b9704f6af75a36e5d9c3bb0bf0eff3b15e3b1",
+      "audioSha256": "27fb5eac3a4c8a944b4c942ed4fb7a2d49de2dce7dc5579f70b77fa8898f9234",
+      "durationSeconds": 4.127
     },
     {
       "index": 3,
       "type": "answer",
       "text": "関数内で失敗を処理し、完了後に片付けたい場合は残します。記事では return await にすると、失敗をその関数の catch で拾え、finally も処理完了後に動きました。await なしでは、呼び出し元へ失敗が伝わり、片付けが先に走ります。保存中の表示などは成功時だけでなく失敗時の順番も確認します。ただし、スタック表示は処理によって違います。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "de824e7c0d57f59f13c4865123d6182a06344720f8ecc5b38cacbf5f6a364bb8",
-      "audioSha256": "d23aad3ab49461cec8ea237ff95060334be40e1e9d33dd6ece54af1ffa8e0b60",
-      "durationSeconds": 27.317,
+      "audioHash": "d02beb06935c376d7379150133d17e7cb1c95616672e4b289c40706e460fb0c3",
+      "audioSha256": "d6389e33fc73dbab7ff6106ced5c94fd03167d063fb42b5971508741923bec49",
+      "durationSeconds": 27.115,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "ID管理APIのネットワーク制限で、何に注意しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "728e9cb9210326756be8396f12376e31d534198d57e044d26a5c31ac3d193469",
-      "audioSha256": "2d55db96fde494e23dee7ef0c16c55b27297e54c5a7729d6c974f1034ddbc8e7",
-      "durationSeconds": 4.759
+      "audioHash": "cdd887206b18559bb6e0161389ce5b2bb309831f0fdc4fe7e5d26cfc0cfd97c9",
+      "audioSha256": "a2c2340305689762f4293166d74461aeb9dd341326bbe626303e332583ff2918",
+      "durationSeconds": 4.728
     },
     {
       "index": 4,
       "type": "answer",
       "text": "設定の組み合わせと、管理者が戻せる経路を確認します。記事の ApiAllowSourceIps は、許可したIPならVPC側の制限を通らずに使える例外です。自分のIPを外す変更は、ロックアウト防止で拒否されました。許可元と不許可元の両方で確かめ、外部のID同期は別に確認します。ただし、同期側の実測結果は未確認です。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "40d4a3fd745e6fc85fe516038dc88521c0b7e836ef4b649efe93013d2a2391e7",
-      "audioSha256": "c4d7301cd5cd1b5f05987009da77a8b3e2ce62d14a3ba620da82712e3eef2bf6",
-      "durationSeconds": 26.214,
+      "audioHash": "fccc847071a187e616fb272cd48fecffdafcd65cfdcca463407ecea86dd1468d",
+      "audioSha256": "faeab25e070224040841ff4341c61f8e9bee1df593452306994ba2063c1687c4",
+      "durationSeconds": 26.279,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "エラーログを出したのに監視へ届かない場合、どう調べますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "b828b085d3c5d75124b3b3e4d45481c14f57bdc69b95c5df06bd946f949675d5",
-      "audioSha256": "0ea1af3033b6a1e9f3481806dc1be57a72ca63565f56bc87a0223332e3db0766",
-      "durationSeconds": 4.434
+      "audioHash": "34d6bb00d7f3bf28c1c536fd6e59a38400f412675e5ced2eca40a1a10e8d0137",
+      "audioSha256": "71ed6f040b057e5f9abb3b7e42379ec57668d4987542d263d60fb0eff88b2e19",
+      "durationSeconds": 4.441
     },
     {
       "index": 5,
       "type": "answer",
       "text": "出力した文字列だけでなく、転送前の判定を調べます。記事では自前のJSONログにRFC 3339の日時がないと、error と書いてもINFO扱いになります。WARN以上の設定なら、そのログは監視先へ届きません。正しい日時と level をそろえ、実際の受信まで確認します。ただし、標準ロガーは扱いが違うので、使用する出力方法も確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "11e0184e572b35d9d3c35efb8fc9d978311a5d2504480e80123adcbbefd386f7",
-      "audioSha256": "2ffd72bf1dd5f01ffaed427976161eebfdd895b5450f0764214b645b3bdfda07",
-      "durationSeconds": 27.828,
+      "audioHash": "2ec52760b831684e32fd66aa505b57419443a485a4584c6bc53c79e17d676cc5",
+      "audioSha256": "44f80fefa61d85550441ad586b653d7840369424ec60c08ec12b8962a302a8dd",
+      "durationSeconds": 28.238,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "終了コードやログ出力だけで、処理と監視の成功を判断できないのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "f840b8a6590272f2db35d27c54cb5364e8566198b691708e3bd02d1a84f7a8ae",
-      "audioSha256": "a33ab6695e228322491a4a212efd456d692a390ecf2bb52e7018b7acf425356c",
-      "durationSeconds": 6.431
+      "audioHash": "395a8c86bedcaa78c70221a8e7398ec6c39700669d6c11be758fba025680a644",
+      "audioSha256": "6d8e6fb5430f217917b5118cf2d4300af9fe426f6503f5f78e2741d2c7b21d2d",
+      "durationSeconds": 6.4
     },
     {
       "index": 2,
       "text": "キャッシュの読み取り半額、全体20%減、利用有無82%減は、何を比べていますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "49d48c8dc2ff2a75d5162d3530618f2284eafedac1d9f821cf7db4cf9eb13415",
-      "audioSha256": "38dfa259007b6e0650403469f29dbc8d26ed4565e4e007b35c5facd8b6f8eeba",
-      "durationSeconds": 8.109
+      "audioHash": "3a259301808b6cd5c21f6ac6df063b56094b6385a42d005c15bf35535684f36c",
+      "audioSha256": "78cbb2e921147d9704e9d0317277b547c84eecce58a59e34246dd2a2391cc978",
+      "durationSeconds": 8.15
     },
     {
       "index": 3,
       "text": "片付けや接続制限を変えるとき、何を先に確かめますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "2b44b0ffe08bd1cb7a8d6d763d347bc9cad2ce131b73e64676db711cba8e1ece",
-      "audioSha256": "63193161558c82e77d7e0c30e87b0136f9cf959a015ceee1e1fd64cd57eeab97",
-      "durationSeconds": 5.059
+      "audioHash": "51722aefffec3dc7f3ab5d1661ea37e8917c7760ca51a361203207efa0f86c67",
+      "audioSha256": "003ded0637fc6c64bcfb4d4e52a8d098eb3e96d8adde16e8f982e8ace52ec085",
+      "durationSeconds": 5.068
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:57.345Z"
+  "durationMeasuredAt": "2026-12-16T04:20:13.905Z"
 }

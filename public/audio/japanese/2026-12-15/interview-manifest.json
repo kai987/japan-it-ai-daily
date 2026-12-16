@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "generatedAt": "2026-12-15T09:33:58.839Z",
+  "generatedAt": "2026-12-16T04:19:50.167Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "ベンチマークの結果を5件だけ受け取って、ゲスト側の計測も止めたいときはどうしますか？",
       "audio": "interview-question-01.mp3",
-      "audioHash": "22b5bee16e44436cf1bc33e18373fdb10a058f4c7bc5d7a8ac4b0378024bdeb5",
-      "audioSha256": "bea6f4b56fbb064981bbf26436b77a87188bc840634a91fa6518707eaa88b25b",
-      "durationSeconds": 6.674
+      "audioHash": "d7f86bb629231df83ef29686896e0d54f45e824dc6958b20dc906c0bbe9589b0",
+      "audioSha256": "06ccdc33370168a3ce83de9920d2dac759971157865ab534a6d3bffc88d6b2ed",
+      "durationSeconds": 6.687
     },
     {
       "index": 1,
       "type": "answer",
       "text": "ホストでexecutionの結果だけを数え、5件でbreakします。イテレータのreturnが読み取り端を閉じ、mapperが上流の読み取り端を破棄すると、runnerはwrite_oneで未送信の要素を受け取って停止します。最後にwhenIdleで後処理を待ちます。ただし、ログではrunner側は6件で、途中のエラー通知やキャンセル処理は未実装です。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "d82c5a89c728a1107b2b2dade5118ec3f4a3938bbc349e527ec2b411e1c858c6",
-      "audioSha256": "944aab1aa119a44c6fd35806a30c22f560df5bfcbe999ec0b96fdf10c739f7a8",
-      "durationSeconds": 24.218,
+      "audioHash": "5123b06822c5133fa3ee6860b4384cfe1cd9fb29e6433e751e2457e5dcd1503a",
+      "audioSha256": "92ffe9999c8c52cf466d4f0ef56d30aa44f3d27bfb23c31be8cc83c33494ad0d",
+      "durationSeconds": 24.189,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "チャネル別の売上を足したら、全注文の売上より大きくなりました。どこを確認しますか？",
       "audio": "interview-question-02.mp3",
-      "audioHash": "7705e5e908485b3d4caa3bf87cce695857038358e7fd460b004a28d5c84de2bd",
-      "audioSha256": "f42ebad47e8d6bdbcee779b2a7cc8a59deb61348d3f31e8fa7e4eb7f02754bc1",
-      "durationSeconds": 7.151
+      "audioHash": "a79e64cdcbf5ce3105af267fcfe61da82bfebaf8e1b23888e921071ec1f946bd",
+      "audioSha256": "b2be19ed9e3e53d7d33e9810107de2045ead1f1363dc8b030024985915faf056",
+      "durationSeconds": 7.131
     },
     {
       "index": 2,
       "type": "answer",
       "text": "今回のプレビュー検証では、Semantic ViewsでWeb内の重複は除けました。ただし、注文1と2はWebとEmailの両方に入ります。そこで、NULLグループを含むチャネル別の合計1,724ではなく、ディメンションを外して求めた全注文の1,424を分母にします。キーの宣言は実データと照合されないので、一意性も別に確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "151d7d7a0a7aca0e4d582b5dadb8622119ea5c832a7a0ce6c1902bcb1dc5ebd4",
-      "audioSha256": "8304a0f316ede3f9ec982ea9a90637bdf50ce499576197ed8fb4455665e21a57",
-      "durationSeconds": 26.677,
+      "audioHash": "3328671a4622f56f76fe2600a92aa0a02cef900bbff08d01c0e01ca11dfbdc3b",
+      "audioSha256": "a69bdcf0df0375e338a01ab08ea66c2ff2aec5693dfbb67a97574465758e4ccc",
+      "durationSeconds": 26.749,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "ログイン済みのアプリからブラウザで重要な操作をさせたい場合、どんな認可方式を選びますか？",
       "audio": "interview-question-03.mp3",
-      "audioHash": "90197ffd6468925b84a8ab6ce6498b9ab2b15e9c8b3ea324f3469ff4ee7c34b3",
-      "audioSha256": "a923a92e01d2301b5909a345861ed5b6fb0d65e74400508977a4b6e4a8eb2b72",
-      "durationSeconds": 6.977
+      "audioHash": "3e37fb8b534b1c8f6fa61df34dcc0183bc7dc1b32c97459ccb4cca9c753d4d2c",
+      "audioSha256": "702a8ea77ec84dc189263e408051281c58df8a84cdd786746e18af1b7f28e168",
+      "durationSeconds": 6.896
     },
     {
       "index": 3,
       "type": "answer",
       "text": "アプリで本人を再確認して、短命なOTTだけをURLで渡します。サーバーで原子的に一度だけ消費し、操作と期限を絞った署名付きトークンに交換してCookieで渡します。Cloud KMSのECDSA署名なら、取得済みの公開鍵でローカルに検証できます。ただし、初回の鍵取得と署名にはKMSが必要です。署名とは別に期限を確認し、重要な操作の前にはユーザーとの紐付けも確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "83b712a25106a50044c4b2ddda208558a2894a48237a9ae7a6d06b9d55a03e27",
-      "audioSha256": "318da63b551d9e0a77117b4d9947e1ce7ea3fe99fbcc8b726797107d3863636f",
-      "durationSeconds": 33.973,
+      "audioHash": "c7adbde17976f30aae6ff499c1bd20cd646f3bfd61753950cf80f8c38dd5ff80",
+      "audioSha256": "73721829d0af1d08b8b8a6e89a07669e8b390ad8125fda6805d63c0d503b5351",
+      "durationSeconds": 33.829,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "複数チームが書いたメタデータを分析AIに渡す場合、下書きの配信をどう防ぎますか？",
       "audio": "interview-question-04.mp3",
-      "audioHash": "cdfa193807e6396bbe04710b1a347f52773bbb3fb849bbdcadf8280418f9aa3d",
-      "audioSha256": "aa8ac4a24e0bf691a5eb9b44fb76903c44e86dde1170094dbabdbeffd7ec2120",
-      "durationSeconds": 6.791
+      "audioHash": "88dc9a409899f4aa3b42c5569075a7c34968b6f93d6bd4af248a6eb590ad2f86",
+      "audioSha256": "cfdede0dba4b5f93099056b1448193310ab36d5909a0bee75d7d1f6be7c65caa",
+      "durationSeconds": 6.922
     },
     {
       "index": 4,
       "type": "answer",
       "text": "DMMでは、CODEOWNERSでパスごとに担当を決め、担当チームの代表者1名が承認した変更をマージします。ただし、そのまま本番には出しません。sync_to_agentがtrueのものだけをSTGで確認し、Release PRをマージしてタグを付けてから本番に同期します。Context Setは本番で使えないため、同期先はGCSです。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "a4afb5b3b60d78d1c02489934127308a3357afc3d64ee48cd40a722cb35d6b6d",
-      "audioSha256": "24e261ecc6b7ff406434114397e24ae0935b12b1ed2e5df7a6bf7bd9d5a6d804",
-      "durationSeconds": 25.132,
+      "audioHash": "bd6195e08573f1c3392ba27ebdd5f31bc2b372e6e0d3ffee606b5340ec80aa5f",
+      "audioSha256": "05a8200d5e7473f6947cc1ee0bf886bbc1bd94e23941de7bbe7e3be67ad9d217",
+      "durationSeconds": 24.869,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "AIが別のパッケージの内部実装を直接importしてしまう場合、AELではどう対処しますか？",
       "audio": "interview-question-05.mp3",
-      "audioHash": "ad499f869822fad349b4c39fcd070b7dede618454fe04c559a31193768d0d01c",
-      "audioSha256": "0f8c85f2955a6ee404223b3303bf969a8d492a6c07d8e418d013a4237e6a4f22",
-      "durationSeconds": 7.174
+      "audioHash": "6434cf4093829b611fdfcc128fb2c4b00460d8ab0b218888e476a26e822ec408",
+      "audioSha256": "63bd003136f29d241160192c02c7caf4037fe3bff6bb645f9222f8aa1636dd2b",
+      "durationSeconds": 7.288
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まずimportの経路を確認します。AEL 0.2.0のinternalは仕様上の依存宣言を検査するので、strictでも相対パスでの越境を見逃しました。そこで呼び出し側にforbidsを明記します。ただし、パッケージ名経由の未公開サブパスは検知できず、package.jsonのexportsで制限します。テストはVitestで別に実行します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "ee2b6538cef022daa70de01a5163ed3db072a3bb6b341e2bc35fae0a581eff61",
-      "audioSha256": "8fd2d58c2e89b96b086d1f55ff672bf1c56fe5fb7b78a4326cf1bbff8f7f943d",
-      "durationSeconds": 25.449,
+      "audioHash": "7af74e6cb5c13f6be9f1e60438624b59af98652e899ddf9fb19138eadf7e03cc",
+      "audioSha256": "d8634ede66d36ca00065385069268a5670566b3c16ef31ee121b21a0c895c7cc",
+      "durationSeconds": 25.887,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "executionを5件受信してbreakした後も、ホストがwhenIdleを呼ぶのはなぜですか？",
       "audio": "review-question-01.mp3",
-      "audioHash": "6106ae07172b62bee2935c2ec3e253a62f1baf4eec797bfbbb09195735fb27b7",
-      "audioSha256": "8cb65128a3fa5a7e189082040f50774c018a2f27d547aa96d95e773e11cc38d7",
-      "durationSeconds": 6.187
+      "audioHash": "f3aba082fb7265688461215f72a341c1cc99cf7ab51f2080a8ecdbdbe47ef7ca",
+      "audioSha256": "fa832e0a8d4900aa84bf28ca68e689c6dd91175edf5371c4b1ceb7c238e8853d",
+      "durationSeconds": 6.322
     },
     {
       "index": 2,
       "text": "Webの集計で重複を除けても、1,724.00を全注文に対する割合の分母にできないのはなぜですか？",
       "audio": "review-question-02.mp3",
-      "audioHash": "d10bfb9a39c1883e3050c842b599ccd3f8d89023777feb644ee2125c7d1fdc6f",
-      "audioSha256": "653d3c742fefebcdc98397aec5496c00e62e5eb4f5596ff1d6a43366bad197be",
-      "durationSeconds": 9.032
+      "audioHash": "940c5c16599a574b89e9fd248446564a4319f64fa7db6b868accbd6ab9181473",
+      "audioSha256": "fa0df2f0183d0f2c55489fa892d18337a75b439400ba4ec5e19a013a659eff21",
+      "durationSeconds": 9.091
     },
     {
       "index": 3,
       "text": "AEL 0.2.0では、internalだけを指定したときに何を見逃しましたか。記事で確認された対策と、別途必要なテストの扱いも説明してください。",
       "audio": "review-question-03.mp3",
-      "audioHash": "331d87a7519e095fb13c9e33e44df869544f8b45a20c60bea833239b3911a2ce",
-      "audioSha256": "7e98100512fd347be2b25826a2c39fdeb02a59fa4977a53d28705510c298aacc",
-      "durationSeconds": 11.997
+      "audioHash": "03f13db402541bbe9c40d46189876ff74e33ef41b2b98695ca7ddef3508808b2",
+      "audioSha256": "d2ed611b33ecbdc11866908307e2ad69e2ca9fa6ff5610ba2e22877ab3a9a297",
+      "durationSeconds": 12.069
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-15T09:34:01.816Z"
+  "durationMeasuredAt": "2026-12-16T04:20:41.468Z"
 }

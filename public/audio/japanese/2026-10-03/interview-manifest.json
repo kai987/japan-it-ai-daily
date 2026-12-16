@@ -1,6 +1,6 @@
 {
   "date": "2026-10-03",
-  "generatedAt": "2026-12-14T08:54:21.025Z",
+  "generatedAt": "2026-12-16T04:19:50.085Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AI開発ツールの拡張機能を、どう安全に評価しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "61f476c1d7f3081a6ab69b7d0ded3d8cf58129f5fed245b6b4579c83ba9ef890",
-      "audioSha256": "6408bd62e30f068455168fc1908a710ca5d6bd08f15e43470750a3edd28f0b66",
-      "durationSeconds": 4.62
+      "audioHash": "870b26b33b4fed31ad0061a1f6c3e5d1abdeae4c083b0a41087ebc8ad74b2377",
+      "audioSha256": "e6fcfdfc81dfead406797610ec7660611615f7cf5964faec0665ea38bc15cb77",
+      "durationSeconds": 4.624
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まず、拡張が動く権限と、検証で分かった範囲を分けます。Claude Modsでは、tool.callで回数を数え、ui.renderで画面に出せます。ただし、呼出回数だけで作業の成功は判断できません。validateはコードを実行しない静的検査なので、実際の動作も確認します。modは利用者の権限で動くため、配布元を確認し、停止する手順も用意します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "16a5df7e5a0f669347805dee86e9a337ce6b24ed475a708d81968ba54e331a3d",
-      "audioSha256": "961ae0f4668b3ddd3a7397be85beb8935bab9eb65c1ed70e8724347dcc2962c5",
-      "durationSeconds": 27.282,
+      "audioHash": "c5645ff71f37879b29790765256c6837d708b10267fd77d8ececffb5bfc42106",
+      "audioSha256": "53252cc731df30134b3827c2a4c217ed60b1e3ca89be6d4106c00374745501b5",
+      "durationSeconds": 27.115,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "同じ予測モデルなのに結果が違う場合、何から調べますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "106b941dd88166aef4ea76be8908339db2527a587adb45a53b6cf8d6c58165a9",
-      "audioSha256": "d04408f8b864d751b06f46901483b7729ce0b12563fed95f2f72b52c227e85ac",
-      "durationSeconds": 4.98
+      "audioHash": "d5959fdb1e9a8b470e085ffd2d2f89e9a04a21f98b741d080856abaaf280585d",
+      "audioSha256": "fe18b6ffbe9137323b9ebf8f23ee1f528e8de3a896af07f8433c9a6efcbd2a1f",
+      "durationSeconds": 4.989
     },
     {
       "index": 2,
       "type": "answer",
       "text": "モデルだけでなく、渡されたデータを比べます。Chronos-2の例では、Dartsは欠けた時刻をNaNで追加し、AutoGluonは過去の共変量を直前の値で埋めます。未来が全欠損なら過去の中央値を使います。時刻の行と補完をそろえると、評価値は小数二桁で一致しました。ただし一日分の比較なので、他の期間でも同じかを確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "fc9049ebf6ecea6c7309461125d05761ed8982d20070b95bab6e915e618e09d2",
-      "audioSha256": "0cb49c72b037265e4ae63acf105a0546ccef929c0770b844fe69c781ddad53d0",
-      "durationSeconds": 26.798,
+      "audioHash": "5976ba0f312bea02d699875aaca73d8bf8ebf0dc074aca0f6f5907630551fa54",
+      "audioSha256": "92dbd088f26f96e7c602fda1e5fa09d238f876296f0dbb56beba8869c702971d",
+      "durationSeconds": 26.932,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "組織全体のセキュリティ設定を新しい仕組みに移すとき、何を確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "f039bc3f667fd13c3d74132531242717d77b6db9a718173ca24ac26d7b0b2751",
-      "audioSha256": "d8d40479de0a066828c59720d75e6eff09c948e123d5e97cb5dc207d54925ebd",
-      "durationSeconds": 6.257
+      "audioHash": "5a473c942ef77d950d54454f37651501650233329c7b7bbc9f37e7ebfc08d04b",
+      "audioSha256": "eb66e501175de41d0c2af1dfd84da3a0d4cf2f338f82ce433fa1ceeb388127a8",
+      "durationSeconds": 6.348
     },
     {
       "index": 3,
       "type": "answer",
       "text": "移行で止まる既存の仕組みも確認します。GuardDutyでは、最初にポリシーの種類を有効にすると、組織の自動有効化が止まります。defaultは全地域に効き、地域別設定は全体を置き換えます。ただし、対象外の新規アカウントは自動では保護されません。適用先とプランを先に決めます。外しただけでは検出が止まらないので、戻す手順も確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "b7fd9ca511ce2df11eb4d0da11d9f5de3562af3a225ab8148aa740b78410f2b8",
-      "audioSha256": "9e6e54356d4c007ec27f6378325396bd541d823b71bb2604359e6502a22b5dfb",
-      "durationSeconds": 27.04,
+      "audioHash": "317c7abf3ae8d9c922b92ceff4cc3d99f5a806c3c98c3b431059a4647b3cdd23",
+      "audioSha256": "27d3b7ab0954d549ced14c2a56f6e8b815343e8ad5cae06f36b8e8d969439c9e",
+      "durationSeconds": 27.141,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "出力が毎回変わるAI機能の品質を、どう確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "8f21f4046f17a7a4e45f559a7dbc0f093c23109df34c2b95606275ecd4293056",
-      "audioSha256": "506334243bc814ff7ff81baee7190d4c0cf64c9385409a9d397d275cf9fad15d",
-      "durationSeconds": 5.026
+      "audioHash": "4337e9e05a62db0c727f57202ac82783ff5045065ac31c419549565c41dd4d26",
+      "audioSha256": "00e7793abe5590e3b15dad75d47c58e08f1cbedfd1c10596a14d4f1e5984eeff",
+      "durationSeconds": 5.042
     },
     {
       "index": 4,
       "type": "answer",
       "text": "品質を下げない確認と、品質を上げる試験を分けます。LayerXの事例は、守りと攻めの二層でテストし、スコアの差分で判定しています。利用者の声からテストケースも増やします。ただし記事にはスコアの定義や判定の基準はないので、そのまま再現はできません。業務で許容する誤りを人が決め、評価方法も記録して確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "a7a29407ad2579afa5253e8c2a0314e4ec5b000a322c8f87ec835f0ffc09e981",
-      "audioSha256": "fc43cc161fcf62abb393fc0ceb3a52206302cdcef6f71a4bed89099178a899fe",
-      "durationSeconds": 25.306,
+      "audioHash": "6fb7218a7f8a7ca9a430cbd86b7ec181ac8e38010bfeb8cc087d9dba2389b9df",
+      "audioSha256": "87fdc7f22c12b67925fc22c9178444ff79ff12d1e23c6aec8de16b5b7d9a7cb0",
+      "durationSeconds": 25.417,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "金融アプリで、画面からの情報露出をどう防ぎますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "c6d6ff92b4d2273c5ef2ad936578683aed22b2b7d72664cd14efc80008b92bda",
-      "audioSha256": "0250fd2e71050c13ef31c78fcf0239c2d64b358595d937752e7a1eba31bb5cd0",
-      "durationSeconds": 4.562
+      "audioHash": "0805a78cb72569fe35ee8d8a6e0ebf7772945ca1e0d2eceb54d11d55c25a8fd5",
+      "audioSha256": "d7c295f03fbfb6e7736ec1ca2d7b02ed1c2616cf95995321ae92e21aa61fb411",
+      "durationSeconds": 4.65
     },
     {
       "index": 5,
       "type": "answer",
       "text": "利用中の画面だけでなく、裏に回った時の表示も確認します。Money Forwardの例は、バックグラウンドへの移行時に全面の覆いを出し、App Switcherのスナップショットで機密情報を隠しています。私は実機で切替後の表示と復帰を確かめます。ただし記事には対応OSや詳しいコードはなく、この対策だけですべての情報漏えいを防げるとは言えません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "88791b167e63843c63b4a4a34c259356a952d66093a3cb13400f1f7c19ee17bf",
-      "audioSha256": "0a283df79e682d405f46cbf862eebbc4ff6d43e93736a4547ccd1e743df842fa",
-      "durationSeconds": 25.814,
+      "audioHash": "516cc56b70bd03d1911d96c9a2bd4709f23498e36284a5907b27213aef817c24",
+      "audioSha256": "d0d6dcfface0f7492addfa158ded2475c5aa2a30fb2e85efaf30ecc5b73de995",
+      "durationSeconds": 25.809,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "小さな設定変更でも、どこまで影響するかをどう確かめますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "aabd4731775504837f221e459bb83afb385cb8f7a5fba60b7c3d71bc5c39d0bb",
-      "audioSha256": "7f8fbec558e3780dddf413fd51cf78ee949452faa6a3fdf7af3ee70d84922cb7",
-      "durationSeconds": 5.159
+      "audioHash": "851297061b97e9270651d5eed4af189b178577f9f05c3de79777361a7394c7a9",
+      "audioSha256": "bb405f13b9c4796496b075becb953442e4479180a495ae01b89c482443722373",
+      "durationSeconds": 5.146
     },
     {
       "index": 2,
       "text": "評価値の差が出たとき、どんな条件を説明しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "9a6c6ec2f4fdd67447dbada9d131caa6824dca51b34c88f392c6306ecd05c4a7",
-      "audioSha256": "f906af913583a52c12d4d1417a581432249fd551a41b50ed9cbd0621853cb9a1",
-      "durationSeconds": 4.283
+      "audioHash": "9b977edff92a532cac59a0e882c1673a4990d0b9cb868fb3f71d7848ffd6661a",
+      "audioSha256": "c48b6258fbf031fb288a2535b33857245154531e0a299dc73b5106ec6663d708",
+      "durationSeconds": 4.415
     },
     {
       "index": 3,
       "text": "画面に表示されたものだけで、処理が正しいと判断できますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "d5fd32879089c3a729aa41186169e290153587b9bd7f8d5e73601d118cac6b37",
-      "audioSha256": "cb4e2781b8695b579ce7a1b1eecea0146b6e69dd254b1961cff8d3e2c074f910",
-      "durationSeconds": 4.931
+      "audioHash": "a63ac454d302b98c754d747e420fd0b3138e4e487f46ae0521b4637dd74681c6",
+      "audioSha256": "9a6c4459a1e227a4a985f25c6cf2daaebebeadd9f3f3d69da9fe1650a7d03e88",
+      "durationSeconds": 4.989
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:52.911Z"
+  "durationMeasuredAt": "2026-12-16T04:20:11.145Z"
 }

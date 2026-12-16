@@ -1,6 +1,6 @@
 {
   "date": "2026-08-30",
-  "generatedAt": "2026-12-14T10:21:42.436Z",
+  "generatedAt": "2026-12-16T04:19:50.052Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:32.987Z",
+  "durationMeasuredAt": "2026-12-16T04:19:58.464Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "LLMによるレビューが信頼できるか、どう評価しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "3dcfeeb600e66544257425d949ede2240d9dc37d3676d4e2ba365735f62db99c",
-      "durationSeconds": 4.466,
-      "audioSha256": "21377d8434c4b593a1d85400c01fae22df3ea9f7cb18a5330c720cef78401034"
+      "audioHash": "1926e3314a9f1a9551ac1f66c6fd30ae4dfe9217d811971759c11b6cfd753dad",
+      "durationSeconds": 4.493,
+      "audioSha256": "809eb4598873d7a1f3f0fc8e9cf360c5619c95835c90905aa7337ba3731c4454"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "意図的な誤りを入れ、判定だけでなく指摘箇所まで照合します。記事の校正実験では、五種類の誤りのうち三つが却下されても、狙った箇所の検出は一つでした。架空の試行回数も見逃されています。ただし環境エラーで判定できなかったものは別に数えます。意味を変えない対照も用意し、見逃しと誤検知の両方を確認してから、レビューの役割を決めます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "f5d42b819b58606c3372eb6eb16748a8d53704b00d055d91a6b06ecb9e82cacf",
-      "durationSeconds": 27.029,
+      "audioHash": "7e1e6edbaae40d0adc57f8f0cbeff4c13e43a81937aaa1c019a52ecab6f09fa4",
+      "durationSeconds": 27.141,
       "durationStatus": "ideal",
-      "audioSha256": "b750e0a039bfffa507b5f891ca5dd00b71d6d80d79b070f2778a653c64aa7187"
+      "audioSha256": "53c2f7047a66973d6e894fe193657aec4f1e528041b8af5172fb624739a4f465"
     },
     {
       "index": 2,
       "type": "question",
       "text": "複数のAIが同じリポジトリで作業する場合、何を決めますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "c621fc10f6763888cc65554f3abf4200fd98f166d8d335f1e5e415017982b684",
-      "durationSeconds": 5.235,
-      "audioSha256": "2a9009132b9f82527e757027b26c0fca993c8028a24454922144fc92810d0b84"
+      "audioHash": "da2146f55bac51cbcb760a671c23bd4ccb2954f5200e078754911383888e051a",
+      "durationSeconds": 5.355,
+      "audioSha256": "3c6042bb4c968ba0cefded37ef1069c94f6deab274fca0dea96884d072a49e18"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "変更範囲と、外部へ反映する担当を決めます。ロック用ファイルに開始時刻と対象を残し、受信箱を一依頼一ファイルにして完了条件を渡しています。pushや公開は一つの担当へ集約します。ただしこれは協力を前提とした約束で、強制的な排他制御ではありません。中断後は差分と実行中の処理を確認し、古いロックを機械的に消さず再開します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "322a65abee6fde927012e479612a873b18b11f0ab8eccd584bb62379c5a718e7",
-      "durationSeconds": 27.791,
+      "audioHash": "f6540b15a7127aad9c5405ea74ed6428d7039698cafcd18ee03b8752e1c5bcba",
+      "durationSeconds": 28.029,
       "durationStatus": "ideal",
-      "audioSha256": "e913d7e5e4c513470dcc5031482719a276be0c1f0c516854f81ec2c134b15e48"
+      "audioSha256": "ff0d5692c747fab62f0b2fdc496e23a460805709aa653fccffc58db002070a94"
     },
     {
       "index": 3,
       "type": "question",
       "text": "モデルの単価が下がっても、AI費用が増えるのはなぜですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "56e4fe8448bca0d85d37036e48dfe4f19f8779b084e2a5efecee3e950b6ea0f7",
-      "durationSeconds": 4.666,
-      "audioSha256": "f217263e36c5e104d32c6868fa191e0e14b97304184dd145d6e277ead015d55e"
+      "audioHash": "0652f2f6bf6b0505a6cf08890f093353e1e06be5c77c36afa5e0bb9d14f881ad",
+      "durationSeconds": 4.676,
+      "audioSha256": "56fb889b761a822f466168da6bba0883691ba7fba75277d104d93da4ba7ef2de"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "呼び出す量や、完了までの反復が増えるからです。記事の単価五割減という例も、総費用が半分になる保証ではありません。私は成果一件の費用と品質を見て、不要な再試行を調べます。IDCの提案のように、支出前に処理の責任者と決定権を定めます。利用記録を財務計画と結び、請求を待たずに、増加の理由と見直し方を相談します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "36f0b16ba8724809467f9dfda494f8a850b8de63af2267ae47be0720b4d6fd11",
-      "durationSeconds": 27.327,
+      "audioHash": "ce3552ac4cbe5fadab652cfd5225294122100c88a9f0883b7680fd09eec9f13f",
+      "durationSeconds": 27.22,
       "durationStatus": "ideal",
-      "audioSha256": "88ec436e6d73899758bb2557afa2d661191e20288b9561decc92ab6f62b88d00"
+      "audioSha256": "3df91a2e24dd82ecfa877122dc3bd8fd0eba07b45b8ad4566d31cea509de48b2"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AIを物理機器につなぐとき、共通仕様だけで十分ですか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "51011e29d5b3afaa97927b90f371202ea85945f6ab45134fb91f5e46382142ad",
-      "durationSeconds": 4.899,
-      "audioSha256": "a7b1edb24325dde6317fecf51e860e06e384574066ed33bc3293fa6acff7af59"
+      "audioHash": "f55f6ce868673b003ed51c9ae07f254e1c77286e4f4b44b0154fa9dd6da1188c",
+      "durationSeconds": 4.911,
+      "audioSha256": "3e71343c6703519d128f044ab894faef49dcbcd9f7d3404ba61b8b1f7ada4ac7"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "接続方法と、安全に動かせる条件を分けます。MHSは共通のドライバで計測や設定を扱い、機器の特性と安全情報も伝える仕組みです。ただし研究プレビューで、全装置の安全を保証しません。導入するなら読み取りから始め、変更できる値と停止方法を決めます。正常時の操作だけでなく、応答が止まった場合も、実機側の状態を確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "56213a8993c66f88d401953266a8ec83713811dc79bf33aecfa7ec0d44a5b569",
-      "durationSeconds": 28.304,
+      "audioHash": "610ca6423f6c5c5619408ee045e53c35b1b422e3818d961cdec2bb6c66f4c7db",
+      "durationSeconds": 28.186,
       "durationStatus": "ideal",
-      "audioSha256": "c53ff49481c9467c6b8802c1e4bab67b321b3d526c734f7171b0f2cece7646f1"
+      "audioSha256": "f2c8edc6979d0239078a0c6c0ac04f52e5a1fcde554b545e2244a8b4be6678e0"
     },
     {
       "index": 5,
       "type": "question",
       "text": "利用しているモデルの提供が終了する場合、どう備えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "697c1cca9b5af3ce494188970845c62aa777db4f3b374567f1ca2fe21c476cb5",
-      "durationSeconds": 4.643,
-      "audioSha256": "368754fafe1fa4c23663aef64d983de8d80e68b0aa3473197dd72a0d80d8cbf4"
+      "audioHash": "14b06862f9f75b14d3559463247bd80214bd1a9a54f09292cfca76a43cdc28fd",
+      "durationSeconds": 4.493,
+      "audioSha256": "021a32ce8fa4dc17e7fbb1ca60c57aa4374a80b6689b16a294ae0dde2810b823"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "接続先と、モデルに依存する動作を洗い出します。Cursorの件はOpenAIのモデルアクセス契約の変更で、エディタ全体の停止ではありません。ただし全体の利用率が低くても、自社の重要な処理への影響は別です。代替モデルで指示の解釈やツール呼び出しを同じ例から比較し、品質と費用を確認します。通知期間のうちに切り替えを試し、担当と期限を決めます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "e6b7031c41771fa9b95cd8567c218a6af514e84dc3f1b43c3847d0b79edb9757",
-      "durationSeconds": 28.838,
+      "audioHash": "66378e47c897b9cc42b9ae5bb368bd049d185e3f77e81f1db2d5363adf4c354c",
+      "durationSeconds": 28.97,
       "durationStatus": "ideal",
-      "audioSha256": "3a31a791a3b142cbddbe9691ad45f4c04dd04db572c25c5bbca8c5aa71a70648"
+      "audioSha256": "de3a45825983d926af8b8c6242bb5b777f25111a59a79cd4bce74bf2fdd5407b"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "レビューの却下と誤りの検出は、どう違いますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "33bbb0de333da010491ae207ad5d3ab2bab9f91a337e52f0da8352e6030b4820",
-      "durationSeconds": 4.214,
-      "audioSha256": "abb567464c70fbd123a000b804b895e89aefaf3cac2dde003d47f40c0e696e19"
+      "audioHash": "75956dacd78db24231dd74244c7fdbe136e0e01b0d7411dd94f742120a52587e",
+      "durationSeconds": 4.258,
+      "audioSha256": "ba3c4c0006b323fa463feb8c2be1b3fa994252f1baba0cb9247976c17ef0cd19"
     },
     {
       "index": 2,
       "text": "AI費用と共同作業で、責任者を決める理由は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "ff8a6c12c7d83bdb6c199ceddd21d33a3f62d7d445d475e6dc0671a84bd64539",
-      "durationSeconds": 4.992,
-      "audioSha256": "00b07b1cc30444e908a4a151c0f387f95ac9bf960b173ff6c0b5b6d685152705"
+      "audioHash": "22d8b1b358c09985bbb2583ff290976af889a6acd2a590e4f8bce64fec1cb004",
+      "durationSeconds": 5.016,
+      "audioSha256": "03f0ec86294af2c557f2b29e52b652e7d3e72e36d91edfd876fbd57665503644"
     },
     {
       "index": 3,
       "text": "接続仕様が共通でも、なぜ再検証が必要ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "0803da8d9a10ff4a603fcea28fab79e5d51f0c9f39540d9f7e3b60ef54d446bb",
-      "durationSeconds": 4.782,
-      "audioSha256": "8f0f1b5e179f5df88e0c1fd18d9845858e76f9cb07dd6e7b830f5da1a2ab1450"
+      "audioHash": "87fe6b233447816f638ec56f19753c7e88b7d3f725513974e0d3487d3a46e458",
+      "durationSeconds": 4.78,
+      "audioSha256": "064ef121c38387eeadd9fa18899c6bfdc10e487e43ca209c309a8c633475e3e3"
     }
   ]
 }

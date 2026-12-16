@@ -1,6 +1,6 @@
 {
   "date": "2026-08-12",
-  "generatedAt": "2026-12-14T07:26:53.406Z",
+  "generatedAt": "2026-12-16T04:19:50.034Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:22.326Z",
+  "durationMeasuredAt": "2026-12-16T04:19:51.383Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIシステムの運用状況をどのように観測し、改善につなげますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "7c9feb207774a454561bf3173d6a4063b0b1dae81864e40ea7cbfe708896b87d",
-      "durationSeconds": 5.433,
-      "audioSha256": "151d59739d3bab56eb99af6a6611caf0979cf7c8d1308d108cf10d192a17b238"
+      "audioHash": "2ef678342e89cdc8b187de7b29d151df35549ac3999a04c5cdc5fb8adb93d1b0",
+      "durationSeconds": 5.329,
+      "audioSha256": "4ad14c9c76b675bc2fb4191e9f98e912fde11bde7f152e6d2c416d7a5abb9ce1"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "実行の記録と成果物の両方を確認します。Claude Codeのhooksで履歴を残しても、正常終了が目的の達成を保証するわけではありません。記事の追記のように対象を読み直し、期待した変更を確かめます。この実装だけで監査要件を満たすとは言えません。実行ログと結果ログを対応させ、失敗の種類や応答時間も見て、改善する処理を判断します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "87717cce903d80f3eb350bf957d488bac57b89df2690799a5bdf83ba318b372e",
-      "durationSeconds": 26.704,
+      "audioHash": "6f62626385c409e938b5475a54733c721dc1cef283c562d83182d799d5de03ef",
+      "durationSeconds": 26.749,
       "durationStatus": "ideal",
-      "audioSha256": "253b33ab204834831a53388d901d0aa9db75b18254d8e3c05152a78c8e435474"
+      "audioSha256": "3362018c125086fd35bfc61c3f4009a28a77b300ba9cad95acec7fda28f71184"
     },
     {
       "index": 2,
       "type": "question",
       "text": "BM25をコード検索に使う場合、導入効果をどう確かめますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "a6eba02a30d2cae6fcf8a8c1cafab3a5bcdfe270afc5e26a6a7fdafdffe1f80a",
-      "durationSeconds": 5.723,
-      "audioSha256": "d5fdc9f1f598af59084482cd7595dee33cf622d6dd59a5428b95ea9de43bf9db"
+      "audioHash": "9965a6cac4b996916617ebe389ebb94363431f99420141cc74cf5b772deac1d4",
+      "durationSeconds": 5.695,
+      "audioSha256": "ce5d2ebb7a161dbdd66beae6205bcc68e6394dc81c78069a20cdb79bc5846285"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "BM25で候補のパスや行範囲を返し、詳しい読み取りはエージェントに任せます。同じ質問で回答品質を確かめたうえで、トークン数と時間を比べます。各質問を条件ごとに一回だけ比べた実験です。記事の約30％削減は特定条件の結果なので、質問ごとの差や索引を作る手間も見て、自社のコードでも効果があるかを確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "b026f42c84257811d9bb033289858f2148308b6678ee589540bd3cb1a5a16859",
-      "durationSeconds": 27.722,
+      "audioHash": "4b92fd1d9077928fc4d8e9a44b9c85f23de85c45ae40e9e86f10a577bdfc5c2f",
+      "durationSeconds": 27.638,
       "durationStatus": "ideal",
-      "audioSha256": "fb14f1f2ea7814e6ba99f32c9ec9b8bf59c78cd34a30170747759c09d2dcbcee"
+      "audioSha256": "d1f1f1611e4695858ae738b30544a892de062a71c42ddb35ca33e8f8921b25c4"
     },
     {
       "index": 3,
       "type": "question",
       "text": "SageMakerがサーバーレスなら、モデルの調整はすべてサービス側に任せられますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "7a35eb29614e6c301d830e73d1374736482118cdbda01057438b3512d1e17dea",
-      "durationSeconds": 6.454,
-      "audioSha256": "c8f5e6e0c17e08004155c740da6a994f243df91f1887a128291ad29170adadde"
+      "audioHash": "46a22c4b6beab9be6535018918811bca70db0628754eb0345c3f8a52cd9930f4",
+      "durationSeconds": 6.4,
+      "audioSha256": "f4915cfbd24288fc0121458b68da4f4c7094c65edfc013f91376bc741ac2db38"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "すべて任せられるわけではありません。SageMakerが管理するのは、基盤の準備と学習処理です。データと評価は利用側で決めます。今回の全パラメータ更新がLoRAより優れるとは限らないので、学習目的と評価方法を整理してから方式を選びます。対象は25を超えるモデルです。発表には学習時間や精度の比較値がないため、自社のデータで確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "b8dabf2fac3a20265f863a1ffec417b54f9d0bb003c9cb2d0163769b68e4a87e",
-      "durationSeconds": 27.969,
+      "audioHash": "b0c2158f0094a41c9da0fef99062ff581c7d68c252efeb0b16a4026bf5f11113",
+      "durationSeconds": 27.611,
       "durationStatus": "ideal",
-      "audioSha256": "04345aaf231a9f8c5944b0606c564f71c1092f0551be2a7aa9f3acadf01ab878"
+      "audioSha256": "beec5d3a58a1665488040af4b6e290488a79488b44f032fa4d28b20271ecab7f"
     },
     {
       "index": 4,
       "type": "question",
       "text": "Next.jsで画面遷移を改善したとき、効果や品質をどう確かめますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "7290fcc25d34225cee683cf0691274690a16ac72c6ea504c7510b486ebee2454",
-      "durationSeconds": 6.046,
-      "audioSha256": "5bacac1c8f697d0e735e54ffef8c44869414c33937fdea584e812abe4a8919b1"
+      "audioHash": "2e47f0964cb13bfb1f8d9b7277b725a2147ae157bef768ee6c4649c4653e3adb",
+      "durationSeconds": 6.113,
+      "audioSha256": "bb0bef476c01fc72d6abc4d71184d42fddde073c3851eb87fc2a6b3d978a74b4"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "まずクリック直後に見せたい内容を決め、Suspenseと先読みを設計します。Instant Insightsで遅い遷移を探し、Navigation Inspectorで読み込み表示を確認します。instant()で即時表示をテストしますが、16.3では機能の有効化条件も確認します。読み込み中の表示も回帰検証に含め、更新後も利用者に待ちが増えていないかを確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "61fa901132dd51d88159131a13e7cd0547a34c519ca07ba9830ce934376d2d89",
-      "durationSeconds": 26.541,
+      "audioHash": "4ec4586cf2657a18b48cc6082906e05b2a50300207a197f9c97c7a1a3410161d",
+      "durationSeconds": 26.462,
       "durationStatus": "ideal",
-      "audioSha256": "64f17e6c7fb905d20664f9e1bd2099a3a8454ec1fb3dd5c342f93102e0dd2463"
+      "audioSha256": "1b658741e7347ef7122f8e7066a19456f0614fa309f0f9075f04c9a88c84ac48"
     },
     {
       "index": 5,
       "type": "question",
       "text": "Muse Glimmerのようなローカルモデルを業務に使う場合、何を確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "6256b22fce453f917fee627205ae7762df8546f7e3ae9fec396b199a8b175307",
-      "durationSeconds": 5.851,
-      "audioSha256": "c2041f5a9facabe6005f979ecf34364351118ecd26b129919687c02b787c228d"
+      "audioHash": "0d80cb8ca3b92e32ae1d87aa86b409eb6b0a8fbbde0d8c3df5765a6ee21ad7bd",
+      "durationSeconds": 5.904,
+      "audioSha256": "2f26fb4caa903b804fa5baa38ce376a59c34edce84b59508fb3a0266dc567418"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "端末で動くことと、業務に使えることを分けて確認します。Muse Glimmerでは、量子化された重みだけでなく、KVキャッシュや補助モデルも含めたメモリーを見ます。記事の数値はMetaの評価で、すべての用途で優れるとは限りません。得意不得意があるので、自分たちが使うツールや課題で、推論設定も揃え、正しく完了できるかを試して選びます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "fb279f863a2759bd15825b1ed76b8aef23eec40286c9c8c1a95c504a2c5bf162",
-      "durationSeconds": 26.435,
+      "audioHash": "21f728c3bdd06d7b8f21b25a9becd26075fd14d5709499e4c51e5a15dc0c304f",
+      "durationSeconds": 26.697,
       "durationStatus": "ideal",
-      "audioSha256": "c472f892806bef007f55ca85bea1293b10b029438f88305876fa71f2096cbaa3"
+      "audioSha256": "856908c39e740968c97e36b94da03f27e83ddb25314db031168ba0cc4e280a31"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "実行ログと結果の確認は、なぜ分けるのですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "cd6f3f8096588891cac3b843976b9e7ba296d0d959e9c52c0d1a91fc51beb569",
-      "durationSeconds": 4.179,
-      "audioSha256": "71584c2d35f5ae548302808a7c863ab118c9c90b7dc9a154f1260f47ec13137b"
+      "audioHash": "3da00ebb360aff94bb80fed281a85ae94e42e152174743c1101e3caae7940f4c",
+      "durationSeconds": 4.206,
+      "audioSha256": "168c48b57232d34561888b630e85f253c3cb2dc292796c79f5ecf098e95ac4c6"
     },
     {
       "index": 2,
       "text": "約 30％のトークン削減という結果を説明する際の注意点は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "b4ec649be61ab5256e22ee113a6d8b9beb94e62957ddfcc1b20e325be6551081",
-      "durationSeconds": 6.127,
-      "audioSha256": "172f7fb43ba9e8ca29f2fa5e38f5d2beeaf0a37db963ac5f0adda25263ad2a99"
+      "audioHash": "4a87bbed50877aed9e619119630a744d2c3e61f922d71e1d312ed2336abf651c",
+      "durationSeconds": 6.139,
+      "audioSha256": "a522e0bc84c88b02593583f8ad5683c76e339854bc7dbd2ec0bb935cecf81f2f"
     },
     {
       "index": 3,
       "text": "製品の機能一覧だけで導入を決められますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "7b1bc8e5dd2a94bbb0622d50bdc1cb1e4ad1c189466331014f1add1d6478300b",
-      "durationSeconds": 3.888,
-      "audioSha256": "21d304bc299be03bcfe0c604eef58f447e2471607c3a0a65233838f87ba59272"
+      "audioHash": "455febb95c804d5e027c4beeaefeabc444481f86e55d371253c44721bbd5b767",
+      "durationSeconds": 3.892,
+      "audioSha256": "e482dacb9349e0ecd056545c2969e1faa2ecccf773173f92bbe719c3e125a4d0"
     }
   ]
 }

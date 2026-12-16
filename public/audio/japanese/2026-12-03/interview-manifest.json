@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "generatedAt": "2026-12-14T10:07:11.014Z",
+  "generatedAt": "2026-12-16T04:19:50.152Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "通勤経路検索を基本機能に統合しても、コードが密結合になるのをどう防ぎますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "eff60ccd8b90f64e917e9b3c2910b0d7c29fb241bcbf04bf0a98a18a4116c5ea",
-      "audioSha256": "e9108a9eb9a4a4cd45b7bd8bd704cfa4d074a6755f62de92cc1f1c2fa45d7222",
-      "durationSeconds": 6.744
+      "audioHash": "7626353c9b61cdcb3ecf3761be59334c0617dd6e1df9642ef5a1072499b66017",
+      "audioSha256": "d50698df4bf5220a53496d07487a1e75772421cca0fe0f402bdb984d55454ae4",
+      "durationSeconds": 6.74
     },
     {
       "index": 1,
       "type": "answer",
       "text": "実行環境を一つにしても、機能の入口は分けます。記事ではRailsの専用モジュールに置き、Packwerkで依存を検査しました。データを先に移す間は旧バックエンドをBFFにして、画面と認証は後から切り替えます。Flipperで公開範囲も変えられます。ただし単独デプロイはできなくなるので、元の分離が実際に役立っていたかを先に確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "a1fc29b48f7978887c9aba89ce7f9a23e748c4a96b50b7a85019163410411ade",
-      "audioSha256": "3d7b6ce27f4140dadddb13a2ecebc56a2e7d0a5df2f8255c25f6685f715c40af",
-      "durationSeconds": 26.04,
+      "audioHash": "b55014c02d7934234aa5072b53a507a81924a2aec924432c5184020030127da4",
+      "audioSha256": "f0573bb01645bee71ba40a3f206fd957a2bb2195993b3ff1ce31983e0f446949",
+      "durationSeconds": 25.914,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "大量の回帰テストを見直すなら、何を残して何を測りますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "58174810ab2db5f95ec1449435869ff17c61f1862d511d0d60913022e3dd92f2",
-      "audioSha256": "3e7036147321e97aa25a8fb4d10a2e783b7e20138adc7c9cf71ebf7a7395aaa5",
-      "durationSeconds": 5.131
+      "audioHash": "e514a65b4446bc8596f8df8a77ccfddaadb53f7c0a9fc06ad924ff63f541c78d",
+      "audioSha256": "33869d7c34d71c599cb1617e2b7b7be38b13f79885360d2df1a265366d174ba1",
+      "durationSeconds": 5.172
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まず予約が終わるなど、利用者の目的を残します。記事ではmablからPlaywrightへ移る際、GivenとWhenとThenで試験を組み直し、AsyncDisposableで作ったデータを片付けました。ただし監視の工数がゼロでも、結果の確認や保守は残ります。ケース数より、毎回どのシナリオまで実行できたかを確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "692e3057cb0b175c67949e37e296cde53feca01d4c630a935df3e10b66875b1b",
-      "audioSha256": "855bdfe58817d6c9891ea95e07f7bbc198770d0b21240e81439ee95eed7ba26a",
-      "durationSeconds": 23.22,
+      "audioHash": "1b5bba37eb7fd1b400536154433b87f2f724a8491cf30846f2fb5fd57f99a420",
+      "audioSha256": "cfd468bb5cb8f1bca0bd377257d433fbe6704bf9353df661a5bb32daf5c07d76",
+      "durationSeconds": 23.589,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "複数サーバーに載せたMCPツールで、途中の確認をどうつなぎますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "889e52029533e04c51dc6e116b3a4ef0ea66a1843375babd94937fcfdea2e269",
-      "audioSha256": "fbf2a7606f47722c31cfc275f4f0bfc056761210fc0eed540f73f76f367419eb",
-      "durationSeconds": 5.757
+      "audioHash": "a11744240bc7846d0563c66e1ca62f6480694dc80f50bc61f79728a4c44fd1f0",
+      "audioSha256": "1fd232fd817934d80e250353be9c9e6cd3675255b455bed0955f7b8f00ea99d0",
+      "durationSeconds": 5.93
     },
     {
       "index": 3,
       "type": "answer",
       "text": "MRTRで一度input_requiredを返し、人の答えは次の呼び出しのinputResponsesに載せます。記事では最初の質問と次の答えを別のプロセスで扱えました。SkillsClientで手順のdigestを照合するのは別の検査です。ただしTasksはそのSDKで動かしていないので、長時間の処理は対応する環境で別に試します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "21057e3c29beda92e6709b6e65d04300965b92b78fd01d115448c4d052af1691",
-      "audioSha256": "2c1880d008689c36c69309f3a37b2700b23eb7f09922721173e0075cf440c99f",
-      "durationSeconds": 25.959,
+      "audioHash": "73c025b1fbe6526cc0af8e953acfae0b08ee78c2f55baa4201a5289f3e9bb69d",
+      "audioSha256": "72327ff268f841ce3a2539df4e169d4c4acdda3ee1bcce2920b66355de587f16",
+      "durationSeconds": 26.279,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "気温カードと会場の字幕を評価するとき、何を試しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "7a8eee2b5064da5ac177554a38b3ca6bf0ddf3780ae625c20f370d6b20551713",
-      "audioSha256": "e0c51afc29d6234d50d04f35417ac545dbc4af533c5cbfa41b1aef3d953c627a",
-      "durationSeconds": 5.026
+      "audioHash": "4df7bbb94d1ae0ebed1e4d279fc8d54a49ef69e03f579acbdba966e9ddf44d61",
+      "audioSha256": "daf2f28a12db9ca312c1253eb168365d3bc0895f4699c4bdea932b4694e9195d",
+      "durationSeconds": 5.068
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Yahoo! JAPANの最高気温と最低気温を色だけで区別できるかを見て、読みにくければ文字と単位を加えます。スクリーンリーダーでも同じ意味が伝わるかを試します。UDトークでは表示だけでなく、専門用語の訂正が話す速さに追いつくかを見ます。ただし記事は体験の報告なので、改修後の評価は実際の利用者と行います。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "abf9a5391459b91c374f3e70af89c20bb1b5d00a73dbe9835f10299a902781a9",
-      "audioSha256": "3504161da38f173b131baec6189413e3312b77287e83292cfc86bee951dd28af",
-      "durationSeconds": 24.786,
+      "audioHash": "3db643b8b650daab225db686c528e2b292419f65cc57625503d8087b680feb4c",
+      "audioSha256": "617f40b50242a6ddce64fb6de416ff751ab0a207636162cc53089ea260348dba",
+      "durationSeconds": 24.842,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "チャットから通話へ移っても、相談を最初からやり直さないためには何が必要ですか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "3a034e84fb474be9800220aca7e5db16911a03943e9e04842857ffb988d8263b",
-      "audioSha256": "455a9f653b797d0047795e105a9fc24e11be837851119944d9c4e3db763ac321",
-      "durationSeconds": 6.222
+      "audioHash": "fa3161fc813bb2d59016fa801ec7720d73b19b359d2191424613b2c04ec9a734",
+      "audioSha256": "299189fb9dc04a954302ac1c5ee611accd929ac889dd131fa2aa8d4892baafae",
+      "durationSeconds": 6.269
     },
     {
       "index": 5,
       "type": "answer",
       "text": "Amazon Connectでは音声に変えるとコンタクトIDも変わります。記事の設計ではVisitorIdを使ってDynamoDBに保存した文脈を、WebRTCの音声フローから読み直します。画面共有は通話に入ってから利用者が始めます。ただし実際に試したのは画面共有までなので、共同申込者の権限や切断後の復帰は別に確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "fadf3f077d391c15130e47c69f920671402b9511e6717ba8561d66ec03f5e2fe",
-      "audioSha256": "456b6cb80227c26d7942dbd168db26650f8185d2e49de1ce310e9934dc29b4da",
-      "durationSeconds": 26.195,
+      "audioHash": "51ff6ff599142bd4c79165c85fe822b562db8fc3952a021ef133eb08be08bc89",
+      "audioSha256": "e7e31823217b98f7dd08b506270fd5ba31554763f1072f843762ceb3c4c3f4d7",
+      "durationSeconds": 26.305,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "組み替えの前後で、利用者の行動が保たれることをどう確かめますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "c0ff47659afd97c567c7c09f582f6939a3765c9334c352c2c7e460006c0e5f95",
-      "audioSha256": "91172d7452c98a1078e638c429b7d4f93a7fd092aca49cffcf06c949263ba996",
-      "durationSeconds": 5.411
+      "audioHash": "65e76a16c5a7b63e3a776f6de97d0d54aeb92a72e3050b52ab5eb7a1c1a9e443",
+      "audioSha256": "ee1f1824bce4311dfe95e8d4f88920d56199b1aaa5cdc570d64d316bfd91b3e7",
+      "durationSeconds": 5.46
     },
     {
       "index": 2,
       "text": "別の実行先に移ったとき、続きに必要な情報をどう渡しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "05f3ffb0632a62c1d5f4247979efe72242fe4cfb9ef04d97e3724560ba3b49b2",
-      "audioSha256": "e8c8644ba6c909bc75d37bdf8fe38042463fe66a6aa4df0549d7ddb1d3be06b4",
-      "durationSeconds": 5.514
+      "audioHash": "dfebef55b8c1f4f00aab9254e40b58f24f14496b1b2f6c2b212c50cecfd010c4",
+      "audioSha256": "dd70afb34fce82f5c70ac49fd77ae2a23319ac2b532361186f8ba93a4ec1a07c",
+      "durationSeconds": 5.564
     },
     {
       "index": 3,
       "text": "色や字幕の表示を追加した後、どんな確認が残りますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "02dc9be90f75964213082d0ef1f5b1adbea035499d637066298f1fc1476306da",
-      "audioSha256": "a86f4f6625c9b927e16f8c02a9ac8dfec2c9a16540f6daa2897b02f340f08f8f",
-      "durationSeconds": 4.747
+      "audioHash": "b8032fcb72ffe3b9096f6158324cc0e82f7dee4744d18d71295c67d5f1dbfce8",
+      "audioSha256": "445fcfe821cce797e1067a790d63b0c71d2b53b2ce5537b90c87fa76beac9607",
+      "durationSeconds": 4.859
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:29.930Z"
+  "durationMeasuredAt": "2026-12-16T04:20:36.535Z"
 }

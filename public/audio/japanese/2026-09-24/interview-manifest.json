@@ -1,6 +1,6 @@
 {
   "date": "2026-09-24",
-  "generatedAt": "2026-12-14T08:41:17.749Z",
+  "generatedAt": "2026-12-16T04:19:50.075Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "Google AIのColab特典をML開発で評価するとき、何を確認しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "2241ca405049a33c3820c79db69f2c2d87203dc8818110dc44a5654d106caaf9",
-      "audioSha256": "9de4132f4d13b6e4430457618ae8e0641d691e560fe1441cb00426bb104b89de",
-      "durationSeconds": 6.315
+      "audioHash": "10d594a33bbaab4c0690de36c8133aaa8ac1c1f0a45437c624416b6e74516b38",
+      "audioSha256": "ec6899f071e4408511563438e10573089acaada6cabf8cdfc2f08ed366cb42bf",
+      "durationSeconds": 6.296
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まずGoogle AIの契約特典と、実際に使えるColabの計算資源を分けて確認します。一般の有料プランでは高速なアクセラレータや高性能なマシンへの優先アクセスがあり、Ultraではバックグラウンド実行とPremium GPUも利用できます。ただし無制限ではなく段階的に提供されるため、実案件では待ち時間、完走率、コストを測ります。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "3783d0a2ec99dc5a5a034ff98a44ca2def56570e01d22d9f5bc79a6b5bf70a85",
-      "audioSha256": "8602e9794288672c3bd9890ee195c6432717635fa0ef8ca00f6d708cc40fb0d8",
-      "durationSeconds": 27.027,
+      "audioHash": "89868e01ccd580513b7b74d499c8c8b9f7eb6f6098e6f750dc6aa19d2025a052",
+      "audioSha256": "09c3ee55d457ed6fd2e21f502ba1aa9efedca00c64c8a521c3bbabc6ec1cfee4",
+      "durationSeconds": 26.802,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "AI編集機能を設計するとき、YouTubeの会話型編集から何を学べますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "c5062ab88b563eb606846b429fb3d2c53d5435e2635e4076c6f78311ba9f3a86",
-      "audioSha256": "05f5414246667f627257e206e0e08504896252d52ad6be4a461fcfce99e07dc4",
-      "durationSeconds": 6.222
+      "audioHash": "65ec89be4cf09a35cb8742a71069fbd0dc5dd2ef181ba3c882e7b3e7cb4e73aa",
+      "audioSha256": "78e37ba78bfd75cc04df358f454b0fb88f49607b213c43f87a096d0b844f590f",
+      "durationSeconds": 6.296
     },
     {
       "index": 2,
       "type": "answer",
       "text": "AIだけで編集を完結させず、手動編集へ戻れる設計が重要です。YouTubeはGemini Omniで初稿作成、フレームの並べ替え、トリミング、ビート同期を支援し、手動タイムラインと往復できます。さらに最大3種類の動画A/Bテストも発表しました。ただし多くの機能は提供時期や地域が未定なので、段階的な公開を前提に設計します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "8014358a8e30215d170de3f49ea9d0bf5e7968d7f7aba04c4e436c2bf50cfcbc",
-      "audioSha256": "5a84faed3be6f0966ffe4a7c3948ff1c5f3f29fc462fd2d6e12e0d050a7eb903",
-      "durationSeconds": 25.806,
+      "audioHash": "a02e2468b125333a56a9ac6ebd9177b2927d7eed55f0b97db5be2ca0066aaa85",
+      "audioSha256": "c94b3684ef4e8291935a489ea54fe45757c465d200bf6bb6f4b65cde6ea6943b",
+      "durationSeconds": 26.122,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "AI Agentの権限管理で、Human-in-the-loopだけでは不十分なのはなぜですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "c0fdf1fa53783fd944dd70a84fa5a0619d9947e8cc197be998bffb0d50a43129",
-      "audioSha256": "0c4ef3de3de5f0ed30aec820905be5f59eb4d3c5f906128a7790cb20fda04937",
-      "durationSeconds": 6.187
+      "audioHash": "7d6894c355b7d5eea745033ccafcc6a8f51cdebf3e414e8634c808c226bedacd",
+      "audioSha256": "37483c579b0f4943a631d48fa966f3ea9e2da3f313aa1e9d0fba3c29215ec308",
+      "durationSeconds": 6.269
     },
     {
       "index": 3,
       "type": "answer",
       "text": "AIエージェントが大量の操作を行うと承認疲れが起き、人が内容を十分に確認せず許可する恐れがあります。そこでJITで短時間だけ最小権限を与え、事前に定めたflight planから外れたら自動停止する仕組みを重ねます。ただし人の確認をなくすのではなく、高リスク操作の最終確認など役割を限定して残します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "13d9cbb29cb4c6c3e8ed5f4498a5c9806942786e3fbcb63ded5a1ac6684efb22",
-      "audioSha256": "cca969b41b25aae92d8a35830d71553d19f6beba98b2f2b185c5b499967866db",
-      "durationSeconds": 25.169,
+      "audioHash": "53d92924ec371c50f5ce404cb655176dfc33a3d3b1f2c05202ff4e1ac3516552",
+      "audioSha256": "685dbd42ab019cbcddca12c7d82a9632fc49cebde667c7d51ca601dc16fd034d",
+      "durationSeconds": 24.973,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "AI Codingの生産性を、開発者の実感だけで評価しないために何を測りますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "c223d99c4fc87b70f77677489e8f79efd74e6a3330d396a1d13ad92bdfb3245a",
-      "audioSha256": "e1946692dd15a9823ab952988bf818b61edad7ac05810e49713430c83dbf2c6f",
-      "durationSeconds": 6.417
+      "audioHash": "fd34a4539d78fe99cf3b4385eb9237ce068e07ea75d0ba4d9db5d1b854d2611f",
+      "audioSha256": "b460c748f0188c8d1860a03622be8981e7c20c1e3fbdb508591e4e1a010b750a",
+      "durationSeconds": 6.478
     },
     {
       "index": 4,
       "type": "answer",
       "text": "自己申告と実測データを分けます。GitKrakenの顧客・ユーザーコミュニティー554人の調査では84％が生産性向上を実感しましたが、測定している組織は20％、39％は測定手段がありません。導入前の基準線とサイクルタイム、品質、レビュー負荷、コスト、リリース成果を比較します。ただし自己申告調査なので因果関係は示せず、自社データで再検証します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "c9b24f83e447e751793c21797a1b3b46c9b3829ce376f91058f684ac47f3eb9e",
-      "audioSha256": "e0f7901aedd934f031006982e455fdf80f3b7a4cdb90a7390b2541f0c07352bb",
-      "durationSeconds": 31.3,
+      "audioHash": "5bd2b879d2a03d1828001bd40211bf3c75bf0a975bbe8974e96b969d3708f141",
+      "audioSha256": "aa93c221014b3b95e9b25a6775478005a8db3852297409d435c69d1027028035",
+      "durationSeconds": 30.877,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Legacy SystemのAI移行で、IBM Bobの事例から何を学べますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "783f80084532383576d116560f802433ba37dc56946f3b972392e60b217aaaba",
-      "audioSha256": "de1f80eb2a58db9d46d86fc53b6b375bb1fd1892ffc867c88c4fb4a0532af98a",
-      "durationSeconds": 5.583
+      "audioHash": "aebf981f95062b0cdd6c77b13988773f09b2fd5b6ecb58c98619444fa87bbf74",
+      "audioSha256": "5aad9cf039c8e69966e585047b425b38639c82edd4b72b017139b93f533d2b86",
+      "durationSeconds": 5.695
     },
     {
       "index": 5,
       "type": "answer",
       "text": "いきなり書き換えるのではなく、まず既存の業務ロジックを可視化し、人が確認できる状態にすることが重要です。NICPではExcelマクロの仕様把握が平均1～3日から約30分になり、約6週間を見込んだWeb再構築も約2.5日でした。ただし単一企業の事例で、レビューとテストも行っているため、同じ短縮率を自社にそのまま当てはめません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "44e1ff49c6d5d19c0a4ecdcf1cb3cee68b04ded2b7d7a30e18a9ac820780e4f2",
-      "audioSha256": "73238e4756a738b94c1501897330f36abb7ae047131e749b2957f087ef1b2026",
-      "durationSeconds": 27.914,
+      "audioHash": "fcb0b0e6365ad8e8df5a7b2c8d537ba016f24ab67f9736ab162da42df69ac20d",
+      "audioSha256": "c2e1b5dd823d9e1f367240aae6d8d49642386884b16523affd128f88fa4d594b",
+      "durationSeconds": 27.611,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "ColabのPremium特典を比較するとき、Plan名以外に何を記録しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "0b0cc800a0a9caf4a62398985e6e2cd9ad7b5ef7c70045f0d0b2058bca3f2073",
-      "audioSha256": "6fd4c741f40ac749b40f27d7ad92383f073dd8575e689ef693593590c4cdf1b0",
-      "durationSeconds": 6.001
+      "audioHash": "9252dff921e2de9aaa1c9a9552e0211da9461ee2ac75f63c9a6b6f880d150d04",
+      "audioSha256": "b77313e0de6893c34bffdd78c000b0de6c57939d13cfc19a2951130bb445aafc",
+      "durationSeconds": 5.878
     },
     {
       "index": 2,
       "text": "Agentの承認疲れを減らすには何を設計しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "9cd829c1356147ebcc2553d64408243bd9e090d465cc247f430de5eeccbb3760",
-      "audioSha256": "14204076694c6663ac463d859fd5c51f551e794bba308ff71daab0b41208701e",
-      "durationSeconds": 4.192
+      "audioHash": "2ce7db526bad77f0a14b4f7f594f1335ff9d54e74c21dfb5cb951ce855e58106",
+      "audioSha256": "a4d7a8f04e31e8c66e10bd76746e72482a9129bded3005c6e4929726c48f23cc",
+      "durationSeconds": 4.284
     },
     {
       "index": 3,
       "text": "AI Codingの効果を自己申告から実測へ変えるには何が必要ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "6b7d9426037e1b87ebb3ed72e7c26272de3842ee1bc4234e055df45400ef9e33",
-      "audioSha256": "cef10570a645ddde537f721d8356dcf8b2b86fe36dafdf8c3cd30bf620de8d81",
-      "durationSeconds": 5.734
+      "audioHash": "ca148a8632a8a3b9d0bf3bb1adf6a1c80b3695cd6bb6ee2370434c921fb17523",
+      "audioSha256": "d52f3b469bde6b7b603897e487fff989315c514c26119fcfea7120402d120dfc",
+      "durationSeconds": 5.799
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:47.522Z"
+  "durationMeasuredAt": "2026-12-16T04:20:07.704Z"
 }

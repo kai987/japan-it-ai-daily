@@ -1,6 +1,6 @@
 {
   "date": "2026-10-02",
-  "generatedAt": "2026-12-14T08:52:59.968Z",
+  "generatedAt": "2026-12-16T04:19:50.084Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "開発エージェントを更新するとき、互換性をどのように確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "c43c244df453c0e6c6e167f704968108b14c6e44c4fed942830bf3ebfadd5947",
-      "audioSha256": "eeffbfb540bacfe63d262873cfc67a04e093a332e99856e19c1e4b630d6e38fd",
-      "durationSeconds": 5.223
+      "audioHash": "a32300ec9d5b3e9f6595e82b10d9024b46df60bff90f081e6f351bd62dda5d05",
+      "audioSha256": "f9e69748c220afedc534b3b2ca77cb0b47fcd0e2ae9190371c9c372ead4ddee5",
+      "durationSeconds": 5.172
     },
     {
       "index": 1,
       "type": "answer",
       "text": "設定の検証と実際の動作を分けます。Claude Codeでは、claude plugin validateが通ってもnpmのfile:やgithub:はinstallで拒否され、相対パスは成功しました。--bareのMCP接続は明示指定なので、配布方法と起動条件を試します。依存関係の取得制限は記事では未検証です。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "b45801aff1c1a53894c0dd444c9546675f88cf16a508c636634e6bc32bacd463",
-      "audioSha256": "fe5c6f6870810e4afc354c013d02a3269252bc702b58105e915990019f4fdfe5",
-      "durationSeconds": 23.661,
+      "audioHash": "1f09e68947507d18a803a05fca8da02d919485b40186a9f4fc786fbf1db84256",
+      "audioSha256": "92c2e290d4226e1969042ad4141634e8eff8d515151e02b5d83a91bc4875c093",
+      "durationSeconds": 23.641,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "障害調査エージェントにOS情報を渡す際、権限をどう設計しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "3d41b881da0f5f72d3d198319e4afe63777c255dfe9a9f1a54cb7637d3712f49",
-      "audioSha256": "b854452ea3e21f88207adc2d202077e1b2116d73f12028c4e3eb36bf3cfbee75",
-      "durationSeconds": 5.802
+      "audioHash": "3a7d8e8a563d56606437bf686ae7cef87713d6dcc7b383ca735c6515c01ca20f",
+      "audioSha256": "d94794c7500cc25acf6f52ae40d82b4f0dd28117e57a900e09c174572ff9b7ff",
+      "durationSeconds": 5.695
     },
     {
       "index": 2,
       "type": "answer",
       "text": "調査の種類だけを選ばせ、任意のコマンドは渡しません。この記事はSSM Documentに処理を固定し、Lambdaの権限もそのDocumentに限定しています。READ_ONLYのMCPでreport-batchを特定し、停止は別のアクションへ分けました。ただし、Amazon Linuxの人工負荷の実験で、他のOSへの一般化は未検証です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "a8ecd49a0c80a27aa8cc8f876d1c53a8ee3734dc203e38715f00f43f792ffcc9",
-      "audioSha256": "ae4f5e6e74bfbf5700a12f86a63ad284501d027ee37bb3eccc59cb6bb7279ebf",
-      "durationSeconds": 24.045,
+      "audioHash": "b37f8655e2a5cd402fe3311226846a58f5dea4f9e63f8f397012c7edc1c21693",
+      "audioSha256": "8966f986681061efd8f04bbd52e7b2648be5948a3577aaf409573a7fe7a59758",
+      "durationSeconds": 24.346,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "チームの活動をAIで把握するとき、どこまで任せますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "e78520aa32dc6a83761f95ee418dd9761876ac121b1f62a8caf610cb5a5663f8",
-      "audioSha256": "a9b88dc0b2d56a95283bfc79df0fa3236dc8c713df92407a9b7445e290a326a5",
-      "durationSeconds": 4.769
+      "audioHash": "999f3f2d9872e46f744cba6f1944366350cbf2695c455285f6108f56bebda42d",
+      "audioSha256": "94b86c93be445f5281708dccfb10bf172fdd4c69b2c8ed6a1c6feba45a62464d",
+      "durationSeconds": 4.911
     },
     {
       "index": 3,
       "type": "answer",
       "text": "情報の整理は任せても、人の状態を断定する判断は分けます。LayerXはObsidianのVaultへ活動を集め、Claude Codeで1on1の話題候補を作っています。ただし、機密の会話や収集失敗による欠落があります。称賛や負荷の兆候は本人に確かめる仮説とし、評価へ直結させません。組織利用には閲覧権限も必要です。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "c6e7189cc6bcbe7057798597e04a096d5593204cb230b904547dd3697ebee7ba",
-      "audioSha256": "dc98205b12f0e71f3b29156f30cf059c283a44dea3d2a7b8b16323ffc736f6b1",
-      "durationSeconds": 26.202,
+      "audioHash": "685fe9fdb106cef4d919effaf91d57252379c76aa320fafbd42520dcba492ef4",
+      "audioSha256": "a6ec5687a9f178eaa16f02f27af2087c04fa56319b5be7c80d377caa37b7e9b2",
+      "durationSeconds": 26.305,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "機械学習の性能改善を説明するとき、再現性をどう確かめますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "05fd462614b2f273cbaffaf0b6503369378b43e855a76ea0618e5068f9431b8d",
-      "audioSha256": "10af6d6fb5f47cff72596431813e7a67595a5e2906d3969676a5392c57e14a52",
-      "durationSeconds": 5.757
+      "audioHash": "18aa2453c62e7fed79455bd7fe3dd66ce0607ce5cc97448869bbd5235183c35f",
+      "audioSha256": "712edbec253283e47099ae78923bd46a44f9d976c14618ea751d13e53132a40c",
+      "durationSeconds": 5.695
     },
     {
       "index": 4,
       "type": "answer",
       "text": "最良値と再現結果を分けて示します。TORCSはCMA-ESの制御へ、0.2倍に制限した残差ネットワークを加えています。106.63秒は72評価の最速一回です。重みがGitの対象外で他のPCでは再現できず、Dockerで固定した後は107.08秒でした。同じ値ではないため、重みと設定を保存し、複数走行のばらつきも確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "4dfa0c5f84b6e982e70599c07ce36ce1ea3979ff214b7170ea63c4d8291c9c94",
-      "audioSha256": "939f8bd62b0b9837d8f7c16b61598cfd862d184173e857086bf684d6da03e7e0",
-      "durationSeconds": 28.667,
+      "audioHash": "4d60f8c48348b51cdc89e8e27ebc9711820d378feba5584e8950bdb91f5c93bd",
+      "audioSha256": "558d45d43ccb12bd5bf18e2598bf1532c2f00a3c56c49fbfc96c8cc3d7d2a9ab",
+      "durationSeconds": 28.526,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "仮想マシンのCPU数を増やしても速くならない場合、何を調べますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "bcceb2a86eaa61909cbc75482958328d15b18d661cf28ec5ac3d4da44701f157",
-      "audioSha256": "3e843dc4393af140cba8c7b328e3e8d165b33d0329d207f13af3be165098023b",
-      "durationSeconds": 5.479
+      "audioHash": "ea689c33b54ad0854deb4ad494fc0e12a62c79d52619ff38b7c3ae4c0e58f2a6",
+      "audioSha256": "a0eb361b810c15f59b24102247a828ea67e4121d715cee18394f936e2a27962f",
+      "durationSeconds": 5.642
     },
     {
       "index": 5,
       "type": "answer",
       "text": "CPUの数と処理量を分けて見ます。Steal Governorはsteal timeを見てPreferred CPUを減らし、停止したロック保持側を待つ処理を減らす仕組みです。VMの契約CPU数を変える操作ではありません。ただし独立したCPU負荷には不利になり得ます。記事時点ではtipへ入った段階なので、対象kernelと負荷別の結果を確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "868086aa4e93d0e15f723dfa483f3d3fb2d59b06efb7962fdc62e3a0bc6b9fbd",
-      "audioSha256": "ffe9f18fdf222c4510bb0ba8dedc6213d0199085c29c2980d363ffc173c34c76",
-      "durationSeconds": 25.459,
+      "audioHash": "bca00248b19b13ea181bfbf0a6fc30512608ee50e248548c7d36029b9d0808a4",
+      "audioSha256": "74530746a9692c71efe32155ca7fefe3a06fadc1061ba518fbbe53be4434ac86",
+      "durationSeconds": 25.287,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "検証の成功と実行の成功をどう切り分けますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "e39bc7052def4460f736c82fd5a922541add1ae60086d7c09bdf0e56a8c8b985",
-      "audioSha256": "2dedfac373f8d65c6093f7dc3ddaf9c41716346dab7d75d647b237f0423c76db",
-      "durationSeconds": 4.144
+      "audioHash": "290fa7ec670229577d09d5b8ccf2e492d1c2e7c463d565b97d22e06593baeaf4",
+      "audioSha256": "3a8402d7becf5e7e6c277840d7665068034bc0e315dca65a580dad4c6e853e0f",
+      "durationSeconds": 4.127
     },
     {
       "index": 2,
       "text": "改善を示す数字を説明するとき、何を添えますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "88eda7b7f1846ffab29e5bab3ba680ce6d9f1361f3e21bb76dfee712d1df0dd6",
-      "audioSha256": "a75123e9b3301e787465d8c192c0933591ba85a3c67da1e7d16227f2a505de81",
-      "durationSeconds": 4.457
+      "audioHash": "50e0e22c66b23c8fe15d3073b2b7000c6d25b99564fa5bf747c19cf4640d8843",
+      "audioSha256": "e40086cae8914a605bab8c8e69cbe4d629585381ee219fb9ee5067f6fe243ca6",
+      "durationSeconds": 4.493
     },
     {
       "index": 3,
       "text": "CPU使用率と処理の進み方をどう調べますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "8d345fa830b7e8431c0c90c58446c31da0563d1b4ce2d4035ba4386cb490f83b",
-      "audioSha256": "616e347a957128795395115a590c47e291438b1c7e36dab317d841bc9006dcbd",
-      "durationSeconds": 4.55
+      "audioHash": "c319281de4301e0d9479507d833ae82319e707f590875630004e6a031f388466",
+      "audioSha256": "292f9dda9e2d84eb3d5bc08464e2c7bd8c49e140d741bf65c21ffa8c90bd0175",
+      "durationSeconds": 4.467
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:52.308Z"
+  "durationMeasuredAt": "2026-12-16T04:20:10.765Z"
 }

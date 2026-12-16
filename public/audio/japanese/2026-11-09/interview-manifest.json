@@ -1,6 +1,6 @@
 {
   "date": "2026-11-09",
-  "generatedAt": "2026-12-14T09:41:03.857Z",
+  "generatedAt": "2026-12-16T04:19:50.122Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "検索付きの回答が正しいか、どこまで確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "52e30f0003e5223c8e7b88767275139cdf51b370052b7717e9bf0f1ced8f9cd1",
-      "audioSha256": "484bfdf19f303f4ef258306cc308db86e629fd01a2682bd83d3d33083db0dfe9",
-      "durationSeconds": 4.504
+      "audioHash": "83243499808e9dbf22a7a48da6ff29fb3c792ff261695206581f3a22a1046346",
+      "audioSha256": "1980b98840cf370dcfb7e74b5adee08cc65448a8c3cffba15a653441fe24eb30",
+      "durationSeconds": 4.545
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まずWeb Answerの出典と、Harnessが書いた最終回答を分けて見ます。ただし最新記事の質問では、呼び出しが一回で済んでも、十一月三日の記事は見つかりませんでした。また、ツールが書評だと示した記事を、Harnessは本人の記事に数えました。出典のリンクを残すだけでなく、公開日と著者を公式の一覧に照らして確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "798fcf94f6282f44b17e60e819fef35ac0840f0aaef3d7de9570d34eea7d03cf",
-      "audioSha256": "0a20a4cc19411cea408bc0f239fee4833419cbae8e2c1940f737a5d3f315c147",
-      "durationSeconds": 24.707,
+      "audioHash": "844077b92172f622694ca1947eeadf5e6678e4d1b9f78eb8dc0f7457b77e95f6",
+      "audioSha256": "7472b658623a15a2fac0246bb07d21c716107f146071f6bc0bdda7597fe4d93a",
+      "durationSeconds": 24.686,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "worktreeを分けても、複数の開発セッションがぶつかるのはなぜですか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "125478d912a9501eb089c561f2b53075cbe3f2cddc7a0d57414aaac9d7f7b075",
-      "audioSha256": "64daa6fe70add91cfcf87e7fac839cb7ead4346739d0932c8cd6596dfe778f69",
-      "durationSeconds": 5.188
+      "audioHash": "13b1f0462323e00409bc8f9353ad2555ad4126b5ef05443993e468808442a74b",
+      "audioSha256": "7d105f2b5a401bb45e1f357f5140dc0b65564da8d84afb1fa1adaa2cbf28def7",
+      "durationSeconds": 5.172
     },
     {
       "index": 2,
       "type": "answer",
       "text": "worktreeを分けても、ポートやプロセスは同じマシンで使います。そこでPreToolUseのフックで、命令を実行する前に対象の持ち主を確認します。記事のbulkhead scanでは二週間の記録から五百七件が阻止候補になりました。ただし当時のポートやメモリの状態は再生できないので、実際に防いだ事故の数とは言えません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "15b89b1a1c7fb9e5a813d880d11fadaa647ea746180492dab0520e6a447d0116",
-      "audioSha256": "9599f25999406d742064945eff3a17bcd9cb80268b120dca774444902626d85f",
-      "durationSeconds": 24.658,
+      "audioHash": "452d287d612b658f32820543389aac50bc54f0bac94a0cb39028ed6d0e2e80be",
+      "audioSha256": "effadba2ce252efecfbf5f4e6b421311ed6a940ba16d828c6a79aba381966327",
+      "durationSeconds": 24.66,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "ファイアウォールの評価順序を変えたら、何を比べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "f9e641f6514be311fc2e9e7bc17a2c5f5df03f962270f367251dc67650ec3b3e",
-      "audioSha256": "9f7f9cd91d8b145095ab9be266dbe0c7c3806efa533777f9e6d565bef265dcf5",
-      "durationSeconds": 4.167
+      "audioHash": "db3894757b31c9b05036e7bab96b45a59e8a6a9cb80a546b74ac07b44a6c0bf7",
+      "audioSha256": "48d51719296dd0ca6b2e92f24deb580a2fa73c584b55d04ca2e32fa87361d802",
+      "durationSeconds": 4.18
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まずcurlの結果とログを接続ごとに照合します。記事ではRejectでTCPリセットが返る点は同じでしたが、アクション順序ではAllowのdropのログも重なりました。厳格な順序のAlert establishedは後続のパケットも記録します。ただし取得は約七十五秒後なので、見えないHTTPのログも、配信を待って確かめる必要があります。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "36eb398b61b72fdd75111048498d5933c1e2243b14c6b1662999319179b2660c",
-      "audioSha256": "417e9176f5159faee790bc5d6c75aa5b4f8922818cc5adf6960f669f7c350267",
-      "durationSeconds": 25.543,
+      "audioHash": "456c4bedc76a697be8ed4e1dcd8adb18b3cd2b5643abb7252f878cc180f54f49",
+      "audioSha256": "5e8bdbf0b35932b9ff4787daec2367c50723e617a72ef0dc30cffacf71aa43a6",
+      "durationSeconds": 25.992,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "CloudWatchのPromQLをGrafanaで使うとき、どこを確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "007411757878e85c0ce38413b1f761e4c8359c0dad80a23b3bb4a8ecd5b4f8ff",
-      "audioSha256": "146e38d7ba99c383a2e3c4897e3000dbd74157d120e7546a7d01fcc8eee08aea",
-      "durationSeconds": 5.479
+      "audioHash": "6770e0839ec78850dafaa182eb05b2fbec804e970707a37d122b74bcfd83d9eb",
+      "audioSha256": "765b6e8b5797c354db09108f1f06aa189ed6c3bf3906070a3137bd4a716aa7c4",
+      "durationSeconds": 5.486
     },
     {
       "index": 4,
       "type": "answer",
       "text": "まずGrafanaのバージョンと接続先を確認します。記事の十三・二では、CloudWatchデータソースでOTLPのメトリクスを表示できました。ただし監視エンドポイントに固定すると、ログのDescribeLogGroupsが四〇四になりました。古い十二・四ではAMPデータソースでつなぎ、必要な検索期間と署名も確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "41bcf41c3718b0523a3d29efcb63d54f30af532d299cbd7a48987dd584c3853b",
-      "audioSha256": "2d5d7194d59398915559823c8d3cbeca36d81b9d8e959d0d16b64b782d5f633f",
-      "durationSeconds": 24.25,
+      "audioHash": "4a480963206da2a4c0f8229c34ae07e9db5994f19ce15104218f961161b98236",
+      "audioSha256": "5675a941103ca1ac7317d9dac385ec78dd1a3e11f4d486b87afb229fa63572c5",
+      "durationSeconds": 24.294,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "短い中国語の行だけ重複削除されない場合、どう調べますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "2611fae8cbcff36ce1aa335aa782d4cc2db3edbebf3d48e56dc204151cc14753",
-      "audioSha256": "697c6434860bf3e789d816831b46903601d1f5b33e898aa812174ecdf0874dbf",
-      "durationSeconds": 5.421
+      "audioHash": "d846443a459d573d154b0a2a3ec8430f5da9b370f7cca878120071d83fe5c889",
+      "audioSha256": "f9811f77abe99f9904b7f2256551d111822b3f69575e7ea533bbc5198cc37386",
+      "durationSeconds": 5.251
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まず三文字の行を二つ入れて、どこで重複判定を外れるか調べます。kilnでは六文字未満の行がそのまま残り、階層と正規化した文字列をSetに入れる処理まで届きません。ただし、デモを六文字以上にそろえても、条件は変わっていません。短い文に加えて、残したい箇条書きの記号や、階層だけ違う行も回帰テストに含めます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "3beb5fd9b735f6436485a0c98f1696e59c2a0c7d8d05850c31c1347839cd084e",
-      "audioSha256": "ad34c4a22b1127ed25a511eca9bdb86aa3a7fb3f77b82fecbe73cf0874ec589d",
-      "durationSeconds": 25.183,
+      "audioHash": "3ba48f37f10071fbc106a675c9a43a7a565e1abf6053fc00594c1f064666841c",
+      "audioSha256": "14caaae06b1a51ddaf9bf907adfce2cf88eb76742997cc50acc7e7b331655769",
+      "durationSeconds": 25.025,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "検索の出典を残しただけでは、何を見落としますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "371c85009aff6639f950d1fb26464e4ec9583cfdec614c9034f75a5f1ae990b7",
-      "audioSha256": "ce2658e1586f830cec8a5ce2551c02be7338d1bc3cdf7d3e2a408f5c7edd08f7",
-      "durationSeconds": 4.411
+      "audioHash": "c35c5d8f4acc70b1359d2e31cef6e1140dc644886617f53efcf3fcebe2249155",
+      "audioSha256": "cd0fc42f65fa63653e3b652a918ba5a101b047d1bf229080e2ae07b898c44f14",
+      "durationSeconds": 4.415
     },
     {
       "index": 2,
       "text": "履歴を再生して数えた結果を、どう報告しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "7a37bcc81855f4c130bf4f8d9eba8ce1fb9ea2c7e1f5eb14531286ec7a70a523",
-      "audioSha256": "bbaefc94caea5175b8038ae283d204b30f48838bdf011e736b2141bf55bcc4a7",
-      "durationSeconds": 4.142
+      "audioHash": "1c94caab63750c0d6d769a6798a8bef8be2f5c8e2a963523a86d8a1f2421fc60",
+      "audioSha256": "8a7bf2fc3243c8dfb1062d3a4ebcbb8e71a67523d635ff2621a214fb53f1e334",
+      "durationSeconds": 4.154
     },
     {
       "index": 3,
       "text": "動いたデモを、本番の仕様と区別するには何を残しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "e192e7bac345a72c9f27e2ef63d4437801759b7026efc1f9ccc70a9012b523dc",
-      "audioSha256": "e8b4eb99a3df053cc08ce39beff8e5742f921275841dfeda5b8ae8c497371920",
-      "durationSeconds": 5.014
+      "audioHash": "6287db9270e779ac09e0a6ee03ea1064223096d13a6c7da0ac343f7319cbc497",
+      "audioSha256": "7b53f13792a5da91abe2b98eb24ad41dfc6b77d0713aad84008e1d2073c3260a",
+      "durationSeconds": 4.911
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:15.332Z"
+  "durationMeasuredAt": "2026-12-16T04:20:25.140Z"
 }

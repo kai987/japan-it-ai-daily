@@ -1,6 +1,6 @@
 {
   "date": "2026-10-04",
-  "generatedAt": "2026-12-14T08:55:50.920Z",
+  "generatedAt": "2026-12-16T04:19:50.086Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIエージェントのファイル読取権限を、どのように確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "1474d7cc3e683df9430202eaff51acba28cf19cc3892f7fbd0d5784edfe3fd17",
-      "audioSha256": "827ee3955f393f9f1dd4c780290ba42b56cd5789c56208af22fff2f3cc25bf26",
-      "durationSeconds": 4.98
+      "audioHash": "d89808016431a5a60a35104e752d8781c30a8c444e9e76980d908e32b003bf57",
+      "audioSha256": "63a07e27727b4809163f3d0cef8b14f8cd1fa1482eac1973e6340a3c02f2680f",
+      "durationSeconds": 4.989
     },
     {
       "index": 1,
       "type": "answer",
       "text": "設定名だけで判断せず、読む経路ごとに確かめます。Claude CodeのblockReadsOutsideWorkingDirectoriesはReadを拒否しますが、Bashは別です。記事ではsandboxとallowUnsandboxedCommandsの無効化を併用して、Bashも止めています。追加ディレクトリも試し、未検証のモードは安全だと保証しません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "b6b8c6fc6118db8da1ea5b0eb9e630139558ad4be9f054115c745fc4954d1970",
-      "audioSha256": "cd8327db237150771d046a2ead5990691797e93ab610e3716666f3fe30ea5293",
-      "durationSeconds": 22.892,
+      "audioHash": "73a389179073fa00dc4e40aa95d9d0c2d739d3a583f611ee4c386f7cadd0e47f",
+      "audioSha256": "6566ed07457a7cf368f707a9fe887875226ccd1259aa50abbb4c6378fdf7ea1c",
+      "durationSeconds": 23.014,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "パーシャルインデックスを使うとき、何を確認しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "f913360cea5c05bf07ea8912c4a371f4bf4e08322e5fee90c4da07ba47149327",
-      "audioSha256": "e2451e036e607c4780b89a3996f5b56c7438d7d6358d6ab12acef8b473f129cc",
-      "durationSeconds": 4.109
+      "audioHash": "df1ac9ef97e93336c7798f351aa5865b8397543fc9b7e68a2dbeb27b346f84bd",
+      "audioSha256": "c1dd2867bf492b607eadf7e14f520cc66f7ee51aa6476a3a561258d82f3b6e21",
+      "durationSeconds": 4.049
     },
     {
       "index": 2,
       "type": "answer",
       "text": "よく検索する少数の行だけを索引に載せます。Aurora DSQLではopen100件、completed3万3千件でCREATE INDEX ASYNCとWHEREを使いました。EXPLAINはopenでIndex Scan、completedでFull Scanです。条件なしでは使われず、実時間やサイズは別に測ります。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "c7dda77e7ec02c439f0144721a71962b79a2919fbc29c5ab8758643c02db665b",
-      "audioSha256": "c297bd7545a8989fb4187241e7567bc333ac90ca79a2f963cfedb6536e284277",
-      "durationSeconds": 22.373,
+      "audioHash": "35b557969d2f263d9786bc070cf15d4af82b2a8f5c6156dca08aeea9b45185f7",
+      "audioSha256": "ba2bb2f0f31cae8a19c5f5cfb7a1b542ad64a48817972c7fcb8595723b10392c",
+      "durationSeconds": 22.596,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "複数の資料を使うAI検索の精度を、どう改善しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "cc9d609b7bd3dd8eedbd7f05fe7daf9293a2e8915de06f0eb32fd50c67858e11",
-      "audioSha256": "260ce02f95fc086fe66e2463cf44f8c490fb1f76f07e973dae28a6b1abd18f59",
-      "durationSeconds": 4.666
+      "audioHash": "e43701c88baf16ffb40782560c0c66501d06f84db1aa85e2c5547cf68a892853",
+      "audioSha256": "e1f0fa704746c6a7a560274eb754dcff61dd66a3ba1253010a63328680989980",
+      "durationSeconds": 4.728
     },
     {
       "index": 3,
       "type": "answer",
       "text": "答えに必要な資料が両方届いているかを先に調べます。Bedrockの記事では、マニュアルと履歴を一緒に検索すると片方が落ち、二つを必ず取る構成で正答が32問から44問になりました。曖昧な相談だけStrandsで追加検索する方法も試しています。ただし架空の50問で、採点にも誤りがあったため、実業務の質問と人の確認で評価します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "85821068c63d39bb4f7f89a006a3f4c88f90762de83474d4d814c8ba942a560e",
-      "audioSha256": "cfa22ea7275ec8fec9107d726b011e613c2b0acd4d395e9c05c0b99193d1ea37",
-      "durationSeconds": 27.714,
+      "audioHash": "0b839f369e64b1afd4c1a8c965a7ad607523b892ebec130b34f94cde813b82db",
+      "audioSha256": "13aebd63c49404d25d67c7eb9aa3c63486a5efb3535e804cd884a2b2ca263696",
+      "durationSeconds": 27.82,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "フロントエンドの新しい版が速いか、どう判断しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "a471ea4f93fa15f3b638c52b95bc5e72ba8397a3d50681657e701a8861ebddd0",
-      "audioSha256": "68b52977482815923e7795e09d4be57fbdc59b7429bfb94aab9cb17da13ed952",
-      "durationSeconds": 4.318
+      "audioHash": "b5841ed943e66cd4674e3ae1d2b7d1ee6a9ae441e3d94c66f8a6003bca97e3fb",
+      "audioSha256": "c23a6acaffb1249095baaf47bcc6048b6fca53a5679bcd3ac95e323912225f1b",
+      "durationSeconds": 4.284
     },
     {
       "index": 4,
       "type": "answer",
       "text": "仕組みの説明と、同じ条件の実測を分けます。Qwik 2の記事では、状態をqwik/stateとqwik/vnodeに保存し、HTMLコメントは60個からゼロになりました。ただしHTMLのgzip量は増えています。初期読込み、待機中の先読み、操作後の通信を分けて調べ、RC版で動かなかったrouteLoaderの条件も残して判断します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "72cf38427e0b5f1f88d61cc3f50e9da448b57321c6e083e64df73a936888bd38",
-      "audioSha256": "ea68b4b9413ce75e343590e506f1dd8094c26c46c95162229d31412820ca2d0e",
-      "durationSeconds": 26.578,
+      "audioHash": "eabd81ec91bd7e428530e89e44c0fd14a95876430075504e32879783001a2e16",
+      "audioSha256": "3b71375accb4367fcd08f616ae8c470d1247cc24c24796ae47576350e9159fc8",
+      "durationSeconds": 26.776,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "AIにアプリ開発を任せるとき、仕様に何を書きますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "5aaf0b5f0ec364d10dafc12221e3bb09647ca183e4db01e7912f5f4d6a479ed9",
-      "audioSha256": "cdf3eaece20d930bd47093e2aa11c0d834cd80f344b7a2a3739af3645902ebee",
-      "durationSeconds": 4.794
+      "audioHash": "7c8b94c5870558acf5b2f264b3115f9a93f32f32d196f66d830b72acf527d814",
+      "audioSha256": "9d4dd470f2eba3e7dfd4ddf6cda92addb8ffb24d59e3f85a5f047525da0b4215",
+      "durationSeconds": 4.807
     },
     {
       "index": 5,
       "type": "answer",
       "text": "使う技術、変えてはいけない点、確認できる完了条件を書きます。ServiceNowの記事では、星の計算と描画のライブラリを固定し、数値の期待値で最初の画面を確かめました。AI用の認証情報はConnection & Credential Aliasに置き、サーバーのRESTで扱います。ただし三回目の後にボタンが動かず、生成できたことと完成は分けて確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "66837ae448cc97630521bb7b31128ff8d7fb207aa3b777508e22510751696fbe",
-      "audioSha256": "3e491a458a15b4fdc5a3b7af80e1db1711a301e4cbd01c1efb549b6ddd98961c",
-      "durationSeconds": 26.899,
+      "audioHash": "e05a7c70f3c06317c81fe3803f9be5a44a94ec722095dc27ce0201340e155021",
+      "audioSha256": "4f45edcb4c89236eb8988784eaef4cae776f2e7bb3734a3b52e15fc3c6e826c5",
+      "durationSeconds": 26.88,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "設定を入れただけで、権限の確認は終わりますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "0dd1455858791000545ef8fdc91c4c67fec4b18edc4d8b532e855751ccc35171",
-      "audioSha256": "37bfff7df39b43784faa5b453fa5ac639c8935fb77274a4b925971def7fb0100",
-      "durationSeconds": 4.005
+      "audioHash": "7b8dc79c82c9e2944abfd6a3234f03a624590bfdc322c48b2b170dc2ebd503a0",
+      "audioSha256": "87fecd8e9d7a9b9643d6e7f7f06aef88d0eacc9d973836a02c390aa2763bb4ce",
+      "durationSeconds": 4.049
     },
     {
       "index": 2,
       "text": "一つの指標が改善したら、性能がよいと言えますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "21ef8fc246198475795986c2fc05482b78b149639d51b6ee0da8efc2a9a30e0d",
-      "audioSha256": "beac6975ed3f1df386a06292af7e402c8c8c7e4df7ef28534cd638d5b4ab2e4a",
-      "durationSeconds": 4.271
+      "audioHash": "4067e39a5ddedc4d86f71e35849cda3582f86a2a59f65d51b052f296639a65cf",
+      "audioSha256": "d8bf2ac80fe0cb21d0453fa1740444a522303266ae683f84454cde1aedf0007a",
+      "durationSeconds": 4.18
     },
     {
       "index": 3,
       "text": "別データでも高得点なら、方式の優劣は確定しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "e127af7616e0ac24f8fef48a1505970f185c3128e51abca43e545d04d961f3a7",
-      "audioSha256": "5bb710ba0b9b082f4131e851fdc6ac47ef7567d47ad9d8ab3a54d8a6fb82d8eb",
-      "durationSeconds": 4.956
+      "audioHash": "31d19f6f0565bbc111e740d1315ca21b7019c5c259a805df340c09adbe096db4",
+      "audioSha256": "b4e83a1f21ee363e9950c8bcc5900e40e5d95aa20f2d472918ea75bfb1c54a20",
+      "durationSeconds": 4.78
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:53.501Z"
+  "durationMeasuredAt": "2026-12-16T04:20:11.555Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-09-30",
-  "generatedAt": "2026-12-14T08:49:53.876Z",
+  "generatedAt": "2026-12-16T04:19:50.082Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIエージェントに外部APIを使わせるとき、APIキーの配布と権限管理をどう設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "e9b5b8e2791e9cfeb4cf899bc53a1fdfdb8e3b7b1b2edd6bdac9be7c210ef53c",
-      "audioSha256": "db8b859aa244b52c0397c9f71adada6a9ecb675f3d388b35ad456b1ff0ea4d10",
-      "durationSeconds": 8.056
+      "audioHash": "b1f0649f1c33a9df64aa8a9cfbdab92afacbcf9c4f72386707bc614567c0af87",
+      "audioSha256": "4b9bed19305b7d01a745d4a8045ab99ef01ec2fc0a4de5b8f92ba40f2a3d1320",
+      "durationSeconds": 8.072
     },
     {
       "index": 1,
       "type": "answer",
       "text": "実際のAPIキーを配る範囲と、実行できる操作を分けて設計します。Passportでは秘密をVPCやVaultに保持し、参照トークンを渡して、ホストやパスごとにアクセスを検証します。さらにタスク単位の実行主体と、サブエージェントへの権限の一部継承を使います。ただし、これはベンダーの発表なので、期限後や範囲外の呼び出しが拒否されるかは自分たちで確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "f5e471ca22e368d8de50f9d0e2ec8bb802a68a2fdb369d82e9b59530daa0f1c4",
-      "audioSha256": "0a6fe31c99bfa9245dc28467b448d81f75a71ca4f245c8fc473d84c0d0af39e6",
-      "durationSeconds": 28.143,
+      "audioHash": "bbc4d825ed687f15f73bb2894bd42cf4cf63765b0076834335f7d61dd8c9d30a",
+      "audioSha256": "c64a57119384fb68de2be621704c0cd1f13d3556853d09a220a331de5d71edd0",
+      "durationSeconds": 28.16,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "TypeScriptで型チェックが通り、APIも成功しているのに値が誤るとき、何を確認しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "0eb3012e545675db392824e43ba35306cd9c05aeae2f2742afed8946b73420f2",
-      "audioSha256": "7413337ab77ac5dace911410596ad388c74ed511eb51820240c6f9f66c95b29a",
-      "durationSeconds": 8.126
+      "audioHash": "fd84e46978b5020ec7cf37bff033985e183208794f8373b0433a79e39adb2abd",
+      "audioSha256": "84fcee3adcb185e6f402fb4bdcd7ff3fc16d0c06630005b20f05bc9e5713fa60",
+      "durationSeconds": 8.15
     },
     {
       "index": 2,
       "type": "answer",
       "text": "返ってきたデータと、コードが信じている型を照合します。この記事ではGSIの射影からamountを外したのに、as OrderItemで扱い、実値5000の代わりに既定値1000が選ばれました。HTTP 200でも業務結果は誤ります。取得経路に合わせてOrderGSIItemを分け、必要ならZodで形を検証します。ただし型の分離だけでは実データを保証できないので、欠落時の振る舞いもテストします。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "7bcf9eddc0dce170d5fdd1b7083cb791607aeade2db6c37c8385a4b3e039649e",
-      "audioSha256": "cb9f7e7d380106d75683411b903d0241b00071aca45a8ec6de3cbe516746789c",
-      "durationSeconds": 29.66,
+      "audioHash": "def6c4681f1cbe5790ddf296331cc51b47f33fd8656390272b5338ca439030a9",
+      "audioSha256": "7b3321633f65227078d1290c472532a2759509201afec917940973da3f18a614",
+      "durationSeconds": 29.727,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "AIナレッジベースのDLPを検証するとき、同期結果をどう読み分けますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "a62302e0c3b50357850244330b913b17c7864b8828339e2c672cebca12cd91e3",
-      "audioSha256": "de7abb116ad5ff4b4f3373533442b4d10c27a50a126dac97b3e0d56c33a4c33b",
-      "durationSeconds": 6.025
+      "audioHash": "03aa6ea40f4ff15540134a85a27ddc6b9207f9669f9e5ab2d451cf2f2a120f10",
+      "audioSha256": "ee35a2811116213712a577018ab5262a6432c84cbd8197f86d2fc680d51f41bb",
+      "durationSeconds": 6.113
     },
     {
       "index": 3,
       "type": "answer",
       "text": "権限不足、DLPの拒否、内容の取り込み失敗を別々に見ます。QuickのOneDrive同期ではFiles.Read.Allを追加した後、1件がBlocked、2件がEmpty fileでFailedになりました。公式仕様ではWarnに確認画面はありませんが、ただし、この実験ではWarnの取り込み成功まで確認できていません。設定名だけで判断せず、Sync reportsで各段階の結果と未検証の部分を説明します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "5b4ab0a18d65a7a9631f941f414f06b063ed7db0524710e0f5bed0cf84968c1b",
-      "audioSha256": "c01cd3dbecc92ffca3f14d8352c18337a4f4a2627f128da4b5c97d21ee9a80f7",
-      "durationSeconds": 30.153,
+      "audioHash": "781bc356f9bdd0aa2fe27aabed1e55908afad3b1368426ca20cd5d9141be0d96",
+      "audioSha256": "fd27075b538272306c7a93568f7473340608c20d92a558431a040970d16b624e",
+      "durationSeconds": 30.224,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "企業向けAIの推論基盤を選ぶとき、機能以外にどんな条件を設計しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "87fbc9d8acfc1846821c30975db7968faea6d7822050321c2b8a6c59bf53b0ae",
-      "audioSha256": "503c443ea8a62a66ba8ea3dd81a124f557be26761cd1a27f67753aed4b2bd35c",
-      "durationSeconds": 6.175
+      "audioHash": "a396484a5a5d8272d0e848716a23a385567983ea7dad153f332773d1515a0229",
+      "audioSha256": "7b61b51f3cc32aa6e7a213037ecc72499b65b61900cab5946e2861f0668e1cba",
+      "durationSeconds": 6.165
     },
     {
       "index": 4,
       "type": "answer",
       "text": "データの所在、認証と認可、必要な処理量を先に決めます。NECはJP-CRISで国内推論を選び、Entra IDとIAMを組み合わせ、SaaS連携には認可中継サーバを設けました。一方、海外へ分散できないのでモデルごとのTPMが上限になります。最大12万人が利用可能でも同時利用の実測ではありません。パイロットで容量を見積もり、必要な機能が使えるかも確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "761e36635a48e42edf12233f7c99b88243eaa94eda6ab07f86c411e108aa98ef",
-      "audioSha256": "e46343936d6bb8e0ee0b7383ef08b2728273261f4f2cdfbbb4d25b993a53d563",
-      "durationSeconds": 30.463,
+      "audioHash": "6c6909c7b8e1b97710e75d1c69dcfb33a5d2364a55fc7e882ff86698f3c6125a",
+      "audioSha256": "3044dc82e6599a70118076a5e2373957472a1b183c5b7ddc546dcff54d33bea0",
+      "durationSeconds": 30.511,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "大容量無線の実験結果を、企業ネットワークの採用判断につなげるには何を確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "9293dfcb6133951db530d57c6e8d9f81b8b9a961ed7c1ebeb476112107701d07",
-      "audioSha256": "375b46c38bcb38743004c64b2238ba47c689bc276fc14dd21f7f3b0502730df6",
-      "durationSeconds": 7.195
+      "audioHash": "cabb2ed1ff78231fa7a41c173e61bcd4f8e806ce11d4b883ae0cd5563194dd7e",
+      "audioSha256": "06cc272372cd123db8b2f86ab4d51442bd5c7d106bb3fc59eaafeac27f07ddcf",
+      "durationSeconds": 7.158
     },
     {
       "index": 5,
       "type": "answer",
       "text": "伝送容量だけでなく、距離と設置条件を確認します。NTTは屋外100mで約2Tbpsを実現し、OAM-MIMOの最大22多重と、アナログ主体の処理を組み合わせました。距離を伸ばすイメージングリフレクタと軸ずれ補正も必要です。ただし長期運用や多地点接続は今後の検証なので、配線削減の利点と対向設置の条件を、自社の環境に照らして判断します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "55c518d4232a7dc1f0d855ac5645289edf852a17b72f9fbb0451d8415dc8d56d",
-      "audioSha256": "306815e54ebce4d2b345f3b9faced3fca3bb01c8afa2fbfe6d8ba641634041a1",
-      "durationSeconds": 30.232,
+      "audioHash": "2028c5bd3b7be27a28e910fdcee27900328707ed196ada9b73436dbc388a4eb8",
+      "audioSha256": "8298351d47acf15748fdd1b76a2e3f5b4e513d3ac7374149991dd18c179a969b",
+      "durationSeconds": 30.302,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "APIアクセス制御とDLPの結果を、どのように別々に検証しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "395732db549eb9f2d39f1655d8b59727d472594a37c49fdd403056fb95a6c131",
-      "audioSha256": "4a99577a5a419f058683982e548adb44c5daa0269f6c7f4e6f9e0d40020691c6",
-      "durationSeconds": 5.99
+      "audioHash": "797d74cfabd9c19f2586b56bb20a884def726d8e8fcda3dd4ffa953291ac73f1",
+      "audioSha256": "96a589bc87d3d08c1718b46e606f0fdb5397fcb29b54515fd29a30e152533573",
+      "durationSeconds": 6.217
     },
     {
       "index": 2,
       "text": "型チェックとHTTP 200がそろっていても、業務結果を検証する必要があるのはなぜですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "dfe084c8f6b6892224c1eb74f37bb53caa688cabcd76fc76ae23d5950d045101",
-      "audioSha256": "1bd8cbe1a268ccfb2b5b9ed88e4813ec68093b35626f79d4a224c27c9efb8868",
-      "durationSeconds": 7.325
+      "audioHash": "d4ceb1c001fb4a763a380b50758f4e04eb36805b332077a7bf1f810b7ee50a2c",
+      "audioSha256": "4a5d441847b4c7d81bb9f29faedfac401b9267973b5b0aa82a2a4a8fa924cbf5",
+      "durationSeconds": 7.079
     },
     {
       "index": 3,
       "text": "大きな利用者数や通信速度を、容量設計へそのまま使えない理由は何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "32e41186032a15921a903add0fe44565b2986cfc5ebaff1d0a5144d9547ae36e",
-      "audioSha256": "aeb7d5543d29cdb381334b73450fbb43beaa221ca0fbedfb403a2c69c40d93c4",
-      "durationSeconds": 5.897
+      "audioHash": "50803a1f0eefa856f3180572259014f7ad3fc883487ab092f33396ca64184a77",
+      "audioSha256": "94f6d21fa19c7c5711f2b97e904290f8e39e22b7ec5058a3859046c222b9acdd",
+      "durationSeconds": 6.034
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:51.109Z"
+  "durationMeasuredAt": "2026-12-16T04:20:10.031Z"
 }

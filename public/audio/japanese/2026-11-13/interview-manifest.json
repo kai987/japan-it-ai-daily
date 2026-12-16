@@ -1,6 +1,6 @@
 {
   "date": "2026-11-13",
-  "generatedAt": "2026-12-14T09:45:38.396Z",
+  "generatedAt": "2026-12-16T04:19:50.126Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "長い入力が多い推論サーバーの性能は、どう比較しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "e19065cbccb0f2b1846b820450d519a73ba0ba235930bbf110c30c0db53682fa",
-      "audioSha256": "b331ab137dabf2d266791aaba48404b5a198748bfe7ef7d8848be03a8451516a",
-      "durationSeconds": 4.724
+      "audioHash": "fa690877259efb00230d05d18315d37b01fc9d1a204dcdb78946c48a8612eddd",
+      "audioSha256": "01310793ab4fd9940148cdd8b67bd8b06bd42c3abbfbef75b1cead7e76ef9cb7",
+      "durationSeconds": 4.807
     },
     {
       "index": 1,
       "type": "answer",
       "text": "AgentXのように最初にウォームアップを行い、KVキャッシュが使われる条件で測ります。記事では並列度六十四のとき、新モデルは一人あたり毎秒六十四点四トークンでした。ただし、並列度を上げると全体の出力が増えても、一人あたりの速度は落ちます。自分のサービスでは入力の長さと同時利用者数をそろえ、初回応答の時間も一緒に記録します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "28e6c7c1d5fd66c47c7be84015cd328bca4ea29d4fb5751efae23288664a55ab",
-      "audioSha256": "7d9cf2dffa86f85846c11c01d9bb347efbb00f69aa8d191ede2db47989cb8703",
-      "durationSeconds": 27.691,
+      "audioHash": "592e6efc4114ffface6cdd72d8d46241cb7048d1851f05804f229c13718344bd",
+      "audioSha256": "5a79cd3689d47c0a6e85e25a9d35a8ba02f4c0c945fc2518bafa44c60096d93d",
+      "durationSeconds": 27.899,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "RDSのメジャーアップグレード後にANALYZE VERBOSEを実行するのはなぜですか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "926982076739a3f64a87f7775fe47c2bc395b2dacc83b4212bafdec3517f4546",
-      "audioSha256": "278fc7c0b573cfa024f57e0890eace283fd6dcf12811d586b0590818a6b84e16",
-      "durationSeconds": 5.607
+      "audioHash": "baf60808a7b5082ad650eef7445f005bcdd3cdc677301e55e3f0414e191b2e27",
+      "audioSha256": "684790d095b7339bcb28b45ed280583c6e87e7c234941ed18b4c7c616f55ec0c",
+      "durationSeconds": 5.695
     },
     {
       "index": 2,
       "type": "answer",
       "text": "RDSのメジャー更新では、オプティマイザ統計が引き継がれないためです。ANALYZEで表をサンプリングし、結果をpg_statisticに保存します。pg_statsを見れば頻出値などを確認でき、VERBOSEでは処理の進み具合が分かります。ただし、採った統計は近似値です。よく使うクエリを選び、実行計画の見積もりと実際の行数も比べます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "474ebb79d46a167ecbdb5730ceede8d07209930dbf2810cf5771bbb6f5221275",
-      "audioSha256": "e606130b4f42837bab2c6ad307bf298424cbe79f24c48be793be4d3794446771",
-      "durationSeconds": 25.601,
+      "audioHash": "523896f7406c8b7a9ce5ac5ea11aad561317bfbf9fcc9999683e179f221d31e7",
+      "audioSha256": "80629fe2c102c6cf210086ab61bb4d44781c8860d00c92645e92432bc5727d19",
+      "durationSeconds": 25.574,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "短い案内音声のタイミングと音量は、どうそろえますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "40027ded37ea82f484d0ac7812ee6a2eba3cbdf1aa69e31e40ac5e18f610471b",
-      "audioSha256": "d1567b1aff553567978cde3d84fc7ecac49e72e36932152424a2c015e651c6ee",
-      "durationSeconds": 4.376
+      "audioHash": "403724b46ebd1ec27610b74917a7eb2c7b839c39cc3c96723619d45e825fcbd1",
+      "audioSha256": "f3444ef7f59dc30a9f8a5813dbd999be1a820f5944e21f789081ab161ff7dee3",
+      "durationSeconds": 4.362
     },
     {
       "index": 3,
       "type": "answer",
       "text": "短い案内音声なら、まずatempoで話す速さを決めます。silenceremoveで頭を切り、areverseで裏返して末尾も整えます。ラウドネスを測ってから、音量をそろえ、ピークだけを抑えます。ただし、小さな語頭まで消えると意味が変わるので、加工後の音を聞きます。最後にffprobeで完成ファイルの長さを測り、字幕の同期に使います。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "be2f3a5816c3494171b7918110ef9b6534315d338cc8489ea07d20a41a4f3356",
-      "audioSha256": "bed9bc89a637b359d28138595f56abc22e0e0db8aa06323df4f6b9f3f8ae9657",
-      "durationSeconds": 25.949,
+      "audioHash": "e82a5e1e189690ceefdaa2d5ea8e46dd628f3de9dbde5860718779a6f672aa31",
+      "audioSha256": "58179ecf2dd8716021454354de5ed7611d123a6b759f15a3beb72f5f6d18acf0",
+      "durationSeconds": 26.018,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "少ない作業時間の記録から、平均のばらつきをどう説明しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "ec626c0056e8c5da9e256f41d6b3e618b70cda8daad4789f6e71c20b34a289ae",
-      "audioSha256": "1947e5a50e3c329d27c05325451863f907a5bdd21b997b7a9e88a4351c18a3bf",
-      "durationSeconds": 5.479
+      "audioHash": "d5ca4ab3ea1bdc20752b3bb217858ff332b904f86e7beb3f1e5bb806cc81fb7a",
+      "audioSha256": "5eb63ae7f99c2805a6b0b934fd1248727ebcb2b861e78ab84aeec1ad8a5bd3cc",
+      "durationSeconds": 5.46
     },
     {
       "index": 4,
       "type": "answer",
       "text": "記事では十四件の記録から復元抽出で同じ数を取り直し、平均を二千回求めています。平均のパーセンタイル区間は約十九点七分から二十七点九分でした。ただし、これは個々の作業時間の範囲ではありません。観測の偏りは残るので、元のデータを保存し、長い一件を変えた別の計算では中央値と平均がどう動くかも見ます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "abb308978d1825b484c261335f86f45414c62e9721e2ba46042ea6ebc3472667",
-      "audioSha256": "53c6af11e4d14bf044def60803aa5da66d0cea1a5997728ae8770e403cb571c9",
-      "durationSeconds": 26.391,
+      "audioHash": "f194a27be4b6dcb7822a00c17c5e0744f8fbe23abd53b8a696c360487813ab55",
+      "audioSha256": "10fb85dd39b7d3447cdeb5b2fcc300da74c06415eba52ab0fcfe05bf53cd2ce0",
+      "durationSeconds": 26.593,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "テストを整理したとき、検査の範囲が狭まったかどうかはどう見ますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "75bb36beb39dff634067ceed043e314e9b9f7fb6a83b205a4d85804973a1941f",
-      "audioSha256": "6e66781bec8b333cfbc02574449d6114ac6b3650522d99575ac45d90193cc8db",
-      "durationSeconds": 5.224
+      "audioHash": "bab603bc51537a87225480c95e29eb2a2d74ef9da7f95fd47eb21da2a76150be",
+      "audioSha256": "f2b8b9ab25eced23f2241995879bc374e2b7cea50aca632804d906093543d556",
+      "durationSeconds": 5.172
     },
     {
       "index": 5,
       "type": "answer",
       "text": "hadomeの例では、baseとheadでテストから呼ばれる対象の集合を比べます。store.Appendの唯一のテストを消すと、tests/scope-shrunkで止まります。対象の機能ごと消した場合は整理として扱います。ただし、呼び出す関数が残っていても、断言の強さは分かりません。残すべき振る舞いを先に決めて、実際のテストも走らせます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "44aa93f1b6072c4f130f1f5b7bd4a4283f3d7a2b287ba1abed719e3091a18b0a",
-      "audioSha256": "ab06f917956d17b5382690f0945ba8c733cfbdd3b904a27161d565d85e0cd343",
-      "durationSeconds": 24.59,
+      "audioHash": "69c6a77cdab0419c5ae27e57284b314d8ae878007853c4bdbe50296bcc1d8a93",
+      "audioSha256": "4c001265fe2e7dcd78272f7bbfcc9ce9b7c14e0a6ae7cfe64e9a60e651233b2a",
+      "durationSeconds": 24.816,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "推論の速度と標本平均のばらつきを報告するとき、何を添えますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "72c78c700c31684aa3620fa0ceb88d6b1b625360f7ba85ff9c1089b7c27ffcd8",
-      "audioSha256": "b456355bf1d21eb014cf2043df34f9ac212e447447b12daaa1c2795c27b5573a",
-      "durationSeconds": 5.799
+      "audioHash": "71716fd496553808be2025f5d95ad934780af5eff3c3bea1a43abbb7cf502921",
+      "audioSha256": "ce920993a05d1d0149e731924db9474acf06258bfd28cd0694e09cfb8475f614",
+      "durationSeconds": 5.878
     },
     {
       "index": 2,
       "text": "更新後の確認で、統計とテスト対象はどう記録しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "f801bb928511185ad13d07acb2cea39e226ddfd12fcfb254e52d19691831bf5d",
-      "audioSha256": "aca3d1d0fb6ad64c088504166d3269dcf2c8ec8bfc996ca3c57a34f30908d172",
-      "durationSeconds": 5.044
+      "audioHash": "8493c48ee2a4651b0d50ad025ab40760df405d1e663824fa16347664a84a6b8f",
+      "audioSha256": "d8f885db2c8e7d6ec66efa5991bc5002c06884cc8cbb8a2c1d0ce549b65f0e7c",
+      "durationSeconds": 5.094
     },
     {
       "index": 3,
       "text": "加工した音声と再計算した図は、何を確認して渡しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "74036eb7afaa4600d3f9bf7426d36be264efc67bbb40ff147a1f6097ca121217",
-      "audioSha256": "e153dd6c831e01d2676325316e6f2270d1cfdc8b6196b2938d5e47f75a5d6c5b",
-      "durationSeconds": 5.143
+      "audioHash": "fab692831f5c16545b52840999a1193678dea9755c61b0abbee454a312e2e574",
+      "audioSha256": "06544e43e0fbe88d22fd91c8179240ec066265ac1596d169d4ba573749684cf1",
+      "durationSeconds": 5.146
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:17.763Z"
+  "durationMeasuredAt": "2026-12-16T04:20:26.742Z"
 }

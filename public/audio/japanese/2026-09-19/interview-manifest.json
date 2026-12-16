@@ -1,6 +1,6 @@
 {
   "date": "2026-09-19",
-  "generatedAt": "2026-12-14T08:32:48.313Z",
+  "generatedAt": "2026-12-16T04:19:50.071Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,95 +29,95 @@
       "type": "question",
       "text": "LLMアプリのレッドチーミングをCIへ入れるなら、何を分けて評価しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "93356195d5bd36d6262293a581f7619653adea0920161ea037ec4231ae0bbef0",
-      "durationSeconds": 5.56,
-      "audioSha256": "f0f42e118b0d5aeff28b019238040c76dd2690397dc0f7cebb903175b12fdd3d"
+      "audioHash": "71c586737748f2f200da672e7b5f8463fa02b531e93a3f8cf2b93b13b315f544",
+      "durationSeconds": 5.695,
+      "audioSha256": "c8c29d762b3afdb07985934ed0f15532128531bff4e80fb112772666faaf276f"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "攻撃耐性と通常回答の品質を別Gateにします。SmartHRではOWASP Top 10 for LLM Applications 2026を基に、質問・文書検索・回答の3層へ攻撃Caseを分け、CSVを毎朝CIで実行し、判定用LLMが合否を確認します。ただし守りを強めると正常質問も拒否し得るため、回答精度Datasetも変更前後で併走させます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "66039da891e7820a06d65d3239e27dcffe1681e6e7a097825fe1baf3aae04680",
-      "durationSeconds": 28.705,
+      "audioHash": "7a148acf15cbbd76661580f7771bbde074e6c7d04581c97e30237f0185308565",
+      "durationSeconds": 28.891,
       "durationStatus": "ideal",
-      "audioSha256": "3eccf665a340acd8ebddeede9c2fa6c7d1ad3613aafb87f8fd2d50182b3e0fa3"
+      "audioSha256": "c57660fb6f56cd1f148270761ce2e864518f277e8d1eb2a4fe530ca93e250fb4"
     },
     {
       "index": 2,
       "type": "question",
       "text": "マルチクラウドの生成AI機能を増やすとき、共通化する範囲をどう決めますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "27ec4751574140621fd218221e3a99ae6e94194b603fc87f9d884799d0e15ca5",
-      "durationSeconds": 6.001,
-      "audioSha256": "29ce1395c84d01167265ed80225c842f4efc52182d77bb88835f04b1847c0aa8"
+      "audioHash": "cde85ef974a4c749e36fc236a0308e4c403f6c915d9734c209166c21eec6fbc7",
+      "durationSeconds": 5.904,
+      "audioSha256": "66eef6a8beefc15759e7b2ba28c352217f6b4914629e684e6e9e33d26fbde965"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "認証と実行基盤は共通化し、Model固有処理は残します。DeNAはSQSとEKSをGolden Pathにし、Kubernetes ServiceAccountのOIDCでBedrock・Google Cloud・Microsoft Foundryの短期認証を揃えました。一方、推論APIは独自共通APIに隠さず公式SDKを使います。SQSはAt-Least-OnceなのでCallbackの冪等性も必須です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "34a5dd0552143a50f4db9489384c15378ebf5b5f920cf3ea073d03097bfc7007",
-      "durationSeconds": 28.652,
+      "audioHash": "a793771a905bff92def533734ba6fc4e06a9f1bf0aa06519bf9e843946a4e2eb",
+      "durationSeconds": 28.656,
       "durationStatus": "ideal",
-      "audioSha256": "9fd9d69016bb55d332625ff2b27e3c4d5863ad2057d356dd0a5624f0ef61e33a"
+      "audioSha256": "7eddd495e11b220deb5c572cef2c1ac057532fce2e08801ddbd4387f69bb8cf7"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Claude Code v2.1.275系を組織でUpgradeするとき、どこをRegression確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "1ebe044bbb26ae2aa0a2ae043fc785ead8bbb20d3f81b297ae8cc3cce52b54f2",
-      "durationSeconds": 7.331,
-      "audioSha256": "3615741a5d3ac62f4d3bb3288c01a4f83013f8230c7d7ea85e2d2b28b2669bf7"
+      "audioHash": "8340d82f2438e01ec333d63faa535b4c031672086e7b16fc3f66e75f214d8dc7",
+      "durationSeconds": 7.393,
+      "audioSha256": "eabeba1672db07d071d207f0d13e0c0b2973416afd0bec5601aa7607f704640d"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "Gateway、Plugin、Session復元を優先します。v2.1.275ではANTHROPIC_BASE_URL経由が400になるRegressionが入り、v2.1.276がその1件だけを修正しました。npm Pluginはnpm pack --ignore-scriptsへ変わり、/rewindの破損修正やToken露出修正もあります。ただしLogとInstall Script依存まで確認してから展開します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9bd321042f8fd8daa674032b32983880e806730bc0b22e32577ff8fd29fa994d",
-      "durationSeconds": 28.457,
+      "audioHash": "6ad1f3b36df49856c3886eff99bb4c46eef99a93fa3256abf721d9439cac886c",
+      "durationSeconds": 28.343,
       "durationStatus": "ideal",
-      "audioSha256": "0637ca1c3c28297c2fef2a6e980fed2401d6e93a3db050deb013a006f148a0af"
+      "audioSha256": "09e4698168ca69834e2e2e5dfe490b3aaa7382632e0fcc4f0a2ec4fea978ca9e"
     },
     {
       "index": 4,
       "type": "question",
       "text": "大規模RAGのReference実装を自社へ持ち込むとき、何をそのまま信じず検証しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "e8f5b077f16bcdb36ebc49a29fcf74aff227d8631aee0b50be50e5c42bf5ec6d",
-      "durationSeconds": 6.663,
-      "audioSha256": "01dbafa86dabcb692a81477536993dd1e39ed2ecda3f4bcbcfd4a19ed34faa74"
+      "audioHash": "6004252ed68bf24cad2cd46852c9765aea5a3aae291a8cf752a693687fd37202",
+      "durationSeconds": 6.687,
+      "audioSha256": "cc84ed4b2524ab4697368fc20dd8102c867e44366d89ca91f64acd3a607e42c2"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Data量と検索Latencyだけでなく、DatasetとIndex更新条件を確認します。AWSのDemoは38GB・約29万FileをS3へ集約し、Bedrock Knowledge BasesとAgentCore Gatewayで検索し、12 Subsystemを79仕様Fileで実装しました。ただしDataはKiro生成の架空Dataで、30分超を数秒という値もVendor Demoなので、自社Corpusで再測定します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "cbf137ae1edeefdd2d784d75e711fd6f7e433860bf607a6a684d5125630bfb7c",
-      "durationSeconds": 31.032,
+      "audioHash": "41031cda0851f09ef146181dc6fcc20f7f93d2461ba69082e808d210eeb5f913",
+      "durationSeconds": 30.903,
       "durationStatus": "ideal",
-      "audioSha256": "aa0cf1ee9ce3413933f197e1b47e4d08881fa48e7aa5b44d827b773e368d88b5"
+      "audioSha256": "20e04f1bda5cc1fe55d76890c294fe8370bb0b0cdae6fbf0add58d363ca62def"
     },
     {
       "index": 5,
       "type": "question",
       "text": "専門家の「目利き」をAI Agentへ移すなら、どのEvidenceを残しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "e0ff42a267938da8501933251922189f7bef24b83996f812869758562754d97b",
-      "durationSeconds": 6.061,
-      "audioSha256": "07d298e3320373802a452f2282aa557b87747c2f09acf4f54d1c1a60f14fed8d"
+      "audioHash": "b9932941babc8baa280c66e1bd0e8e82828e4a00e3749ea5232b7620ac0f8a6a",
+      "durationSeconds": 6.034,
+      "audioSha256": "d543e5ad79b9845b28ba6a34b4ec907be215e2525bd7d1c4069685b9c9364bc4"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "検索結果だけでなく、候補を選ぶ判断過程を構造化します。資生堂はHyDE、Hybrid RAG、複数LLM Reviewを組み合わせ、原料探索時間95％削減、提案数20〜50％増と報告しました。Model ArmorとIAMも使います。ただしConference Caseで再現条件は公開されていないため、Expert一致率や採用率を自社で継続評価します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "991ffaef8db375bf2c880654de5ec43cc8b1533523f87d689d20f2283dfd0abc",
-      "durationSeconds": 29.022,
+      "audioHash": "6b1c26f436bad83e972402a651dd2234eea84fa19ea79f41f04f539a4e1f98e1",
+      "durationSeconds": 28.735,
       "durationStatus": "ideal",
-      "audioSha256": "e2eac39ed59f60fead4e371a72081e092aa7ff2b4dfc69721998303714bbd949"
+      "audioSha256": "1d77960ef6ebdb491f2640ce1e2e2b6b948812a24a8f4a98e18db49a37fc5459"
     }
   ],
   "review": [
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "生成AI機能の共通Platformでは、何を共通化しすぎない方がよいですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "083234cbdf000b7a12257469c0826f606607103418d266a83a17491602cea02c",
-      "durationSeconds": 6.21,
-      "audioSha256": "03c81573c78de2cd733a8671412d8c4808f87eef97a503ee43d690d3c316cad9"
+      "audioHash": "7109eb99d963f4ec72ce8ab8b3010ea9e7b7ae07f3860a9361ade24b4fd8c368",
+      "durationSeconds": 6.139,
+      "audioSha256": "16867a9125f48eb482360ef665e9c284d71b48e2349649d26a4148a98c4b6387"
     },
     {
       "index": 2,
       "text": "Red TeamingでSecurity Scoreだけを上げると何が起きますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "bfb1f721b0a5d9d7d0f1f9e0d7c54128f524165db13818957ac52696782b5d15",
-      "durationSeconds": 4.643,
-      "audioSha256": "a2306f93941d1d72ae98935895c1753e8d5a3e12c16f0eddcfe187e0733a9ab8"
+      "audioHash": "16655fd60afb66fbe09eeb623ad70b7ff78e35611952fb4f12a9c940830214f1",
+      "durationSeconds": 4.519,
+      "audioSha256": "2d1591de33b168cc5f7c90409aa272dea3eedec9c8fed73d445b841fab1c27f7"
     },
     {
       "index": 3,
       "text": "Vendor Demoの改善率を自社に当てはめる前に何を確認しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "b5526626345c24cdb3b5a38141d37209f71c5e1b3125c7c2f6119535b0c9cf8f",
-      "durationSeconds": 5.328,
-      "audioSha256": "b43ae153d5154715dd51f7ab18b6fc4ccb9e99c773490123ddf4d49fade32b62"
+      "audioHash": "d4af67700a99cb6dcbc158088805547dd50382a4202da9ddd822f8b5a89e6995",
+      "durationSeconds": 5.407,
+      "audioSha256": "6b08b5cdc1960b38e0f456f0ae783dbb63121dd6b9995d6aa83de14d71bd3e61"
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:44.564Z"
+  "durationMeasuredAt": "2026-12-16T04:20:06.014Z"
 }

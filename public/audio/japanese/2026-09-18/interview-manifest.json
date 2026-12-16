@@ -1,6 +1,6 @@
 {
   "date": "2026-09-18",
-  "generatedAt": "2026-12-14T08:30:58.212Z",
+  "generatedAt": "2026-12-16T04:19:50.070Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:43.962Z",
+  "durationMeasuredAt": "2026-12-16T04:20:05.665Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "Claude CodeをCIからHeadless実行するとき、MCPの起動待ちをどう設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "6958a0bb5261f6eb21cfd1c4ff7fe96704166a47fcfe9fce8233ad76da48f973",
-      "durationSeconds": 6.825,
-      "audioSha256": "3543640592e6ad187e57c93090935d4d1ca79b2f7abbe23c1d3b88fa1752cc58"
+      "audioHash": "e7d2f80bdaf90d10ddc21ae007886a5d8c606c4fee8d256d99a505c3fd5e4c99",
+      "durationSeconds": 6.766,
+      "audioSha256": "b3f8f83670b6cdfaa27a0750dcc7c39ab65a538d52ef31cc25863fe8c9b55467"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "非対話のClaude Codeでは、MCP接続待ちを固定の前提にしません。v2.1.274ではCLAUDE_CODE_MCP_STARTUP_WAIT_MSが追加され、記事の4回平均では接続しないMCPありで33.4秒、0指定で3.5秒でした。ただし0では最初のTurnにToolが揃わないため、CIでは実測して必要な上限値を置きます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "26366530fb4ef14f58175a426963bb08519e4bf72debeeb5c5cfcd6a076d996f",
-      "durationSeconds": 26.644,
+      "audioHash": "fb645630953fb7c3272bd61eac2c596a558caf3ad1e2318a60dcff1ac81211ac",
+      "durationSeconds": 27.011,
       "durationStatus": "ideal",
-      "audioSha256": "d789af90e0eca7a9f78b6bd2581af0541dd2a5cd85ce822d811bc6a83f2c497c"
+      "audioSha256": "22851d931a0c0cf04a872c07f6303179bf7934dbc47428baf68ffb06661c90b0"
     },
     {
       "index": 2,
       "type": "question",
       "text": "RSS型RAGをMCP化するとき、Embeddingの更新をどう設計しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "85402fdec30a0664ff18cedc42a145f3d3c6481cc6f86fc5b307568ba9eb8af8",
-      "durationSeconds": 6.315,
-      "audioSha256": "30b40169df46dd4946c4ace90fbe0f68dbc2d3ebaf6392de8a4d98b390d81172"
+      "audioHash": "f5f23502229536fbe367dea13f880f570bd646b7b94abd66f93221de7f6a9f8e",
+      "durationSeconds": 6.217,
+      "audioSha256": "1dd46f4f1b3fa5e96901f767f8c376e9696d293453fa1af8092a19fb671919e0"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "RAGの更新単位を記事ごとにします。記事ではURLをIDにし、ChromaDBのPersistentClientで既存IDをgetし、新規記事だけBedrockでembedしてaddしました。これで起動ごとの全件再embedを避けられます。ただしURLが変わらない本文更新や削除はこの方式だけでは拾えないので、更新検知を別に設計します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "e4026e052647824acaac442bd6641d111eec820fc2ba9e35a5810741288d9dc9",
-      "durationSeconds": 25.609,
+      "audioHash": "a824131fd7ad14b7c97fb542b027fd6181922120ff89de92bf361c815ef9b970",
+      "durationSeconds": 25.313,
       "durationStatus": "ideal",
-      "audioSha256": "b14b5bc1f06e4a7696708fa79447cf8829f24da989ee7baf9bfa0c3a007570d1"
+      "audioSha256": "a96dce98b30cafa5fbd0a544be663db09dab60c15bb8fef2a6c31180d03c9983"
     },
     {
       "index": 3,
       "type": "question",
       "text": "AIエージェントをSOCへ組み込む場合、どこまで自動化しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "53f2b1ff8419d12a90a1263d8db067d2e76a54bb0c0fe8f5ede2f5313bc40a94",
-      "durationSeconds": 5.398,
-      "audioSha256": "60f9c2ab60967ee8792dd1ca5af7ba9f69c378b493fda5afb3bbd97b2c6d0d23"
+      "audioHash": "ce40d0f0d08ed3b5124cec3ed7cf8bb512032c6ef66eb5b15d57fdf55e1ab70b",
+      "durationSeconds": 5.512,
+      "audioSha256": "d63c19a5074ddb3a82843ca62a02ab0615087a034e86a2284e9765c3020c034e"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "AIエージェントをSOCへ入れるなら、判断だけでなく行動のTraceを残します。.conf26のDemoではCisco Data Fabricから複数Data Lakeを照合し、侵害Sessionの切断とToken RotationまでAgentが一次対応しました。ただしConference Demoなので効果を一般化せず、Policy適用はApprovalとAudit LogをGateにします。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "2b269d4dc7e57815ce76b5ae6bd77c67f24774ca5ccd0b9b55b7662da31f5531",
-      "durationSeconds": 25.136,
+      "audioHash": "366f783ed6be787752497b42c5f0bfdb8f4c1174f89c9b4dae6b9cb24e75a143",
+      "durationSeconds": 25.339,
       "durationStatus": "ideal",
-      "audioSha256": "f8a8287de997797669d293595e81d046048f5d205a4a97d49fc7508425b3f359"
+      "audioSha256": "4d9cac31ec18c6aebb1615c41623eb3ffd60eecdba2dec4fae9d1d629c1cd504"
     },
     {
       "index": 4,
       "type": "question",
       "text": "検索Crawlerを残しながらAI学習を拒否したい場合、何を確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "7eb45285d236e0b5d320262bf513db51e3f781f5bc36fc7c354b5fb4b1ce956a",
-      "durationSeconds": 6.185,
-      "audioSha256": "ca48fc0bd0c3a85bf47749ce07ac85007980c83db846799726e900df0512a021"
+      "audioHash": "681943dab32653f255a91b0f240949cc81a92c941a933155be49d0820f296769",
+      "durationSeconds": 6.113,
+      "audioSha256": "f341443456a2e4b2d6d8f8604077ec37f34ecb20a5cb1ec67bf4db9e08fdded0"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Webの検索流入とAI学習の許可を同じ設定にしません。CloudflareのDisallow AI Trainingはrobots.txtへ学習拒否Ruleを書き、対応するmixed-use crawlerでは検索を継続できます。GoogleとAppleは対応済みですが、Microsoftは2027年初頭予定なので、Crawlerごとの対応状況とNOARCHIVEなどの補助手段を確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "ccb968a03e662be39f712ba227fe2fef797b66f8573b2e70568e6b3f8dd53b82",
-      "durationSeconds": 26.273,
+      "audioHash": "2d58631790092fdfa24b9e6c1d02989923544e06cfe423d5d7fd2c5989fcfae1",
+      "durationSeconds": 26.462,
       "durationStatus": "ideal",
-      "audioSha256": "88d8c1de43b0c2c59e73a20a4f03c3fabe5a9ebb8ec5bbf9878979439bb9b63e"
+      "audioSha256": "7d1e89856f6f4b9c56c0e96a3a200c4eba97d7216aba12f366c79ae14f8a49c0"
     },
     {
       "index": 5,
       "type": "question",
       "text": "PostgreSQLのSharding基盤を採用するとき、Benchmarkをどう評価しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "f67bd73ac316e9a0fca754e2b969803c15b35f299fadf1ad05d8cf221daf42a8",
-      "durationSeconds": 6.139,
-      "audioSha256": "ddb2eb1d3bce0083bdfb68b731762988f6c82f12b6c1c22b392cb6a7fded630c"
+      "audioHash": "fc08c04214c0300bbd1c54ccd79f0d1783f323412800f322dfc703d87808e8fd",
+      "durationSeconds": 6.06,
+      "audioSha256": "d5fdfde0a81a76dae0baafa000ab051a65867e683c6e42d30748de99df5a5b43"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "PostgreSQLをShardingするなら、互換性と運用面を分けて評価します。Nekiは標準Postgres ProtocolのままNeki RouterがQueryを各Shardへ分配し、512 Shard・約1.4PBで最大1億1875万QPSを公表しました。ただしPreviewのVendor Benchmarkなので、実WorkloadではCross-shard Query、Failover、Costを別に測ります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "d30ca253c9ed0f9ac4dce37e5e94c04b40d066b9325c3e51237e601f77d94d9e",
-      "durationSeconds": 27.794,
+      "audioHash": "c7c52a41626124df4ac079fdd4934fb74aa8bad48ed7d3a6e629e2b44cc5caf6",
+      "durationSeconds": 27.455,
       "durationStatus": "ideal",
-      "audioSha256": "c64b82f553597d50308e0db9f77292cbd38b0e45d91db88b24bc7145a5f8d7c3"
+      "audioSha256": "89250f6056eceec9b72bdb53e10ed551e97d6507c6e0f8799d272569bcdc6a20"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "Claude CodeのMCP起動待ちを0にすれば常に速くなりますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "20487ebec23efd5fd15f700c3dcba1086144afafba95d8acddcf6e63c077e1af",
-      "durationSeconds": 5.885,
-      "audioSha256": "2c6600d9b6868de21cffe17600a06913195de52597f825dc3bb9058d46fa9d6a"
+      "audioHash": "09985c5f75c9cfc53ddd8cf6150c3ebe7faf164f98fb3432e8f90937b8334c38",
+      "durationSeconds": 5.773,
+      "audioSha256": "178cdcdcfeca4f2967ac03bbde253a83bdd2d8519e1b18acda798729c21b73d7"
     },
     {
       "index": 2,
       "text": "RAGの差分更新でURLをIDにする場合、どんな更新を取りこぼしますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "7ed0a2db50571514f40326c86be2a0a16ab1c57d6fd657cf48376d9c112fc896",
-      "durationSeconds": 6.141,
-      "audioSha256": "f1b40a00b69ee1bfa605aedd4ff8509b66354e84ae61e10ce5dc553e286ac2e2"
+      "audioHash": "b3449045a54ad531e077ad71e5f205b35c0c976c287b57ef102de57e8ccaad7f",
+      "durationSeconds": 6.06,
+      "audioSha256": "32578da9bf686085ba1c8dd2a977e2d4b32608cf25515b53a494d109ee4c9be8"
     },
     {
       "index": 3,
       "text": "Agentic SOCでHuman Approvalを残すべき箇所はどこですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "52f9ef0d8905cc43f2d98bb3e8de81164a30fcbde3f106a44632c546100e6f6e",
-      "durationSeconds": 5.119,
-      "audioSha256": "2a64c4f827ae18a9d85f9fd0f0d06825582b7118581175398f4ec887500e5d4f"
+      "audioHash": "78305bf6acf64a63760607a636771da13c03723ed5c755f4a34ea0e832b52840",
+      "durationSeconds": 5.172,
+      "audioSha256": "a3ec075f21af60058ccdd90efa51365c224a3bd0197162808414283c836e890a"
     }
   ]
 }

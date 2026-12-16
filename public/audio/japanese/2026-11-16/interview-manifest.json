@@ -1,6 +1,6 @@
 {
   "date": "2026-11-16",
-  "generatedAt": "2026-12-14T09:48:51.296Z",
+  "generatedAt": "2026-12-16T04:19:50.130Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "EC2 の起動スクリプトが終わるまで、固定 IP の移動をどう待たせますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "cd52dcfa28fb2e3a0eb506152bb7da85c008dc87479824d5eadfef4e811261ab",
-      "audioSha256": "03570027957ba1857f154d9cfbecd20b1d5006b56558c3f8f637401ac3f42761",
-      "durationSeconds": 5.641
+      "audioHash": "fea15e7b1d5b92ca0ef90f6110a80e734ec4e4812481c5d8a7a330f13dbb206a",
+      "audioSha256": "299ab087f4740e447f7f83c99d38ee2ef2c0003f267f3893334c43c11c6477b7",
+      "durationSeconds": 5.564
     },
     {
       "index": 1,
       "type": "answer",
       "text": "今回は dnf がメモリ不足で落ちたのに、固定 IP が新しい台に移りました。そこで CreationPolicy で一台につき一件の成功通知を待たせ、EIP はその台の完了に依存させます。通知がなければ待機上限で失敗します。ただし、成功通知は起動時の確認なので、外からつながるかは切り替え後に別途確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "0a98d4a47f1935effc241a7a636a5ef63944a0d573d09190b73e9c1a87311f00",
-      "audioSha256": "5e3b3a2b3b5510ea709c23385b4fac26d66dcf60cceb5c83269c8fdabf1ecc0c",
-      "durationSeconds": 25.146,
+      "audioHash": "6c844d9e057fad9da9cd617c82c06d655ea46ce9c839f30a28b117ed3aff0fd1",
+      "audioSha256": "7b82ab48ea9b024efcec8266e81078ea5a0b3b0d4687296e94bd67c3d02401b7",
+      "durationSeconds": 25.025,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "素の Node で D1 と R2 の代替を使う場合、どこまで確かめられますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "c47db755f038da19ee86d6e27822d0e4039fdec9cda6f7d08ffd0f8a7b1ed7a8",
-      "audioSha256": "c1348502553f0382cc8163375177f70bc597c96f74a74c06a93c6e0538896268",
-      "durationSeconds": 5.967
+      "audioHash": "c75bbf421e2ca0440e6b785d6e83b6c10ae8eaccf76de2ac889f3d191d77ad39",
+      "audioSha256": "05701943f72454e9063336d144f0c5581b6d41680c147859b9e98a7745a77f4a",
+      "durationSeconds": 5.878
     },
     {
       "index": 2,
       "type": "answer",
       "text": "D1 の代替は、prepare と bind を受けて、登録した正規表現に合う行を返します。引数が残るので、同じ入力で書き込みのキーが変わらないかを確認できます。R2 側では uploadPart と complete の間でパートの順序を見ます。ただし、本物の SQL は実行しないので、索引の効き方は実環境で調べます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "d20c5e0c410329797d52a32ba302c9ec59730379be5197329842c0ac8c9caa33",
-      "audioSha256": "773014441edff42a5aba4d1dceca3d71f62087baf7d5265ebbd359c375bec857",
-      "durationSeconds": 24.465,
+      "audioHash": "156a425832ff0823d53fec777094267adb56e5f2e4c0e3c57c8eb1c4d1bc84bd",
+      "audioSha256": "303159b4e8d77780d9da9d89f1cf18abeeaa8952cfca4ccf0cb5f1d60209c4eb",
+      "durationSeconds": 24.32,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "Astro 更新後、どのソースが CSS 圧縮を止めたのかをどう調べましたか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "2e32aa145cbc44cac3f13f930c97d8f65d65d64771724980d905129c9b271843",
-      "audioSha256": "b50c97c0446c8c7f69de6e9f4583aaf7ea279b47b1ff134271b73f8ce1684940",
-      "durationSeconds": 5.827
+      "audioHash": "327d252ff3f2be48dedaa4c89731c9e9e5185401cb2fd7178882366b02652740",
+      "audioSha256": "edff72aa876b6c23c3eefe9cd7bca8f426f641ad4a863878a33880c150c0ab09",
+      "durationSeconds": 5.799
     },
     {
       "index": 3,
       "type": "answer",
       "text": "lightningcss のエラーが指したのは、元のファイルではなく連結後の CSS です。圧縮を外して見たら、Tailwind が border のバリアントを展開し、file-selector-button の後ろに first-of-type を置いていました。属性セレクターに変えて展開を止めます。ただし、それで画面まで同じとは言えないので、旧版とも比べます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "a9b4bd9d6d864fd2c77300d4354ef30666746f0b3be4049c27c11a12d8fe6510",
-      "audioSha256": "49da82970245f414051bc2006ef7b325a5c63418cedb654beed8f9ed019c387d",
-      "durationSeconds": 22.395,
+      "audioHash": "dc9592a1ae4193a5d4102355a0669259babed81e5b6cab341d8d02ea626e14f2",
+      "audioSha256": "d053e75a3b457fd4647f086492d609d15f4ec9c9525d98e0054467331749b63c",
+      "durationSeconds": 22.491,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "帳票抽出で Pydantic の検証が全件通っても、どの入力を見直しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "30fdddcc9f4d9b88f6e6677db4a5906da510cc88e028342eabc92e848bcc2777",
-      "audioSha256": "1eac7e66e5124c44a705beaa2ea8ede327ad9f70d3839b21f4933d28ebad00d4",
-      "durationSeconds": 6.14
+      "audioHash": "ab46a2580c0f3dff9cea268e48d149b82eb5fc42f3b46dda8a91a1810face503",
+      "audioSha256": "517607c44aaa4055b38e5bbedb197b0c5d95a39274e8ffdde7c815386a28010a",
+      "durationSeconds": 6.191
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Pydantic Strict を通っても、正解と値が一致するとは限りません。この百問では、期間の開始日を採るか、issue_date を null にするかで答えがずれました。見積もり依頼の希望予算も、確定した小計とは意味が違います。まず業務側でその扱いを決めて、完全一致率を別に測ります。ただし、記事の点数は自作の入力に限った結果です。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "52222ea6b910985973caf9f6a6c9da729461a80cda92ebe854d69949d00d3dd3",
-      "audioSha256": "cf175b5b01fe72eefe737e2a30b27ec6561920aa4a5d39e95416ab5a23be07d8",
-      "durationSeconds": 26.253,
+      "audioHash": "4ced673158753ebde39cebfa68c0d0933f4286faed0b3c5f689ab92b24130df6",
+      "audioSha256": "476c6c43aef2ebf8ea3bedd4ab44c90df1331141e90f058a210489e35d80cdf0",
+      "durationSeconds": 26.175,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Python の監視を GIL を取る方式に変更したのはなぜですか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "09fda53e84262e03ca0315e6cbaddfa291b42ef09948e136b6c701bd0d063535",
-      "audioSha256": "4eadee42da37e027da3f05e319bbf5256808d07b1c601ab198b255719216157f",
-      "durationSeconds": 4.469
+      "audioHash": "9b6e3d8433f38a4e2edc758a47557f0ce330b3002a6727b3d5dc8ae54937f554",
+      "audioSha256": "c9b2682e6db9375ad75ebc4250d3f95dca23f08fddf7460bed613a9f8f62ffd2",
+      "durationSeconds": 4.598
     },
     {
       "index": 5,
       "type": "answer",
       "text": "元の faulthandler は一秒ずつ予約をかけ直し、三秒止まるとスタックを出します。高負荷の夜には監視スレッドの途中で落ちた記録が三件ありました。そこで GIL を取る側へ移し、記録も三回までに絞ります。ただし、GIL が長く解放されない間は書けないので、止まっていた長さは復帰時にもログに残します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "21052be8ddee29df7a5f760b91356daa2187b2627bf037dda5a963bf67af8be6",
-      "audioSha256": "bdda35a8607b25d2fad3aae21091c26dc504bd25bd8dc404165e641dafe3d0d2",
-      "durationSeconds": 23.358,
+      "audioHash": "a77421aa858c0d57aabc19727563f8c6d612d3f111978b3956193d416e03c3ad",
+      "audioSha256": "70143707359e5dad0e3fdad8a63bd7b38c53c383eeba1b84508a0e332deca7e5",
+      "durationSeconds": 23.667,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "サーバーの起動と、サービスの準備完了をどう見分けますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "747542c0180232c0786724f33f5e92b08ab36bbaac3030291b131d31a0820b48",
-      "audioSha256": "1f4b93ccdc1294fb9a57924d4cf1d0a4d680b23a7e4dd7b794ce22ce72503101",
-      "durationSeconds": 4.573
+      "audioHash": "8348d5337e832d53b06346942dd4b9f42495e079416be4553613e3e662f0bbe4",
+      "audioSha256": "12c1d4dd738a487897c8179897802245cca36686d2b8563754c95b3a1758209a",
+      "durationSeconds": 4.676
     },
     {
       "index": 2,
       "text": "テストが通った後、別の環境で確かめることは何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "f376e4a294dd15054a259f032cf0419b9016c5e6b310ccf8a2c9bf6d297943d4",
-      "audioSha256": "6d7737a0d7c200f600977f097e27a1c0e2cd3f694fd3cca341f2f72d8461c75a",
-      "durationSeconds": 4.783
+      "audioHash": "3fdb233cc38886d730eda074116223b07ed47807c1a1ba4b88480cf52e750534",
+      "audioSha256": "eb362b5330bed4b9181474141fe1921f6a7da6875366da489f22908148e85cc4",
+      "durationSeconds": 4.754
     },
     {
       "index": 3,
       "text": "抽出した値が業務で使えるか、形式のほかに何を見ますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "1633fea90f2d57025975fdbf767e8acb56368875c8f71985be7c1377757ba3df",
-      "audioSha256": "988de13825c38cab3ef73b8ce1e501631b6afb2d461c907a082ed79181c9dc34",
-      "durationSeconds": 5.235
+      "audioHash": "dcda23bb0835bc9f01fd6706b90fc5814c5e2ec00a70c89d9b667065e0b3e1cc",
+      "audioSha256": "d11380d02de47ae21cb703e183d2f448724f3a8c863e312414f5219b0bad99cc",
+      "durationSeconds": 5.251
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:19.677Z"
+  "durationMeasuredAt": "2026-12-16T04:20:28.352Z"
 }

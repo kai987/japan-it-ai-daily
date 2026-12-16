@@ -1,6 +1,6 @@
 {
   "date": "2026-09-28",
-  "generatedAt": "2026-12-14T08:47:01.143Z",
+  "generatedAt": "2026-12-16T04:19:50.080Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "Claude Codeで複数リポジトリの指示やスキルを使う際、どんな衝突を確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "8336591056d94233e2e4889e5fa6416d7ce063e57459a07c0afa52063052f054",
-      "audioSha256": "bb0aa55de200173136cdd3dd959017be164ed34bdad4276854c6968ce64628e2",
-      "durationSeconds": 6.289
+      "audioHash": "ebafd6b31333beda93b0899839afc399caf2a682eae3d85f5f4b289b7d97f60b",
+      "audioSha256": "471aa2030206c3ac6cb7afed547f905b57bf9fa5e0eefa19adfbf565680e9415",
+      "durationSeconds": 6.348
     },
     {
       "index": 1,
       "type": "answer",
       "text": "指示の読み込みと同名スキルの選択を分けて確かめます。記事では両方のCLAUDE.mdが反映されましたが、shared-probeは先に選んだリポジトリ側が呼ばれました。ただし順番ごとに一回の検証で、優先規則の保証ではありません。スキル名を固有にし、回答だけでなく生成ファイルと差分を確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "dfbcf1e59d2080872ede851c2c0ca6124a04cd4985d8659fca97d111324efd48",
-      "audioSha256": "cd8350c739b33cc8b72fab5f8f55fe3e4bf6add4b3873f7d0a544667f31d0152",
-      "durationSeconds": 23.277,
+      "audioHash": "714ba036860a571cc589273b858b326db21c0c3c6fe827ea87f0a87ece420801",
+      "audioSha256": "d7cca2f8c75aefff9998882ec435328332cf95e23e81bd5c91fe558a7797a4b0",
+      "durationSeconds": 23.51,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "Strands harnessを業務アプリに組み込む前に、既定構成の何を点検しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "b7f454e9762d5bd68d998fee7b48fcc4b313d9f4aebb0d7cad2175ebf4bbf5cc",
-      "audioSha256": "8db91f8a1a64d5ac3ef4617945886ce4bd4c70d04e0da4eb40cc36ccabec961d",
-      "durationSeconds": 6.198
+      "audioHash": "2a4dc0717f2a8c0fb7f03dcf60a02251342c1a4e5f1c8c6a43bbbb9f657ef130",
+      "audioSha256": "8685485bf3685bfeb6126c6ebd5c62123555c10c2a780f28a3ac024f447f04d6",
+      "durationSeconds": 6.087
     },
     {
       "index": 2,
       "type": "answer",
       "text": "使えるツールと記憶の保存先を点検します。create_harnessはシェルや会話保存をまとめて用意しますが、builtin_toolsを三つに絞ってもプラグイン由来の四つが残る例があります。したがって列挙結果で実際の権限を確かめ、承認待ちの中断と再開も試します。便利な初期設定を最小権限の保証とは扱いません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "45d26817cca7ce615b8d360b89e59efe79735a0230167ee4c3ff729b3be208eb",
-      "audioSha256": "41521dab7ef03a3e2881d1bad3370868d0bc4b45a016e8ae85b73649ea20f612",
-      "durationSeconds": 23.846,
+      "audioHash": "66dd3bc232802c74c8771af4b7b300155159a3758a7a3ac6f54f218ba4f297ae",
+      "audioSha256": "5968ceaeb696a21d6268fa5123bb57bee5554e32d02f4f18879751755adcf18f",
+      "durationSeconds": 23.562,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "CognitoでAPI認証に成功しても、別のWebアプリへSSOできないのはなぜですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "73e12cbc94b849e8217f36750af0b52a12fc7ed4368f8cdbb464a0a7d3895066",
-      "audioSha256": "131f591f987bf28cab33a835eff6afcbe05f7282b7888691f3fb466295e2521e",
-      "durationSeconds": 6.687
+      "audioHash": "2884382d51c4ba020d27935ff592a27fd9e6a85479a702a0147f4c038df22e8e",
+      "audioSha256": "2c7e409e55b8e7d1d33dac43e48b17c59d6d4ddf621b18ce3ae3540ebb664c23",
+      "durationSeconds": 6.74
     },
     {
       "index": 3,
       "type": "answer",
       "text": "APIで得るトークンとブラウザの認証済みセッションが別だからです。AdminInitiateAuthではブラウザがCognitoのドメインを通らず、アプリ独自のCookieだけが作られます。ただし、ログイン画面を開くだけでもCookieは付くため、存在だけでは判断しません。認可先への送信内容とログイン後の変化を追います。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "4d4967ac114582b0706c5328b77f1e5f79d375104ec4db547189a841666d8b9e",
-      "audioSha256": "5a2640d488470206f36b347fbf57726c0e37bd5ee4cd13957d22826d5a64d0fe",
-      "durationSeconds": 22.464,
+      "audioHash": "8f70dab137858b3a80d80ba6c8923f92a8f344de1aa68656cb2cc7ded06cad2e",
+      "audioSha256": "eb6836177c967cf4c8a9c1df1c041694ef0d9b08311364478dc58da24b2a9822",
+      "durationSeconds": 22.309,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "Kiro Crewのローカル判定によるモデル振り分けを、どの記録で評価しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "1b0ab3efb91639275315c62c8aee962e2cf562387df25440924a57f14223a7c9",
-      "audioSha256": "93525e2047adf61fbb191b74ba88a4cd403b15b11d0d70cea4775b583dd3a64c",
-      "durationSeconds": 5.757
+      "audioHash": "caab80ba288573db3ca39efa90ea168e1ab12d616cace5ea83974560ff719679",
+      "audioSha256": "b7c320cd3c2f57bb4de7911ead1cec0781221bcc89b93e1687cb3f5e5bb87163",
+      "durationSeconds": 5.669
     },
     {
       "index": 4,
       "type": "answer",
       "text": "判定と実際の応答を別々に記録します。Kevが複雑さを返し、model_routeの対応表でモデルを選びます。記事では判定待ちを千から五千ミリ秒へ延ばし、選択モデルと使用モデルの一致をログで確認しています。ただし三件の例から全体の精度は出せません。ローカルなのは判定部分で、応答の送信先も別途点検します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "8d4daf58faa360755650f8b87baad695e0fcbd9c5074bfced6010b84a2d7ad58",
-      "audioSha256": "5c7bb13c5bd31eb95925dc5935e640f55145a69fe8ed6a8b367103f753afeb57",
-      "durationSeconds": 25.102,
+      "audioHash": "a3e6db92922ed6241e0474e99aa288051e88dbe9c37dad92ab11cebf0e65ee57",
+      "audioSha256": "396291ff0bc228ecfed1702575020692dd9525ab657f282da785fab141cae62c",
+      "durationSeconds": 25.391,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "AWS BackupでEC2を別のAZへ復元するとき、完了表示のほかに何を確かめますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "35c98d15a4c9264362f5cf6849b9d7368a11b22d56962017fc6fa3bb390cfec6",
-      "audioSha256": "0f003c83f7d67feec64ec8511d4e240f80588aff155f9f7808c0d753c6ccd539",
-      "durationSeconds": 8.161
+      "audioHash": "55b306e72290a9f1c487eb4370633bb9b99cf2b80f992042096540d0c3b02625",
+      "audioSha256": "b7dd731770386d56970a2f55a03a5f0c32d63744406772768dbe82c3fb15b861",
+      "durationSeconds": 8.124
     },
     {
       "index": 5,
       "type": "answer",
       "text": "復元先のネットワークとボリュームを確かめます。PlacementとNetworkInterfacesのJSON文字列を展開し、同じVPC内の別AZと未使用のIPに書き換えます。元のネットワーク接続の識別子も残しません。ただしジョブ完了だけではアプリの正常性は分かりません。EC2とEBSの配置、通信、引き継がれない設定を確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "fd7adb660fd2c73b7dade35a2d50b1a811a5be69a4906d25548ac8969628702b",
-      "audioSha256": "20fc9f90a163ea85cc36a9711d178b673b23a43886cbcf5daed6e53e189884fb",
-      "durationSeconds": 26.76,
+      "audioHash": "0240d435c4a318384f9ec45514a9272fd06690cba07cf0a6d8d182f726539941",
+      "audioSha256": "3d9fe143bf304f20575d2f5d9969ea88adf073375590b714a1f53dbf62ed6b3c",
+      "durationSeconds": 26.932,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "エージェントに指示やツールを渡したことと、安全に実行できることをどう区別しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "bc58f8215d897ccd2e1e176d4da149832c193ebc5d129ec5f8ece77d9fe8412c",
-      "audioSha256": "91f9009b112bf87fb526e80a81c86098eb2eef2806bb522717ad01e132da57e5",
-      "durationSeconds": 6.421
+      "audioHash": "5217ef18315621a31643b1bb51fa599b74ab324035120a6e62c73ff2dadca91a",
+      "audioSha256": "9627bedc2500b723bc74063e92a01942fc8be35f67ec03dba8ccd65bae38b5f5",
+      "durationSeconds": 6.348
     },
     {
       "index": 2,
       "text": "認証やモデル選択で、途中の成功を最終結果と誤認しないために何を追跡しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "584a920abc9c4aa6aef5feacf6b868d462194bba422108a456e477768fa5f2e0",
-      "audioSha256": "0c785a13da246fef7665f96039687a84fb76f6941dab72705443557279ffdeee",
-      "durationSeconds": 7.07
+      "audioHash": "56fda3a2d917024bebb1fc4ba669dd38403a23e271a22318f8a44d3b14c8e148",
+      "audioSha256": "e7f9f8d3d1e69b7b652da827dd50e64f84203e0bfc2d7410f5fe5995949cba8b",
+      "durationSeconds": 7.053
     },
     {
       "index": 3,
       "text": "別AZへの復旧訓練を、リストアジョブの成功だけで終了してはいけないのはなぜですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "ea005ae080ffd249388e26b464c74753d5719761639312ff64371f2dea974181",
-      "audioSha256": "0613199472963399c99f4df81ad1742eba0767736d5731dd21a14fe7266998b3",
-      "durationSeconds": 6.413
+      "audioHash": "5d8f722d4e00717f9688fcd2e9c3ce929234ea57516b0002addcafb123d8a4f9",
+      "audioSha256": "8ab2505f74418978b978b49d230e13d11865b41c276a613526ce3d4d39527307",
+      "durationSeconds": 6.505
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:49.848Z"
+  "durationMeasuredAt": "2026-12-16T04:20:09.335Z"
 }

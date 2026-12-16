@@ -76,10 +76,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # A single change of the generator and the MP3s must not expose
-          # a new catalog until all immutable media have reached R2.
-          if git diff --quiet HEAD^ HEAD -- scripts/audio-cache.mjs ||
-             git diff --quiet HEAD^ HEAD -- 'public/audio/**/*.mp3'; then
+          # Bulk refreshes also change immutable URLs without changing the encoder.
+          changed_mp3=$(git diff --name-only HEAD^ HEAD -- 'public/audio/**/*.mp3' | wc -l)
+          if (( changed_mp3 == 0 )) || { (( changed_mp3 < 100 )) && git diff --quiet HEAD^ HEAD -- scripts/audio-cache.mjs; }; then
             exit 0
           fi
           for attempt in {1..140}; do

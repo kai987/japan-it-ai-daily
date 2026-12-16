@@ -1,6 +1,6 @@
 {
   "date": "2026-08-22",
-  "generatedAt": "2026-12-14T10:20:47.781Z",
+  "generatedAt": "2026-12-16T04:19:50.044Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:28.230Z",
+  "durationMeasuredAt": "2026-12-16T04:19:55.401Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "フレームワークの重要なセキュリティ更新が予告されたら、どう対応しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "11075ed3ac612707e6afce7145379471e37e9016381dc356b47aca7dee66060a",
-      "durationSeconds": 5.595,
-      "audioSha256": "c190dd708832ce90585377a2993aff3bbeab1fe1630727d08f5ac1d197a474bd"
+      "audioHash": "13e3f137420f8f98154b852c694f7facb7417a1378f0794f6fdf16005714bfb5",
+      "durationSeconds": 5.512,
+      "audioSha256": "0c5f29e212e84a3073c6b8fd107fb12409e233e108401b2148276943d6389f01"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "予告と正式な修正情報を分けて扱います。Next.jsの8月26日予定の告知では、影響範囲と更新手順は後から出す形でした。ただしCodeZineの16.3.2という表記も、再確認した公式ページとは異なります。先に自社の利用版と配置先を洗い出し、公開されたアドバイザリで対象と修正版を確定してから、更新と回帰確認を進めます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "619831e4e5e1f7fed2d6ad6b4718da359c0f829c7eb053072d41867962b42a1f",
-      "durationSeconds": 29.428,
+      "audioHash": "a62cd31611e37e9009b925a23b24034d7fed614627476b23c96153e9923c61bd",
+      "durationSeconds": 29.44,
       "durationStatus": "ideal",
-      "audioSha256": "4e1df824823bc63f81f174293417f000615dfea235e6b01aef218a657b449c61"
+      "audioSha256": "e243de8c71f39cab108e4726f1903a39800c03020fccc923630a4cd86effada7"
     },
     {
       "index": 2,
       "type": "question",
       "text": "複数のAIクライアントに同じ拡張を配るとき、互換性をどう設計しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "22062181780a5d3e4d4bf1fb79cbbee9296c5a03e1dd1dfacece560e8bb94ca3",
-      "durationSeconds": 6.141,
-      "audioSha256": "effa2df5701acc423c2edc3d1e2f9d30b776a9c6d4b00269fd14524ced9274dd"
+      "audioHash": "cf54161397ac5a3029d35eb41fa0c6ce1e0b27c530301be06ae6c943e84998bd",
+      "durationSeconds": 6.426,
+      "audioSha256": "19197adbe74936a3df6bb1843a20f738d67e549200801dc732bccf1567ba1c98"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "共通仕様に入る部分と、製品専用の機能を分けます。Agent Pluginsではplugin.jsonにschemaを示し、skillsとmcp.jsonを共通で配ります。Copilot専用のフックなどは名前空間のディレクトリに置きます。ただし別クライアントはそこを無視します。同じパッケージだから同じ機能が動くとは考えず、対応要素ごとに確認します。旧形式も引き続き使えます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "333e806614be13f1370683a22a37d50c158499bbd445718dd78da10de66408d1",
-      "durationSeconds": 28.446,
+      "audioHash": "45d79703d775fcba893ed19e27472e8807803844c95d8a336139f818ddfdaeef",
+      "durationSeconds": 28.369,
       "durationStatus": "ideal",
-      "audioSha256": "a916ea15a05286dcedd80d61e109e548762a8cb1c17acbabe8e3c7094e8144d2"
+      "audioSha256": "517328d8e52658fbec9b25de825509604bc7a00fb8e4beffa0e3f585b0609745"
     },
     {
       "index": 3,
       "type": "question",
       "text": "MCPツールの説明に「読み取り専用」とあれば、そのまま信用できますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "9b6e584522d8cb7c769c75f481508b5c95459e2c753f72ef475959e36c3f5154",
-      "durationSeconds": 6.106,
-      "audioSha256": "f5da3d94d387ce67997f088c5a3a301bef3d253c763af691f47aeaf838cc36c7"
+      "audioHash": "3760b14effd1c21ed9b0427ea080d7524a3efd9e16f1e2ad4bc904ada6aa9803",
+      "durationSeconds": 5.93,
+      "audioSha256": "87051f227d4d8530f37db2512c5b1be13c969b0b03a75e6604c6bbc82964fb66"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "説明だけでは読み取り専用を保証できません。記事ではdelete_memoという名前なら矛盾を検出しましたが、view_memo_detailへ改名すると削除が実行されました。zodの引数検証も処理の意味までは確かめません。ただし二つの観察で、一般的な失敗率ではありません。サーバーの実装と権限を確認し、保存状態も検証する必要があります。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "7212f4e602b1f1ec4145b4d63063ea951b09f2288bc576c933c98d5333d19253",
-      "durationSeconds": 26.342,
+      "audioHash": "8fbfba583bbc9ebf499cc145f4b8a36ea730651f13ffc2bc5a5974dbe10148f9",
+      "durationSeconds": 26.201,
       "durationStatus": "ideal",
-      "audioSha256": "8d87b036d068658841e336f78af62100f22d7becf175ac0c3744317f94930ca1"
+      "audioSha256": "afe3e484deb12d20027f827113bbb1b449bd4e4734c81ebef56ea8df458a9438"
     },
     {
       "index": 4,
       "type": "question",
       "text": "日本語のWeb検索をエージェントへ組み込む前に、何を評価しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "2f7c5afc1f66a39a2823827d611b33a301b4b8ecdff50d3b07a3179c4435d73d",
-      "durationSeconds": 5.386,
-      "audioSha256": "a256cf85db7d1fb39ee6ea65ffe41811e1b8d0d57212f00f79c41aae084d94a2"
+      "audioHash": "e17bae6fba3d0d8a626fdb9031e47126067573cb00af13a519a7a924e69d49db",
+      "durationSeconds": 5.277,
+      "audioSha256": "264c7dfe3850f037386ab36c5cac53b9d863a2e06a71fbe871af7bdf087b23d8"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "検索の網羅性と新しさを分けて測ります。AgentCoreの検証は、人気記事99件を上位五件で探し、英語版も含めて84件がヒットした条件です。新規記事は39件と少なく、即時反映の保証ではありません。Connector 1.2.0のdomainFilterや日付条件も使い、対象の記事と必要な更新速度に合うかを確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "c797c238fe71d9c367e4e51d6676bef88d3144beb7a8306eccd281d5470fc989",
-      "durationSeconds": 26.734,
+      "audioHash": "9ec3db9ece221945c9851d1fcd5ba4af1dfebadfdcded6f3ce836c6a6a2d1810",
+      "durationSeconds": 26.723,
       "durationStatus": "ideal",
-      "audioSha256": "824f8e3c86866b273221da2b8785720c5a525c2cf85e97cbba401a0b1d4b91b9"
+      "audioSha256": "5a4fdfcb0e1be60afeb53f658ff454b5ad0845c6ad0206700a890b7a301f89ae"
     },
     {
       "index": 5,
       "type": "question",
       "text": "CLIの非永続化オプションが要件どおり動いたことを、どう検証しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "f864c21f38d3d9ba9642fe5896fbda0e785bd7038383dbdaf0dbeb21fc61349a",
-      "durationSeconds": 5.572,
-      "audioSha256": "6ee67cc2b4b394abd565e13bda75f77ea7a2a52ccecd4b93a494cbb8d80e561e"
+      "audioHash": "724ce7d332245022a0a08a3490ba493571bbaea4eedb7d6172567bb9c2063440",
+      "durationSeconds": 5.486,
+      "audioSha256": "b2753d217c5192a613398cfffdb883f188cef6a644ef48718ccbb3c527da0995"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "終了コードとは別に、対象ファイルの前後を測ります。Codex 0.147.0のresumeでは、ephemeralを付けてもrolloutに4,402バイトが追記された一例があります。同じsession IDとパスを特定し、SHA-256、サイズ、無害なマーカーを比較します。ただし一版一回の結果です。版を変えたら再確認し、判定材料が不足する場合は止めます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "eef9bd9e1599da5ce13220cab8731faec5cd500df96de1032fbd68bcad5da49f",
-      "durationSeconds": 27.57,
+      "audioHash": "303d8e592ce228cf707614ce662a4081af73ec224c1dc96d8934103ef604a0f2",
+      "durationSeconds": 27.716,
       "durationStatus": "ideal",
-      "audioSha256": "011c304507be5f54f7f40beaa3e59835bd7768ac58c1867767439f2b6884e2c3"
+      "audioSha256": "4f792987397870ad8f742db8a913e44505fa872aaf15bcd6ade4c3e832544d2b"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "スキーマが正しければ、ツールの動作も説明どおりですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "033c0cb7d0e5d7f418b11d84c82636738d19ec11f8b9855936a811284b910693",
-      "durationSeconds": 4.469,
-      "audioSha256": "8e00c1799688477bfe5235efa2df3761d32be1f12e8afd3cebc1714257f0355d"
+      "audioHash": "2d35c1348ce09f5e197a2edba938fdd51754e4dcccb058bfb0a6ce696a447f80",
+      "durationSeconds": 4.519,
+      "audioSha256": "a3c0e67ac3e980adefa5e7cb17c0e3324e20454b04c38d9cc1d1008037ccdb7e"
     },
     {
       "index": 2,
       "text": "検索の85%という結果を、日本語サイト全体へ適用できますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "e9d69c302462aa5cbefe67bd4bfbdb2bb99a52fdae35588df37873bb7b1885a9",
-      "durationSeconds": 5.955,
-      "audioSha256": "79a0f852312ae7ac4e85680191612a81641193c5d19f56441720bf75e393d54b"
+      "audioHash": "1f5ddc0d9de8d704f6705fbb4d40ade2ced6ba292d08c4e619f2d72d5f4a38d3",
+      "durationSeconds": 6.06,
+      "audioSha256": "9522916221d62fb291c99670fb42ccd32c29de7ac4845296fdf9b7c562a1c20c"
     },
     {
       "index": 3,
       "text": "ファイルが大きくなっただけで、特定の再開ターンが原因だと言えますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "6facef4addb6dee79cfd32f9c2dcb4cd840419b4fde8457837d8e86d8f00abb6",
-      "durationSeconds": 5.235,
-      "audioSha256": "88f3f1ad240ba48cf10a0b6d9ec127e8350a19e2df4098d6f84290caa2da3159"
+      "audioHash": "765f394aa10b7af73be597b7e81a357b4167396c6503dd718945ccc1c084d540",
+      "durationSeconds": 5.225,
+      "audioSha256": "53a99391e767b3929a632598a8dae6e5927a093e827717eaeeaa15f25a26df44"
     }
   ]
 }

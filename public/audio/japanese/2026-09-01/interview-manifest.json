@@ -1,6 +1,6 @@
 {
   "date": "2026-09-01",
-  "generatedAt": "2026-12-14T10:21:56.410Z",
+  "generatedAt": "2026-12-16T04:19:50.054Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:34.193Z",
+  "durationMeasuredAt": "2026-12-16T04:19:59.193Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "安いモデルと高いモデルの費用を、どう比べますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "4ab0e1cb7be9c4eb0b1e9559d91132e098bf62f403ce876891467dab761e6f55",
-      "durationSeconds": 4.074,
-      "audioSha256": "96f63a2ad491c88d669a1f67b0932a8057ec5882f69f842f5457b330eb4f4b95"
+      "audioHash": "38a68b1c24dab022dd99d76b0cb41d30810e56fa2cf54d93d869249e8db2bfba",
+      "durationSeconds": 4.206,
+      "audioSha256": "b6becb2a4390c6fe26e3390f09eb3215fb7c25b35f6dac0b901735a58a554d95"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "品質を満たした仕事一件の総費用で比べます。記事は、推論料金に確認や修正、再実行の人件費を加え、成功件数で割る考え方です。出力も、そのまま使えるもの、修正が要るもの、人へ引き継ぐものに分けます。ただし高いモデルなら必ず一度で終わるわけではありません。同じ仕事と完了条件を決め、失敗した試行の費用も含めて、継続して比較します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "ff16ac1124683e045fbe9dd9d9cc50b853e7682f3666f7da78c9a6b9344017e0",
-      "durationSeconds": 28.355,
+      "audioHash": "6949100c87dc666475e6e2526820aaf17236bbeffc90e0ce07262c3a7b620ee6",
+      "durationSeconds": 28.682,
       "durationStatus": "ideal",
-      "audioSha256": "a5fae9a305154948167b2f25d9a07bba431ffc0b49197c66ce7fd08298926d68"
+      "audioSha256": "f9b6d9e251aac8bd54704c3eb803df3117c97e82327c39916d0ba447d2d42005"
     },
     {
       "index": 2,
       "type": "question",
       "text": "AIレビューで指摘が増え、人の確認が減らない場合はどうしますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "94254ffb5b7efee841965a598bc480bb53e099677b55d3be994e8b3e9b53666a",
-      "durationSeconds": 5.072,
-      "audioSha256": "890ed10c7f334997b7bcdb04b8ac7f9af3216b0ae2f756b1efa743c51b94eaac"
+      "audioHash": "f616f4a5c647083e723f602b196bf6f5fcc6dccac4cf25d302eb17ad11a159c0",
+      "durationSeconds": 5.12,
+      "audioSha256": "1d2300c380b98c0332ea2899d4d8b768d8060c1a8cce76326d41e787f0fd5f13"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "指摘を、判断が必要なもの、根拠付きで解決済みのもの、未確認に分けます。記事のスキルはpathと行番号、実行ログ、全件検索の数を添え、印象だけの結論を未確認へ残します。ただし、テストがないと確認できても、それを許容する判断は人の仕事です。経緯と実環境も照合し、先に読むべき項目を絞ります。件数はAIの自己申告をそのまま信じません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "eed81f37de05fb91a3ecc82d466fd654f6bad5040ef8327a9ea3cb7649076c37",
-      "durationSeconds": 29.767,
+      "audioHash": "5958171487cb9a8c27880bf2de049f2e2d9d49b1b199381b86c2ae5730a40863",
+      "durationSeconds": 29.623,
       "durationStatus": "ideal",
-      "audioSha256": "f096407be6989d80aa339f676ad77a0c5457ced40c3d8f2661563bc28b7ef7da"
+      "audioSha256": "036cac5a67dc70bd4fb575c167f64293575d92ae862eb6bc02a412945459c3cf"
     },
     {
       "index": 3,
       "type": "question",
       "text": "MCP Gatewayを置けば、認証や監査はすべて整いますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "779638f6700331faa2845739f05c2908a43728954db060b638eed41826ccd0af",
-      "durationSeconds": 4.979,
-      "audioSha256": "b751813f38f56ce81266954837a82d4e3e5b27cb5246eaf80fb5c23135802a2d"
+      "audioHash": "88245cefb1322c8ce889bd1d0836f8d990bedadcbaa159a1066c38ad09dfdb71",
+      "durationSeconds": 5.068,
+      "audioSha256": "bf41be8dd9f44781ad418474289534687afce5d257694aba737126ac98c17d4d"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "機能があることと、有効にしたことを分けます。ContextForgeの例は、クライアントのJWT認証と、業務API側の認証を二層で扱っています。実行回数は見えても、監査ログは無効だったためゼロでした。ただし検証は一コンテナとSQLiteの最小構成です。本番では接続元と権限を確認し、必要なログを有効にして、拒否した呼び出しも追えるか確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "5a62ccb02661b2e322d68e772a972ed1651c66d363a33022606af803a123897f",
-      "durationSeconds": 28.917,
+      "audioHash": "bbfb0ff5a76c6d11200e58899d6434351261cd2294fe2a3a198c6ad15ce1a25a",
+      "durationSeconds": 28.735,
       "durationStatus": "ideal",
-      "audioSha256": "34f3fef9f15de15b407ad6ceb9cc6abe8a39907cc663c62ae200ba689f301a5f"
+      "audioSha256": "d676c7c5a1c55e57f7a5b2ebba8ec0030a45be937defff9c0f93889d820c9286"
     },
     {
       "index": 4,
       "type": "question",
       "text": "ClaudeをAWS経由で使う場合、何から利用経路を選びますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "597d4f30adf574cf18f28095227a9b9a495bb20e70e551f29f46d31b14a2b14a",
-      "durationSeconds": 5.479,
-      "audioSha256": "813a2d9256e8be9386e88c7cdb35b51f62c4934e805b3ce92f9384bb894a1d32"
+      "audioHash": "310c869ff27f26d9b316c91619a475f4a5bf71ffaf615142fa3e68196af634c1",
+      "durationSeconds": 5.486,
+      "audioSha256": "7767286e88277627ee992509041f48a7c3bcfa100597ad6ef162b5738d85474a"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "誰がデータを処理するかを見ます。BedrockはAWS、Claude Platform on AWSはAnthropicが推論を運用し、請求先が同じでも境界は異なります。モデルとAPIの組で機能も確かめます。ただし単価だけでは比較できません。キャッシュやbatchの対応、CCUへの換算、利用上限も確認します。既存の割引が移るとは考えず、適用開始を調整します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "42e9e3634482211a802b6afec2ce4cb0824c254a08281b6eda0d9c6742d464c3",
-      "durationSeconds": 29.14,
+      "audioHash": "96b849c76ee7045b1cadc6590ebb6faedcb3a1974a6a79fe78741eebf4f00742",
+      "durationSeconds": 29.048,
       "durationStatus": "ideal",
-      "audioSha256": "c4de86857b9ab6ce737a302abb2d0781245c01a68fb9a1b0e3229da622067574"
+      "audioSha256": "54e9fd5d2978b521d36620a9533edea0501d63deb7ad12bc65ab0f8f74aa3bf1"
     },
     {
       "index": 5,
       "type": "question",
       "text": "AIにOSの設定変更を任せるとき、どのように確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "47b48ffbab854ac77c834de3ac96285d43e574c393d74cd37cdbd95bfabcd34a",
-      "durationSeconds": 5.279,
-      "audioSha256": "86c0141f0c26a04cac1aea0ab3be5e2d77e4f812ae4c9f6165ca8376491b30b5"
+      "audioHash": "499530f0944d8edb61fc2618b1726e169e38974c4f0274524ece006f963f5f34",
+      "durationSeconds": 5.329,
+      "audioSha256": "b96730fa857fd1bdd2ae8dad8887d0d58387b2fd8ae96d376d86c007e465f387"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "元の設定と変更差分を残し、戻せる状態で試します。Omarchyはスキルを通じて設定や操作を伝え、Quickshellのプラグイン作成まで支援する例があります。ただしログを読めることと、全障害を直せることは別です。テーマ変更なら表示だけでなく、キー操作や再起動後の動作も確認します。意図しない変更があれば元へ戻し、必要な範囲だけを改めて依頼します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "579d2388e08d1b4a2532f4ba7f0fdfaaf605f586e4d9d274a5ff5c823bb62edb",
-      "durationSeconds": 27.892,
+      "audioHash": "cabb80458dd431b57da0d50d2d94ee710fd43ac6659180872bd64bb15ea75661",
+      "durationSeconds": 27.82,
       "durationStatus": "ideal",
-      "audioSha256": "024acb8b79112d850a30f5d58aaf11f90909ab62defefb12dfb9a83542ae2578"
+      "audioSha256": "22e387b6d9147fc71e2281a7a8a9b0e07741de84c628923a5770c04322412d6f"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "成功一件の費用には何を含めますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "3e26fa075ef2aa9aab407ece9f0baba90c93e434dca67b66b8fb9f6971466660",
-      "durationSeconds": 3.352,
-      "audioSha256": "31f31949b4e4470cc928282b5fb8fb3ff928cb3b7bba02687c8413d2c43beb49"
+      "audioHash": "17e4c1e3d5313e7288dc0ea8fa98613ebbb351ef711f72be4b147a5f190bba65",
+      "durationSeconds": 3.422,
+      "audioSha256": "85a0c60f920dd205a5a9e4de8148e64c3cb72a054fed2e183c066358f32fae52"
     },
     {
       "index": 2,
       "text": "見なくてよいという結論を支える根拠は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "d4ef81dd1500ed25b41992669635b0328f452395886e78d6e2679369171aa08e",
-      "durationSeconds": 3.807,
-      "audioSha256": "358eb2fa0d9aad9cd1ab82f92a5f956917814b019d49f51a2c3c81d00fdbfd36"
+      "audioHash": "802ccb0ec5bd3807584381875345b6fe8d18f7af92406f29eb9dbe534ec17ffc",
+      "durationSeconds": 3.866,
+      "audioSha256": "362380cb39d83b091948428055c166b231b146eea5c52028a4a7c413b2215453"
     },
     {
       "index": 3,
       "text": "接続が成功しても追加で確認するものは何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "dd902286b00b3fb1f2a113afcdeea9ab92e9bf538f49630a45a9a712af343f33",
-      "durationSeconds": 4.55,
-      "audioSha256": "1f0748a81aca524e8f89691bd90c80fcbb1aab28430dee07f4f7ea412e5d99b5"
+      "audioHash": "1df48207b4e080cb7df209bfab14b3f8b7d74e0d3d99f28292d5718024ded3ef",
+      "durationSeconds": 4.545,
+      "audioSha256": "c3e37f635cba9883f0c7f3fb3ac70b440b13e5de67529a0139790eebe014418b"
     }
   ]
 }

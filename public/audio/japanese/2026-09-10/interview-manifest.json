@@ -1,6 +1,6 @@
 {
   "date": "2026-09-10",
-  "generatedAt": "2026-12-14T10:26:10.279Z",
+  "generatedAt": "2026-12-16T04:19:50.062Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:39.313Z",
+  "durationMeasuredAt": "2026-12-16T04:20:02.766Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIに実装を任せるインフラ開発では、仕様と検証をどう設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "5dc27f7131578af736b5455b39627629cdcdc614265a6f71defad8bca20de5b9",
-      "durationSeconds": 5.839,
-      "audioSha256": "0c4fd04bb65d8d8427377a42cd85fc95f6e4ffcbccf757b110e512d85ac34389"
+      "audioHash": "c07586f0471cfb8efce2f9ce7eecbc400c3667bc602852c5e7f04b0e36ff2834",
+      "durationSeconds": 5.851,
+      "audioSha256": "c48f5c22fd3d21f1f08ce7b4df8dbcb32c55c13384846fad0687395ffcb88515"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "実装より先に、要件と合否基準を同じ仕様に書きます。DeNAではProxySQLをEKSへ移す際、xk6-sqlを組み込んだk6をArgo Workflowsから流し、接続エラー率5％未満・Queryエラー率1％未満をGateにしました。AIには実装とTest実行を任せますが、ただし実測値の決定と次の仕様化は人が担当します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "56545177e8b72c6b4cac4db012d47f370f669f7afad895d5feac3799aaab7091",
-      "durationSeconds": 28.098,
+      "audioHash": "be6b6ce177ba047fce1e203efb2421550b2be07c39919e898d84d66ee223b410",
+      "durationSeconds": 28.029,
       "durationStatus": "ideal",
-      "audioSha256": "0c41f97514e2607cc052fd839013f412545c76c694b3a51a09c6a30f13c4bda6"
+      "audioSha256": "6171c8108d239ffb9fd4ed7d9cc8ada62b34a2f7c556be3cd2c301fbadbd1f73"
     },
     {
       "index": 2,
       "type": "question",
       "text": "フルスタックのAWS ApplicationをAIでScaffoldする場合、生成後の責任範囲をどう考えますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "eb2143a893f65e1727e07b3b8e0253582192f27f21721083938c4e48890d19d5",
-      "durationSeconds": 8.01,
-      "audioSha256": "7662d9f8b28ea1b50b368c5e3d76960d60279416ff0a5906a2f115e7b43e57b7"
+      "audioHash": "1e277c6829593237acd753ccb758ffc2b9ec4b9eda5a9209fe79c1ac62121bb1",
+      "durationSeconds": 7.967,
+      "audioSha256": "4baa044a6a8dc17940783b3a248e0a9836d2c87a07cbe9cfcd62b0b8c2b2bd97"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "Nx Plugin for AWS 1.0は要件からAWS CDKまたはTerraformとApplication Scaffoldを数分で生成し、DemoではReact、AG-UI、MCP Server、DynamoDBを組み合わせています。生成後はPlugin依存が残らず自由に編集できますが、Scaffoldは完成品ではないため、IAM、Observability、Testを自社要件でReviewします。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "9c132a2d2b23c03c9785b5480bf43f7ab61525488f18d2772c1faa2f780ac2ea",
-      "durationSeconds": 27.448,
+      "audioHash": "d0b993925839bd7482963cf08bb44c60be191d04cc35e8bed2332e01f012b061",
+      "durationSeconds": 27.585,
       "durationStatus": "ideal",
-      "audioSha256": "d9eca1e11e97fff84e472c1c221ba5dbe20358e7b7b76be55557e1b337c22869"
+      "audioSha256": "05f76d40cd730bc1d59f6ef3c60d2b654c00703b1bd34eb0d30f9c3aaea1b171"
     },
     {
       "index": 3,
       "type": "question",
       "text": "生成AIの利用量が増える企業で、Token Costをどう下げますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "d4343e1ee95f905677403b429f5123917f3736824769400f078a71c6e3f8511b",
-      "durationSeconds": 5.096,
-      "audioSha256": "d7b19f54fff55131c297dbfc3963ecaacc1cd2149fa0c7d056f76cfbbab547b2"
+      "audioHash": "f92b8609a5fee4bad68801e60abbed9f10b9f54515c97c488cc6555cfa7088bf",
+      "durationSeconds": 5.146,
+      "audioSha256": "063c97e8fc3683c1bf66b7c43c7e73e0e466306b2f5cd805181f78da485f759a"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "NECは4月時点と同じ使われ方なら、上期中に5分の1、下期中に10分の1へ実質Token Costを下げる目標を置いています。具体策はTask別のModel Routing、Frontier ModelとOpen-weight Modelの使い分け、Cache、Context Data整備です。ただし利用量自体は増える前提なので、CostだけでなくOutput向上と一緒に評価します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "6228e92351e01b8507eb3070ab69c8b86478ac1256189930397246c5f89dd1d3",
-      "durationSeconds": 26.81,
+      "audioHash": "0295cd9ad47bddae7f1d8e5c6a85308d2093b63bbd856e65df6e7a8f658622fa",
+      "durationSeconds": 26.697,
       "durationStatus": "ideal",
-      "audioSha256": "336037e523f9f328eb2a7344395ddc55ed3d82137659989debaa0a6506930b12"
+      "audioSha256": "dd9dd8dbee1e5e051ec79fff92a76460a5191eea228b6ea2c149e9abaa897eec"
     },
     {
       "index": 4,
       "type": "question",
       "text": "LLM-as-a-Judgeを業務評価に使うとき、何を検証しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "a7cc1d212f6186f85a9be1bce4f8e2fae180917bb1e685174f64f07049ff0e6b",
-      "durationSeconds": 5.374,
-      "audioSha256": "72dce22c3f20093cc0683f6abe9b741308b70b410a03d30568ec491e5db52cc4"
+      "audioHash": "cda0bce70b4b178da41b7d1515e28834a0045945654a86acf0203786ff48ee95",
+      "durationSeconds": 5.538,
+      "audioSha256": "04cfe186f3bb71a819e7c1b9c18ae07da8b8ea6ad1cf5952707524d3cdbd040b"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "電通など3社はコピーライター64名が付けた116,532件の評価Dataを使い、「ファースト・インパクト」「インサイトの深さ」「言葉選びの妥当性」をJudge基準として体系化しました。学習・最適化した業種では人の評価と正の相関が出ましたが、ただし未学習の業種では低下したため、Domain Shiftを前提にCalibrationします。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "e8889bbe1cbec198d3557a1318611ae8de993d5c5b9a0a5c6df64675b569cfd3",
-      "durationSeconds": 25.872,
+      "audioHash": "e652ce4cb86cc41d17748880034a3d6bcafbdb62238b9da93eace19121bf4e05",
+      "durationSeconds": 25.757,
       "durationStatus": "ideal",
-      "audioSha256": "6c1ff037278ade1ef379b109367218b03e388cb20313f8f41623fda73e1922c6"
+      "audioSha256": "95770ce0c5b28e20fa815c29b852e9dd92797eec9da757dd16c89738e8b5e164"
     },
     {
       "index": 5,
       "type": "question",
       "text": "AIで攻撃が高速化する中、脆弱性運用をどう変えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "1854be8beadcf0d014cdab033c312131f75bab37fc97bd4d74344951caea7f9c",
-      "durationSeconds": 5.189,
-      "audioSha256": "33b26dcb5c26a8f2532319996a07b6c31e5b107380bab8061a0ff95cd3d03a8a"
+      "audioHash": "44fdc2b8e60f0eb7eeebcf94083f3b1bbe57e3a377206744a38d5e3e473f4970",
+      "durationSeconds": 5.146,
+      "audioSha256": "6b6e9e1fdf3fcf5a6915f68aea64da3e0c5dfcb600bada1caad3c61dea08c67d"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "四半期単位のPatch運用から、Risk-basedな日常運用へ変えます。金融庁・日銀の9項目に対するAWSの整理では、KEVとEPSSで優先度を付け、AWS Continuumのlearnモードで人の承認を挟み、段階的にenforceへ進めます。ただしAWS Service導入だけで要請対応は完了しないため、停止基準やBCPも組織側で決めます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "39060b894c5d9397b717dc385a6428014f1dfcf8334765be47ee5ff321e83efb",
-      "durationSeconds": 27.41,
+      "audioHash": "d716ccdca19269c73d18b93004cb6c495fa54b541c5918fa354025a6e29e03d6",
+      "durationSeconds": 27.507,
       "durationStatus": "ideal",
-      "audioSha256": "ec72b9700a639a7de232af3336088b41018d120f505971b4c4039470b902afbc"
+      "audioSha256": "22e5c223d0af628ed21740e48006e04a55f6cfa1350e302934d61ae55cddbab6"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AIに実装を任せるとき、仕様書に何を追加すべきですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "ddf211b4617f4151a3ae546ee02a1297add7b19a29f420d8a0d207136681c896",
-      "durationSeconds": 4.933,
-      "audioSha256": "0b929c9e9e502342d1020a8c493772302cf9807a8e2076d9273c378359cb5c1a"
+      "audioHash": "e9f163486198d68c589457ea1487500cb2b56293d67c345be1f72fce7d1b09d3",
+      "durationSeconds": 4.963,
+      "audioSha256": "2d0ed1e9283b5f6539a8532fc9310a9e1ebb5c474cd3c4f4edc43e9a17a1febe"
     },
     {
       "index": 2,
       "text": "Enterprise AIのCostをToken単価だけで比較してはいけない理由は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "9416b2e876dbe38f54e1a4efbdfff3389e8fa6da7afeecd42976a711c538c7c5",
-      "durationSeconds": 5.909,
-      "audioSha256": "298d05b1db1d7ddc4af248cc9971a44f6cb6b9a70bf418fa6486fcd1b77268f9"
+      "audioHash": "28be182a9c4fd8431ae7777c1c42f28daf70e2adc93d362dc3b83f622b69cecb",
+      "durationSeconds": 5.904,
+      "audioSha256": "5c27cbe4a58a819b2be6b2b379daf4db504f66fa71a8a8b3c2aabedad492f934"
     },
     {
       "index": 3,
       "text": "LLM-as-a-Judgeを別業種へ展開するとき、何を再検証しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "95b0a80d2d490141fcc9bf5d3bc272e742d3bcc3395f2c2f4ce2baea9cb2b626",
-      "durationSeconds": 5.874,
-      "audioSha256": "4fdc5b070c2bec0a2bb457beef7d5f9bdac1287c8ab7d7bcd7f26ac1c1a72476"
+      "audioHash": "a1c876489759c2a82b88cc2ee96183461b3c59d33bfd30034fb671f53dd86846",
+      "durationSeconds": 5.695,
+      "audioSha256": "3633f7d0b8c3178c7fc876bff843a0f5daa51591257f2f3228c9abc1a84c63ab"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "generatedAt": "2026-12-14T10:08:12.574Z",
+  "generatedAt": "2026-12-16T04:19:50.153Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "ファイルのリスクスコアを、レビューの優先順位に使えるかどう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "de45d9a65c0d8e054d5eafd1b52094a78ca4eb978d4d4e4b280e721c6e02136b",
-      "audioSha256": "ba0a80a9231e205af8975d39e2f985023aa5345e188522d1607a169ec02f06a4",
-      "durationSeconds": 5.306
+      "audioHash": "1528372ce30e2bb7d2fd8e2dcb22062097f3a31350f811afc01e03abcdd6ae6a",
+      "audioSha256": "cd3459b9cd400058d05a10773e6530f47f828dbfc3aa678a1e4fd12c410ce45f",
+      "durationSeconds": 5.381
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まずスコアをある時点で固定して、上位一割と下位三割を比べます。SmartHRの例では、次の四週間にBFCという不具合対応の回数が増えた割合から、二つの群の比であるLiftを出しました。ただし、修正対象が原因のファイルとは限りません。記録を追えないファイルも多かったので、スコアはレビューを厚くする手掛かりにして、対象外の変更は別に確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "bbb821f936024b8281798d21211a84dccca9c5a3626fd434fd6c7e621da1425c",
-      "audioSha256": "c8cd3a83abe4a2088df40a7e53407e5db23db60e0909169c0476291fa46862f8",
-      "durationSeconds": 27.642,
+      "audioHash": "79a68fb4e8b99a96fb93b54e24d5803b7a28cd2e7ae4c4592a100b861adcf346",
+      "audioSha256": "b640641dc46f8b1a03b6c4f7af361093f5708ba6163bc460615a5f30db3fb0e2",
+      "durationSeconds": 27.664,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "MCPクライアントと社内認証の接続方式が合わないとき、どう分担しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "a89d97e6f7133f50f6cadbfd7322cdeb7ebbb1b70e4def96412ffef6e3ca0c02",
-      "audioSha256": "b0fe60ed5e48c011b494f50a69bbcf3042b5a35e40368c578e65e6571e0a40fa",
-      "durationSeconds": 6.338
+      "audioHash": "344d9e9280c3cadd4a44f5e82e5a7b2dd34d6662f9fe0f5e0cb7b448e756a5ac",
+      "audioSha256": "293df0629f81212a46739d306647d7e240d9486df4480bd89b9c261f7bfe52fa",
+      "durationSeconds": 6.426
     },
     {
       "index": 2,
       "type": "answer",
       "text": "Flavaでは、クライアントが標準入出力でコネクターにつなぎます。コネクターは社内のOIDC認証とトークン更新を受け持ち、ゲートウェイは認証を確かめてMCPサーバーへ転送します。ただし、クライアントを事前登録するのが前提です。別の環境に導入するなら、既存の認証方式でこの分担ができるかを確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "093011a7e4057544c2e5dde60c69a7ee1bc7f76da691639061f4325bff61b56b",
-      "audioSha256": "df5edfd4505e488f585a2b7cab26b54df270a86036712da2a659e2098cd99d4a",
-      "durationSeconds": 24.658,
+      "audioHash": "5507d0ad9610612c9a2ce74081a890c053151698177fc99a10c1f82b8b3d5184",
+      "audioSha256": "0d246ffaaf364719953a4b88bef829979430e5db8228dd7352371ff4a6c9680b",
+      "durationSeconds": 24.555,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "撮影現場の写真選定で、AIに似た写真をまとめてもらうなら、どこまで任せますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "c2b81dd8c150e7d3b572277e7365e9c0ce7d5f5c60b21c64f6f16028f7ae9d2f",
-      "audioSha256": "611fa5bc19ffdb8996ebedda1d1b09cbd6dae05510863fec4e71931b7ea25e25",
-      "durationSeconds": 6.756
+      "audioHash": "226a5e6d89aea489cffdabe37682bce7723dffb3ce9682539b99288cd25001c7",
+      "audioSha256": "2acf81d8944dcd2861611abe4a11889bee9300546ba477d67726e63a98b25042",
+      "durationSeconds": 6.818
     },
     {
       "index": 3,
       "type": "answer",
       "text": "スチールキャッチャーのように、番号を付けた最大20枚をコンタクトシートに並べて、同じ構図の候補を出してもらいます。出演者が違う写真は、同じまとまりだという結果でも分けます。別の構図を一緒にすると、良い写真が代表の裏に隠れるからです。ただし、話数は写真だけでは決めにくいため、撮影の進行を知っている担当者がタグを付け、採否も決める形にします。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "3834530771197d320d2658197d02e32c46d5f92719fdf4ce239dedf6d49904cc",
-      "audioSha256": "ec50d7d3082a07244f82d46ac386139cdfc2e85ee0ab4abd805a546348903a38",
-      "durationSeconds": 26.622,
+      "audioHash": "9758a50b2cce745ae5b30b7e3566eeb13c13e85d9da340f7b5c606e6cc2afa0f",
+      "audioSha256": "11f3421d04ac8a4f3e9b905bf126c4c9fee7fbf06c1b69aa0bd2771f6c25ec93",
+      "durationSeconds": 26.828,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "LLMの強化学習で途中から報酬が崩れたら、実装差をどう調べますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "923765dc00f61058e2c687d4e4ada542c89fc0b80c631fa18d9b3693e8e33bae",
-      "audioSha256": "e0f3a9b5b19e679204e595ba9d25a29ed9e8e7f637203a44ae3fd56baa2cda64",
-      "durationSeconds": 6.199
+      "audioHash": "39c874606ec52ed8d1d36a98333cd24fe8519cd8b79f990e3e7d6f13794d173f",
+      "audioSha256": "cb1da8ba3d16a79b694e16907ef385f40c90a6f160b004334cb67754ea909452",
+      "durationSeconds": 6.269
     },
     {
       "index": 4,
       "type": "answer",
       "text": "まず、SGLangで生成したトークン列を固定して、学習側のMegatron-Bridgeが付けた対数確率と一つずつ比べます。記事では、外れ値をたどると、モデル指定の定数が一部のRMSNormに渡らず、既定値が使われていました。定数を明示して再実行すると崩壊は解消しました。ただし、この原因はそのGemma3系モデルの事例です。モデルが変わったら設定と実際の計算を突き合わせます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "d7cbef60acc905e7d86112a0f690e8cf082c8f73c8bceb572353ffe069d52a90",
-      "audioSha256": "f190591ed15d8dfead18a5aff724c4fb88b01ef29319b2827140de9c3e43acac",
-      "durationSeconds": 30.452,
+      "audioHash": "6aa9060306b508a6367f53460a273fb84625b7e7e3c550b3b6799bed438cbab2",
+      "audioSha256": "6e9f17d23a5d7dd64d61b57208d6d17c7a69e4e1109532267bd4ae2ad6ad3f5b",
+      "durationSeconds": 30.224,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Auroraのデータベースブランチで移行を試す場合、本番に移る条件をどう決めますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "de3ea8b3ea1d00eea9057951e402008ef9de1cbbf3bf47889e486c6b101bf691",
-      "audioSha256": "95013335cbffaff35dd293457a03002dde4cc58c20c5543a0f9006b168005d16",
-      "durationSeconds": 6.373
+      "audioHash": "d1da157dd2aa284c36d82fec66aa4b02d277d8a0e1510da002216617add87e1a",
+      "audioSha256": "3d1275c189ea0effbcdeea945013284f54b6deda884a466177ab091aad660ee8",
+      "durationSeconds": 6.452
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まず、書き込んだページが分かれるcopy-on-writeのブランチでSQLを実行して、親の行数が変わらないことを確認します。記事では百万行を更新しても親には反映されず、マスキングも引き継がれていました。ただ、親にマージする機能はありません。本番では検証したSQLを改めて実行するので、対象データ量での処理時間と、失敗時に戻す手順を別に確認しておきます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "62c0f2b0eeecb17e42ffbbbdf87fe3b182a0f06dee2cd7f92d78af69df1f2dfd",
-      "audioSha256": "1d9fcdfa05e97e65b7af6e6428a92f0a47cbc713db23d54e02e6578f60e5b775",
-      "durationSeconds": 27.572,
+      "audioHash": "946ecff73d9ea179b88520aa9a927f172fca7459da105af3c9a7e02cb7fb044e",
+      "audioSha256": "e0f2b86dcf3b67ad8657390168ceb472b7e9c11efc7eb33484fc4c350ea1fc48",
+      "durationSeconds": 27.69,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "フォワードテストのLiftと、追跡できたファイルの割合を両方見る理由は何ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "4420b6e679eaea1695a922eaafc807040e8471f1be701d793442e5823eebe46f",
-      "audioSha256": "15e83d582996116613a6beb62d67f6c7fb80bf73a0d4c5bc0ee5a00936f0f85c",
-      "durationSeconds": 6.368
+      "audioHash": "ee716639e425042bd1d9cfe1cd6bd5a937dadab7921cf8ced02f4012f786b619",
+      "audioSha256": "d9f2f546bc67a3ed103889a16d671f4e03bd607f48d1bb1a426eccbae4ada4a4",
+      "durationSeconds": 6.322
     },
     {
       "index": 2,
       "text": "出演者の照合と構図の比較で、写真の見せ方を変えたのはなぜですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "ffe9e6c6259c98db2f52e28fd67c8d853f523e65475fc90f2ff732a6b15da586",
-      "audioSha256": "7c0b685dacc499403e1f819d3f2f5cc1850a0155b4bf20792364813c0d2f9e3f",
-      "durationSeconds": 5.792
+      "audioHash": "56a2fb625eedda4d18d829273a4fb53705c2cc76af4e68dc75e5bc00b6f8acd8",
+      "audioSha256": "43d7d4460492926619cad8981afcfea5031e92581d97859820cc370132ece771",
+      "durationSeconds": 5.773
     },
     {
       "index": 3,
       "text": "移行SQLに成功したブランチを、そのまま本番に使えると判断してよいでしょうか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "5829c4e6c2e908ca808acda13ed1290b59f3e2057fddbea6a3b8312b105ba216",
-      "audioSha256": "b8f2ac318eb83fe10207a9074fcc328f67a14add7a791aa1d1ddecea4810fb98",
-      "durationSeconds": 6.129
+      "audioHash": "985597ea85d15f09db449f291d18a94ee6843784966c5df688cf76e35737714b",
+      "audioSha256": "533b4589bc197fa2280310cdb333619af41abcf4b996bea5db23170e0dc0aa67",
+      "durationSeconds": 6.243
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:30.566Z"
+  "durationMeasuredAt": "2026-12-16T04:20:36.927Z"
 }

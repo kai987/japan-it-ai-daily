@@ -1,6 +1,6 @@
 {
   "date": "2026-11-12",
-  "generatedAt": "2026-12-14T09:44:39.930Z",
+  "generatedAt": "2026-12-16T04:19:50.125Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "開発助手が英語で返すことがあるとき、言語設定をどう検証しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "9ac1137558966067f9236e8839613295c5ea8bb8f9a8d843bd2a7005568b3717",
-      "audioSha256": "f83c336e6ef38d7805e3ee896805a18eb33fa717773cb9860328964e69dcfa59",
-      "durationSeconds": 5.56
+      "audioHash": "6da69bb2e84c331426253f4398a0156e24b02095696e6145a0493f47dc8d2495",
+      "audioSha256": "3bc29a60cabf3675a519c3e0c17ee94fd21a02b6c7979a2b95c0a77fce19ec40",
+      "durationSeconds": 5.721
     },
     {
       "index": 1,
       "type": "answer",
       "text": "利用者が読む文章をまず対象にします。記事ではClaude Codeの同じ会話を再生し、CLAUDE.mdで英語を許す範囲を読み手で定義すると、英語の返事が百回中十五回から一回になりました。ただし、Opus 5.5で一場面を比べた結果です。自分の運用でも、短い進捗と長い報告を分け、別の会話で同じ傾向が出るか確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "76ef71a431715620e11dae018212c390e649c3e0c2e1b85dd84c9fac57d1d071",
-      "audioSha256": "f24897ba201bf56680c76605f4a4d57ec75c8d2da158c8693cbc51373d3c0790",
-      "durationSeconds": 26.219,
+      "audioHash": "3ae2f9fdc163cd35bfefc594687ec231c589d819dd3ba28a2773e8cccb35dcac",
+      "audioSha256": "5f69a2c79391d2c749e9d08e1d75d31bacb8979c90475278f818b5709b23bce9",
+      "durationSeconds": 26.462,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "Workerから返す配列をすべて移すと、どんな問題が起こりますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "0b455fd3cfbcf4b38dad29b4fe9c7be33b026cdd09a0d4524c1c6000e75c993e",
-      "audioSha256": "64b0d78ad82bf43e00455effce25bf76c1a2022b6d473f534b71fda28441e73d",
-      "durationSeconds": 4.979
+      "audioHash": "85892f547d07be57e9ac4c11a908ffe25185dabfdbdae64f46274f72d10dc7c8",
+      "audioSha256": "3f220723ee984134037d2c01bbc01b6126478a1a6c620e8b83983351fe52d6cd",
+      "durationSeconds": 5.068
     },
     {
       "index": 2,
       "type": "answer",
       "text": "postMessageでは総量と一緒に、転送リストの個数も見ます。記事のDXFは小さなArrayBufferが三十万個あり、Chromiumでは全転送が遅くなりました。六十四キロバイト以上だけを移すと改善しました。ただし分け目はデータと環境次第です。配列の大きさを変えて、受け渡しと描画完了を別々に測ります。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "75e2dd353a0cbc8181138d6f56f3590c2dacb4de38c1f6b172e68e43b1635d89",
-      "audioSha256": "8295f94bbc3f52b79fc7aae744951574491146215c2f0401bbb8034fc44406f7",
-      "durationSeconds": 24.541,
+      "audioHash": "b99d0273821056f54a7c5413f151b3e7e6703d3c217f5d1e0a6716143317eb24",
+      "audioSha256": "8e6419e95dec36db65c71eab4a506c02482a3d556a60ee666bb570e71a9e87d2",
+      "durationSeconds": 24.607,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "スクロール連動のCSSがページを開いた直後に動く場合、何を確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "d0e51e928176371a2d9e05a6898db98fd31abe5d624e2cbb66f5b08b95c64de8",
-      "audioSha256": "f6822817ebd935aa1d40062b9495852649b931b870597ab89d90ae876ddacc21",
-      "durationSeconds": 6.536
+      "audioHash": "353184ef6f0c2a2a90563d8c086c6030de63879ccb44c68c6c1c97b814ddcde9",
+      "audioSha256": "d3701751361e9ee2bdc4e8f9866e7377869db55d32b40767542a870c6407a8b0",
+      "durationSeconds": 6.426
     },
     {
       "index": 3,
       "type": "answer",
       "text": "animationの一括指定がanimation-timelineを上書きしていないか見ます。記事のChromeでは順序を誤るとDocumentTimelineに戻りました。viewの基準も、親のoverflowがhiddenかclipかで変わりました。ただし例は一つのデモです。入れ子の画面でも基準を調べ、未対応なら静止した状態で読めるか確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "44c65c0d37ae4c3325444d1784f95f33308314fe2b46c289066b5094c07b8fd6",
-      "audioSha256": "7e8a11fef9e9a7041926d4db4301f9fb1df4484097f087b395c5aa7783d607cd",
-      "durationSeconds": 23.542,
+      "audioHash": "459a42d612653aec7fbcccc34347a48ee221009d48ffbbd88e4c90ae27b0493e",
+      "audioSha256": "de91f1d8cb71a67512b68d5ea958dd1da052a34044bd139ad06ae65ccd3d6bc2",
+      "durationSeconds": 23.562,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "Pythonの処理が遅いとき、Tachyonの結果はどう読みますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "857f0866acd03decdf81b192060cd00e41e6f2706d8f69877dd212bb09a5d866",
-      "audioSha256": "d8e1aebae56d5063fb3ac1202020d1f190672a4577643a6a291b0db696754a08",
-      "durationSeconds": 4.524
+      "audioHash": "c87af340700b7ba5b6b483b3c33ec07ee3527bd8049e4f2651ab444b06801823",
+      "audioSha256": "81f43aad15e56ef3f8125b275fe2806e919658007e304a9b2106c7fa4c94b845",
+      "durationSeconds": 4.441
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Tachyonのwallでは待ち時間も記録し、cpuでは実際に計算している箇所を見ます。記事では二秒の待機がwallの約六割を占め、cpuでは素数判定が上位になりました。pstatsの割合はモードごとに分母が違います。ただし短い処理はサンプルが少ないため、代表的な入力で繰り返し、同じ条件で傾向を見ます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "bd9bf128a70a7571bcd31cbbda6f09cd9633ffc35668381e1cbcbaebf72400bd",
-      "audioSha256": "8ed696d669ee3c8795b95576e2b1e1729a418ef912f74ba05404f82c3491b1ae",
-      "durationSeconds": 25.043,
+      "audioHash": "e13d05ecace2188bbdafdc9349860d340dde63370868c605d2da5dfd00f131a0",
+      "audioSha256": "408fb1f119edadbad3d8605e118378f153cfee2dedfcecf390dc80c410abcf43",
+      "durationSeconds": 24.999,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "履歴の訂正計画が一株の差で止まったら、どのように直しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "bb740aba73afb1b6d81bd5f397ec5e7c4a4306cb5552280feac658be7e982b14",
-      "audioSha256": "b2b83d2b81e20d52ad82a70e69089abec39ca8dcf7e0322b2bf5f096d4d7a4e9",
-      "durationSeconds": 5.235
+      "audioHash": "1cef146112dd51a7489f8995e349eaf6306c555084b3d5474e944765c0aa488b",
+      "audioSha256": "0db688e7e3849949380725705fe2edb36bfbc455aac0091b4bf3e5592c99d1e1",
+      "durationSeconds": 5.355
     },
     {
       "index": 5,
       "type": "answer",
       "text": "点検で止めたまま、出来高の換算式を比べます。記事では十で割った後、計画側だけ四捨五入し、点検は切り捨てでした。許容を広げず、保存した入力で二千六百四十三行を再計算し、違いが七行に限られることを確認しました。ただし切り捨てはその履歴の規則です。別のデータ源では境界の期待値を定義してから更新します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "de622a0f271c5af616d0f41722251d4dbdd0c8d6a94d61e46d1c0b10c96c5d8f",
-      "audioSha256": "95708198bb2c18c7d7a707d23fc6db9a3eec90b9d4365445f43e61e537e357d3",
-      "durationSeconds": 26.678,
+      "audioHash": "b2adebb00381b7185c0c7f504e9010660a163553420944dcf2e1b6c5fbde10d7",
+      "audioSha256": "5ebc3526bd0b4d8dff2113cb8c9f0b86a3db2cec7d62b7646dd8920d5053cbe8",
+      "durationSeconds": 26.619,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "会話の再生で応答言語を比べるとき、どの条件をそろえますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "c9a287f179ac207d460f4f10bc0363247f4965d5df2e090802477be1b3984359",
-      "audioSha256": "16b453aad53df791cfcd9374e9cbb2b9e57c433b745eb4516ad9575bc81b3cbf",
-      "durationSeconds": 5.235
+      "audioHash": "ef487bc3bc43e5084782d58201ba552780a298c6d76cca534dbbd30d27454fd0",
+      "audioSha256": "8aec5171ac7a6477db261344b86031ee86a80e82ee7b5c8464c7fb6b816e0e1d",
+      "durationSeconds": 5.329
     },
     {
       "index": 2,
       "text": "Workerの受け渡しとPythonの計測で、時間の内訳をどう見ますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "903e4e86ff4d988cc82ae35de533d88a144fa9d951ba5efd1bddf2c723957697",
-      "audioSha256": "5de25c8230d003cf1c896c5ad21aa32fd01fb395310c5998f6bb33650ab174a4",
-      "durationSeconds": 5.523
+      "audioHash": "e1fd7b22bdb0590753650255e14900dea0ee549781764c8e3fb184ea023b0e7e",
+      "audioSha256": "30c85899dde20192fd9386632ff5f52f60f048a4ffa8aa6285ac92a7f1ba27fe",
+      "durationSeconds": 5.486
     },
     {
       "index": 3,
       "text": "スクロール演出と履歴の訂正では、どんな境界を試しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "7eec7fe91e3fbee2bc5cb96dc57dd88d402f00630d2827b0f9ee1aa75484463e",
-      "audioSha256": "a137fcf786a4cea298f16eb904cdb2ad9321d3565e382cbb1a7050f520aba492",
-      "durationSeconds": 5.003
+      "audioHash": "d5bba2ed9e59f1c1007f4ffd7087ac7f0ae05609229162110f936c44dc59edb3",
+      "audioSha256": "7fb479a9ce35df052e4bcb6637db542b78b4b02941325aa2dcba59246158a4b6",
+      "durationSeconds": 4.989
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:17.170Z"
+  "durationMeasuredAt": "2026-12-16T04:20:26.360Z"
 }

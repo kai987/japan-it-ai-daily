@@ -1,6 +1,6 @@
 {
   "date": "2026-10-29",
-  "generatedAt": "2026-12-14T09:28:13.811Z",
+  "generatedAt": "2026-12-16T04:19:50.111Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "業務AIに判断手順を教えた効果を、どう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "212c446280a76fd287bd6a4fc1005e76844cec1467ed75dd1be72be0eb5b70db",
-      "audioSha256": "06bc1f85b98cfd03941f7d0f40e681de3ebe99eed161d3beffd6f8c6ba3dfa9c",
-      "durationSeconds": 4.515
+      "audioHash": "34bad028a3bf41bbe91755dacf0fbd8e332f9ff2a5676d3557d4b2d93edeea5d",
+      "audioSha256": "809b5446cc9c32dd161b74ae05134ed0cfa2c978d455d13a68db7bab5e8d0768",
+      "durationSeconds": 4.519
     },
     {
       "index": 1,
       "type": "answer",
       "text": "業務で誤る判断を先にケース化します。TERASSの住宅相談では、居住年数を先に聞く手順と、同等物件の家賃を使う条件を明示しました。評価は十一問を三モデルで各三回試し、採点根拠の引用も照合しています。ただし同じ問題で直した結果なので、未使用の相談でも確認し、合格率を相談全体の正しさとは扱いません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "a951f786292df81a2cf878a7c54e0c1809208b130f3463e05f126a926a5c3499",
-      "audioSha256": "0611656861aaa155f2e84f97bdb75e3ee43ae51d62f7ef7f52d3f87eb1a1d697",
-      "durationSeconds": 26.607,
+      "audioHash": "8452db3bea2fc6e2b70757c418e6c5e441ab4934c2a11863e4567a8ac5fecb0c",
+      "audioSha256": "2a5ebe8b9152aaed0064cf66a8756f6b1472f2f45df87065cbac7204fc31b004",
+      "durationSeconds": 26.488,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "入力フォームの文字数を、利用者の見た目に合わせるにはどうしますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "65e04e8fe4d98690dc4033f93e45d44525440454c1a3d0699b8fa60532171212",
-      "audioSha256": "151f84dc009b0694ef1e3366542a3d5a06cf1d8602931f75767ae042b78d846a",
-      "durationSeconds": 5.131
+      "audioHash": "4862a0b5ccf6d070e5d416b317a3e42efcfd0ad811931d5e6993bf1a0ee15ecd",
+      "audioSha256": "d6ab631b930a2ed89e41eb562fdabac117313aed0e9015677419380271326084",
+      "durationSeconds": 5.172
     },
     {
       "index": 2,
       "type": "answer",
       "text": "画面で一文字と数える単位を、仕様として決めます。lengthはUTF-16のコード単位なので、家族の絵文字は十一になります。スプレッド構文でも七ですが、Intl.Segmenterのgraphemeなら一です。入力欄では分割器を使い回し、旧ブラウザと型定義も確認します。ただし、保存容量のバイト上限は別に検証します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "65ebe05ffe1acb57c411fda874708a7c582b6b286c8fe130ef262750727b7439",
-      "audioSha256": "947a2c1d85327ed06dec4ca2a0c94d116357036d890d9d8ce273a550cc656c68",
-      "durationSeconds": 25.843,
+      "audioHash": "af6b536b1aa3dedab2472f2fc67f2883a0048e4f07e22dede7cbbd464b5a5172",
+      "audioSha256": "1a8b5bc185ba19b22e2e9aee3d16b01896b928a05bf2a462c2c5d06352925f0d",
+      "durationSeconds": 25.757,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "イベント連携の再帰防止を、サービス名だけで判断してよいですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "f1f15aa46dee142bdcc7c4d44a164439f7f6910603140fd8cf46c9912be27ff5",
-      "audioSha256": "4ffa3058e84baf3009ab1fa72b702c1253c210e87bbb10649a9ef20656a851aa",
-      "durationSeconds": 5.256
+      "audioHash": "f7d38142d6fa803b52c206c2a4a9ad65ec2de161c6642b1315bc8bffb258db21",
+      "audioSha256": "d0f44e2e55d48be6d2224ac38d4f0980ddac76f51de4a7a44623c20b49615462",
+      "durationSeconds": 5.146
     },
     {
       "index": 3,
       "type": "answer",
       "text": "EventBridgeという名前だけで、検出対象とは判断しません。記事の東京リージョンでは、新しいCustom Event Busは十六ホップで止まり、Classicは三十回の独自上限まで続きました。同期では再試行二回により、遮断件数は三件です。ただし一つの検証なので、SDKと失敗先を自分の構成でも確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "cb1171cb1bfa044c237ba4ab70bed840e808bd752c90969a1a766bbcc475021b",
-      "audioSha256": "8ab11399997101d766d11a635be7a51dd29bbd35c73823a151518616497d4865",
-      "durationSeconds": 24.879,
+      "audioHash": "fbcff5e76dc0db189e951bbb51ee4766bd73dfe742f278cf7abd16ef98b3bb80",
+      "audioSha256": "8bcbb386aa1f2335e591aac15554259118e784d81119a97b1b40c38cff42639c",
+      "durationSeconds": 24.999,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "不具合の知見をAIレビューへ渡すとき、何を工夫しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "784874c713b5eb1f3e7f9989c2e8d410eb1c76153859ea102a2d8ddf1ce54a7b",
-      "audioSha256": "3485e1cb822c00a0d571712f159db0c76851d9401d486a5250e20c653f388dc3",
-      "durationSeconds": 4.829
+      "audioHash": "93b2a13d8b6e82af754d9d07764ac992484e3aa47cfc4db55d6ce7ad3a1a424a",
+      "audioSha256": "a975b3779b3f31e95229e3918c0fdeacb98526d44434c85c64b78fc67f8be542",
+      "durationSeconds": 4.807
     },
     {
       "index": 4,
       "type": "answer",
       "text": "観点の蓄積と、毎回読ませる範囲を分けます。SmartHRはUniversal層を常時参照し、Bug-driven層は機能領域と観点のタグで絞ってから本文を読みます。Archived層には履歴を残します。ただし、六か月再発しない理由が対策の効果かもしれません。参照から外す前に有効性を確かめ、再発時に戻せる運用にします。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "15f8d154cd40a5bf660722f1ad239de73f11c839c4a73f79e7162ee32ffdd6e3",
-      "audioSha256": "856f21cc32b1df67da1675042f3ed78b340d11ba16f3e42c19da906aa25466c9",
-      "durationSeconds": 26.344,
+      "audioHash": "8af2b0e82cf5acbd0c989a63c7ce3b9c44ee057ab16145a6a5b4d4bf01f74415",
+      "audioSha256": "26be202ad2397453daceaeb9a33328327c558a125adaa5fb1bcf0b77f1be6580",
+      "durationSeconds": 26.07,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "ブラウザで外部の図面を開く際、どの上限を設けますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "c141a1905452f8fb9192326146cf3bbdb881195e347ee0e56f5a6c0d2ddb1cdd",
-      "audioSha256": "48e24a15076e02799abfd47535d58a0ee0e4eb21fdf1086c29415fb71b9a9b20",
-      "durationSeconds": 4.689
+      "audioHash": "31a79e2f36ad063f196785d0578fea6dd755f52eabe4c33e9253451eb0ea2a24",
+      "audioSha256": "9c0f42ba35dd4c78a632bb1403429ef560de2814f69fadecb453e672303f0179",
+      "durationSeconds": 4.676
     },
     {
       "index": 5,
       "type": "answer",
       "text": "ファイル容量ではなく、展開と描画の仕事量を制限します。DXFの入れ子は五・五キロバイトでも一億本に増えます。記事では作る前に予算を消費し、捨てた写しの分も戻しません。canvasは後で描くため、一画素の読み出しまで測ります。ただし較正はChromiumだけなので、他のブラウザでの時間や部分描画も確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "f2918e1b31ea5182777e2ccdf8aef1a1147d18ef414b6ba1d82dc3924f4ddd2b",
-      "audioSha256": "97a637b1d1e4c1902c597b8def1cdeca3808f5b4d014d37177d51dc675ca619c",
-      "durationSeconds": 25.195,
+      "audioHash": "c0447ff4490d77e7f05fdc83eaa46a85454154ac88ca3034f90f1b744c9aaf7f",
+      "audioSha256": "0b0691d27a10c455e820b2898821cecf0de4cc415d15d7474a80f7cab59a7537",
+      "durationSeconds": 25.339,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "数値を改善する前に、その数値が何を表すか説明してください。",
       "audio": "review-question-01.mp3",
-      "audioHash": "93948cb2864bda91d076a6a07284cee9a8cc72094cb224d3d1c779562fbb3cce",
-      "audioSha256": "d29855045f9e1051a95922a11d002088725347ec490efb37cccefb82345f89af",
-      "durationSeconds": 5.293
+      "audioHash": "7f8c4cb6ee9b1fe8e4409d41d1dd8fa40ea4d3c97ddbdac14e212fbd87ba6dba",
+      "audioSha256": "a727642c3f74298087c1b37592ed098fba4ff66c2aa08e2674de6c234b023b9a",
+      "durationSeconds": 5.303
     },
     {
       "index": 2,
       "text": "処理を始める前に、どこで入力や作業量を絞りますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "cb3b51ef8a68be4e2c05d5335d28b27d96064c08e213149bbd69fdc9ac974527",
-      "audioSha256": "a8a5660b09b265d95f73b8144b03e6bce2777fcf51128ba22586f35e6ef15aaf",
-      "durationSeconds": 4.736
+      "audioHash": "292d8ed7ce185a7ec183280c0bd89c295eb18807eeaca110ae36a0abae216e74",
+      "audioSha256": "284040b339ad42f6888a7d8bfac2160f647407522e3c1e5e2d50708ed82ea5b6",
+      "durationSeconds": 4.754
     },
     {
       "index": 3,
       "text": "一つの実験や運用規則を、自社へ適用するとき何を残しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "bd3bf923f77bea3e2139b4f108817514270c7b18b3d264aa72023bbb3bd69290",
-      "audioSha256": "dde3e5e55174c773f261fb96938e8e0b60d95b24a4ffe0090e88fae5e4cd4127",
-      "durationSeconds": 5.676
+      "audioHash": "c26be2fcdd781f61b4f66c77f6407223d5db15f863fbebf6ae148f632a93e7d8",
+      "audioSha256": "57f9705e28f5e941d959cee8d6fde41515934f6d119637b9f56f9715085c08e9",
+      "durationSeconds": 5.695
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:08.742Z"
+  "durationMeasuredAt": "2026-12-16T04:20:20.807Z"
 }

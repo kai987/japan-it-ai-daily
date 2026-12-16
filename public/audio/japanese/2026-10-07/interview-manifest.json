@@ -1,6 +1,6 @@
 {
   "date": "2026-10-07",
-  "generatedAt": "2026-12-14T09:00:06.339Z",
+  "generatedAt": "2026-12-16T04:19:50.089Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "長く動くAIエージェントを、失敗後に安全に再開するにはどうしますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "dc054da3e921372ebdfcf7217badf3f0a9f7d584b78d5e6c53186b5aad64f793",
-      "audioSha256": "c3ac4affe3ef6c5640661e0cdf5bf084c4270b207eaf373d8fc122039134c643",
-      "durationSeconds": 5.978
+      "audioHash": "8bfdd8799f5f406e53367b54274a7839a7ebbbca8f321e1de0096b3b55b2384e",
+      "audioSha256": "a802c5c82d1be4a67fd7e2ef90c0914e3043a79c52e9278093a95a7a075af2b7",
+      "durationSeconds": 5.93
     },
     {
       "index": 1,
       "type": "answer",
       "text": "完了済みの処理を保存し、副作用の重複に備えます。Pydantic AIではAWSLambdaDurabilityとdurable_agent_handlerで呼び出しを記録できます。記事はタイムアウト後もモデル呼び出しが二回のままと確認しています。ただし、保存前のツールは再実行され得るため、支払いなどは冪等にする必要があります。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "69bfd6f804c1ed94ec8d549a1e74c2ebf8d943fcbc2cad489df1acde0d6ac12f",
-      "audioSha256": "e0340e18dcb71dfa635df4a973b62cfcf206414b4413d3559633ac3d794443f0",
-      "durationSeconds": 22.522,
+      "audioHash": "b502a7175f3a3776d22a0a20ad5678a6d71e32c50a948478bedabf953356cce9",
+      "audioSha256": "ecf778c6db5577588fec32f786988d54693a46861c0c7321afdc8a59d6402964",
+      "durationSeconds": 22.439,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "社内音声を外へ出さずに文字起こしする場合、何を評価しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "1fcd7efa14200f62f436a4d66254e5d3b8d27bfc38f54861d93c1c527029e6b3",
-      "audioSha256": "96778ab2cba1f50250c3ba8d1d64efb872a180f83d1a185c2a48eb367734b8e0",
-      "durationSeconds": 5.305
+      "audioHash": "c7e4ae7c3a82f9f73ec063489a1c8e937bc7a65f1396be5072a02095855de7f8",
+      "audioSha256": "17a3544b76c41aad8c18b77a0c6d801409b174808cd976679ead4f5dac232b8c",
+      "durationSeconds": 5.251
     },
     {
       "index": 2,
       "type": "answer",
       "text": "途中表示の速さと、確定した文の正しさを別に見ます。shokiはspeaker_cacheで話者を引き継ぎ、Nemotronの音声認識をストリーミングで動かします。記事では清書前の文も残しています。ただし、LLMがもっともらしい別の意味に直すことがあるので、議事録は元の発言と照合してから共有します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "20d877d9abe72c4f23c255addc535c50d7d7a5811b039ea4b06accca2f3680a1",
-      "audioSha256": "a66f832f5b46e5d5209a3ac94971bf9299a48f1828fc1d064001f05021a75a70",
-      "durationSeconds": 22.848,
+      "audioHash": "5ecf7680350fdbeeceb92ecf4d78933aa090891515733b61b35e6fb43fe426fe",
+      "audioSha256": "f7478f3fe79c9d8d577259a342bd87d62d625c2f8b50ebcbfebe483c59d22ff0",
+      "durationSeconds": 22.805,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "データベースのクエリが止まったように見えるとき、どう調べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "4635c4d01d1dda4dc8c9f4a1b0ec69771c3f99dcaf069d2119e4e111870e2837",
-      "audioSha256": "efd8c592ea00eceb7e42bcae1851df12e46f0cc52333cf58f55d5bb92968f163",
-      "durationSeconds": 4.608
+      "audioHash": "cfc06ec76966a1a7035708a298a75d32b91811b4fb9f2dcefed2c8aa88befba6",
+      "audioSha256": "c99cf27f18f298be9cfbc620baa17506c7eea498cebf976e20e7f0c0729bb78c",
+      "durationSeconds": 4.676
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まずpg_locksのgrantedがfalseの行を探し、待っているPIDとtransactionidを確認します。同じIDで絞ると、保持側のExclusiveLockと待機側のShareLockを結び付けられます。記事では保持側のCOMMIT直後に処理が進みました。ただし、三つのセッションの検証なので、デッドロックまで確認した結果ではありません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "46fbaddfd53a4ec57b37b1c645bb7aeb1985f477f695e0c1f5896f90cc38c2d9",
-      "audioSha256": "8776a5988773ce83d0088fb688238e6724e1ccb99fc4af83d9a3bcc02151638e",
-      "durationSeconds": 25.216,
+      "audioHash": "38fc8c9ec7e164d8f5685ac7cbca4ffcd2f60094318f96f39751439b0836db2e",
+      "audioSha256": "a33414de02837a353538bc9a4a498e5036cf4a71dbe29283e78d5d81cbb69ed5",
+      "durationSeconds": 25.156,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "ReactのSPAを公開するとき、どこまで動作確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "488b6e1888e126ab14c3eecbbb8b9328c4c0362a087d60b6848f5b31bbc94e61",
-      "audioSha256": "62f692758d72c1be63f03d051b5290550263ac97f45d79ac7685dc46d14fc754",
-      "durationSeconds": 5.224
+      "audioHash": "fd997d13a92781054f0e82bb3545c640f3bd548f77276436f5c881a42024b37f",
+      "audioSha256": "a68d7ea8bbddf3855487ef7f9ad924da8bdee2e2c9942ab543113c0812480bf4",
+      "durationSeconds": 5.251
     },
     {
       "index": 4,
       "type": "answer",
       "text": "画面遷移だけでなく、深いURLへの直接アクセスとAPIを確かめます。記事はsingle-page-applicationとrunWorkerFirstを設定し、画面とAPIの経路を分けています。React Routerの二画面は直接開いても表示されました。ただし、cfとViteプラグインはベータなので、組合せを固定し、更新後も同じ経路を確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "dc532d96488eb09c9d5058fcac70e8d12de2cf7fba8a1dfdbbf7439e71eab44c",
-      "audioSha256": "2a163e3f7a0da84d2f54cfcfafec3cefafc75a23b74b24200cb355ad173b7463",
-      "durationSeconds": 25.798,
+      "audioHash": "a06d67df143b6cc018b344ce1730d15567ba23f232073a09fadac67a0117183e",
+      "audioSha256": "9367265ac8b1aecb970e006169954c48ef5ebfac69f3fbd9157c1d4578f26c8a",
+      "durationSeconds": 25.574,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "データベース接続の復旧が速くなれば、アプリの再試行は不要ですか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "bca6c003e8d66d54022d58a15cafe6ae937115bab9a8f91c959ba0d70a12bc36",
-      "audioSha256": "f698b7b84989280afc0a909da700cce559b52d661943cc028cec75a5d9f6e0ce",
-      "durationSeconds": 5.49
+      "audioHash": "63c23c41390c567122bc35ccebb96832dec3a74e2c7ce4cdd9385512187cf33d",
+      "audioSha256": "6d8ac27da8e7941778a18b5bcc109b45e955b47f7b854e515e5005094085c69d",
+      "durationSeconds": 5.46
     },
     {
       "index": 5,
       "type": "answer",
       "text": "接続の復帰と処理のやり直しは別です。RubyのWrapperPgConnectionは新しいWriterを探し、成功時にもFailoverSuccessErrorを返します。記事は約六秒で復旧しましたが、アプリ側で状態を戻して安全に再実行する必要があります。ただし、標準pgも別の昇格では約十秒だったので、一回の比較を保証値にはしません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "4c4565022921cc2862131913314f879b16438bcc74e3cb51c00fcec53e4f3fe2",
-      "audioSha256": "501d27e2003edf52c63952dd82a42430c79e77a52b4217c70f3343e2805cddff",
-      "durationSeconds": 25.647,
+      "audioHash": "ec8b686d7071756bb6c1427e8baa3909bb06a2e348495c06c867067ced393bad",
+      "audioSha256": "0ffc709f2d1db5ba0415dc459bd568606b39799f3a5dfe5c3fb19a738ff1339f",
+      "durationSeconds": 25.705,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "保存済みの復元と、副作用の安全な再試行はなぜ別ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "74be89b9999f27f0257311683e100568e088736914b5a1a9adf75abdf6efe1ae",
-      "audioSha256": "0cdcb60c4e1fdcf7cf1cba2ca6788e891defe23d45ce3d73c324aa638dc8e5fd",
-      "durationSeconds": 5.363
+      "audioHash": "57d3447d918ab3be1470736f57c53c8d3363a43147b22b9d89546bc1871c983f",
+      "audioSha256": "4bff21e33e412d1a19f2a9ea941f5d8fea328d2e00dec25d7db52e62d417f88d",
+      "durationSeconds": 5.407
     },
     {
       "index": 2,
       "text": "文字起こしの速さと清書の正しさを、どう分けて評価しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "cde43b2a3027e0592268b1180dc7110f0f068ce9150b2275e1bfb0f49b56f7af",
-      "audioSha256": "82b853bc28e8ff2a6db0b2ccc1e27016784a111e51ad7866e97ccaa42c98d823",
-      "durationSeconds": 4.991
+      "audioHash": "bb437151e1f3a5e39b8fc245858f72e26c0089fcdc8a45aae3d26bdc4de33b07",
+      "audioSha256": "b6a3412b3812272e9beda2391a51e72ed9f2ea90be1997edc42f0fc90343e8c1",
+      "durationSeconds": 4.911
     },
     {
       "index": 3,
       "text": "状態を確認するとき、比較する入口をどう選びますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "ebaf743ffcc029e47cf6a96f5391375997837d557b611d70d664a79d2cea643d",
-      "audioSha256": "a7bdfba5ad30523c3b3d27075191f01cce1bafdb6469b926d07751b82a21691a",
-      "durationSeconds": 4.805
+      "audioHash": "f678cb94d9fa99d67c42ba42b36251f19cc983940cfd8008b4a9167aaa94739c",
+      "audioSha256": "b06a6ec45ab05a426361d1e907b986250089d4d40c3925dc075498ddbaf4a51b",
+      "durationSeconds": 4.859
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:55.266Z"
+  "durationMeasuredAt": "2026-12-16T04:20:12.718Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-09-27",
-  "generatedAt": "2026-12-14T08:45:41.398Z",
+  "generatedAt": "2026-12-16T04:19:50.079Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "DeepEvalの判定役をJevに替えるとき、速度以外に何を検証しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "af78852a8adfd1330381a9e4d9e8316b9d9d4f1f05303d4be5d893f9a99bfdb1",
-      "audioSha256": "f5bd4e25761cbef8f346be0db4ea58616c134667908f66c759f4b5b363d2c357",
-      "durationSeconds": 5.862
+      "audioHash": "cc8a3d363b71c4ddd7aac5d0c18b51fceac8ca787f96b24933bc0ef34b1cb7ba",
+      "audioSha256": "508c681d8a5dc0f1ed8bfa55b19a98b905de280b3d89eca5f692323c426761e5",
+      "durationSeconds": 5.904
     },
     {
       "index": 1,
       "type": "answer",
       "text": "判定の定義をそろえてから比較します。DeepEvalのsystem_oneは同梱の質問で裏付けを調べますが、標準設定のLLM版は矛盾を中心に見ます。記事では正しい前置きでも閾値0.7を下回りました。ただし六つの事例だけでは日本語全般に一般化できません。自社の正解付きデータで誤った合格と不合格を測ります。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "7606f9e38fae7131c24e59d3557a769620e20c6427e22bbd64d3e3456db476a7",
-      "audioSha256": "a5139aaabec7d8f42f6cff2c946f77071c4200333632527905c58256156096a7",
-      "durationSeconds": 25.914,
+      "audioHash": "f9aa6351aff3612904033da0d080fa93e2b076db3ba0232a76b4bdced80dc2ed",
+      "audioSha256": "bbf3ef6322696fc4a22e5049526138810bd54b780eb853e63d570a8106fafe74",
+      "durationSeconds": 25.705,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "Claude Codeのprompt-auditを、チームの開発ルールの保守にどう使いますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "64d72a9f6ab9b72ac68b829fb1b1377bfbeaa6502ee83dd9f1e1ce9157ef8797",
-      "audioSha256": "b9e14274ce50c53b3c0115122c83a86eacf96c800f1e1cbc4023de2e1b2d9021",
-      "durationSeconds": 5.722
+      "audioHash": "2545eeae4050c7dc375884081d47cdcdf25071385cfe6db8c5973bebff860fc9",
+      "audioSha256": "7d7c5e458a9db71c2fb71ac60c249fe8e649eb34adc6e34e5a96031e57091dd4",
+      "durationSeconds": 5.799
     },
     {
       "index": 2,
       "type": "answer",
       "text": "監査結果を変更提案としてレビューします。prompt-auditは古いパスや存在しないnpmコマンドを調べ、レポートと差分を示します。ただしsettingsファイルやMCP設定は対象外です。権限設定まで点検済みとは扱わず、指摘の根拠を実ファイルと照合してから、必要な修正だけを承認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "10d8188f071f476db40c05d8438a3c2c7c20a7e912e30412cf10c0d45a4bcfd6",
-      "audioSha256": "8a7e7e19df4447ef6615f24fc4c7d43cc5209a5d4b017b4cedae822748769370",
-      "durationSeconds": 23.37,
+      "audioHash": "237ad27ef177a7f8e7f0fac553bc4f8ce6c699766e05ea545b09edefc957615d",
+      "audioSha256": "a2c9b634390b80f6ccf52d2ee50094a0f0dc68e582d492d465e10695a0918a92",
+      "durationSeconds": 23.145,
       "durationStatus": "warn"
     },
     {
@@ -67,37 +67,37 @@
       "type": "question",
       "text": "Kiro Webへ設定を移すとき、アップロード成功のほかに何を確かめますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "fd7c15042c25e318b9c6b009b6582aff3c3530a5abdc358487524733506b7ddf",
-      "audioSha256": "4db1c8d0b0b4b77b23af8f06a8b8d13165c8fcd0e7ed7998781da07a355005cf",
-      "durationSeconds": 5.871
+      "audioHash": "00281c83e81d76c27795bec0ff5c8a2a040ead2aac701720c2e039448dc6dcc0",
+      "audioSha256": "899f5c78ec2a883ac97c4dc5d75f0a95017cb8b7fa53164ac9743a7ac0f85316",
+      "durationSeconds": 5.851
     },
     {
       "index": 3,
       "type": "answer",
       "text": "移した指示と実行環境を別々に確認します。Kiro Webの例では八つのsteeringファイルを取り込めましたが、ローカルの実行パスを含むMCP設定は利用時に失敗しました。また四メガバイトを超えるPDFも制約になります。ファイルの存在だけで同じ動作を保証せず、依存先と実際のツール呼び出しを試します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "c87b0369b47f5c5fe20aaac716ee3aa45680d560e138bc640bce6773647d509d",
-      "audioSha256": "002ee81664b1251aeb28199cf2e3b606b22fbe5ee43ee1abc965595f34b91b9f",
-      "durationSeconds": 24.021,
-      "durationStatus": "ideal"
+      "audioHash": "32c0a6cec4eb3a7f962d3098765849e0d49a00bd0e04b8aebfbc7cd67d1a3bfb",
+      "audioSha256": "e5e618b83a533f83b557a3ae75510c81683697a94ee1b1734ee9b1523f114e74",
+      "durationSeconds": 23.928,
+      "durationStatus": "warn"
     },
     {
       "index": 4,
       "type": "question",
       "text": "QdrantからZilliz Cloudへの移行を、アプリ側ではどう受け入れますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "5efb647ab413bc6d5e6cbfc473f7c8f17d4e493aaad0a45356e1a5dd44708347",
-      "audioSha256": "69e211e577b99aa56924df26b71f57d74cb6645dae4a38cead34a37cfd1bc088",
-      "durationSeconds": 5.384
+      "audioHash": "6c11f3b32cf0cd7a1f5301b146c9f94bc75ddde2ae4367f0282a0ff6e5308e83",
+      "audioSha256": "88f0af737b8e907f1884cfd9012dd8607f32a08840e9914281b29073de996b6a",
+      "durationSeconds": 5.407
     },
     {
       "index": 4,
       "type": "answer",
       "text": "件数に加え、識別子と検索結果を照合します。記事では384次元のベクトルとCOSINEを設定し、1178件を索引化しています。ただし型の推定は100件の標本に基づくため、少数の例外は別に調べます。同じ埋め込みと質問、フィルターで検索し、更新と削除に使うIDが維持されることまで確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "1c9d7378ab634d36817b44f30eb229c3126fcce0b0fe736161c23412c5b128a6",
-      "audioSha256": "5b970fea4f2acdd46f4ba87311ad26dfa534e3a1abf1ae8566bc9e24c36a6bf5",
-      "durationSeconds": 26.365,
+      "audioHash": "b56ce629728f06a15989f8254f0b74f56aae69dc45a2e6c495a4e6654b0f73b1",
+      "audioSha256": "094fa91caf7d6e2450c8cab7531736fe919f643737cc6dbee6f02680164b1191",
+      "durationSeconds": 26.384,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "GPUなしのEC2へAmazon DCVで接続する構成を、どう安全に評価しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "8e1a3e11bda08627c2bbcbe04e44a5c768eab1cd5fac9bc918fc2d195f7575cf",
-      "audioSha256": "022dd2d75533e17a92f4984a8a55dd5ecf6e163b94cba21ccd74e129807c0954",
-      "durationSeconds": 7.034
+      "audioHash": "6d7f022e55508fcb2d3347cba9ec59af16cd2de0867e5641c17b9d260ecd247b",
+      "audioSha256": "a4ea293ecdb36479feda5993a3b14333b197c6b4827c14f67bd1d37b7ba51d28",
+      "durationSeconds": 7.053
     },
     {
       "index": 5,
       "type": "answer",
       "text": "入口の制限と接続後の認証を分けます。記事の構成はセキュリティグループの受信を開けず、SSMで8443番を転送し、OSの認証も通します。ただしサーバーがUDPを待ち受けても、記録された接続はWebSocketです。設定値だけで通信方式や描画性能を決めつけず、ログと必要な画面操作で確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "22cf41c3708f0942617358e6e9227bb205ceb5828c41d628a0737ff880071ca7",
-      "audioSha256": "3fc6eae57698fc0622e1f3d42cc451ad30cb5f96a4f86c107967b1e6d75b2499",
-      "durationSeconds": 25.61,
+      "audioHash": "762dd3538a97463a6b6b06ff1f3e0303ecfcaae53be1904d11b7db0853eb9c09",
+      "audioSha256": "f93959e101e111d342e30a412b00e8f84eda3117fb51772502430b4b49d1b964",
+      "durationSeconds": 25.861,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "同じFaithfulnessという名前でも、判定役の比較条件がそろわないのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "1155315c4ca180d57cfa04fdb9a453374073dcf33094085a9776d93fbb4e73ef",
-      "audioSha256": "2229aa835867348b7ff996a7426799478e8c2ff9fec72190eb8e52306bd64437",
-      "durationSeconds": 6.28
+      "audioHash": "7cef6ecd0f2fd314904e256759fd88234e403f690ec1ca253d6d9de751fc8994",
+      "audioSha256": "c4a9cc8bab113747d6e558912dda4630e664f2e1f572304dde902d9034963538",
+      "durationSeconds": 6.217
     },
     {
       "index": 2,
       "text": "設定ファイルやベクトルの移行完了だけでは、アプリの受け入れを終えられないのはなぜですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "b345e3fdf2b1842f893f051dfb20e980d2b59d602e70aa7029fb7ca2d9fc6bd6",
-      "audioSha256": "a2a4eb4aec5609030dfae60368db905b4e7c95ccb40f27b91fc01f0560915887",
-      "durationSeconds": 6.315
+      "audioHash": "c2f3e0add562461d6a7b87dfed5383d05f74e339308a5eb1d45b5ec23462285e",
+      "audioSha256": "335af9258eab3f60c36ecfb8919e1a4207bb701ab22caf8c0056b32ae44a8636",
+      "durationSeconds": 6.348
     },
     {
       "index": 3,
       "text": "監査レポートやポートの待ち受けを、どの実行結果と区別して説明しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "8e0f5a6e7a7b291e6b87b76c331a77ad2a911e58c4b665b12ca2e0a1d6093319",
-      "audioSha256": "c9ca74bb4a55ae4702d79dc9180f8264f5382b64dad50dd7685e0733a2c989c7",
-      "durationSeconds": 6.045
+      "audioHash": "6ddd6ae30513082a5a56d9e2e8e90140501bd709e1004c158074ae173c914730",
+      "audioSha256": "7b5075121090d8b6d28170c6f09c77643453ef6718875b522f2f77b92edcd452",
+      "durationSeconds": 6.139
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:49.249Z"
+  "durationMeasuredAt": "2026-12-16T04:20:08.908Z"
 }

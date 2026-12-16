@@ -1,6 +1,6 @@
 {
   "date": "2026-08-27",
-  "generatedAt": "2026-12-14T10:21:25.397Z",
+  "generatedAt": "2026-12-16T04:19:50.049Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:31.296Z",
+  "durationMeasuredAt": "2026-12-16T04:19:57.273Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "ノーコードのエージェント開発と、本番の安定性をどう両立しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "3f2e0ade60a286f7b2c0db97aa1c14a59531b33c78549afb8d7ad20faa556a8f",
-      "durationSeconds": 5.058,
-      "audioSha256": "d1ab873edc2b2167e4c1607f5a5e0ff27967de216be774b49c23b5f33511e6bb"
+      "audioHash": "07c202f18e56e56241f52bb46f11483f82c45adc6076a342a02ed62ed44804b6",
+      "durationSeconds": 5.068,
+      "audioSha256": "087b253afda08017d0abc8db8101742db1f18c0bf8bb20395cb56fc9198bd2d3"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "編集と実行を、検証できる共通表現でつなぎます。Agent iではReact Flowの定義をIRにし、到達可能性を確認してからLangGraphへ変換します。実行側はNamespaceとネットワークACLで範囲を制御します。ただしレプリカを増やすだけでは十分でなく、負荷試験では帯域が次の制約になりました。画面の作りやすさと、実行時の権限や負荷を別々に確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "119f43043232e6ca368c0a00216ca84e0f00a8d21939078570996780618370f0",
-      "durationSeconds": 29.514,
+      "audioHash": "bc78832c91650d9df8e9ce5b218dc37f4421813b1b44f7fa5c048c55b8ed69d5",
+      "durationSeconds": 29.623,
       "durationStatus": "ideal",
-      "audioSha256": "e17ac2e2915d9bf885cc899f63a94d125b19b97cdcc50649765029f83c9ab99e"
+      "audioSha256": "01512e344baea1d5138b8fed270bbad8a66b346351041fdcfb2b9cff9ada8b37"
     },
     {
       "index": 2,
       "type": "question",
       "text": "AIを使える人が一部に偏る場合、組織として何を変えますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "91ff02d91e430dc6837f6dbad262d4df33ade8ce373ee693d3ff121eb011656f",
-      "durationSeconds": 5.305,
-      "audioSha256": "c5d3a324a6dc5f93d92d0a89f7001a57c0bbd5b1d48cbf622c4eba1d4fe76a9c"
+      "audioHash": "ef14385e077e4fe794588b9508c075bdaf9c6cfd0083adf9ba7982b2f85c77b2",
+      "durationSeconds": 5.381,
+      "audioSha256": "ab1b963fc8d7cf01ac18b005b8664fef5f0a7be1dc296e667f75d4161b3e59e7"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "同じ環境で試し、困った点を改善へ戻せる仕組みを作ります。QAAPはCodexのスキルと防御設定を共通リポジトリで配り、ForkとSyncでそろえています。全員の実業務でハンズオンを行い、一つのアンケートを基盤改善と個別支援へ使いました。ただし49.4%の時間削減はテスト実行を除く社内測定です。利用率と成果の質を分けて追います。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "ba1640d739de126524920a9db20ab92a5a53230418dd122ef2c01fc72b8713bb",
-      "durationSeconds": 28.664,
+      "audioHash": "281fa1a0d73f2875919099015fbc7ae297480ca71b5e7199736989fb00b33d60",
+      "durationSeconds": 28.63,
       "durationStatus": "ideal",
-      "audioSha256": "d45e1be07d14556cc28ec16f7df800faf04f2df3790cc17cc5d22fc794dc68af"
+      "audioSha256": "609d6b9878fd27b9cfe1790209078778bb67f3a6c256ecd5db7190d8688b5339"
     },
     {
       "index": 3,
       "type": "question",
       "text": "CopilotのMCP接続を社内で制限するとき、何を検証しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "4eafbe385114b7e548816f44b456c2a6ae5874e3d6f18d34e874d5f0541cb800",
-      "durationSeconds": 6.048,
-      "audioSha256": "279f67e28b1da1136af16cb75c130cab621bb1cd033441fb46a999dbe26c25c4"
+      "audioHash": "8ab473dbe7d8a5182d58563b69ee48edc1ca85696efd6a4ae125c551dfc4d7d5",
+      "durationSeconds": 6.008,
+      "audioSha256": "4ce783fd1e51f02a4ac904e2ee25ea7b2f4bbeacd73bb41747de03cc79f4a23b"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "許可リストの内容と、未指定の場合の挙動を確認します。managed settingsではallowedMcpServersの省略と空配列は意味が違い、拒否ルールは許可より優先されます。複数の許可リストは共通部分になる点も重要です。ただし設定を置くだけで安心せず、対象クライアントで未登録サーバーが止まるかを試し、設定の配布元と適用状態を照合します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "a8fea39aedbc7d788e7749339825ed865176cdc4d0072343a07d308d6fc156b8",
-      "durationSeconds": 26.679,
+      "audioHash": "88762e10f30d162b649d5c2cf7ca6001d0228ce54c3bb0d31c06fe33f8edb643",
+      "durationSeconds": 26.88,
       "durationStatus": "ideal",
-      "audioSha256": "91e174d5d24bbd8ef08ce4413d858be1d1633016d23b1b964b0450cc1943bc66"
+      "audioSha256": "4780b92abe9a3a492e3c22fc8d466976c456cca8154dfc3038e9056659ca509e"
     },
     {
       "index": 4,
       "type": "question",
       "text": "フロントエンドがAPI実装を待たずに進めるには、どうしますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "1dad885a37c1d61c43a8540c51ea1fd2b0d336ca5d1225fb8de0e301c4620cfa",
-      "durationSeconds": 4.968,
-      "audioSha256": "d300876db68d1e5f0074c91232633cc0ed846be999880d7a989a5e8d3964ea3b"
+      "audioHash": "f36d7fd934187e42322637f88a384ed4f3bd10b489d98bcbfcf80b80c20bc260",
+      "durationSeconds": 5.042,
+      "audioSha256": "fffae4a9ddf99879a45fed95ae268336d56b6259526ea3953b082cfa3a97d365"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "実装前にAPI契約をレビューし、両側で共有します。LayerXはTypeSpecからOpenAPIを作り、OrvalでSWRクライアントとMSWモックを生成しています。実装の出力仕様との差はCIで検出します。ただし型だけでは実際のJSONを保証できず、判別用のscopeも応答に必要です。人が契約を確認し、実APIへの切り替え後も動作を検証します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "7fd483325c98df223b3710f6db0e2894a590642bde82d47a8c7d6de4e9577d6b",
-      "durationSeconds": 30.31,
+      "audioHash": "e4df426f29dc5a6ba0c4c6a3949d27929548d07fec84e2e5db9a165d204f28c8",
+      "durationSeconds": 30.433,
       "durationStatus": "ideal",
-      "audioSha256": "36e684bf2cbe84a862e3acfc5e18230205444d6398b952b6e83129f9969530b4"
+      "audioSha256": "94453483a793c76d871883bc29a72a795e29dcec7edb299840d29f35c15caefa"
     },
     {
       "index": 5,
       "type": "question",
       "text": "ローカルのコーディングエージェントを採用するとき、何を比較しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "8da8a863c216d189702e8500424916517746eb7273e4eb73c505855684ab0728",
-      "durationSeconds": 4.933,
-      "audioSha256": "7d26142022d42190b768e9e220f7c970b181203d99061a4b192ce83f475d7c0b"
+      "audioHash": "627b0aeb135c254849bdcc1894a8234d2a8c9258a081db3a0be4fa930b356a65",
+      "durationSeconds": 4.937,
+      "audioSha256": "062156b8a99f8a74f6305db20ca9d7a1a0906cf3cd986ef564308f025683cfb3"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "モデルの新しさより、課題を終える時間と品質を比べます。Junie LocalはQwen3.6の4bit版を選び、ファイルを読むprefillとキャッシュ再利用を調整しています。ただし発表時はM5と64GBメモリが必要で、評価も非公開の社内テストです。自分のリポジトリで修正とテストを試し、メモリ負荷や外部ツールの通信も含めて、ローカル化の効果を判断します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "40f1f4223d2a721984efdc31864c70558189a6da6efe5f7513e13ba05cd91623",
-      "durationSeconds": 28.144,
+      "audioHash": "8e8026f537660684a89a1a61028d3dd7587750dd7d1621837b858e97ca3e9786",
+      "durationSeconds": 28.369,
       "durationStatus": "ideal",
-      "audioSha256": "198588e9115656799e8f259ca25798b31e3aeb18dd1fbc45be13e0feebeabf6e"
+      "audioSha256": "7de70aec6a3d48e3c57cff76d3b6bc425af55d826ce27026e0a19eab850ac27c"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "Namespaceを分ければ、実行時の認可も不要ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "77f7f77f91dbfeeae9f5535fd73e26d88e14bb6d65838cb9a58a1df07448227c",
-      "durationSeconds": 4.387,
-      "audioSha256": "4c67ab7c62c0b38ee5c27cfcdcdcd2d08222d6f47aa232697ddde0382206f060"
+      "audioHash": "9a94346907b5d6faea9258c688bd5ae16c68d85146e8fc99f937fccc3fdeae63",
+      "durationSeconds": 4.336,
+      "audioSha256": "994f8261ca327b46e7d8999aa90e9a232090ad15554959459f90e7c985643dd7"
     },
     {
       "index": 2,
       "text": "QAAPの49.4%削減は、すべてのテスト業務の値ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "5c8e8a0825a3a7d4b2b955fc605b86d03469763f6dec36be79615de167be9cc1",
-      "durationSeconds": 6.117,
-      "audioSha256": "0be87e432c356811a80cb40622a27e6ba0ea1fab3070a68c8967a6a1b8d5337d"
+      "audioHash": "1fd1eeca3687d4da5e9df5d41a15020a130d243bce7ed09eb1ff4015c3290123",
+      "durationSeconds": 6.139,
+      "audioSha256": "dcc8daab5b1e46e944a4d856ff71f4a3404429c0260a2e3681d4dd5f41a9df76"
     },
     {
       "index": 3,
       "text": "TypeSpecの型があれば、JSONから判別項目を省けますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "4449f6417ddeb08b243da6fecbe4a8ca2bbf930d8bac07ff44664dd6f0ce1d25",
-      "durationSeconds": 5.152,
-      "audioSha256": "2aa20aaf7d41c4c181d8ae80dc8f8ad3c4387a15d49248564c155a7227ef9c54"
+      "audioHash": "a57a424d63c1e926f7e3c7fd7e21aab03d020c2b6e38e534f5cdc5ca661604f5",
+      "durationSeconds": 5.172,
+      "audioSha256": "c0b9cce20602ea6f4ade141443d56d2b063804818b7db489e79d1a635e930752"
     }
   ]
 }

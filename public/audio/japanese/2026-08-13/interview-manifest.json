@@ -1,6 +1,6 @@
 {
   "date": "2026-08-13",
-  "generatedAt": "2026-12-14T10:19:47.911Z",
+  "generatedAt": "2026-12-16T04:19:50.035Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:22.936Z",
+  "durationMeasuredAt": "2026-12-16T04:19:51.792Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "生成AIを組織に導入するとき、管理機能をどう比較しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "353abc376a481001e2a64a5e75b5a8f351bb53b89bc44872bca9443092ee122b",
-      "durationSeconds": 5.198,
-      "audioSha256": "9d92e3cbe1ae684956d87603ba31d8436d85428b06d1957025d40215b235cb26"
+      "audioHash": "cc9fcb1b9bf1236bd6dd9e0de063710ea260774f3a1d186cbdc82a1611b12c97",
+      "durationSeconds": 5.303,
+      "audioSha256": "99e1027bc647f979942ea3c0fc82d70d16ddd720a2782ff158bed00faaf0ca4f"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "管理者の設定が、利用者の操作で上書きできないかを確認します。Claude Teamでは、組織の指示に加え、Managed settingsでコマンドや接続先を制限できます。一方、Geminiのプロンプト チップは利用者が選ぶ仕組みです。接続と書き込みの許可も別に調べます。契約条件も含め、共通の指示と強制的な権限制御を分けて比較します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "c044de0a3d67a6bc2066b429473be516368176ce123eb873f0aaf781d697d765",
-      "durationSeconds": 26.17,
+      "audioHash": "ac7ae5c4141424abb61d13fd1b74bdeb553a25eebfff5d179b13fa53a8462beb",
+      "durationSeconds": 26.384,
       "durationStatus": "ideal",
-      "audioSha256": "c7db393d1cbf50c8bfa7a3107cbf842018720190c9f90105eaee634945653b8d"
+      "audioSha256": "2fbf2bc08be5e06600aeb4c1339e1a0400162a501e675478573bc239bb32e4fa"
     },
     {
       "index": 2,
       "type": "question",
       "text": "モデルの自動振り分けで、費用と品質をどう確かめますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "708fb72284e6f6a51a8a363adad86883d4ba00b7333a061437a5231363291c28",
-      "durationSeconds": 4.666,
-      "audioSha256": "1abb89cea74c019ca726a369f86c0bcc328093792afb1581c6bcf942a3904f04"
+      "audioHash": "0316e6ec2ff90013e9e20a442d554b0b5a472a03af60d2f7beb60387ade905b1",
+      "durationSeconds": 4.859,
+      "audioSha256": "209578d2af47529b3624e025af0e5e23dd9df7e15add41830a25941674868c62"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "軽量モデルを単独で使う場合も基準に入れて比較します。Switchyardのcapabilityモードは、完遂確率を閾値と比べて振り分けます。判定にかかる時間も測ります。ただし、記事の98%削減は軽量側だけでも満点の課題でした。難しい問題を混ぜて品質を確かめ、判定モデルを更新した際には、振り分けの分布と閾値を測り直します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "389f556eeb96d0874c3a1e0b99cf71b7c8d1d34ee35ac42072f4097fa1fd6060",
-      "durationSeconds": 27.094,
+      "audioHash": "8d27c9c2b06d7f0640259e4b2c05ee87efbc257a7f92f002d60baf2311457d88",
+      "durationSeconds": 27.272,
       "durationStatus": "ideal",
-      "audioSha256": "7b78e831ee8e21cad9e8b3412988be7772b34f850092ff37fb0435f2a36054a2"
+      "audioSha256": "f2368329ff86d9047174324e13795f02f55816dd93959675a92007676086ff28"
     },
     {
       "index": 3,
       "type": "question",
       "text": "エージェントを自社サーバーで動かせば、情報は社外へ出ませんか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "a9e9e639edce8b2a2d3b1879994bf6997c6530b4e1a04d9dc7c44df9ccfadb67",
-      "durationSeconds": 4.678,
-      "audioSha256": "f2b4085f9e3eef7e06802cbb53fb87b198eb9fa10dfb87597ac03ef69cb4d97d"
+      "audioHash": "20a4d9a73fbcbf3e671a4cc86551d2fafb547fc441510a0fc733d02423f5cf41",
+      "durationSeconds": 4.702,
+      "audioSha256": "1eac9c49f7b6ac7232a86bf4980f6929da49381f32b11fe040621d5607b5dede"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "実行場所と推論先を分けて確認します。Claude Codeのセルフホスト環境では、ランナーがキューを取得し、EC2上で作業します。ただし、会話やツール結果はAnthropicへ送信されます。記事ではGit認証も別途必要でした。常駐化や会話の保存先も確認します。内部サービスに接続できることと、情報が外へ出ないことは同じではありません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "4235a6d9b0e3338786fdbf4e02a5cc202a1e3349a4589cbcbcc7dc9f503cdb0c",
-      "durationSeconds": 26.899,
+      "audioHash": "849a0768a8c0a797b1264eee73b85fc13671d0bcc8ab749b89536d1a7971b25d",
+      "durationSeconds": 27.141,
       "durationStatus": "ideal",
-      "audioSha256": "449e968e4ad22804acd78d1ed5e28c55af0b554c0d73f559ad1332e14a78f585"
+      "audioSha256": "cf954d4ec656c9fa8c5be5ed5b73209ec6d3706c79b85e187088ebd52d3190f7"
     },
     {
       "index": 4,
       "type": "question",
       "text": "小型のオープンモデルを選ぶとき、パラメータ数をどう読みますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "83af646ee4aa58130f5b3a3ea903e77938a4861580d5762a5c1bc9d3c8f1db4b",
-      "durationSeconds": 4.817,
-      "audioSha256": "ee2410ebc9e1dadadce546e133db1d1a14c5e18a9a8c0100adae8e0d4c35fbc0"
+      "audioHash": "9222a594264215b8189694b3208efb212a1947ff72a77e5e46b607ff981ed19a",
+      "durationSeconds": 4.937,
+      "audioSha256": "8b60fbae4be1f243f8cd733ebbb1efa857c98f48a405246058b2036d11cc7b02"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "総数と、推論時に動く部分を分けて見ます。Nemotron 3.5 Lightningは30Bですが、MoEで動くのは3Bです。計算を抑える仕組みがあっても、全体のメモリが同じだけ減るとは限りません。総合スコアだけでは決めません。公表された速度は測定条件にも依存するので、使う機器で必要なメモリと継続動作の正確さを確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "09f7336c00597d03eaa5a37207a35d9bc10404bd3fd64a802d320046fa60b019",
-      "durationSeconds": 26.63,
+      "audioHash": "42b16d09bcfa22fb72c254d121551161a5f26cfe72096cb7b9248bce8d8ad62c",
+      "durationSeconds": 26.593,
       "durationStatus": "ideal",
-      "audioSha256": "2f30f374f4a2e4e0c81fe614b96f45823cc4f9685a8b56808084b1621ba20268"
+      "audioSha256": "107a5c1c1dd02cfb67c8e81762149f51acb7e37aeb52faa1218c528b5bd92678"
     },
     {
       "index": 5,
       "type": "question",
       "text": "画面を操作するエージェントを、業務でどう検証しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "57ba4e71347de0b81b7fd97aeb4caf7ed77411f1e02aba0d3682d552e1afdb95",
-      "durationSeconds": 4.211,
-      "audioSha256": "6fa5d8aa94dc4b30787af6e4f48158dad47d7c625f178781cf9634c902ac7dad"
+      "audioHash": "90af58097cc2b7238ea9bc3e2c5571055bc0f47d70b4ace3cd92934cd4259733",
+      "durationSeconds": 4.31,
+      "audioSha256": "97113f9cb370f2ed0c150925745aa18210b8fc6096f48815ea8ca5b4c0251b1a"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "実行できる範囲と、承認が必要な操作を先に決めます。Grok Botは画面を使うため、APIがない業務アプリも対象にできます。作業をルーティンとして覚える一方で、早期ベータで成功率は未公表です。契約プランと対応端末も確かめます。CRMの更新など一つの仕事で、例外時に止まれるかと、書き込み後の内容が正しいかを確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "e18465a9bb7bb3d2105847032dcb8718ecce88f16c01cb204d641f876938cdf9",
-      "durationSeconds": 26.704,
+      "audioHash": "943590ca4f6a393587cf30567405ca4892e4d5aa5571258564087fbbbfaa35d9",
+      "durationSeconds": 26.802,
       "durationStatus": "ideal",
-      "audioSha256": "cbc341c8a7f90e4501c49b65ba71398d67513996d1c2b8378cd508fe7de2491c"
+      "audioSha256": "fd2fb123a07e5bb70cbcd9f6b2f185af58295f9e892ee0f40692abaae095b889"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "組織の指示と権限制御は、何が違いますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "02ffaec3071431d7834e81fa867c76931b95ac48be1150ecf02c115347de73b7",
-      "durationSeconds": 4.027,
-      "audioSha256": "ff8c9281acfc5e689f93105fed3a41bbfe58b4ecf0bbef093024dfb69f484e07"
+      "audioHash": "9e5ec5788380c11c379a04841f44a4524405a94e4573d6ea46dcbe65edcc4356",
+      "durationSeconds": 4.023,
+      "audioSha256": "9eb84a343c769e324b629c9891c554f1c547ebc64f7d3fc1107ec0b046c19d5c"
     },
     {
       "index": 2,
       "text": "Switchyardの98%削減を、そのまま採用理由にできますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "e2a7e62f2dbb64c5a1600d02c2872cbe22cd5a001ec633846160d3e1d19916bb",
-      "durationSeconds": 5.781,
-      "audioSha256": "0fca93d6cc0a0a9aae27ecf26feb1092e916b1b3f6354440f140c5e0fd8f9482"
+      "audioHash": "c3d3435d3519cb64b76a0808e2fda138f5fd575c1c82104df6219efd7733459c",
+      "durationSeconds": 5.773,
+      "audioSha256": "75b4c0253b6e120010bc2123c5b2e483cb76259dd7d025587b974e638e9b3fcd"
     },
     {
       "index": 3,
       "text": "セルフホスト環境で、どの情報がクラウド側に残りますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "cc4d96eafdd310ad03e95be6f4ce0547f292f4af488aaed2ab958f8cfe016c50",
-      "durationSeconds": 4.77,
-      "audioSha256": "c1efbf61f993abae73fb2cbd9dac0553bbba2f6c5911881e6bc7f66c646f3c74"
+      "audioHash": "87b867a3fafc8fcaf315ba5d49b776759f23e06ef8e8d1c09cdb6b221659d3c9",
+      "durationSeconds": 4.754,
+      "audioSha256": "0d990905e259a8d03a4fff1c1b72a35b787a2a6f02135c0d62b561c65604ba6a"
     }
   ]
 }

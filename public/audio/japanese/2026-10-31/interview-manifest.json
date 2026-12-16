@@ -1,6 +1,6 @@
 {
   "date": "2026-10-31",
-  "generatedAt": "2026-12-14T09:30:22.205Z",
+  "generatedAt": "2026-12-16T04:19:50.113Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "同じ設定のLLMを比較するとき、再現性をどう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "fb710469bb0b7cb153d1dbc8a952ff2892a0fdadfb4bb723d0063321911ab690",
-      "audioSha256": "1a5c419d71373eb12363187f6acb8c144fdbf5085e0088619cc737b1d9cfb096",
-      "durationSeconds": 5.456
+      "audioHash": "4829bfd7efba6bc837538d97194c5b98ec358158f58e12038939ea3c1bc86ea9",
+      "audioSha256": "8e4c5de6bb8dd42c5a901922876f7b6d9194469d9555cd237c69225029da3f0d",
+      "durationSeconds": 5.512
     },
     {
       "index": 1,
       "type": "answer",
       "text": "生成設定に加え、直前の実行状態も揃えます。Ollamaの記事では、KVキャッシュの状態を変えると回答の変種も切り替わりました。比較前に一度流して状態を記録し、本文と推論過程を別に照合します。ただし本文が空なら一致しても成功とは言えず、一つの機械での観察を全環境の決定性へ広げません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "2a358c1395d47f614d80ca992db592610b6c8a623649254d97d9f6fb4cc69683",
-      "audioSha256": "34f6e965793e77489734310184100733fa3de3bae52840b228ff344d1536952e",
-      "durationSeconds": 24.894,
+      "audioHash": "391d2f8d53522f48c2e50e99896a8686953f99091decd3ee7ad9d91f4e643d81",
+      "audioSha256": "ad687e2922325f54b7c775b57cf2da9e7ca9656efd57f2262026a840d7ead13b",
+      "durationSeconds": 24.973,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "AIエージェントへテスト結果を返す際、何を残しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "fd51c8c305615d66e0a38af304b3bd6281dc8442cb2c81480ba242c93581bf82",
-      "audioSha256": "8d03356b7ba803a675cfc02ec7b8376e2d3c0f5b7a028a1a4c693206b2156c4a",
-      "durationSeconds": 4.881
+      "audioHash": "11cba94e402a0a3cd0fc9693a0d923edc497f77123c4482baf1fa74f5021754f",
+      "audioSha256": "986d09ae3fb5e550b094f19c6d1701d7ed95e643224bd9760045f29e290da139",
+      "durationSeconds": 4.885
     },
     {
       "index": 2,
       "type": "answer",
       "text": "失敗したテスト名、ファイルと行番号、アサーション差分を残します。記事の構造化JSONは成功行や色指定を除き、同じ独立テストを通しながら累積入力を減らしました。ただし94.1%は一つの課題で修正回数も変わった結果です。必要なログまで落とさないよう、原ログを保管して参照できる形にします。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "478047a3642480e3adb3713f6ef96bc13f4e6198c4cc6dabf2a4da83b8895f33",
-      "audioSha256": "6b39e9dc6b7fbb6f63cc5561e22acecee2712760af436a2ee2ef440cd41751c4",
-      "durationSeconds": 25.494,
+      "audioHash": "ca35ab5a11a87da02c93bd50bde0908594c106abcbdd97c821dadceb035c4bcd",
+      "audioSha256": "a05c2c88c9430739f6675352dde8990a649c7e972bb498f090f8e3c3d0144ae8",
+      "durationSeconds": 25.13,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "コンソールへ入れるのにAWS CLIのログインが失敗したら、どう調べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "cd7213a7b721d711c6a986bda334d4e8375fba8ad3ba65514ca4846b64ef94b6",
-      "audioSha256": "fd89a6a94f1a8ad5cd58a74cfe629ab235a88fb20eaf2705dce221caa3110501",
-      "durationSeconds": 6.022
+      "audioHash": "29ab34106e54b5119fcd0033ba3d6b010688f5db759c01c88107751e1671a073",
+      "audioSha256": "307a4677fa4c0d5a7c66c2ac841a7c17f72c34800a883980072349e9d965dc8f",
+      "durationSeconds": 6.008
     },
     {
       "index": 3,
       "type": "answer",
       "text": "ブラウザー認可と、認可コードを交換してトークンを更新する段階を分けます。aws loginの記事では、認可だけの権限だと画面は通っても端末側で失敗しました。成功後に更新権限を外す実験もあるため、最初の成功だけで終えません。ただしサービスの操作権限は別なので、本人情報と実際に許可された操作を分けて確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "b3dc0689f613bb73bd60dab5e8617b463ec4dcc4c781d0b6156a79f22285cbc4",
-      "audioSha256": "25eeb9f0823b65d8cee9847604e69bce158372c43176b21f0f1859e55188bebd",
-      "durationSeconds": 26.1,
+      "audioHash": "fac177ea4d38366085728a2d4ab64d7f708d8d94a7641512e28b3ede7d1c8ab0",
+      "audioSha256": "ae0bcc52f893a407c9e4e12daa00d48d3d21eb188ff7133a73300e9e425d7054",
+      "durationSeconds": 26.227,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "クリックでは動く画面のアクセシビリティを、どう検証しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "ae1bd26213d2d8abe14127ed38d354ce3bc4329b40bc0c6c7658c58317df6f32",
-      "audioSha256": "fbd0cc7ab706422040e03c00342836f0e78e0277907b98e2bf5f7a00ed6be2de",
-      "durationSeconds": 4.701
+      "audioHash": "b72061b14b23e9c9400e95006b77594bc2acdb5f60fb4096d6107c057c289cef",
+      "audioSha256": "c525780e873eea0c47dd7d67e6b4c061525ebe92bb41a6fd0f5b3fccacf63d84",
+      "durationSeconds": 4.624
     },
     {
       "index": 4,
       "type": "answer",
       "text": "まずbuttonとlabelで操作の意味を伝え、Tabで到達してEnterやSpaceで実行できるか確かめます。記事ではdivへ変えると、文字が見えてもフォーカスされませんでした。toBeFocusedで現在地を調べ、通常文字のコントラスト比も測ります。ただし自動検査の成功だけで十分とはせず、実際の支援技術での操作も確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "ccea97ebcd3d4ad1d45143bd1096c48032a08f487b7acfb64abefe67a19e101b",
-      "audioSha256": "fa8fcb945b752819c92497e45cde7d2b74acbcf334d0f3575d00c84013c1ca40",
-      "durationSeconds": 24.682,
+      "audioHash": "4e5ec4fca8a12e67821b545276778aeaa36326148285670c0ffbf370a8da97da",
+      "audioSha256": "0413a1e3cf72ca9630ecd25cebcac697e6378f9ec5f5d5ad9ee6f0831807de0a",
+      "durationSeconds": 24.555,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "SQLiteのバックアップが使えることを、どう確かめますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "2e7aa400336a4fb25ff50d73793fde6e47312b3688d017a7dd094a73caf5518c",
-      "audioSha256": "8f2d5bf3142b37383e65f176dc1ab21615d25de8ae76d18655320bb7cb0983be",
-      "durationSeconds": 4.318
+      "audioHash": "667465a1e544e51daa1dc50237ef68f05c027fd5617b5d4ea42fe111b526db27",
+      "audioSha256": "530be925c5cc7c96932477aec1e06408768f581f012db9bc1449505a82783f59",
+      "durationSeconds": 4.362
     },
     {
       "index": 5,
       "type": "answer",
       "text": "WALモードでは、コミット済みの変更が本体にまだない場合があるので、Connection.backupなどで整合したコピーを作ります。記事では本体だけのコピーで表が見つからず、専用APIでは二行を確認できました。ただし整合性と最新性は別です。コピー先を開いて必要な内容を調べ、復元できるところまでを確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "799b36818a0d1741838715f41a6917f6f7e0ef7b79b046377a4b8db4c0b6a8bc",
-      "audioSha256": "0213556903d4d202363e326691a6fa7b9417837a8ba699af6a2e40f0b9919d1c",
-      "durationSeconds": 24.264,
+      "audioHash": "57b438a46e467ea4d0005c9446e48a734e5570bfeb73835cefd1e5de273c8609",
+      "audioSha256": "97c27bb3889ba27779e707313d594c4955f0246dd1fe000ce183e35f96257619",
+      "durationSeconds": 24.451,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "同じ出力や正常な検査結果だけでは、何を判断できませんか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "69236a8038e68a321237d86c2373ecababf3fafc4e4d01f29a3e1d78438f1ed5",
-      "audioSha256": "62410282c2d3f19cc7ea0589868641c8ceedc5166461b5dba6fb89b92d55f3bf",
-      "durationSeconds": 5.525
+      "audioHash": "349f5cd841209a9b7f1d54b70766eacf2cfbe5509b14cfae2518109a5776736f",
+      "audioSha256": "724ca789bef7aab78a15b3cd985ae8b69b41082f45680f1b15631a7f6c724aa3",
+      "durationSeconds": 5.564
     },
     {
       "index": 2,
       "text": "削減率や合格という言葉には、どの条件を添えますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "069b5da7c7cb27269a700017669cbf4e737d9347b9a2de3d95ef58356b6cf02b",
-      "audioSha256": "0cd682e96b7f00210afeae3515c310ae2213238585f6e1e9407440dd37c6d444",
-      "durationSeconds": 4.805
+      "audioHash": "0e6438db039b6a5ce014547dba72ce65721d4127eb573644081ef52c71304e1d",
+      "audioSha256": "576331fbc53b0b255e08538931b9326571052f763410c2b891eee6fd4d8f9b38",
+      "durationSeconds": 4.78
     },
     {
       "index": 3,
       "text": "利用者が操作できたように見えても、どの段階を別に確認しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "24b5a9275d398729978968f5724ebe0dee9e7ea423f3492d8b2da67618432181",
-      "audioSha256": "a6879f7d569caf66d9bf0c6e1ae6e3642dacc1968b2f4e5d988d1b19d28115ed",
-      "durationSeconds": 5.421
+      "audioHash": "02a459fbc1cc37ea987f5c260ce5f4b7da4904b7aac43ce5033ebd9414dea0f1",
+      "audioSha256": "f0ffc1f26c5625b584f8298b72ae2d0cd3c5946c49a13eb066fe11d7dd34ae47",
+      "durationSeconds": 5.329
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:09.960Z"
+  "durationMeasuredAt": "2026-12-16T04:20:21.618Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-08-25",
-  "generatedAt": "2026-12-14T10:21:09.634Z",
+  "generatedAt": "2026-12-16T04:19:50.047Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:30.073Z",
+  "durationMeasuredAt": "2026-12-16T04:19:56.603Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "TeamsからAIに開発を依頼する場合、権限をどう分けますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "0f073cb2e0da4f4f9655b2389ddf052b7a753e2bfbce95fbe2968723b6a31284",
-      "durationSeconds": 4.957,
-      "audioSha256": "2df4654ccc85354e3685b0e2271240a7e92e946078a5c76a81801a6db7f29004"
+      "audioHash": "3062f601d9dd3ee230aab27e3aab7d2b08d013d0cd8292a11105fa569263e911",
+      "durationSeconds": 5.068,
+      "audioSha256": "61ebe73bca5c5779f2636b81d1a2a0d93cccfc7136f50b286dcfd50c1c6e4c95"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "会話への参加と、変更を実行させる権限を分けます。TeamsのGitHub Copilotでは、参加者が背景を追加できても、コード変更にはリポジトリの書き込み権限が必要です。Public Previewで、AIクレジットとサンドボックスの費用も別です。追加承認は管理者が有効にする設定なので、自社のマージ条件と利用の上限まで確認して導入します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "4c22d2e18a1584c7a5f8fed1b6c3e158122dbba2bca15a741281f173f0dd3ef7",
-      "durationSeconds": 26.493,
+      "audioHash": "34f6a0c54fd35c4ab7409a44acf2de8adf7c5150894717928e05feb5abb79d98",
+      "durationSeconds": 26.227,
       "durationStatus": "ideal",
-      "audioSha256": "ddd9040e39cece412fa3a7b86c2f7f22fd163aa60cadc6d83adc410d7eae9981"
+      "audioSha256": "3d5c817fbe2ba9f74ba20bc3ce8ccad2869f96ec86016469e1516f2fb837fc06"
     },
     {
       "index": 2,
       "type": "question",
       "text": "投機的デコードの速度向上を、どう評価しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "5c929dde96ad3f2588b5643e250b95e5e1460d31a0b75ccaa870751684561a09",
-      "durationSeconds": 4.088,
-      "audioSha256": "cd711453f22e2c429a7151ec905b50ade6a2e06294d1194eeb1df62e4f4def31"
+      "audioHash": "0e471b9e6800ff38f43b78440dc12071dfe08de2f93ed3f82bce88ae17ed50ef",
+      "durationSeconds": 4.049,
+      "audioSha256": "ccf79a1b54d0f234fab03a5a7b37b4d034bb1bbed8adbae85447c9d132eb23e1"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "ドラフトの採択率と、検証の追加負荷を見ます。DSparkはMarkov headで候補間の依存を補い、対象モデルがまとめて検証します。ただし最大3.18倍はH100での特定条件で、MoEの端末平均は1.18倍でした。greedy出力の一致を確かめたうえで、自社の入力分布、追加メモリ、関数呼び出しの待ち時間を測ります。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "5337a1e5ba0afee4f73761493638725dcc280d7fae1cd5d27c83b43e1213e875",
-      "durationSeconds": 27.514,
+      "audioHash": "d9f32184c09170d3af7ed452399f2ed2ddb660d08614e02fc15013558cb19f5d",
+      "durationSeconds": 27.559,
       "durationStatus": "ideal",
-      "audioSha256": "8008eb5101baa9f3e471ea416c9739074929039f757b68b8955a697219df6b15"
+      "audioSha256": "6d764c19d324b3fce59182c96a91313c03de87d8ac22b50c1499a04ce9f71d26"
     },
     {
       "index": 3,
       "type": "question",
       "text": "障害調査エージェントに起票だけを任せるには、どう設計しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "ac7e15e00472e71a83fcbc3912279a45379506a2b76662d1a550d5d496165b41",
-      "durationSeconds": 5.165,
-      "audioSha256": "930a15a206fbac770073b8fd1ff3d049eeb3b7a5981407c96f9fb34d9ea10b08"
+      "audioHash": "4a4d313838e866aea585470d43cc46872ed02261dd94b7b29e05eac1f01927dd",
+      "durationSeconds": 5.094,
+      "audioSha256": "727c745ec1c7c4a34ca3542ff426364e0b1d501def2a54154dc040f50a5f35cd"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "起票と重複確認に必要なツールだけを渡します。AWS DevOps Agentの例はissue_writeと検索を許可しますが、GitHub AppにもIssuesの書き込み権限が必要でした。ただし、403をREAD_ONLYとする自己診断は誤りで、実際のAPIエラーから切り分けています。ランブックで既存Issueを探し、根拠ログとコードを残して、修正の判断は人へ返します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "8afe971b7a323bef468c287da7b5910806985ff0d2c8b41a39148f6599283fcd",
-      "durationSeconds": 27.345,
+      "audioHash": "af1151daf324bb7fbafa0ff0cbf6f7b5a4b4b4daa565ea23f1b811173dd72e39",
+      "durationSeconds": 27.455,
       "durationStatus": "ideal",
-      "audioSha256": "9aeea82e6cb9544c37629817509547f704181bdc42cd870cf351bc32cfe5de4e"
+      "audioSha256": "1217fefe557935052584b4d14497dd3e365fa9b6beb048dac0f87ddace684509"
     },
     {
       "index": 4,
       "type": "question",
       "text": "ターミナルを閉じてもAI作業を続ける仕組みを、どう説明しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "ecf650dd2aec3c985ae1fb16c7b4fd05d4e6bdb5b2a9e8fafb998d2d65e01ceb",
-      "durationSeconds": 5.096,
-      "audioSha256": "797f2be7169b7e6e9e76f5e3957b7c86d81a2839ca4ee1ebf488888a20034564"
+      "audioHash": "85b9826230df109d001b225e18ad183453a350319d9cd58b6915495b075724d3",
+      "durationSeconds": 5.198,
+      "audioSha256": "bd091c9d9c3ce87cd8b3bd3b9cd023c176d1b10e2fdf9489e04e3c0fa5c26d90"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "端末とセッションの寿命を分ける仕組みです。Claude Codeではbgでセッションをsupervisorへ預け、roster.jsonが会話のIDと実行プロセスを管理します。ただし通常の対話セッションを閉じるだけでは同じになりません。非Gitの作業場所では隔離もないため、実行が続くかだけでなく、プロセスの状態、変更の衝突と成果の回収方法も確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "3fbfb0b3010dea0819c29e5c12a8b4a527471b0fdbb170e6516da8b817fa14a5",
-      "durationSeconds": 26.443,
+      "audioHash": "4b5716b23c229b513ccabf3ed38271a8a9e45edd226ee2ed155a8fed494fc613",
+      "durationSeconds": 26.514,
       "durationStatus": "ideal",
-      "audioSha256": "a075f8cb34c3b698d0ebf2333e02e506290e072b5fd443ce31f1773683c3a5dd"
+      "audioSha256": "6dc3182ddf61861822f055e772f57717b84bde45c140fab81bb240f132c1c350"
     },
     {
       "index": 5,
       "type": "question",
       "text": "AI導入が進んだ組織で、次に何を支援しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "72cece445eb42949ec289e3f7535681781591848c408f979cf488bcba2c57038",
-      "durationSeconds": 4.548,
-      "audioSha256": "960e2ffabdb3ae44d9a0c377c8bb59c3274c305aece0dbba58d6498fc69c4351"
+      "audioHash": "d1d89369ad0b21c9248ee01dfd273e52970c18b8a0b27b5cef8c3a34797c5d2e",
+      "durationSeconds": 4.519,
+      "audioSha256": "c45b66d4fbb0ae8ce46dfd7d8ee2d19cd0f351b81d1286df33dd2fbfb399263d"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "利用者を増やすだけでなく、人材育成と効果の測定を支えます。建築業の調査ではLevel2以上が68.5%となる一方、人材や相談先の不足が増えています。ただし三回の回答数は53人、31人、54人と違い、業界全体の変化とは断定できません。自社では対象業務を決め、相談経路と時間短縮、手戻りを継続して確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "a69baf7e9dfb26a04cd2a8fef9e4ffd3e83b67aa644b5b1dff9f88fa4e887df2",
-      "durationSeconds": 29.929,
+      "audioHash": "edf64cfeccc7d950247356b960f206caac9206306978406713fb07f189901c07",
+      "durationSeconds": 30.041,
       "durationStatus": "ideal",
-      "audioSha256": "2872a954445972910031bc23cebf0b9343fe9ee2c7ab8f637d98b81418d215c3"
+      "audioSha256": "e62afe4b8398c525632daa3e5f7fa2b3eaeff5b40dbf3e19637ca43ee52b0b19"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "Teamsの追加承認は、すべての環境で自動的に増えますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "43d126a75804c860225e89606dc13c3da3ab7ec5fa7e2430813ba544849e0fb1",
-      "durationSeconds": 4.957,
-      "audioSha256": "8fa0c9c3c65e0594d3fd04327644563f3acf86fbe9f08493829a387fb48425a0"
+      "audioHash": "0be60ed4c0fb246c35fd0471cf359d21eecf98568ec5bf53ae14c637cf989a48",
+      "durationSeconds": 5.12,
+      "audioSha256": "ac703dbbdc30e4011d05e92c9c8ba591d3422f4cc0237e3268aa70a7c7475bfd"
     },
     {
       "index": 2,
       "text": "DSparkの採択率が高ければ、端末でも最大倍率が出ますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "f31c131760cbe6a83f947d06523ed057404f37dbb5794f8b63d200ec12706c7d",
-      "durationSeconds": 5.642,
-      "audioSha256": "9f6718c5e142c8d01c8527f5d9834703f0245edba754d93b830c73499615993f"
+      "audioHash": "e64274f7e3cb7b898d3d7b1f5f392fefba1cacdedb8e23807de9b301c0fc8d58",
+      "durationSeconds": 5.59,
+      "audioSha256": "f7b9db4dfbceb638ffd5312e9623a479651f26a22c713bcbc62b09f8639254b4"
     },
     {
       "index": 3,
       "text": "エージェントの根因が正しければ、途中の拒否理由も信用できますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "12dea4c05f036dda645d4a7e6358a188fc91b8bf1807eb9675808955759e98bd",
-      "durationSeconds": 5.258,
-      "audioSha256": "2c5c6fa69a7871d3be2fb1b3fee250a36f7ee6dd303f69133565539d1d351ebb"
+      "audioHash": "e6ebd6f427cb13bdd5a38a125466fcf4ae502fad61e2ac81546f8f96d7d37f76",
+      "durationSeconds": 5.277,
+      "audioSha256": "4f463de71ba8de0a9081a90861492b6748aee0adb909f508a54204fffb807780"
     }
   ]
 }

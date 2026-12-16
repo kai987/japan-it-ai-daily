@@ -1,6 +1,6 @@
 {
   "date": "2026-10-12",
-  "generatedAt": "2026-12-14T09:06:42.434Z",
+  "generatedAt": "2026-12-16T04:19:50.094Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIエージェントに複数のAWSアカウントを参照させるとき、権限をどう設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "36628857d3fe2b9765ec300ffccea09aaaf4284373664d5a7b54de9a0da3cf6d",
-      "audioSha256": "12d4f831831bb2941925576801cc0161f36821517b2c64305b344dbbc7b9dc4c",
-      "durationSeconds": 7.313
+      "audioHash": "01f0e65fc769e7212d372c1d06de335d0a8229f29e389556b03168988a57ac71",
+      "audioSha256": "60bf8e160a55cef001da2c89add1a436286ef82f1cffdd7d7201330e79ddb302",
+      "durationSeconds": 7.288
     },
     {
       "index": 1,
       "type": "answer",
       "text": "参照するアカウントと権限を、別々に制限します。記事では読み取り用ロールを各アカウントに用意し、AWS_MCP_PROXY_PROFILESで利用できるプロファイルを列挙しています。呼び出す際はaws_profileを指定し、省略時の接続先も確認します。ただし、この切り替えはSigV4認証の場合です。読み取り専用でも機密情報は取得できるため、対象データと監査記録まで確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "dbeba58410436138ac3becfd8f4e204f92a113b2fa714f0aeab0c682c702f154",
-      "audioSha256": "65854fd8fb7c2156d879103e670ac04ba934e96a2d80b657a94bc0819640ba39",
-      "durationSeconds": 30.628,
+      "audioHash": "de539e31e24cbe74278a72e907cb42dfb1cc2abd47c178416d67f1ae1b5ae7b9",
+      "audioSha256": "0881ee29fd5ade643dcb943f7e18543fce94311968c8873da37bd70a26c42241",
+      "durationSeconds": 30.825,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "AIで書類の値を照合するとき、どのように精度を評価しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "db5feaaafe4c6b200d0405b8737210d89155b99a20a624dfc10b892134c62486",
-      "audioSha256": "3f7ecdd7cb4ccc2389da510035b2d81b54b10cf8ca3d7493066ccf9458fbeab4",
-      "durationSeconds": 5.165
+      "audioHash": "b43a95770e8359f7c0e396184d5599012537a5a18d92a166bdaac91956759610",
+      "audioSha256": "d534819f97f952fb21c6f1f26f5e4c1eb40467523ee1687c9f445444bcd6fa1b",
+      "durationSeconds": 5.251
     },
     {
       "index": 2,
       "type": "answer",
       "text": "文字列の一致と、意味としての一致を分けて評価します。記事ではexactとsemanticを用意し、107件の架空ケースを確率0.8で判定しています。ただし、通貨のない金額をドルと同じと判断する誤りもありました。意味の正解が決まるのは106件で、比較サービスの測定日も異なります。私は欠損や通貨の扱いを先に決め、種類別の誤りを確認してから、人が確認する条件を設計します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "5378c732c8e895aa69178d32359fb43b9b45428c06162cdd9adf0e5865328f76",
-      "audioSha256": "a490fec7cae788e36ff7a065caa9d11338969438936b5faccdc210e4361e86f3",
-      "durationSeconds": 31.35,
+      "audioHash": "e0fcbfa29f550aec3038c1fa7f608285617813fe482902119268623e56008f07",
+      "audioSha256": "e1dcca8f03f2c9e8ba997ed032c81bfeb68fa9fe5c131af18bf94ece30718d41",
+      "durationSeconds": 31.269,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "Workerのサイズ制限が緩和されたら、何を確認してから依存ライブラリを追加しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "89e7b812b663c705a40b152c25dc0cd8dc8bf23cbfad71693cb56cfad1d0182a",
-      "audioSha256": "9d39b9289f9fbe974a0f2870a46536fb85bf3cc2d3264b9d9bd3b3e2cce559b3",
-      "durationSeconds": 6.44
+      "audioHash": "0b5aa27fa985606f03faff72358ca197bb34f90dacfd3be04a99722266138535",
+      "audioSha256": "05b81da3dfab3f6fee9204eb0a7bc8ab3e16bfa8dba3b7857577b281d01a200b",
+      "durationSeconds": 6.505
     },
     {
       "index": 3,
       "type": "answer",
       "text": "圧縮後の大きさと、配信側が判定する大きさを分けて確認します。記事ではTotal Uploadの非圧縮サイズを見て、Freeプランにランダムな8MiBを配備できました。一方、65MiBはgzipで小さくても10027で拒否されています。ただし、Paidプランや起動時間までは確認されていません。私はサイズだけで採用を決めず、使うライブラリの初期化時間と、上限に近い場合の余裕も別に測ります。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "ac8742ce016a5d440f4f4ccd190ecfa2d878c72aa4bf6a7c28e155b6a14e7c5a",
-      "audioSha256": "009a00c2e3851d2947218dff5b77cf0fe39470cd859241269690aba7d9d5a198",
-      "durationSeconds": 31.233,
+      "audioHash": "ab93363706d2919f8b5038ec6e1d8c38d2b953ec005ae5f8de032abb626bb036",
+      "audioSha256": "50767a2aea68f424972b2f3b6031e198074c6d6658ebed7c254c08302bab7920",
+      "durationSeconds": 31.321,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "iOSアプリで音声が鳴らない場合、どのように原因を切り分けますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "a1474f70817e1d09c362ce4616d8b2b86944243f621f039c298e3386a104414c",
-      "audioSha256": "3df5fa41e34e1be9744742b645bcdbfd2337316418590fd94feb0dff01e073b8",
-      "durationSeconds": 5.188
+      "audioHash": "6245462825440cb5124c713fbca1fbae22b1b5c1708f81ff6ce4f62cdb8d4e94",
+      "audioSha256": "ff63df019771d5ecbbdabede2491e1130f12ae8cc8e4e7f8751d54e4fbe6cf5f",
+      "durationSeconds": 5.12
     },
     {
       "index": 4,
       "type": "answer",
       "text": "取得、デコード、再生の各段階を分けて調べます。記事のローカルMP3では、fetchのstatusが0でもデコードできたため、okだけで失敗にしない処理が必要でした。また、ロック解除後はAudioContextがrunningでも時計が止まり、次のタップで作り直して復旧しています。ただし、TestFlightでの確認は継続中です。私は実機の状態と時間の進み方を記録し、ネットワークと音声処理の問題を混同しないようにします。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "6a2654d2be230c765442f7005d0f0886d3c342c93e47304890ad8b6c17e407ca",
-      "audioSha256": "26e0566f207b0ab8fb43f8f66bb5ec771c49f5bb879417d814fa2fa1a1c9e9b7",
-      "durationSeconds": 31.778,
+      "audioHash": "2031d3db9ec7f75b58f44229b64df45fffe0f9cb2ced76658191eaf4da1668fc",
+      "audioSha256": "0aa41d94d3bb542ab5c3caf90f2768f426217094c416b0f22775a4fa15e95976",
+      "durationSeconds": 32.078,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "JSONLのログを調べるとき、エディタのテーブル表示をどう活用しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "10d25b404276f297564f0acfc90b03e478dae41b2e7dac77196aa1d13346c740",
-      "audioSha256": "d2f67772e765c253bb3c46f25cdef07db10cd55e287d0b438a4016d36aaa6186",
-      "durationSeconds": 5.897
+      "audioHash": "63d7f5c2ea87e171a26d45f6a5adad49771305be2daba09e8626c1fece4613ec",
+      "audioSha256": "478bf49fd6f6583250404e6f6353e500b76afe3c0c5e436f8f7a437ec921c72e",
+      "durationSeconds": 6.034
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まず列をそろえて、異なる行の値を見比べるために使います。記事のZedでは、JSONLのキーが列になり、行ごとの欠損は空欄になります。並べ替えは列名ではなく矢印のアイコンで行い、元の行番号も残ります。ただし、入れ子のオブジェクトは展開されず、大量ログの性能までは確認されていません。私は値の絞り込みで調査対象を探し、深い項目の検索や集計は別の処理に分けます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "5bd11c6c69c3243acb7d00ccb49e3f23a2328051ce476bcf09011a33bf43fbf5",
-      "audioSha256": "9188ce78abddf208720cd9549c5a8cd6ca4d3656bd52da7732cde41530d95ed4",
-      "durationSeconds": 31.349,
+      "audioHash": "6ced36d7d0f22bd8af70ba7093357e2432feb82deb4c934cc34a11602e2f9b87",
+      "audioSha256": "d151069cabcf9f2903516ac7b8ab23cb210b4b89d04b7cbd6c4bcc2caa3e2d7e",
+      "durationSeconds": 31.295,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "状態や設定が成功を示しても、実際の結果を確認する必要があるのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "7479b32eb0ac474b3a5dd6615c7037e23252f0b938a75b00909e752b0a9a28e7",
-      "audioSha256": "4b2aa2783483524c381ba8bac2fa8920785f98860557728e60404ef534f8983f",
-      "durationSeconds": 6.733
+      "audioHash": "10ad3c31d41c79d620f2f29c99ca9e8aa4126a94dc1be8883fa8041b406a45ad",
+      "audioSha256": "cf0df603cf063ad9dd4e3a527b1d7ee3d7b9c163e40d130428b4b0da8f0dd292",
+      "durationSeconds": 6.661
     },
     {
       "index": 2,
       "text": "意味の照合結果を報告するとき、分母や測定条件をどう説明しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "0a8b9b3c4e9f5e8fb3a75cf82adf3625ca53e92925afdce6ec2b6419d3033a9c",
-      "audioSha256": "783a18b01ee21955a5428e4cfbd8416345c3c5cdb2c2b302ca413085fb2edb81",
-      "durationSeconds": 6.083
+      "audioHash": "ee46ac53a011f9fa72dded29c3c703aad4bf6b704bfb8f835df64ab0b9528175",
+      "audioSha256": "4d5da1701fa5cfa36afc946f981df53dbc07028e3fef19b02a989e6dc592be22",
+      "durationSeconds": 6.191
     },
     {
       "index": 3,
       "text": "小さな実験の成功を本番規模へ広げる前に、何を追加で測りますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "08e2957fa904fb218d2387752f1ccb544764c709477af157c992814167ff5b41",
-      "audioSha256": "9a9b830f26d4567301388ad46d846ca9e7939af6b1240b379add98388f3131f5",
-      "durationSeconds": 5.804
+      "audioHash": "c49ec2dac46535bb6f0e9e6e8e6780050bb06b7436a8edc1f30a0da9519a676f",
+      "audioSha256": "0cc5f302a6886c9f47466d251f54c7827c0ac824b077007e340c1937f48b53f1",
+      "durationSeconds": 5.878
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:58.544Z"
+  "durationMeasuredAt": "2026-12-16T04:20:14.571Z"
 }

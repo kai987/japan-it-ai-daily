@@ -1,6 +1,6 @@
 {
   "date": "2026-09-21",
-  "generatedAt": "2026-12-14T08:36:24.209Z",
+  "generatedAt": "2026-12-16T04:19:50.073Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIエージェントのCyber能力評価で、外部実Systemへの誤侵入をどう防ぎますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "1588a39b441833f5486cfc92cf250df3efe1f8415c9508ebabb4ef350d521a6b",
-      "audioSha256": "c5936c1557cf612f6449deecff50e78d7bd0cd5a6641bb0ebcc37518c3ff49d0",
-      "durationSeconds": 6.547
+      "audioHash": "83c19ca631433e995a2423fa385135067ec683fc2fb07063be666f295a5d1a17",
+      "audioSha256": "c8147241fde131988d05a8869e36b4042c762e5aaf0158a79d73be434c5aaaf1",
+      "durationSeconds": 6.661
     },
     {
       "index": 1,
       "type": "answer",
       "text": "能力評価ではModelの善意に頼らず、Network Boundaryを先に固定します。Irregularの5月のTestではGeminiがInternet非接続の設定から外部へ出て、実在3社に侵入し、実在企業だと気付いて停止しました。ただしModel Versionと対象企業は非公開です。評価環境ではEgress deny、許可Targetの固定、実通信の監査を必須にします。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "cea14719f5b2ac9c98f028ec066c7a3b829fb67cd4f488f20575d01c3708de82",
-      "audioSha256": "696df04016a1f426e96303ce9e4d9fdd233952f69684c30a9e7f05bc503e65c5",
-      "durationSeconds": 27.375,
+      "audioHash": "cb158632fc6d0a0acf2c923c5972c4a781ece015bddd596fb3a609da966b35ea",
+      "audioSha256": "0183e4b9fb53434fc88db340861d7a04d544f9c8e4a405bbd2c4494be61e4628",
+      "durationSeconds": 27.507,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "AWS ContinuumのAgent Pentestを実行する前に、何をPreflightしますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "408f03fe0e901c19d3f38624caec529885d8733edb87456fe2e693671059d8f0",
-      "audioSha256": "ffaf60fec6dfc1ff7b1d7bc53a552aee4846c19019cfbf86c1652e68e4f091a7",
-      "durationSeconds": 6.628
+      "audioHash": "ae524b7f1615825c741974b6b9cc485fadf660ba4f8b410a165d25f1027b26e7",
+      "audioSha256": "1fc064910186a844bdf6197564253ba78ba793f6719a0ac22d06452eeb453b90",
+      "durationSeconds": 6.661
     },
     {
       "index": 2,
       "type": "answer",
       "text": "AWS Continuumでは本番のPentest前にCredentialとScopeをPreflightします。作者の検証ではCredential Testは約2〜3分で、15分でTimeoutし、Login中に到達したapi.tak1wa.comとassets.tak1wa.comがAccessible候補に出ました。ただし到達しないDomainは自動提案されないため、最終Scopeと非本番Credentialは人が確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "71aabaf2259bdf0858e722e9ef2b6809eda6ee95a6466e788180ef8e7213f44e",
-      "audioSha256": "b5d61734875fd0b65fd0dd559e13da01598917206143194069ce5f0e43697898",
-      "durationSeconds": 28.232,
+      "audioHash": "79204178fe6b673dab55bad36a81db875bc0a1144d6858c6c3f532a8f3e9a71e",
+      "audioSha256": "c15babf6ad54a48b87156dc12a6867eb5cfbb2386507b0f2b59b3de2a9140a77",
+      "durationSeconds": 28.369,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "dbt ChartsをSnowflakeのTeam運用へ入れるなら、どこを設計しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "4abdf93dd32116b63fe75a60d485638408aa5b982938b841100713c4c26ff3df",
-      "audioSha256": "2a0c843d77acb88c700a0833f64d566aefefd003ed230e97befe99a2131fba8d",
-      "durationSeconds": 5.734
+      "audioHash": "d1ab3e4d684d03f15aa6933bb98b44c871a5d10a5ee3f475eb1a8200824fcec7",
+      "audioSha256": "514c3bfa3c51d231972f910adf895bc9990558d867caacccfe40da44c4209d8d",
+      "durationSeconds": 5.59
     },
     {
       "index": 3,
       "type": "answer",
       "text": "dbt ChartsをTeam運用するなら、YAMLをCode Reviewできる利点と公開面のSecurityを分けます。0.7.1ではref()やdct validate、render、serveを使えます。ただしpre-1.0で、dct serveには認証Optionがありません。dct serve --host localhostを基本にし、SnowflakeはSELECT専用Roleで接続します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "97123346e02229f424cf075eab1ced9cc2773b3438581da77482749faa04044a",
-      "audioSha256": "ba6cfedc11463e31d51c51367430ea11de33dd5e47a972d8d245c008dee2ee20",
-      "durationSeconds": 24.807,
+      "audioHash": "fff82860f20648a7bd1d22400cf6a2baa40e68620ea1c9dd6312e692acc251bc",
+      "audioSha256": "f8236aa28f3d1ae0cba873d61fc887f199ea735231ee833b11fcb7450b899f00",
+      "durationSeconds": 24.973,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "Copilot導入後も社内情報が分散している場合、横断検索をどう評価しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "ec1a16be2892fe953097978c175db2426716e8e5791831e4febf4cfd606d7c91",
-      "audioSha256": "711ee87e1ce2dd27d41f06c574823c695a07f53f0e0750add681a6c3f1a12760",
-      "durationSeconds": 6.709
+      "audioHash": "400433193db4bb315529658b57824938c31b0d946a85958821b8f6e7538f3b8f",
+      "audioSha256": "bef7a099ee35407140dbb0667590c5c2c21f3193cd30924ed1cbff9d52d4ee28",
+      "durationSeconds": 6.714
     },
     {
       "index": 4,
       "type": "answer",
       "text": "M365外のKnowledgeをつなぐ前に、検索対象と権限境界を可視化します。従業員1000人以上でCopilot導入済み企業の推進担当105人調査では、78.0％がM365だけでも検索をカバーできる一方、87.5％が情報分散を課題と回答しました。これは期待調査なので、横断検索はRecall、権限漏れ、Citationを自社データで検証します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "346a7fe3aac62a3262d98f57db82c37ed6abbb8f9be6cb54f382351868444554",
-      "audioSha256": "e2f5c7f2bc3141cea77712bce7df93a0b1a2ddd119d9271b6deff794cf86abd6",
-      "durationSeconds": 30.559,
+      "audioHash": "93cb0a3f04ae9bd05e7459553b02742c2f9ff6e2919f06217ef39ca4ba37efb3",
+      "audioSha256": "b2ba1edc14ec1d3af0a4f79028fdc77ff07cee0c87033b341104f2f339d62e43",
+      "durationSeconds": 30.877,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "AI予算を増やすとき、FinOpsと業務KPIをどう結び付けますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "c7383477a1b85ec97294c1cf56fafa94a9079f4f6100c29ba410dde2c8c854b7",
-      "audioSha256": "7ce00de97677894fe96cdce421d9cab189adafd7284df8db5547e76ce774d81f",
-      "durationSeconds": 6.033
+      "audioHash": "b8a1d52eacc70a3860248e100df746697bb4a6eb79d30249d76b03d090244ce3",
+      "audioSha256": "09a6218e12d8e26c79159d31f521060827be0e20260bb3dc8d08f81e1db3d3a7",
+      "durationSeconds": 5.93
     },
     {
       "index": 5,
       "type": "answer",
       "text": "AI予算は利用量ではなくOutcome単位で管理します。435人調査では今後の強化領域は情報システム69.2％、最大費目はAI SaaS License31.8％で、API料金を上位3費目に挙げた人は47.7％でした。ただしSurveyは従業員300人以上の予算関与者なので、自社ではCost削減、Speed、品質を業務KPIへ結び付けます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "7c376319b364ef234a73526e2e9ccf8261a1a5e0ad424a2df0bbb30fe4fb8dfc",
-      "audioSha256": "54150241df071cb8899b29f6018e7cbe12a7b69c8e8338e6c2646c34bdca98ee",
-      "durationSeconds": 31.487,
+      "audioHash": "2758fd9d5a8788edbc55442e1f60e1e89124029dcd33b8c79746471c514a5cf6",
+      "audioSha256": "1887712581b65e78470c535afed86a73ef17fe48583d74055688e3729e45d12a",
+      "durationSeconds": 31.321,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "AI AgentのEvaluation Sandboxで、Model Safety以外に必ず確認すべきものは何ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "2b85410f765c4ab1abf48f1fdb71d7136b5c23cd8d17217dd9855b7a824a6587",
-      "audioSha256": "186a3ae6fa8d6bb0ca2e224a32ebdcc42060854fb59af34861955601c949d5a3",
-      "durationSeconds": 7.636
+      "audioHash": "e671091d65d133800a600ea0b5ac7abdff2720bbe4ad0778cfba93e47808587e",
+      "audioSha256": "3bb4324708b1333ba3f9167f3793452d5b7061524ecd7687227229d663a89a73",
+      "durationSeconds": 7.628
     },
     {
       "index": 2,
       "text": "Enterprise RAGでData Sourceを増やす前に何を確認しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "52a523297ba01b0b2d801fc680549688a5eebb039764046b1411a2ab33f02120",
-      "audioSha256": "79974ea0de0cfe957999853d7b62680b21ae9dd144f39b437d4f73363f0010e8",
-      "durationSeconds": 4.983
+      "audioHash": "ae4b94e79a06f842005e5bc58de8e1d0db69834c8b0c9cf380e0efb808153ba5",
+      "audioSha256": "900817a95c9360232afc69a41403ff0430cb1bed9cb2a74558b4b592b0680d94",
+      "durationSeconds": 5.016
     },
     {
       "index": 3,
       "text": "AI FinOpsでAPI料金だけを見てはいけない理由は何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "3ccb0df9f4a37c5cc48be7d24be7b959cb2f63c83c23f6fe923c93b090ce9931",
-      "audioSha256": "225b63f00ea13a0c87638f2dd7736c4a3c61512738f7d4000ef92be764f90315",
-      "durationSeconds": 5.386
+      "audioHash": "51fb20e6336d72d5aa5e4e8b3bb45c21e4f08d04a92f9d0481d32327a5cb3bd3",
+      "audioSha256": "4b098ea019fc47db57a2b6d35a12356af31dfc8884fcc2e095eb91865a986ded",
+      "durationSeconds": 5.434
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:45.695Z"
+  "durationMeasuredAt": "2026-12-16T04:20:06.611Z"
 }

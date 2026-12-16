@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "generatedAt": "2026-12-14T10:06:10.033Z",
+  "generatedAt": "2026-12-16T04:19:50.151Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "音声監視の一次判定を専用モデルに変えるとき、何を確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "b6923880b3828c6a760e713ec098ba6663862d6f0b390d7a16dd1e2528956c7e",
-      "audioSha256": "5c0c696d001b1896cf2afbb1be194da09c2098f73cc33a953888bfac2ce22bc6",
-      "durationSeconds": 5.618
+      "audioHash": "c901537bba34ade6a1d965098cb0b674c8222951e9dfa145c38dbfd80a777167",
+      "audioSha256": "505a8fb04d36d716100efbceb785cf8b63190875817ea80431939be0d0bcaf5d",
+      "durationSeconds": 5.721
     },
     {
       "index": 1,
       "type": "answer",
       "text": "最初は疑いのある発話を拾う仕事なので、理由は後段で書きます。記事ではMicrosoft-Decision-1で選択肢を返し、人が判定した991件で見逃しを確認しました。ただし、本番では後段の費用が三倍ほどになりました。運用では段階ごとの件数と費用を測り、エラーでgpt-5-miniに戻る場合も確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "bf1204ec720c79ab62ae2046f7be57cc52e61f352e8c35601b4b504be821283e",
-      "audioSha256": "9e951494750d17ec8280228c93dfedacf953ce1f83a015e76b72b3dcd840f54d",
-      "durationSeconds": 25.587,
+      "audioHash": "ed74f2e834a30e339667ce44ba1b393bf1e5ce1834638ffee62514b3a0a236a6",
+      "audioSha256": "37e2a2f557b19dbea77a02b4abb0df232353133fe9c34293ccd1bb586c38c629",
+      "durationSeconds": 25.548,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "Redshiftの約二秒という数字を、導入の判断にどう使いますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "532cd7965fa4cf7207dbcf7811d30c66348e8340720699a649ee11d620fd7d06",
-      "audioSha256": "bdb5a900d90a243a75a26c57a17f12da2f85654a5ccee6736786311e8ec78c60",
-      "durationSeconds": 5.223
+      "audioHash": "3d594123e675d86cd9a74c8615aa5361764cf549a4fe2b412e211468e5c93da6",
+      "audioSha256": "95475c3cb2c298b8975b38027f16668c5c2646fe352015fcd950ddfcaff4bd83",
+      "durationSeconds": 5.172
     },
     {
       "index": 2,
       "type": "answer",
       "text": "最初の要求から実行できるまでと、実行して答えが返るまでを分けます。記事ではexpress configurationを東京で試し、Query Editor v2で三表の結合に一・五秒ほどかかりました。64 RPUも監視画面で確認しています。ただし、起動時間は測っておらず、永続テーブルも作れないので、実際の集計で確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "33cf3b2bdc921a934ca1a4d02b56dc2719a4abdf9e080dc1a81c70c409256d93",
-      "audioSha256": "302905def4aeb9db3b5acd577f9890613bd47cccbe69e004aa244b59af8141a0",
-      "durationSeconds": 25.065,
+      "audioHash": "ea8810305a5831fc03338253f20f5fed40a26dd7f8e15b240f63333c7152f2ab",
+      "audioSha256": "106ef5dc9693edf2e595e087d7ac23f57ed0c42e2c5331f6e23fe05d045cfe82",
+      "durationSeconds": 25.182,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "アプリの外でログインするAndroidテストをどう組みますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "cf1824e744fc7bc05c5af7dd625be96b3c351187c9ee33365f440d409ccfd82d",
-      "audioSha256": "e3cc4c0473324cf1c4d78d861ddb7883f53954859ce2cf47c6dd870501757611",
-      "durationSeconds": 4.202
+      "audioHash": "616b3b2493129ff8a462e8c19f64c68bf839903132ade6218d44bb9dd5b4bdc0",
+      "audioSha256": "156969480042c41847577e6bb750920029da08c449f922d90f8141c3176d299b",
+      "durationSeconds": 4.336
     },
     {
       "index": 3,
       "type": "answer",
       "text": "アプリの画面はJetpack Compose testingで操作し、Custom Tabsに移ったらUI Automatorを使います。Android Test Orchestratorで手順の前に状態をそろえ、Allureで落ちたケースを絞って再実行します。ただし、再試行で通った場合は最初から通った場合と分けます。実機で必要な確認も残します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "83d39922a01591f7de5412d4a87f574dc0d063c733713fabaf54347f00963658",
-      "audioSha256": "39dfe1e1916820fd4de9cd01a71b907b83dc6467f7d0df35c24e8e1c368262cc",
-      "durationSeconds": 22.896,
+      "audioHash": "aad2d2cdde30ef4afb16ec399a1b4d3feb4b96093a20f1da0b5c7089a52081cc",
+      "audioSha256": "d09196b4fbb00c734f651a9f4b94cc61c2ca454752b11923d38f703a1515b1be",
+      "durationSeconds": 23.014,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "先の申し込みが分からない広告枠の配分を、どう評価しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "13b061e347144f1cc3669502d858bb5def47ba5f91fa347cdd42fb9ba3135a69",
-      "audioSha256": "857b2e5a09fb0b8f3022d5a9ed4f0671044e0623e68ccf510c760e3d8f6d46aa",
-      "durationSeconds": 5.131
+      "audioHash": "cf4dca7e1da77dd38af949a776b54d9a65e4571df01c99473ef3773535d80b27",
+      "audioSha256": "2e08e3ca5a108572e4714758ab7124503500bb23641d004424f7838d7c8bec46",
+      "durationSeconds": 5.12
     },
     {
       "index": 4,
       "type": "answer",
       "text": "ミライネージの設定では一度決めた枠を動かせません。まず余裕度だけを見る基準に対して、順序を変えて配信価値と受け入れ数を試します。一括最適化は全件が見える場合の比較に使います。ただし記事はシミュレーションで、改善率は公表していません。一件あたりの処理時間も別に測ります。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "704f2dd07163af880326bca31854019070098f173aaf07f51774b3e73005df2d",
-      "audioSha256": "eec54689deb0624a6638fefad9513d59f2ad407a82715910d8def2a3ddde5397",
-      "durationSeconds": 22.659,
+      "audioHash": "d1a8ae5330d91702e3d694632bfbe495eab23812a92c06b39bb4bec967234593",
+      "audioSha256": "52ef6311780451861045f56f3f2306a200d21741a9ddc7b6a3a3b7048ef477e3",
+      "durationSeconds": 22.544,
       "durationStatus": "warn"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "複数ブランドのプレビューを、公開画面にどう近づけますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "109b1e5f16f0d5395e4e49fa18b957c4fd08088223d22f704a2aa013b8904ea2",
-      "audioSha256": "04be55f720e8920cbddc084fd8a271f243f368f2cbf32dee4287aed5e3c1ca53",
-      "durationSeconds": 4.654
+      "audioHash": "b08474eb674cec4191e655d05424122f5f8781bc4444f2d94be82cf7ffbdc257",
+      "audioSha256": "5e1d3555521e50548f8b48d1dcd73381a2b691128fdd87b00cee72cd9a61e75e",
+      "durationSeconds": 4.65
     },
     {
       "index": 5,
       "type": "answer",
       "text": "iframeの別文書にブランドのCSSを読み込み、完了してからcreatePortalで共通の表示部分を描きます。next/fontの変数は別に取り出して、フォントまで照合します。ただし、そのまま描くとリンクやフォームが動くので、プレビューで許す操作を決めます。サイトと圧縮後のファイルが同じになる必要はありません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "022aab0c51e2c8685fb3c6d9280cb487cd8152b1c919ab6a887cd274cf859e34",
-      "audioSha256": "c273e214d86e3870033a2faed126891b049b0c9bd6da0a716fa1a399a5f755b7",
-      "durationSeconds": 23.65,
+      "audioHash": "e6125135653761262ba7ebf8a1b6e0e2fdf2443ce1980056e24f661b03d6874f",
+      "audioSha256": "3f813c27ddcaf3398e0bbb6de52390b616d3e2d9299b532a14dbdc6b5cd62bca",
+      "durationSeconds": 23.824,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "モデルの応答時間と分析基盤の準備時間は、何を測って比べますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "39f457e5356be86f11f94f7ccc1dba35a7f8e6537bb9d1ec670e66f78d6cc39b",
-      "audioSha256": "890dd0f685b1a4114152f71ff9d2ed238b5d1d1e38009c1863e7a3f13aebe986",
-      "durationSeconds": 5.988
+      "audioHash": "9faad2304bc7d701e4e02cd93e2bd11ee8a22b855691fe85dfa958ba0cb3d367",
+      "audioSha256": "805a67182086d3f1b7a42a2edd9a77871e5540fd338d956414fba007a0b1e3a7",
+      "durationSeconds": 5.982
     },
     {
       "index": 2,
       "text": "動く画面を再現するとき、どこまで本物の操作を残しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "95a484790609869e7de5043df74d4e7ae2e369cae0f10e6962953b3893a93ff3",
-      "audioSha256": "c814b3af76b551e3400e7b4d7902ab721f76816a642b37b23611fa5a21aead75",
-      "durationSeconds": 5.27
+      "audioHash": "da4a9daa15129c8aeed51c3189465b8b1b91ce55a04edc745ed862f2751c07ff",
+      "audioSha256": "bb6c4c5d84d463ee4bd843a4393a642a345b63a170ef8ce4134cb43aa511064c",
+      "durationSeconds": 5.381
     },
     {
       "index": 3,
       "text": "一括最適化を逐次配分の比較に使うとき、どんな条件の違いがありますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "56b3d95717fceda0c876ed0679236c7408499348c9c03f8b917a495f19788b78",
-      "audioSha256": "55f659f1d0e2f15799ef22061c65397bdae10461dfa238f94ee39e9e4b3cd108",
-      "durationSeconds": 6.292
+      "audioHash": "ca4c2c864ce7bd44f49be70bd42d2fe7a60417d248b53b78fe3c39682d15e457",
+      "audioSha256": "5631088c3df13d058e080c17911debdacee79921737db1800486084014d1c52c",
+      "durationSeconds": 6.322
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:29.362Z"
+  "durationMeasuredAt": "2026-12-16T04:20:36.091Z"
 }

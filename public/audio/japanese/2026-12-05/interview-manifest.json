@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "generatedAt": "2026-12-14T10:09:10.141Z",
+  "generatedAt": "2026-12-16T04:19:50.154Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "広告配信の経路を減らすとき、変えてはいけない振る舞いをどう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "c2a6aa48621e14f2a1dfc92e3f678a3e3167c695d84f6570de578b4d10761fd2",
-      "audioSha256": "9d1dacc759f7b9e5cc72ea1f537d2656154def631d82a7822cc1adc6adbd5692",
-      "durationSeconds": 5.809
+      "audioHash": "7db03ebb24cbf8f6843f01da660337c12fac6b5b8ea6aa269f180f68c03523be",
+      "audioSha256": "6448f537aa9273022c5c532ebb6333524515e4533a2bba89b0f812faf8646d55",
+      "durationSeconds": 5.799
     },
     {
       "index": 1,
       "type": "answer",
       "text": "CMチャンネルでは、DBに保存した並びを読み、停止したCMは同じ尺の素材に差し替えます。VASTを作る部分は共通にして、新旧の出力と配信内容を並行して確認します。ただし、事例では差し替えた素材を同一性の比較から外しています。切り替え後は旧経路にトラフィックが残っていないことも確かめてから、gRPCの入口を閉じます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "2795c99c0b2029bfea20940d3ed9c5a0fbf6027d277197e0cbe80599abc33f21",
-      "audioSha256": "1536d07fbc6816455e8cad371845f9690ea9692418c18158f5cae055da4eeb36",
-      "durationSeconds": 26.584,
+      "audioHash": "11d90350ff4ce1629c8e765f16e87e6c6fa296686d3b1abda4d3f05fdf1496b5",
+      "audioSha256": "0400879a6ead541a59ace62b2d3c83dd4dfd5bd0eef6471072773b21625a5ed1",
+      "durationSeconds": 26.54,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "AIで判断の履歴を残しながら、開発者が古い仕様を参照するのをどう防ぎますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "f949fd4adcf01736ddacedb6625edc46fd26d7310cec647e78090f098cf91c1a",
-      "audioSha256": "efa989b140a9674bf9a69a87f4c0a901eb97bf5facedad254ae339fc7f424e2a",
-      "durationSeconds": 6.582
+      "audioHash": "3111315a98a88f2daeff41f96f1c35733532271ce13dcdee9eb4142e01c11cb7",
+      "audioSha256": "ed20d8656db1962d8d0d635e66279aa681c3d09bf3a0592ca65f4dbc207c3b20",
+      "durationSeconds": 6.4
     },
     {
       "index": 2,
       "type": "answer",
       "text": "Slackで決まった議論に印を付けて、DevinにNotionのADRを作らせます。日次で新しい決定を仕様書に反映して、現在の説明からその根拠へ飛べるようにします。ただし、古いADRと食い違うときは、AIの分類だけで廃止を決めません。担当者がどの決定を使うか確かめ、古い記録には適用されないことを追記します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "402b5f63caa40e9060eccd8af251e3f74cb4f039ba55cda2427894854eb9f814",
-      "audioSha256": "855acaaf90129b86e5e6732c667b036b00079fb8abfe5aecba5978cbef5f2234",
-      "durationSeconds": 24.439,
+      "audioHash": "1109915569e55c8348407d4b7224d04bb3d7491989a3b1ba4b051c23f277051b",
+      "audioSha256": "3c0607b2d40e58bf928d4945d7100ab2739b41e7ed18bbc4448cac9d16cb4dd5",
+      "durationSeconds": 24.581,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "複数のリポジトリで使うコーディングエージェントの指示を見直すなら、どこから始めますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "5735dde7b2633b0bfa34ec8167193a66d8930cdc43ccd7bbcaec0ef0ee15c995",
-      "audioSha256": "1f329e48236c8486625452775173b83e71c8963f092534766cf3410b4b3c1f8d",
-      "durationSeconds": 5.99
+      "audioHash": "95baf6a9c60c812ca055e3e1e6e4545f6830b945302fb5ace1e80e1158b88129",
+      "audioSha256": "bc23c2a08cc88354d8d96ebd0829eb036892cca25e1d0f36cd6ee828514e182f",
+      "durationSeconds": 6.217
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まず共通の手順を切り出して、データ処理など対象固有の条件は別に置きます。pstackの例のように、必要になった時に詳しい指示を渡し、evalで同じ課題の結果を比べます。ただし、記事は設計提案で、どの組織でも同じ効果が出るという測定はありません。実行記録を見て効かなくなった指示を削り、必要なテストは残します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "0ffc949d198037be472fddc61cf2f1f0c35f370eeba0fafe7a794704c795a5ed",
-      "audioSha256": "6db505ad8a6884cb86e791704af49286be05bea96e32c5335f3d9ac2358d65d8",
-      "durationSeconds": 25.423,
+      "audioHash": "79278cdd7d1c2386b4aaf717512953c3a5e6043ec55019551667a43a9fe717bf",
+      "audioSha256": "cef7dbd5890baad395fb1a5bf13c53107c35ce11da38e3d30c43fe75633bc349",
+      "durationSeconds": 25.26,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "Lambdaが前回のPostgreSQL接続を使おうとして失敗したとき、どのエラーを再試行しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "0d7a583ce86326b1039b9d00b57aeb53a8f47220aa07d857cca4bcb3ea663768",
-      "audioSha256": "839a9b1c0afba8a74d79d3f52153e2a3fc83ce548dbc284f4a41d292d2f04ea9",
-      "durationSeconds": 7.336
+      "audioHash": "c6a43f6f669410500437e0a9c87791cb8d8c8f0dfa7d59faed3ce8e1edd7aee5",
+      "audioSha256": "afe4458f4d808f468cfbce2706f776fff52afcbf913fd30e0622a52a1632ebc1",
+      "durationSeconds": 7.393
     },
     {
       "index": 4,
       "type": "answer",
       "text": "SQLSTATEの接続例外やECONNRESETなら、古い接続を捨ててつなぎ直します。記事では最初を含めて三回までにし、待ち時間にジッターを加えています。ただし、この例は読み取りです。書き込みは応答が消えても処理済みの場合があるので、同じ処理を二度行わない仕組みと、結果を照合する手順がそろってから再試行を考えます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "733c868d849c6621eb17a18eb26c8a5d05d94aa92436d9017e8b1d57bd80f6a8",
-      "audioSha256": "2cc0b1d3525316ae99bfc4ffaa47e43268cac5600326e3fdbabdf866f69e6c47",
-      "durationSeconds": 24.74,
+      "audioHash": "ff9b55fcc08fec86bb9b9ef5da9b94f38bb6790e00dd72f0cb6cee96a339fbcd",
+      "audioSha256": "793218f8ff2411b6616221748a63759b55b0d287d65da46b24a384345dfab384",
+      "durationSeconds": 24.79,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "CIのランナーを変えるとき、速くなった理由と費用の見方をどう説明しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "3360249948999d924463c028e1962b475f6072df246ae0d127d56b5d93f4df1e",
-      "audioSha256": "937b0b5e145014189922687c9ac8f4ffcc6835035ef6f21bd9916cab65c72ac3",
-      "durationSeconds": 6.361
+      "audioHash": "e74ef6f0ef38db52249d4fcfb3c3853e531d0b8217ea36fa8630828266e60b9a",
+      "audioSha256": "8bb7a2da3d2713c1e37e3a781b698f78c5df905edf3b10b733493cbbbe739644",
+      "durationSeconds": 6.322
     },
     {
       "index": 5,
       "type": "answer",
       "text": "同じFlutterのテストを、六並列のまま両方で三回ずつ動かします。Blacksmithの事例なら、全体の時間に加え、sticky diskを使った依存関係の準備と、テスト自体の時間を別々に見ます。ただし、月額には配布頻度や並列度を変えた影響も入っています。移行だけの費用差は、条件をそろえた試行の実行時間と単価から確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "6252b4478c1fbf4126d69cbfeee48df9aae7ef01980bf8a6b508c6cc64bc8260",
-      "audioSha256": "56ee1d623ced15af84abae0e7b31418a274bf6139900813ed86608dd7b2207e9",
-      "durationSeconds": 26.26,
+      "audioHash": "18c46b1b458f7023f9d569a3bdca91a0e48acd23ad8b02b155edcf4c6e227e40",
+      "audioSha256": "1cd346372823d07e475c43dc6bd478c74c4208438ad7aa4dc7e797366d0f8d38",
+      "durationSeconds": 26.697,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "広告IDを先に集めると、なぜバックグラウンド処理のメモリを抑えられますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "619272a9c4edbe129df199757d248b2206375a4d88850906ceccbe0aa79fb148",
-      "audioSha256": "3138e2098e422ea1ace7e90d4c1f1336451754800d721ab27cc4a4029a85c198",
-      "durationSeconds": 6.035
+      "audioHash": "ede7f8aa8a09bbf026cb7359ea3ac095b47cc9573e4a946ad816b95d1c708b8e",
+      "audioSha256": "b510e0736eb75aad25bc59efecbb05d3f1a7d3c7e566632cc5f9b58b94cda49c",
+      "durationSeconds": 5.982
     },
     {
       "index": 2,
       "text": "現在の仕様が変わったとき、作業の自動化に入れる指示はどう更新しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "07be3551d72a6d384a8bf70ab7c8f984abaf3971888f34c606d9eb615549dd4f",
-      "audioSha256": "0394605ab1f5b50680022838ea2d4f0cbc7a86cd3157d651306166b423a5b214",
-      "durationSeconds": 5.909
+      "audioHash": "2af3a61ea5237d55825e8349910d3d85219c9dabda8f975c2363023e97293ac5",
+      "audioSha256": "3976c8234680dcfe233f7adcc76f39053eae9f75d589df78ded8409ac89eae35",
+      "durationSeconds": 6.06
     },
     {
       "index": 3,
       "text": "書き込みの途中で接続が切れたとき、関数内で単純にやり直すと何が起きますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "a3370497f4b2e683a87e00107ef8dd4aa51b05a1029abd1cc80014ad2ae1d5cb",
-      "audioSha256": "e7aa11c74bd499f76c59e14375edb8da4d7e432448d3ce4a56953b3ba7515cbb",
-      "durationSeconds": 6.629
+      "audioHash": "94a05f921dbff6f7d654fbe8a2644a61b09ae8ba8d0f90204cb8352821d37af3",
+      "audioSha256": "f74ed22d2abf938fd9372a6a5a2e76da97e93b5ff378437913180fdd7eb82743",
+      "durationSeconds": 6.583
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:31.114Z"
+  "durationMeasuredAt": "2026-12-16T04:20:37.430Z"
 }

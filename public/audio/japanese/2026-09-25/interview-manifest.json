@@ -1,6 +1,6 @@
 {
   "date": "2026-09-25",
-  "generatedAt": "2026-12-14T08:42:48.213Z",
+  "generatedAt": "2026-12-16T04:19:50.077Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "Project Suncatcherの軌道上試験を、本番AIインフラの評価にどう生かしますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "f4762a5272d51e9453e6b7c2eaa836430cbbfc3eaa94b5f536136b71d44925aa",
-      "audioSha256": "0b4b5f5bcf3d54e0a1ca79a5ba45b8b86ee8d548d45989182716b2a8b8ce25d3",
-      "durationSeconds": 5.931
+      "audioHash": "3317d0429b8e8dca384bb7feff27a725c4032ad4a08d54e653d9081a49aa09bf",
+      "audioSha256": "722a126252e3d6bb989ce69b6c4cc105c95af0f993d25a4aba741b0b659ada97",
+      "durationSeconds": 6.087
     },
     {
       "index": 1,
       "type": "answer",
       "text": "地上試験が通ったことと、実環境で安定運用できることを分けて考えます。Project SuncatcherではTPU搭載衛星をFalcon 9で打ち上げ、最大10G、部品では50～100Gの加速度や真空中の冷却を確かめます。PoCでは正常系だけでなく、実環境の温度、振動、通信、復旧条件まで段階的に検証します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "1430b24f7ea2a43063f0d7f2baf2b60bc1bac8a83678df6742cfa1d196250ba3",
-      "audioSha256": "8f496b3bd4d188c059d04357bf9bd399898608fe354779d088d541b23aca666a",
-      "durationSeconds": 25.597,
+      "audioHash": "da6b4ff6029abe8b929eb8b84287561164e3f4122af2033efcfaad8dc7545722",
+      "audioSha256": "b33f581efd252e8d1b38a776465987f877c9a49b44ce3c901a497aa19c198533",
+      "durationSeconds": 25.26,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "生成音声を企業サービスへ組み込むとき、Gemini 3.8 Flash TTSから何を確認しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "dc54863c25ce37019579d92275ac303872983fd5099dfb746ba15f9dc3e505ed",
-      "audioSha256": "44d4b4a18afdc2e619f6fc3800986b4605e2c7c44e9003acb74c904012380bd3",
-      "durationSeconds": 7.499
+      "audioHash": "af8dbfb7b438d600f305cd80e91db006eee393807b28fbc03b77d72e479bc918",
+      "audioSha256": "e7a11aac9a49ea7d798298301edb249e55ddd4edfb2f62612820b25abd2177c2",
+      "durationSeconds": 7.576
     },
     {
       "index": 2,
       "type": "answer",
       "text": "品質だけでなく、権利と再現性を先に確認します。Gemini 3.8 Flash TTSは130言語に対応し、30秒の音声からVoice Replicationもできますが、本人または利用権を持つ声に限られ、口頭同意録音と話者一致確認が必要です。料金条件も期限があるため、長期運用では同意管理とコスト改定を設計に入れます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "98ae9f840f137f33fb196d8fda3e2d140826519669b7338cda7e5c3a8b11207f",
-      "audioSha256": "05cd6c6b6ed0ac3863afe42959f5c1338daa76030e45d1aa6e58fbad5560a831",
-      "durationSeconds": 25.861,
+      "audioHash": "dc167f3b1e5070eb23c7b6df6131730a2bac260216f8e4499a8d9ffefd6b3a00",
+      "audioSha256": "a96bab7916b32a5d4009adddb755a143479df4b3d8ac0a1d20f8d74bd6019767",
+      "durationSeconds": 25.966,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "Gemini Notebookのような社内AIを導入するとき、検索精度以外に何を設計しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "adde91ff98ab2e9cdb21a8eeb3c4e4c36e9dc5dc78e021a82e6c4ed217892b07",
-      "audioSha256": "46c0e8b6e64405637a279de7f67cc455169d4d4a13e1948bd78ee7b28c3ad15b",
-      "durationSeconds": 6.768
+      "audioHash": "1e77b9b4a419e76e3a4f47783648f9895a4b16ab92df701e0fee914078abbf82",
+      "audioSha256": "01202496e0c51e0f181a8b275f80f8608155fe4a993ff69183200747478fb6f8",
+      "durationSeconds": 6.844
     },
     {
       "index": 3,
       "type": "answer",
       "text": "既存業務への組み込み方と運用条件を設計します。Gemini Notebookは複数資料の要約や関係整理に使えますが、秋田県や札幌市の事例では、既存システムとの兼ね合い、セキュリティ、職員の利用環境も重要です。導入時は対象資料、権限、更新責任、誤答時の確認経路を決め、便利な検索画面だけで終わらせません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "7469115a1c07953c0d05f86533c062bf7460bebcb7d0f934a268980bb0e92637",
-      "audioSha256": "b45956ed6bfe1af440b9eee24c8a7a3bb2cdd5a1a590ac607da05fd9dced8a0b",
-      "durationSeconds": 25.784,
+      "audioHash": "0be5defb5e658d233db4672644d9b76672ae76958eeda962d4fe2a49a10c2390",
+      "audioSha256": "fea5912ac3afdacbb2e4eaeda26b6717cbc072032138f6ee2f7c4f4d94e4e516",
+      "durationSeconds": 25.914,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "ClaudeのGmailコネクタを業務で使う場合、どの操作を自動化し、どこに人の確認を残しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "e0391bd6a1743c44e7134b163652146b447f222cb557cf0822aab8cb0621ef4d",
-      "audioSha256": "79f86799909114a0592bfe783502fe005bdf592b2386052acd281cd117100f77",
-      "durationSeconds": 7.778
+      "audioHash": "786c128386545eccdbc5662c59546f9f7f77be2ea1054b5e6402ffc4f57ecbc2",
+      "audioSha256": "3413059d69e890da1c45a2616781dae9c7a1489b3cbe7083d942589355c8bc3f",
+      "durationSeconds": 7.785
     },
     {
       "index": 4,
       "type": "answer",
       "text": "検索や要約、返信の下書きまでは自動化しやすいです。ただし、最終送信は別のリスクとして扱います。Gmailコネクタではメール検索から返信下書き作成まで一貫して指示できますが、記事は誤送信を防ぐ安全運用も重視しています。私は宛先、添付、機密情報、最終送信だけは確認点として残し、エラー時に操作履歴を追えるようにします。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "026941e0a6debeac1a18fb834220a7b6fb09b79b542e357eef5a0200f243f399",
-      "audioSha256": "51ce898515f3629a6bddbe92b01d757e75645300f50a7908bfa7e627966efe94",
-      "durationSeconds": 28.119,
+      "audioHash": "d385cf4608c25ac30aee49b092164811462a0b86da5ac51edcd8074e469b4346",
+      "audioSha256": "e5e79b9911808cc6af7eb652e2ba5f84df6aa53d8c73c5aec2cc287e2f14353d",
+      "durationSeconds": 27.794,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "フィジカルAIを企業が評価するとき、通常のソフトウェアAIと何が違いますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "bba4b55a880ee247ffdfcfc2aa25cf5c8a97af704c3528c83c82d6b90b348df8",
-      "audioSha256": "c52fe8ae5b3bcef180379123bf28fed46b3768a71251af61cc100a45380eeb03",
-      "durationSeconds": 6.187
+      "audioHash": "01e7b63bb12ee9bd6de2576cc40912b989c37f8fb805654c052b0afeba557494",
+      "audioSha256": "cff694e131977cbea58bfd5e17b589857d76678f0e5a80ea61b2a7cbeb24adc6",
+      "durationSeconds": 6.191
     },
     {
       "index": 5,
       "type": "answer",
       "text": "モデル精度だけでなく、物理環境での安全性と失敗時の影響まで評価する必要があります。Gartnerが紹介するフィジカルAIは知能と物理的実体を結び付ける考え方で、2035年の見通しも示しています。ただし将来予測は確定事実ではないため、導入判断ではセンサー、制御、停止条件、人への影響を個別に検証します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "b7adbe4e489f27677fa4e31c0909dfc2be09a2686c54ea1bb52c5a1f05bf19ad",
-      "audioSha256": "8c9bb4eec45e87fba727fd65f14450608e61f17346e61b33a7d0bdada4027d5a",
-      "durationSeconds": 26.783,
+      "audioHash": "5f3a54d7dbc68d276bb2378b7a35a85b68b334162f36e8feb92e8a74eb132b16",
+      "audioSha256": "9324b43d92ed57b35b64b2d42ad851bf134260f16f157d33a0649c2116032335",
+      "durationSeconds": 26.619,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "Project Suncatcherで、地上試験だけでは足りない理由は何ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "f518fbff14f3939110deadf0ea4c2238f8611e6b7a138cc1aa21699bd3b7c0ca",
-      "audioSha256": "ccbc7f994ee75131701e211a55aa42166ecd0655edc6cc63693036062a202a12",
-      "durationSeconds": 5.072
+      "audioHash": "c8c05a8159c6c76e856585bd8f9fec85b2a06e59a26f237f5513251e7c40c9b5",
+      "audioSha256": "5888c2702f5913b27abdfa58179e9fbcd416497e3869ca16a452945d4647ed5b",
+      "durationSeconds": 5.016
     },
     {
       "index": 2,
       "text": "Voice Replicationを使う前に確認する二つの条件は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "e2e98af928a051f75a1e5754e256332d8870a2f355a0aca46fd3d553c0e2c9f0",
-      "audioSha256": "ea9fe2d10490e129d02df15a509f75745188d7dfe4fe55d04d55a36831909569",
-      "durationSeconds": 4.98
+      "audioHash": "02f81ddc2e09339e8cc49b8718111ae9766775a5a81763a6e440b78b33a77d4c",
+      "audioSha256": "29de1e853a849a73b32b04d4e6d21caaa4deb89ed76bfd1367455289ff3adda0",
+      "durationSeconds": 5.042
     },
     {
       "index": 3,
       "text": "メールAIで送信前に人が確認すべき項目は何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "2b31409341d39978020b8605590edc5cb5cb739f8741f602af0cbe5d414f4ca8",
-      "audioSha256": "3ac76ba83bef8314796e1f5d1611c8b1b78e449c0df53ff6d992ce6813206854",
-      "durationSeconds": 4.712
+      "audioHash": "063e01d079efdcb87bd845addc2e9439654e71c2e68aaa2619b1f19fac8469ca",
+      "audioSha256": "3c67a0e31c1cd66f1da839740896cc3f7f77dea27c883a91c43ed53e2eefd172",
+      "durationSeconds": 4.728
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:48.080Z"
+  "durationMeasuredAt": "2026-12-16T04:20:08.066Z"
 }

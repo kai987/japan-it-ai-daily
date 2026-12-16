@@ -1,6 +1,6 @@
 {
   "date": "2026-09-13",
-  "generatedAt": "2026-12-14T10:26:48.292Z",
+  "generatedAt": "2026-12-16T04:19:50.065Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:41.070Z",
+  "durationMeasuredAt": "2026-12-16T04:20:03.851Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "Sakana Fuguのような複数モデル統合基盤を企業で採用する場合、何を評価しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "40aea48d9615b95359f7c18d6ec6d44f43e8a533b1e49bbe2b88e590a4b3a83c",
-      "durationSeconds": 6.651,
-      "audioSha256": "50c208b788cb97b39b5df967394755fbe07a641ba841a4e522678698e67dd2db"
+      "audioHash": "96a1d1f2fc7a309ba5af5acb613982874accff23a590607aea4058446eca4912",
+      "durationSeconds": 6.531,
+      "audioSha256": "db4236b56e060e7a00891ccd5e0aab89232dad63ea3f8d5bae582b2a82b46a0a"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "単一Benchmarkだけでなく、Routing後の品質とTask単位の総Costを見ます。Fugu Ultra v2はDeepSWEなど一部指標でGPT-6 AstraやFable 5.1超えをうたいながら、その3モデルを連携先に含まず、Fugu Maxは出力6ドル/100万Tokenです。ただしVendor評価なので、自社TaskでRouting先、Latency、再現性を測ります。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "c15e517cd540f4d838cafe9ffc613dcb62b62602ba2fe8cc62b663f70090a4fb",
-      "durationSeconds": 27.423,
+      "audioHash": "52885ea665d78381fb0c5f6f1dd9b88b63297af9686c008242fba2baa83bb40c",
+      "durationSeconds": 27.35,
       "durationStatus": "ideal",
-      "audioSha256": "12f7fd27af286f0e0e9a082ab13a3516aa13dfdb2bafc1cdcfc87f87a300bf9c"
+      "audioSha256": "fb4f19c7f95068a31ed8eff4405ade554ef4fa590f551323660d6bc3ef4be8ae"
     },
     {
       "index": 2,
       "type": "question",
       "text": "社内RAGの精度が上がらない場合、Model変更の前に何を見直しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "55c1cb90e77f50807b3eebbb2c4e5dd3482092db37bfded35c8f17d0a3dba073",
-      "durationSeconds": 5.606,
-      "audioSha256": "dca7f110bf02ac769739fc7da3138a2e29689a82f8a44a8ff2da4c91cb3d0266"
+      "audioHash": "7062ef7e0127ca153c3bafc95494ea32ccdb3c5112ad76c82fd8569b3eb26d13",
+      "durationSeconds": 5.616,
+      "audioSha256": "fa669029fe9ad56bf6d077de487f40e69f3162be9288d0b5d5d4cf96aa3bb473"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まず検索対象のDocument Qualityを直します。NTTドコモソリューションズでは、主語や述語を省く「パワポ文書」と0.6版・0.7版のFile乱立がRAGの判断を難しくしたため、日報・週報をText中心へ変えました。現在はIT運用の約30％をAgentへ任せていますが、ただし70％は目標値なので、WhyとOutcomeを先に定義して効果を測ります。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "07e1bb8e8acb6e5a97bf9bdf2de19fc4899e953c8d904b0d161d6be28faf246f",
-      "durationSeconds": 29.516,
+      "audioHash": "da1189d7f94449453453e475e30c4dcdd716d100a4616310e6061d1a3accf56a",
+      "durationSeconds": 29.466,
       "durationStatus": "ideal",
-      "audioSha256": "40b6bf2095cac7d67a3f4b8a98875d8555183b55ad4584739f69f70a9a1c00ce"
+      "audioSha256": "c66beccfed4b463c12bb6bf43293ae1534a8369c21cce3863a6e20f2c19a034f"
     },
     {
       "index": 3,
       "type": "question",
       "text": "フィジカルAI用の学習Dataを本番品質へ近づけるには、何を設計しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "b16c51afb85853ea165a2cb0bb1190055dbb18267bb737ad6a945de76c989433",
-      "durationSeconds": 6.118,
-      "audioSha256": "955daa99a6f315564802eca72b2f0178e30f1c38fbc718fa09e63d68b147bb2e"
+      "audioHash": "400ec36c48c85aca64989c77f3051ab9d079be3ee4b0e105f8ec653fdad3349c",
+      "durationSeconds": 6.165,
+      "audioSha256": "b1580a1f6c846839959ab80085e5fb913a6626a3fc4f84b3b7a9132114dfc036"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "成功例だけでなく、復旧可能な失敗もDatasetへ残します。J-HRTI関東データファクトリーでは35台のHumanoidをVR操作し、頭部と両手首の3 Camera映像へAction Labelを付け、落下しても掴み直せる失敗は教材化します。ただし50台計画は建物制約で35台運用になっており、全国10拠点や産業特化Modelは今後の計画です。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9539ce150cd94b14ecfcb0d03b14cc13552570b27bcb295e59209ca78ffd1075",
-      "durationSeconds": 27.768,
+      "audioHash": "a1d94b90b94857a3e3d54d88dc364c78370e48faf5b3c624580832e4f07f03ba",
+      "durationSeconds": 28.134,
       "durationStatus": "ideal",
-      "audioSha256": "192f6b1bf831fa50c35f9401b77d0cd3f0e3154a57eeadd2eb7f8721e417da1f"
+      "audioSha256": "63b92b9fad445b76e7b2ae4d292f2f05e394f8f602bff6e201cca3ea3c5ab11f"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AWS Transform for .NETをCIやAgentから自動実行するとき、どこをGateにしますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "261fe7179240db117e44adb2ad6cb9a4c0b257ce217f67a56689485eb14a6419",
-      "durationSeconds": 7.731,
-      "audioSha256": "7292429f2c723d4ceba55679df83233334ae4e0b9e8f7d3420c86054448dca37"
+      "audioHash": "b0ad37b38be1e3e4db084c43cdf4b452f33ec1d5e741a6596ba6bbdae98db7a8",
+      "durationSeconds": 7.785,
+      "audioSha256": "f6b163c81e16bed50a20ff4e572abbc94cdbb3556e80f79807e4d37aeb3d1c6d"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "CLI化してもTrustとValidationを分けます。記事ではatx custom def execに-xと-tを付け、AWS/dotnet-modernizationでnet48の小規模Appをnet10.0へ変換し、dotnet buildとGit Commitまで自動化しました。ただし-tは全Toolを信頼し、著者も変換Codeの妥当性は未評価なので、大規模SolutionではTestとReviewを別Gateにします。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "45a5f34fa59e1892c24bb06576225b6326b384a2da17cb829ce4a228d7a7f773",
-      "durationSeconds": 29.537,
+      "audioHash": "8fada850cd568cd94c81fb50cbb5ad04cb8d2629ae7738116fdb08782c3e5882",
+      "durationSeconds": 29.283,
       "durationStatus": "ideal",
-      "audioSha256": "0a744d26da28857dff1118bd537534109f86677d16699f64073a000ba11f56cc"
+      "audioSha256": "bc8b575b9c73d51b1c6b9a726bddeeec742612db8896d5522460cd3735a7b064"
     },
     {
       "index": 5,
       "type": "question",
       "text": "AI生成レシートのように見た目だけでは偽造を判別しにくい場合、経費精算をどう設計しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "76ce4f351ca533dec0aff719e98c6901c1a5c9f09ec71811b8af96ee78ba2544",
-      "durationSeconds": 7.452,
-      "audioSha256": "3379da415df74a46472290be42150a602c22294000d2cacaf7fb5601e31b86d7"
+      "audioHash": "bf0ab4de2115342b0fb36840c4507880e98d3148686a4c1771efa2a6d41eb85b",
+      "durationSeconds": 7.367,
+      "audioSha256": "7ea4cdc110ba3a7953c28eb5e2f57c8a9f26d2be7943831d00be53f9e614e9a1"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "画像判定を唯一のEvidenceにせず、支払いDataとの照合を主軸にします。マネーフォワード クラウド経費はコーポレートカードや外部Serviceの決済Dataを併用し、領収書だけで精算しない仕組みを取っています。ChatGPT Images 2.5の生成物は見た目で判別しにくいため、ただしAI検知機能は検討段階で、原本の抜き打ち確認も残します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "e5cc5c44c88399ec742f9e018c6dabcce5cf05f12c5a13260f7ab3b6d7293d5d",
-      "durationSeconds": 26.191,
+      "audioHash": "f8ce8ab2c0245106dfef1f2d59668d78acac9b2af8c30c6705355bba8593fa79",
+      "durationSeconds": 26.201,
       "durationStatus": "ideal",
-      "audioSha256": "11f1a7224d3031f09b4e2d8b92781717eb2e30ce9f0522c077e586bb32320bb7"
+      "audioSha256": "1654ba7386c603b2f18e3277dc59fc3e68382184498bbe977ca506434b57b414"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "Multi-model Routerを導入するとき、Model単価以外に何を測りますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "c21ed87462fdb64b7ccb64cd3e6ebf14d53ea59cb3b6be5a83c0dfd4875eb30b",
-      "durationSeconds": 5.558,
-      "audioSha256": "c19482cc60702442d09fd7d725d3939faacd75d5452cd4787a223a9c9448c841"
+      "audioHash": "a6180cfe545b43781405f62aeeea5eb8ad2bea2280cb93cb2fe462714eb9521e",
+      "durationSeconds": 5.564,
+      "audioSha256": "a31536b9998287fd4a07602fc6e670c54b5fecf6a0a6e2c8a1183b9e22e7c1f9"
     },
     {
       "index": 2,
       "text": "RAGの回答精度が低いとき、Model変更より先に確認すべきことは何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "a5abf04ba4e0a425301abbdc56a2a94401f5a60db544638eabb4f30f177909bd",
-      "durationSeconds": 6.234,
-      "audioSha256": "14085744b9998474dd63e461395f6b723362f8a16466d701310f5e4e3df548c5"
+      "audioHash": "f95705f3870bcdd5fc3eada5a49cff21bcd72bfac8f07bbd5111a967ae679075",
+      "durationSeconds": 6.296,
+      "audioSha256": "9d2df55b1cd34c0c2a257d6dfd5b05e273d3af508f7a297c6249af4caa82989d"
     },
     {
       "index": 3,
       "text": "AI生成Artifactの見た目が本物と区別しにくい場合、どう検証しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "d23992ad418e2c758333dae0ddfcb5536bb5f5d62a4d9d8e0f2ff2871cd86cdd",
-      "durationSeconds": 6.036,
-      "audioSha256": "fb69488120bc2e1d186706fd09ae4f934ca3e922a3061d9de8bc21db1d356f54"
+      "audioHash": "365f40a8a5e217ed6475d3052c895f2905e7d66fffd339f0d5e9296672a960a6",
+      "durationSeconds": 6.034,
+      "audioSha256": "126f801cabc4024a969ce3b1f4dfb05fd9a19ad766079258a359b7aadda8eb0b"
     }
   ]
 }

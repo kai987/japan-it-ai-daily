@@ -1,6 +1,6 @@
 {
   "date": "2026-09-08",
-  "generatedAt": "2026-12-14T10:25:44.401Z",
+  "generatedAt": "2026-12-16T04:19:50.060Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:38.208Z",
+  "durationMeasuredAt": "2026-12-16T04:20:01.922Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "共有APIキーでAI Gatewayを運用する場合、どこに問題があると思いますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "db948d95daf9d46264302ceb1272257c8cafd3c57bae3630e50bb82fcd5422f8",
-      "durationSeconds": 6.094,
-      "audioSha256": "13a98334e627b7596868d1f607209007160b26a8c2ff99782fef264f8ed6a868"
+      "audioHash": "e1e7e72013aa6d4ba992d2d63c5575bbce5d25e204f96dbb2e0d9b4b980ba7ee",
+      "durationSeconds": 6.06,
+      "audioSha256": "69ee83e55f81f233730129e8284db53dab1d6d6aea912175ed08b23b21d52bfa"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "本番では共有APIキーのままAI Gatewayへ集約するだけでは不十分です。Identity-Aware AI GatewayでCloudflare Accessの確認済みIDを各Requestへひも付け、User Insightsで利用額の急増や通常パターンからの逸脱を追います。ただし全Trafficを一元化しても、Data分類やRate Limitの基準は自社Policyとして別に設計します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "aec77a1fd6e9598af12cf67fb2bcc0cfc2756b9b8bc52302d25ab0a000d63051",
-      "durationSeconds": 25.889,
+      "audioHash": "d8fe5287f284f65b0520cbbaecedc8ef18fbf3c42ea6ba5c3b3cf213111c3435",
+      "durationSeconds": 25.887,
       "durationStatus": "ideal",
-      "audioSha256": "e80dccbf23e3c27b0921df73e66d9215ff42ec42a2c9e65c186884182bc8dbfe"
+      "audioSha256": "f97c2789d1d92a335b5917852c0f7f3dc1907c99ff685caf0cdc9807930e646f"
     },
     {
       "index": 2,
       "type": "question",
       "text": "AI生成コードをSecurity Reviewするとき、通常のTest以外に何を確認しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "b3e9461a83c55f4600e8349d356f8dcaa4a376448d6b55bc7c59563dc777a394",
-      "durationSeconds": 6.291,
-      "audioSha256": "d85053f73fa22b031dd7f42d42e84eb6c59b4977812664dfb9d2c4504d234c37"
+      "audioHash": "f41268fdc56ea45f192711e56cc34e2ffcb75694d3764b49e79fa858275e5427",
+      "durationSeconds": 6.374,
+      "audioSha256": "82ee009ed2a12f317cb8b889a84dfa12a8c95d23e903b06a10da54c26ac98b01"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "AI生成Codeでは、Testが通るだけで安全とは判断しません。存在しないPackage名を先回り登録するslopsquattingや、CVE-2025-53773のようにREADMEやComment経由でAgentへPrompt Injectionする経路をReview対象にします。一方で2021年のCopilot調査は現行ModelのBenchmarkではないため、現在のCodeでSecurity Scanします。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "e71ad58c7d5012e1be26eea3eaaea8d1a83cb5bdcbd783e49cb208e52edc1c2f",
-      "durationSeconds": 28.385,
+      "audioHash": "be5cbeda0297692dbcd068fe50cc6ccd06aae5b5a174de446844131eac6e8fa2",
+      "durationSeconds": 28.238,
       "durationStatus": "ideal",
-      "audioSha256": "51ee7c0445d2ace7d07240de116a83f44df742c20e3dc5cb7d62357339b37843"
+      "audioSha256": "c7e5f9849f27df4b8d3a5aebef246843cdf63144e5adbb68d3e11a0955bcea9d"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Long-term Memoryを持つAI Agentでは、保存以外にどのようなLifecycleを設計しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "e13ecc5d6d9bbb759e6c9f5a18435be408d92cebf818da4ac654cc66fe41f68c",
-      "durationSeconds": 7.334,
-      "audioSha256": "1124318b2008c7c6cd7446ac5721c7d0799ab753f9068f3dc1e64c1d9340544e"
+      "audioHash": "8f7f2c99f9b1c8f8183c2ca1bf61e8fc3ef011413884e0f3cee4cdba0120b71c",
+      "durationSeconds": 7.445,
+      "audioSha256": "7f947f40e674ce08d050e180993e9720cdf61fb18ac098e541f3c6babd9d482f"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "長期Memoryでは、覚える量より訂正・検査・削除のLifecycleを重視します。公開RecipeではSQLite Ledgerに人間の訂正を残し、memory_check.pyでunindexedやbroken-linkなど6種類の構造異常を検出しました。ただし構造を保った誤情報は通るため、Sourceとの照合を別Gateにし、7日保持の試験値も実運用の推奨値とは扱いません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "eef482e4b705bb1048ecee86bfed6651cabe8fcdc56d18a2b7291ed7f2f8a96a",
-      "durationSeconds": 26.978,
+      "audioHash": "eeab859498de679f1e52b4ce648b1291edd4aff5bebc074a4dcf93e52412c84c",
+      "durationSeconds": 26.828,
       "durationStatus": "ideal",
-      "audioSha256": "e800fc13fd56586f7e48ce442979183ce544b8d8d900bbd96e00c13db298249b"
+      "audioSha256": "481157046df165b8745f2aefa9f4e7d07bdd97b00a9eaf77109b278c3ab50435"
     },
     {
       "index": 4,
       "type": "question",
       "text": "Figma Makeで生成したUIをClaude Codeへ引き継ぐとき、何を整備しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "36ed38e8b1880f7395a8705ff4da11c83bfadc2797d15f23e6a57b90376775f6",
-      "durationSeconds": 5.943,
-      "audioSha256": "6737919d1e7bac74c394daa8354d66b008accaf3a09800b59c5a4dcdcfe85eb3"
+      "audioHash": "369a7a9088e436bdfb74744fd9b8975ade28dc530e7d8b0b4fb1ed6dd0d8061d",
+      "durationSeconds": 6.06,
+      "audioSha256": "419655b3136b46ac42a483490201b5f3773f497cab125b9f18f277ae5bf0be7c"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Figma Makeの出力をそのまま本番Codeにはしません。記事ではGitHub経由でdesign/prototype/をSnapshotとして残し、atomic design、Design Token、Ask Humanを整えてClaude Codeへ渡しています。引き継ぎ直後は機能追加よりDRY化を優先します。ただし画面が完成しても認証や永続化が未確定なら止まるため、READMEの未決事項は人間が判断します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "822ea1ef30851b0e3ef17b3d1c5acfb3cbd9521719dcd7810f5b0aeeed4aa738",
-      "durationSeconds": 28.279,
+      "audioHash": "230a1ae7321480fd306acb360941c0f6a7e3472fb4771796e18c46352c810e20",
+      "durationSeconds": 28.578,
       "durationStatus": "ideal",
-      "audioSha256": "b7a922751b5c2b16f17868932dbff28e285756a3777ddfdbebc87246012669fd"
+      "audioSha256": "df06805c90f2e6d14867ec9c3ef534203610b4db794f7f73b37d78bb5c93e5a8"
     },
     {
       "index": 5,
       "type": "question",
       "text": "企業で営業AI Agentを育てる前に、Dataと業務Processをどう整えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "fa9a0cd62c610c47b231eea1d9544c171defe36d9fcecca484d75685011d7a98",
-      "durationSeconds": 6.756,
-      "audioSha256": "fd67eb99808a729b8eee4487d06fc454940604f70f93d32b449e5244290895aa"
+      "audioHash": "3310f2368390fdca67ad1ab1ed364d6478a0a83d99f0e382ea462e63caa221fc",
+      "durationSeconds": 6.766,
+      "audioSha256": "a0e403aff2f6fae18f58557e225ee1268b48cf5005038e503b3d1cbd14d7f207"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "AI導入前に仕事とDataを標準化します。富士通の営業部門では約5000人、関係部署まで含め約7300人の依頼をAsanaへ集約し、重複や滞留を可視化しました。その上で会話Logを組織知として蓄積しAI Agentへつなげています。ただし担当者ごとにPriorityの定義が違えばDataも揺れるため、KPIとMasterの軸を先にそろえます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "d13d21c02f8ca993e53bd35f45fd87fc6731ade404f436822f1289b3803442b0",
-      "durationSeconds": 28.292,
+      "audioHash": "5b03c726ee8abdf8aaba51bf6e57fe909cf13f96a5670fedeed0d5a7b976ef57",
+      "durationSeconds": 28.343,
       "durationStatus": "ideal",
-      "audioSha256": "dbb3ef61a3d0f4fd9952906b6be89365b8c70211f9e17676f19c31dd1fe8ca64"
+      "audioSha256": "b21a6c6dc03630a72413f94e140e8aa04f61228bb2f31c1565f0d83ef5a8d675"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AI Gatewayで共有APIキーを使い続けるRiskは何ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "2e686a5c00c09c9106529a2daffa7f87b90cd4f6579cc7b9f9188d7a2d5d035d",
-      "durationSeconds": 5.119,
-      "audioSha256": "d37fa7e8ea6540ae7ee6cf3bb7e4a073adf662d0dcb7d179edf3773dce680222"
+      "audioHash": "2e8d8a026161e86045036912a932f7c6b0233e09609ca87632d7253718a91814",
+      "durationSeconds": 4.989,
+      "audioSha256": "778dcbc9ff0d6bb078f37edaf1d97dbe8a7562dc918f06166df8a4c50d59c4fa"
     },
     {
       "index": 2,
       "text": "AI Coding時代のSupply Chain Securityで追加すべきCheckは何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "13a86a8777617c85ed78aa58bd3748c7c087838b2c9133123507a8024b2f8850",
-      "durationSeconds": 5.375,
-      "audioSha256": "4bc7ee5864a6919f287c28cf5a91212b6d7d2a0615198fef372d68db828da1ed"
+      "audioHash": "2f68022d3c6cc561c4f99d57228867432a8146e864409f664eff870fb3d774b8",
+      "durationSeconds": 5.381,
+      "audioSha256": "e8a3164b355c8c3848940a13828ef8632143c91c6412501956af8d18341c607a"
     },
     {
       "index": 3,
       "text": "Long-term Memoryで「構造Checkに通った」だけでは不十分なのはなぜですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "507c597c2767b18ff0bcf9352e349f41545595d821ea4d791312f4e6636db347",
-      "durationSeconds": 5.616,
-      "audioSha256": "7c5eda294f131cac3049b115917f49f9dd941147af5eb17d78940c48dcc9326b"
+      "audioHash": "860726ccffd9e16361180b3bdf118ee183efde864845e37b6e615977fd59c44a",
+      "durationSeconds": 5.695,
+      "audioSha256": "ee5903d7a3fccf72ce76c5f25d852ed844582bac07527da4ef65ae839535971d"
     }
   ]
 }

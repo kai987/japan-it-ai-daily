@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generatedAt": "2026-12-14T10:14:51.713Z",
+  "generatedAt": "2026-12-16T04:19:50.160Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "ブラウザーの中で、異なる種類のプログラムをどう共存させていますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "e3c25205a35eff855577123a5a749356737ed137bdba9a8aa2843919791ea003",
-      "audioSha256": "236ddc03eac9090341cd60b28152964da8955abf57d89900841eb15580f31218",
-      "durationSeconds": 5.386
+      "audioHash": "81ba805c4ee85e65a600a010a156896d0f633b61240c3d7ffee247b96ef51ea4",
+      "audioSha256": "877f232624fa52a76fb1bd07195de2c9c12a9927d593eec382156d4e6b047041",
+      "durationSeconds": 5.46
     },
     {
       "index": 1,
       "type": "answer",
       "text": "プロゲートの環境では、プログラムを一つずつウェブワーカーで動かします。普通のワズム版も、ブリンクで動かすエックス八六版も、ファイルやソケットは同じカーネルに頼るので、互いにデータを渡せます。ただし、記事で速さを比べたのはノードとパイソンのループなので、すべての処理が同じ割合で速くなるとは考えません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "29111e33dae1d8713fa1e1b00f6d41b9f843bf63b9175eb502ff2eb1cf9d8e35",
-      "audioSha256": "a323360e8bf8b6863139c20f8debc4be988d2198aba4010c617d86a884bdfad4",
-      "durationSeconds": 23.08,
+      "audioHash": "c707c8625606879e1d7ae3e38b510c458839232440f6e115e459b52e615ed584",
+      "audioSha256": "f36eaa84e3c8a68e3c130ec0ef8cb3ea996cb65ec47822548b61ac62e7e78d50",
+      "durationSeconds": 23.301,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "設定画面の同時編集で、先に保存した人の変更をどう守りますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "360aea948ccc544e8d386a5b83cb3af754e23d1b46cf022bde770f6bbebc2080",
-      "audioSha256": "3dae701eec5ea9e87cef6eadea7250a3d0c0d1ebb5ab18ac2e363b9e4bf4195f",
-      "durationSeconds": 5.595
+      "audioHash": "203f4443fe178fc5f51c1ace4cc16bd7267c041b91533974d73a7cafc847e156",
+      "audioSha256": "854fae934fbb0bb0b7a0f1886bf74474c03e87ee4f610e2e0e793ee1971ba2e9",
+      "durationSeconds": 5.616
     },
     {
       "index": 2,
       "type": "answer",
       "text": "利用者が画面を開いたときの値と、編集後の値を両方送ります。サーバーは保存時にデータベースの今の値も読み、片方だけの変更なら残します。順不同のリストは追加と削除を今の値へ反映できます。ただし、両方が別の数値に変えたり、合成後に選べる数を超えたりしたら、書き込まずに利用者へ知らせます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "192bbbea0cf8668bfcc4b53c6df9e9e15fa866db6f9539d1d0500d6080b8bfa9",
-      "audioSha256": "478574632232f3c5df5bc5852f2183a371580a273a657eee8c51434b2523958d",
-      "durationSeconds": 24.433,
+      "audioHash": "aa2a8a17a4e39180c82e5dfaab0633f8968efc75095f178d1f8cac0b609edfaa",
+      "audioSha256": "b1835b24fc840a521cb2da74391f87201aab942500c80314ed83e5b5e8313caa",
+      "durationSeconds": 24.137,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "品質チェックで違反が出たとき、遮断と修復をどう確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "8c5cf466947d5f7d47342dc7e6b0567142189ec5351ee49a755f116119d04277",
-      "audioSha256": "8c5ffa19ce2157332bf568a681a3fa5d12e25e055fa4eb973d4a7b127435be5a",
-      "durationSeconds": 5.258
+      "audioHash": "f4e4ee0fe601329de53b51ef07d68b206d619f19ce5cfc9a244a2a2fd6c69d82",
+      "audioSha256": "8cb274dec6b76aa639903630d53d58feead551c074c0482cfd6f859a51f949c5",
+      "durationSeconds": 5.198
     },
     {
       "index": 3,
       "type": "answer",
       "text": "記事では金額の空欄を数えて、違反時に異常行を隔離するタスクを起動し、下流の集計の更新を止めます。隔離後にもう一度チェックし、ゼロ件になって正常な行が集計へ入ったことを確認します。ただし、修復が速いと更新を止めた履歴が残らないので、タスクの成否と下流の更新履歴は分けて見ます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "50515f4fc4e3894be01a716ac471c195c583c7a0ab509288e71fd15ff1625fbf",
-      "audioSha256": "3110a8a1a780aef0039e96057117074fb1dcabef637ee0a3f6854975da8f5a6f",
-      "durationSeconds": 23.242,
+      "audioHash": "9162111079c79d4f2efdd86a4a71f52a8325f670b3b9ed72858b38c36732cca9",
+      "audioSha256": "ca9311d9176a260606c25e0e269015aae11155a1de93639396ffe73bfd799f13",
+      "durationSeconds": 23.145,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "エージェントの長期記憶が何を取り出すか、どうやって比べますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "0c99a1aa051efe6607817e928ece216b161fba60af1d9ed211365b38d819aa6a",
-      "audioSha256": "73d421e5242f6161389e01ab94ec7e7417875a6fffdcaebe725475c8c77b5045",
-      "durationSeconds": 4.771
+      "audioHash": "05eaf210814d73526fae3929e370f7d6e03e8678bb939b6855c1bff6af09d29d",
+      "audioSha256": "d9677c7604c3fd23ed9a5d2c3dfd99ab7f721bc28b43925d3b78620b32af451b",
+      "durationSeconds": 4.754
     },
     {
       "index": 4,
       "type": "answer",
       "text": "実際のチャットでは返事が毎回変わるので、決まった発話を直接イベントとして入れます。事実、好み、会話の要約は別の名前空間で読みます。記事の試験では、アシスタントの発話が要約に残りました。ただし、同じ会話でも抽出の件数には揺れがあるので、件数だけでなく何を保存したかまで確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "460dae4ea994b64721716c1c417870350d6f14c38a1df04968164e4831154280",
-      "audioSha256": "0bed3bc7db3a323e8690f4c19c606e25c5ea8562c1629c71fddb109b74ceca62",
-      "durationSeconds": 24.234,
+      "audioHash": "ff88c3f9eb1bbacd9797d3b8f284d315007d24b41de387825fd770742981fd60",
+      "audioSha256": "fd340c87c138c97f1b4d3489242315419589899efdd5295eb9fbf1fb381a5411",
+      "durationSeconds": 24.294,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "S3でタグとメタデータを変えるとき、版の扱いはどう違いますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "ba69bfb82f086e002ca97bd1d93ec504e4351ef8bb84c14822979d42e84c1b09",
-      "audioSha256": "83630a43632b429a86dcdbf27e4c057e01f71bea454e3625406162f4b1c8aeaa",
-      "durationSeconds": 5.316
+      "audioHash": "463f2d5d735e213204d2ba085eebf65604c2af7b82f1acbabe37a881aa00ceb7",
+      "audioSha256": "624f4bc724adacae6108dd09868daa150ca36e8d3f88ba0d90fc9805e989f48e",
+      "durationSeconds": 5.381
     },
     {
       "index": 5,
       "type": "answer",
       "text": "記事のバージョニングを有効にしたバケットでは、タグだけを編集しても同じバージョンのままでした。ユーザー定義メタデータを変えるときは、同じキーにコピーし直します。この場合は新しい版ができ、古い版に前の値が残ります。ただし、古い版をいつまで残すかは運用の設定次第なので、保存期間も別に確かめます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "5cee78c5f405b917b329e08f0b4727ca4661ff017ffd14631f33f05c82c8e756",
-      "audioSha256": "88b022d5f1a3ae6fcb26bf3f1cb45a28200eec7687e3adc53a4013cd8024691b",
-      "durationSeconds": 23.379,
+      "audioHash": "533df82172968ade4d81263dd19ec4449a8c9ebcaf566b03828f81ab512f5cba",
+      "audioSha256": "831dc5869dad33c83777fdd2032df95a3a15e46e9ec2b1d0891f182d81882ba7",
+      "durationSeconds": 23.406,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "実行経路の違いが正しさや速さに影響する場合、何を比べますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "aea33fc3ec88252b291da25e8459f522bb9ce166d10744dc1d078c23d36f2b78",
-      "audioSha256": "acdfbedc01ed3ed970ed5226d2718a20f69aed4c156b1fe2ed726ed607c13264",
-      "durationSeconds": 5.537
+      "audioHash": "09a16ea550460511139e70c55ec54450437ea0ee0ed7a53b12518eec48135200",
+      "audioSha256": "64e4fe9bb83a69324d278a3a115af44937b7fd5c98954a8eb3f4e0521314ffb7",
+      "durationSeconds": 5.616
     },
     {
       "index": 2,
       "text": "変更を受け入れる前と後で、それぞれ何を確かめますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "adab8d31c489bd0f1c4ec876d302416c549fc54aaf9f208674c65c00bf6e4a9b",
-      "audioSha256": "1b71151ae8aa10f7925d82416ffadbcb6279eb0a7305d2bdc30d26dd1f518659",
-      "durationSeconds": 4.538
+      "audioHash": "1dec9404942ab49e7c8c6538b429942a73d1391e4ee482a6c80882a8064f8dab",
+      "audioSha256": "17ecba9f85ed3ffc7def2143f215015862fa42bbdc1e182e0af49a9b3aef3100",
+      "durationSeconds": 4.624
     },
     {
       "index": 3,
       "text": "既存情報が更新されたか、新しく作られたかをどう見分けますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "23c10c6f87051b0c63cd9102a2500121d90bbede00f3e29bdf9c6ffd2c4936c2",
-      "audioSha256": "f94ef6e0c30902d2670c399bc7be78023da771a5bf95eb848ea6c7a13d1c2b6c",
-      "durationSeconds": 5.595
+      "audioHash": "17c50bbeaba958ffde0433c1eb82f047ba39c10146eb8061b8ff943b1e3828a2",
+      "audioSha256": "8fbb7e1b9d726991e26991ead677270cbc1dee4d6929d2a70b0d84563c0582b7",
+      "durationSeconds": 5.512
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:34.074Z"
+  "durationMeasuredAt": "2026-12-16T04:20:39.541Z"
 }

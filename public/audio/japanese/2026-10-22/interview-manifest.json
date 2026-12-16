@@ -1,6 +1,6 @@
 {
   "date": "2026-10-22",
-  "generatedAt": "2026-12-14T09:20:08.482Z",
+  "generatedAt": "2026-12-16T04:19:50.104Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,101 +36,101 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:04.520Z",
+  "durationMeasuredAt": "2026-12-16T04:20:18.269Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "既存のキーワード検索に意味検索を加えるとき、精度と速度をどう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "7b8041b9d5af97da2f019a71f979f6ef1fb78cfd2f485475b19cc89f661bd3f4",
-      "durationSeconds": 6.466,
-      "audioSha256": "05fb36c9b40b3e11f5aa970485743f8732ba23084740deb80d7a3d07582c361c"
+      "audioHash": "bc8a858c571779b55edb8dadd9afb02ac46ddb001fddb21674aee07597357a52",
+      "durationSeconds": 6.452,
+      "audioSha256": "c395d72c015f005da1b669f36e90e280197497a7175b08db00e1a9eee6a94caa"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まず利用者の言い方で正解を決め、検索結果を比較します。この記事ではOllamaで埋め込みを作り、SQLiteのベクトルをGoで総当たりしています。約1万8千本のベクトル、768次元で66ミリ秒という値は指定環境の中央値です。25件の架空データでの高い再現率を一般化せず、長い文書の分割や実データでも確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "0e1b7bae952d3ed966ad4e422001b81f6be778b196c07abe06afbed0eec6c20f",
-      "durationSeconds": 27.272,
+      "audioHash": "0d54c83e9f77751726bf66be2dd5014534553900ff537eff96bc99181cee7009",
+      "durationSeconds": 27.35,
       "durationStatus": "ideal",
-      "audioSha256": "ec389ee2130e84b4fcad42a4f5fd84b1179ae6ec8cd2855790eef878a2c97f09"
+      "audioSha256": "d81b5643f5d52609b26bb5b757a63cb9e3d67a87fe0135d15d16ed142485e1b2"
     },
     {
       "index": 2,
       "type": "question",
       "text": "地図画面をWebとモバイルで共通化するとき、どこを分けますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "02f403ca48b41e46f23d771fe32f553b05b56eaa8f4e9128ba4cc3f59da82a0f",
-      "durationSeconds": 5.012,
-      "audioSha256": "ed7e520cad71466804ff204218461366f4d2ca5630129a0e319b72ee480960f1"
+      "audioHash": "6278f296477b05b24b83c8748ad65af6d40e0fd4bbb4dfcea3bc942464820a48",
+      "durationSeconds": 5.146,
+      "audioSha256": "964a7d891d55a121423f128633c28fa5f6548cab06acf468bd9c917782d26889"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "GeoJSONとスタイルは共有し、描画処理と後片付けは端末ごとに分けます。MapLibreのfitBoundsは型がvoidでも実装がPromiseを返すため、useEffectからそのまま返しません。移動イベントもユーザー操作だけを拾い、カメラの移動が循環しないようにします。ただし、記事は実機未確認なので、実際の端末やタイル接続は別に検証します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "8f0c9489c6c9ef3d4560af20e9809ce15c0ed83ea89ff3e5472256cddcb79cd6",
-      "durationSeconds": 26.841,
+      "audioHash": "99b326c1d3e66188809dfdd9dcad12227d41ac9dc6e85b4d5381a0f857ae1cdd",
+      "durationSeconds": 26.749,
       "durationStatus": "ideal",
-      "audioSha256": "d2a7db68cdc6d2d65dbce6329fd4d341df4e47830cf0d21c21b367336021cd59"
+      "audioSha256": "5d298be76d340083f200f51ed10588ca6b8b13231b9514cb7e9ec0f1bba0c402"
     },
     {
       "index": 3,
       "type": "question",
       "text": "ファイルをBlobとして扱えば、作成後の変更からも内容を保護できますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "ca9de332ebbb2d06b97680d0ce0bdb8dc85e8bfa4e83a2481d183dee2ffe7d57",
-      "durationSeconds": 5.744,
-      "audioSha256": "c47751ae82cb3ded183eba4149462ff9877db30d4f8e545feaeff2b1c5527753"
+      "audioHash": "23c3534919e2730b113ec86c89203c0b914058bba45b722bac5e7ed9ff45e228",
+      "durationSeconds": 5.799,
+      "audioSha256": "a39ca3ba48628fa2186d409961bd4e330d865abff42840f06956bbc42997c5ca"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "ファイルを基にしたBlobは、作成時の内容をメモリへコピーしたものではありません。この記事ではfs.openAsBlobで開いた後、5バイトを14バイトへ上書きすると、元のBlobはNotReadableErrorになりました。ただし、開き直すと読めますが、その後の変更競合までは防げません。同じ長さの上書きや読み取り中の変更は未検証として扱います。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "a2d2edb347659e63bd3bff0d5dfed43852b3d4a5037f871f5cfe79c6dc76cec9",
-      "durationSeconds": 26.89,
+      "audioHash": "0f5bfc4890de40ad8613d2f7ab4aa32c98b52303050a67f09f9dd73917806b0f",
+      "durationSeconds": 26.749,
       "durationStatus": "ideal",
-      "audioSha256": "a1087dcdff31580def1af9623b764ab178f1182548f44955ba976a0bbad4ae9e"
+      "audioSha256": "26f2ac6ea477a1a3fea5691a119ff46778def9653f2777f7b478a6904fd417c7"
     },
     {
       "index": 4,
       "type": "question",
       "text": "大きなデータベースの設計変更を、長期間安全に進めるには何をしますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "0224172701394c76d7687b52200d2884606d997784560d1d113ccb5e856cba2d",
-      "durationSeconds": 5.827,
-      "audioSha256": "b911d8c1db040238b8beb86ba9915f3afb4ee9979148522de9827773e309b13a"
+      "audioHash": "b1353737de7ab4140f8a98854e6f40f60deab2b685e0496e77f00475a3fe71b3",
+      "durationSeconds": 5.799,
+      "audioSha256": "30509b9c72e88a90df51c6dc7888a0a1440abec5602084a19ae5cc6e3836989d"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "新旧のデータと実装を残し、切り戻せる状態で少しずつ進めます。SmartHRの例ではダブルライトとバックフィルを併用し、共通の抽象とフラグで利用する実装を切り替えています。移行ロジックを日次チェックと全件確認のCLIでも共有し、判断のずれを防ぎます。ただし記事は移行途中で、最終切り替えの成功まで示したものではありません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "e9c75b19e76ccb9ffe62a6c18db3b2ca2dfc2b308df92df274ee3a643be691f6",
-      "durationSeconds": 26.691,
+      "audioHash": "2b515c6106dc298b78201e11eba6a8fa63a10289cf33c152b0c75f3cc583dd98",
+      "durationSeconds": 26.54,
       "durationStatus": "ideal",
-      "audioSha256": "3ffdf11eecda5103118fd68b8c01e18b262a233f8c4c2547d2dfce16fa6c77cf"
+      "audioSha256": "ab55372531a09648990d93a43ef0994df3b8b8de05203971a25f99cd8db0a3eb"
     },
     {
       "index": 5,
       "type": "question",
       "text": "暗号の検証に成功すれば、監査ログの内容まで正しいといえますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "4ec4135a34694eff1b48e343d1409e1f987bb9c5afb9933b184d81254b61bf81",
-      "durationSeconds": 5.467,
-      "audioSha256": "53759297bfb741b675e9f468eb1fabcdfdfb18f1fffdc0a08e27a1d03cdc3f5b"
+      "audioHash": "6edfd0abe7a251b0679d2db629d38669d677113077f22bbfa50bbdf3fc8e5ee9",
+      "durationSeconds": 5.46,
+      "audioSha256": "db6b22c955ceb238652c2bf4a23d8e2db3a5040dad9f19992d0f36cd276b7265"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "検証が通る範囲と、入力自体の正しさは分けます。AuditGuardではMerkleのハッシュで保存後の改ざんを確かめ、一つの鍵を秘密分散で五つの分散片に分け、三つを集めて復元します。ただし、保存前にログが抜けていれば、その事実までは証明できません。小さなパラメータと単一プロセスの教育用デモなので、本番の安全性を示した結果とも区別します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "49d8215105624e26a292ad9c450f727e876dd837ea977876fdfa8e7714ee9c46",
-      "audioSha256": "b289ffbcbee835b895be576516f28ce2e81950352cedb4cc84a462debbb340b1",
-      "durationSeconds": 27.881,
+      "audioHash": "4cddc14fe452e9a01d6855a41dcff612ab79bb9c23bc0d682e09ced031545fad",
+      "audioSha256": "dbc68e0c5457d079371a3494f7dbde19308e045cb2c4e9598caf8c89743d36a7",
+      "durationSeconds": 28.003,
       "durationStatus": "ideal"
     }
   ],
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "高い検索順位や地図のモックテストだけで、本番の品質を判断できないのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "c058a4a2bb18c9ae8879b41f8b0600894cd6ae9e9e7964a14fdd738fcb192697",
-      "durationSeconds": 6.802,
-      "audioSha256": "48afd4654d0c12179d3a4629e4e25a7fe8755236892706b3cf82180142bf862e"
+      "audioHash": "bf20e6b3ea8a3076ae797a00b1c12fb88daf96030d412956d877faf713926555",
+      "durationSeconds": 6.766,
+      "audioSha256": "a8cce1b219307b6d5c0a5489d5080a9f4fe4eada4718c2cb034d291585e7016b"
     },
     {
       "index": 2,
       "text": "変更中の外部データを扱うとき、読み直すことと切り戻せることはどう違いますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "c60b0221c4d12260b1bcdc01540e503fc8d987544bffb4c56be2a22173e80bf0",
-      "durationSeconds": 6.64,
-      "audioSha256": "91aa506275df838e46cd8adb831e6563c9c2e03939dd6a2aee8b136025d3092a"
+      "audioHash": "a7d47d388db18155e195f3d59d447e381822ba30447d8ea4d954e35434fba848",
+      "durationSeconds": 6.583,
+      "audioSha256": "9c9be8cc66e66ca57164764694a417c7a1059406809d463329a48a0ece5c4a4b"
     },
     {
       "index": 3,
       "text": "AuditGuardのデモで確かめたことと、まだ保証できないことを説明してください。",
       "audio": "review-question-03.mp3",
-      "audioHash": "82d9459303a7747b5e636d5acc15cb42653cd16852ea2533c4c29137e1cd71ee",
-      "durationSeconds": 6.073,
-      "audioSha256": "5f387a4aec726bb7f9f63816e88a8d901a8906c77d007eee89d3c14c41090f83"
+      "audioHash": "bc17ecf5e6051936f08dce91e8b505c528cd4d508a9de32a54dd711f19dde2fe",
+      "durationSeconds": 6.06,
+      "audioSha256": "aaf6725884636ad1e3754941d6822199c1ddd2f43c167c965a5b039e313126a3"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-09-11",
-  "generatedAt": "2026-12-14T10:26:25.343Z",
+  "generatedAt": "2026-12-16T04:19:50.063Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:39.877Z",
+  "durationMeasuredAt": "2026-12-16T04:20:03.179Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "Agent Routerを本番のAIエージェント基盤へ入れる場合、どこを設計ポイントにしますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "236f72128a89db2fbb1bdbd298a6941bb88f52d4ce3964a6fa743f3dd9c9ebb8",
-      "durationSeconds": 6.754,
-      "audioSha256": "e9ef3dbc1e280cfe8d6237a4dbacd073847bf7ff1823bb4b0977a4eb54a9107a"
+      "audioHash": "5d007ce1c9c09d2cde2ef67d19926c93ffea5cf3477d5ef316a75b2f9e0f3e23",
+      "durationSeconds": 6.74,
+      "audioSha256": "7ed1dd100acb7855d0904fd5134c33a7b1f0d888d2d59f5afb63e8bd5127894d"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "モデル接続とMCP Tool接続をAgent側から分離します。Agent RouterはOpenAI互換APIをProvider固有形式へ変換し、複数MCP ServerのToolを一つのCatalogへまとめ、一覧取得時と呼び出し時の両方でAccessを制御できます。ただしGateway化だけではPolicyは決まらないため、Token上限とFailover先を組織側で定義します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "94d8a7b91c7e3278ed949e686c83efd098e8a7a513f2a9f450ee0cfa097200a4",
-      "durationSeconds": 27.654,
+      "audioHash": "8b7eb7456915844afb9e398ac9fa0c2a08016dea57ed03ccc59508a1142747bf",
+      "durationSeconds": 27.298,
       "durationStatus": "ideal",
-      "audioSha256": "04dfe8915aa7342b36d99607a17b6c3beef3d4e825a3a1612042394fc8a776e5"
+      "audioSha256": "459d403e7ca5b42249dd14a7b6295a3fdbf9ca3a468168d4c757f518e4165a58"
     },
     {
       "index": 2,
       "type": "question",
       "text": "クラウドAIの信頼性を評価するとき、外部からの監査だけで十分でしょうか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "2c0833bb73e1b5b4408b7cf4df486fa4df00abac79d8cda4babf650d7bc70d19",
-      "durationSeconds": 5.978,
-      "audioSha256": "f83a687ba0801a2d808e5f4043cd3086851c3da27dcba9cc416de20a308c4f20"
+      "audioHash": "09bfd1b057290208e47e9febd3c75d8fd54299fa626a35835b607277bdcfdec0",
+      "durationSeconds": 6.008,
+      "audioSha256": "3d92d482b7dea66abd470ffffd656b8c7904a1f65ace6f4f4acbc4477fb90bf1"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "Cloud AIの不透明さを評価するには、構成要素を自分で組んで検証する方法も有効です。IPAはICS-XAFを使い、GPUなしのXeon再利用ServerとOSSで閉域AI基盤を作り、21 Scenarioを実施しました。ただしCloud AIより常に安全という結論ではなく、Control可能性とContext耐性を検証した実証です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "251d0cf5e175927835c6b8f26474341347204697e8e7317f63ab24d5ea3f8e88",
-      "durationSeconds": 26.145,
+      "audioHash": "bd51df29b6adc9dddd5cca67d4ef757fb3cf9001ab4217f8321f1f236aebf431",
+      "durationSeconds": 25.992,
       "durationStatus": "ideal",
-      "audioSha256": "f1c7dd49668b2bc9b6f17bf6802b796c90b70a6893547400b30f35ba8109a902"
+      "audioSha256": "fd5b3badbfa4dddcd87e44957290f992cb42bb287092964039c5ae2e111a6d30"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Claude Code v2.1.267を組織で使う場合、どのUpdateを優先して確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "409bbf2c6299af6459015d1e9794c7b14dcb29d40cb0a0266922c32a51c62afd",
-      "durationSeconds": 7.104,
-      "audioSha256": "161596ea3f84fcc0dfb082b4410a4daf595b5216abc846f2c3096ab430c9bd16"
+      "audioHash": "b652157739f4254f231c3b3a916c8b4d1b3ee4e796d82e8c1059fcaea53af098",
+      "durationSeconds": 7.21,
+      "audioSha256": "01aac70256d0a65fa368c038e509bb29147b4db5df9ee213a0a19f2c0bb6201e"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まずmaxEffortLevelで思考量の上限を管理設定として固定し、BedrockやVertexなどProviderが違っても同じPolicyを当てます。MCP再接続や/model切替でPrompt Cacheとthinkingが破棄される8経路も修正されました。ただし全経路の解消保証ではないため、Upgrade後は--debugで実効設定を確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "0cf29e748ee9269892f3347aa8b39afa483583b91250be6e8748b45a500f34b3",
-      "durationSeconds": 25.339,
+      "audioHash": "38a4774fc0f75edd27e7f7baa760ecc6e4dbfa0ba54a8646948b77a76a15d6be",
+      "durationSeconds": 24.738,
       "durationStatus": "ideal",
-      "audioSha256": "f8035284a69322cbeffc9547de8dfd5bc3c8e5375a6d7c45ae6cd6b575e307e5"
+      "audioSha256": "ab0219268c348040a05aea766690408320e9b46e99a4ca41d08e3f5e52a82985"
     },
     {
       "index": 4,
       "type": "question",
       "text": "複数のAIエージェントを組織として運用するとき、どのように統制しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "e977ded1b81a1a6330bf9cc404103e11e640554bdd80324a6dcbb43178dfd82f",
-      "durationSeconds": 5.965,
-      "audioSha256": "99b9eaf65edb1f09bf3c4d5ef603517edf3767c5a635ac38830b98052831ff9b"
+      "audioHash": "f2dc0e731629707e9fa5a98e03bff2cc1a3b1cc4fe69f4c92e8783997f7800fb",
+      "durationSeconds": 5.982,
+      "audioSha256": "10f57c11924eb60a01a08e059af371db4e5e9a03dbd10a28c589a83c835c9f4d"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "NECではAI部門長、AIボード、AIマネジャー、AI社員の4階層に分け、生成・稼働・改善を一元管理します。AI社員にはCode of Valuesや社内規定を組み込み、活動はAI統合マネジメントコックピットで可視化します。7月の経営分析では所要時間が約7分の1になりましたが、ただし最終のQualityとGovernanceは人が統制します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "7b54516147b1adda96aa807ce8693531165118a5b2eb6cfbefb085e9e2c5a8f7",
-      "durationSeconds": 27.898,
+      "audioHash": "3f2c80a22594759a4ef83061469bded03481c6aa18c2720e2a74ddbe92745102",
+      "durationSeconds": 27.977,
       "durationStatus": "ideal",
-      "audioSha256": "a78e5a30b9d5d4160e2feec7c684cbf4e579eacfe22b3ccfccf201a20501f605"
+      "audioSha256": "5999007ae14ca559c74d88e92486e7be7b072df2687674d46289148b52d786fc"
     },
     {
       "index": 5,
       "type": "question",
       "text": "FDEとしてAI Workflowを顧客業務へ定着させるとき、何を重視しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "a6f2e20605bcded8d7236ea8c1154da3b41a7b5a79d5ca32ea99e84bae4737a1",
-      "durationSeconds": 6.64,
-      "audioSha256": "80b4724fc60b6c497c7e9172dc6bb1361ff9380669621e3cd8437e33f4185b18"
+      "audioHash": "67cf738143633be86b739d9dd3d17ef7085a042103f331802af4979d22a20422",
+      "durationSeconds": 6.635,
+      "audioSha256": "d92bfa8974fb21413703e76e2a28934bf13dcccf2c7cfa6a476f77e76c03efb1"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "FDEでは動くDemoを作るだけでなく、業務固有Logicを顧客と一緒に詰めます。LayerXでは「お試し→導入運用→拡大」で進め、AIに任せる判断と人が残す判断を分けます。1週間相当の機能を30分でWorkflow化できる例もあります。ただし業界固有Ruleは一般AIと逆になる場合もあるため、定例Feedbackでその日の夕方か翌朝までに改善します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "4d6dc7c2de362f37c66ca545d82da95bc69c586ab490e2c1d14047059af40dcd",
-      "durationSeconds": 28.211,
+      "audioHash": "d700531c176474f68a28593e364236e0cd2f5fe9dea6083f9378839509c53479",
+      "durationSeconds": 28.186,
       "durationStatus": "ideal",
-      "audioSha256": "50d40bcab963a4d5413bb515dd1b4b0dec4ad619c61c8b96744a6e91805abaa8"
+      "audioSha256": "44682efaf8812550d0d21d36cd089eee23a443c7d9751f8146050b96a2e8cae3"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "Agent RouterのようなAI Gatewayを導入すると、Agent Application側から何を分離できますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "143869ac1b50cde9bba8ab51636b861556d446b1506007a8b5a98d366bbd46cc",
-      "durationSeconds": 7.474,
-      "audioSha256": "03f2253c483ae7363f43f0da87c878dbfadd73b6bd4e78e2bf5eb377f8c4cc6f"
+      "audioHash": "87016c94f455fc807e6b92133bf918fb847d0b117c7221076784c258b6000099",
+      "durationSeconds": 7.367,
+      "audioSha256": "c060d1a5105c9cc8c53bd862c21b0822cfe1db71b637c4b606cc2aea6d05df51"
     },
     {
       "index": 2,
       "text": "閉域AI基盤はCloud AIより必ず安全だと言えますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "45f9a5dfaefa0ebf64af5fd08fe0f507a48c89c2a1f23dfbed62be43bf173687",
-      "durationSeconds": 5.003,
-      "audioSha256": "727070214a926e713c047e94cbba7ee5de10c3434b722eec2e443d310fd4c8f9"
+      "audioHash": "0e19f81d67db2467361bf493a5df0d7c5646f3af5f1299d942b4b8a1cb04775f",
+      "durationSeconds": 5.016,
+      "audioSha256": "dcd09f8ccfab643922d291a0021ae3e82fb0527d32f987f918e3d09f96d58799"
     },
     {
       "index": 3,
       "text": "FDEがAI Workflowを本番定着させるとき、Demoの次に何を見るべきですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "ca1cfbff6fdbb8439f821aebedd5f80b0595cbe4eb3f94aa8d09d4e908bd088c",
-      "durationSeconds": 6.582,
-      "audioSha256": "a20e8b747689100c65187c127dd4d620950d84b4cdb0b7a1c5b6f65de1ccc3af"
+      "audioHash": "dd9f47e6baee5a6e2455517e7c06d4842af1bc14fc7de65840b58cf43401b29f",
+      "durationSeconds": 6.635,
+      "audioSha256": "e7db73c273b7e38c11762a0fd49bf78d347d2d8873861490a00b985411864d16"
     }
   ]
 }

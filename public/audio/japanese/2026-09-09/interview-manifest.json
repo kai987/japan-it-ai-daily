@@ -1,6 +1,6 @@
 {
   "date": "2026-09-09",
-  "generatedAt": "2026-12-14T10:25:58.826Z",
+  "generatedAt": "2026-12-16T04:19:50.061Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:38.755Z",
+  "durationMeasuredAt": "2026-12-16T04:20:02.343Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AWS TransformのようなAIレガシー刷新を本番で進めるとき、何を重視しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "233c3feb619be781378ed21616948db6231f7d799d5143f41332895b126039d8",
-      "durationSeconds": 7.116,
-      "audioSha256": "62da5752dc85e611b9202f84c7395f80c89f8712ad15c8c1ceeb67a01e22db09"
+      "audioHash": "ab3e9d39e2cbd286ca576addefba0d3a0de2af4e8d52bbe9a68aaabfb64c0dd1",
+      "durationSeconds": 7.236,
+      "audioSha256": "1d73ff51c3c169f8f7802ef0b01ae2b0e62c528ddc849294d225b62535267541"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "変換速度だけでなく、再現性と人の介入点を設計します。AWS Transformは1年間で45億行超を処理し、25万行のMainframe変換とTestを6週間で完了した事例があります。ただしAWSは複雑な移行ではAI任せにせず、精度が必要な処理は決定論的にする知見も挙げているため、変更追跡とHuman Reviewを残します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "e88071dc6e7da80e8cf3e0fcb8c321c953475475bfd37bb60fd2854744453902",
-      "durationSeconds": 27.768,
+      "audioHash": "8c32abbdff4d8132f6e4d048045352be96115cdb3233632f51bd9e582a1076ed",
+      "durationSeconds": 27.82,
       "durationStatus": "ideal",
-      "audioSha256": "353a399cb893ec0778e31b1197e38cb4a39d8a8685461346b8c13c793ad24c7b"
+      "audioSha256": "310ca44d3c97373de50a666be2934bdca1d49ef627875836df158fb8ead866bc"
     },
     {
       "index": 2,
       "type": "question",
       "text": "LLMジャッキングを防ぐには、どこを優先して監視しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "cbb14b4f844cb220ea960619fd3c26899e96c1fcc04337680ffbce3f10b092d4",
-      "durationSeconds": 4.643,
-      "audioSha256": "545924ffb57ff29857d952a6ed170b9333e237f729f7cffd5a093025250d6168"
+      "audioHash": "4a3553a00de7c826eb188d7b49d7d58206f5abfedfe4bce7ccb4824bfbfe9490",
+      "durationSeconds": 4.728,
+      "audioSha256": "035b2865e20129ca9f3cb4a17cad83daa7f31005838548d5d16afbf7ecaa1d4a"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "AI Accountだけでなく、開発端末のAPI KeyとCloud権限を一体で監視します。報告事例では露出したGitHub PATからGoogle Cloudへ侵入し、Cloud Run、BigQuery、Cloud Quotas APIまで悪用してGPU割当を増やしました。ただし特定Incidentなので、同じ手順を前提にせず、Quota変更とService Account作成を異常Signalとして見ます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "cb3aaf553d4fedf3b03190fce491c40cf6c442ea7dd7a21f03c9281c4b204c9e",
-      "durationSeconds": 27.594,
+      "audioHash": "a90c6a90f5ee0a085c522cc68d06cfdf6d81f3676a65ff9a275bfd1d0be7b437",
+      "durationSeconds": 27.847,
       "durationStatus": "ideal",
-      "audioSha256": "681e46efbd62e28b73d82794b6deb29371c88abd6989032cfcef3f1cd7d6f481"
+      "audioSha256": "6785682b0f530461d73ba0f799fbacd610e8a59f90a39ddca002e9d40c4f16e1"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Claude CodeのSupply Chain Riskに対して、実行環境をどう隔離しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "3a638c9fc92d3b94bab1fc5ee721ab1aca07bbb08fec2a9880687f130140498f",
-      "durationSeconds": 5.7,
-      "audioSha256": "d75a91bd1b1db351ec9a66483078e525db7837a06fcfad61c7d6d3645fe03e96"
+      "audioHash": "01d6a5db2e3b487cec4decfa171661b8a854b90ca6d9bfaa847cdf984b8a10f7",
+      "durationSeconds": 5.747,
+      "audioSha256": "05ff27bb47bf6b29f6e9cd4f667f23f78a3059f1829322adfb4446e04f98f755"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "目的を機密情報漏えいの被害範囲縮小に絞り、作業特性で壁を選びます。Claude CodeのBash sandboxなら/sandboxを使い、sandbox.allowUnsandboxedCommands: falseで迂回実行を止めます。Dev Containerは人間がnpm run devする段階も囲えます。ただしMountやGit Credential、Networkは隔離されないため、別途Scopeを絞ります。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "7f17968a0e2f7bd5c9890164bd8e5f4b40ba7802add1a389852d5af0375fbb0a",
-      "durationSeconds": 26.307,
+      "audioHash": "72f0bd01024cd0e14b672ebdda453c04cf178884da48ca3797720da9542d8a20",
+      "durationSeconds": 26.54,
       "durationStatus": "ideal",
-      "audioSha256": "fd0328b11861f831c9f8eef9258e9b6bd626c0326e0b35f0cb478b0b359d9c0e"
+      "audioSha256": "af548d151a44b99e3577faad6539d0c86ba3a1a6216bef5b1dea4553e03edaf5"
     },
     {
       "index": 4,
       "type": "question",
       "text": "MuseのようなPersonal Agentで、Side Effectをどう制御しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "529fb89fb39cafbbaa02845a6009b413d94460b417c77de55b7b8b7917767733",
-      "durationSeconds": 5.026,
-      "audioSha256": "d7ec971818279c30688f0d8a7e09216d91fd261539b83b8b836c432f32be7a20"
+      "audioHash": "881b2bf6dfcc87cdf87cf6ae61d3e19db5a153777f7ffefab7d71c0032eadddc",
+      "durationSeconds": 5.016,
+      "audioSha256": "52b8d28bd3af65bf1f7b4ce0dba3aa44fd64e68dc5f369bb67c585022d66f238"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Model自身にPermission判断を任せず、実行環境と権限判断を分離します。Museでは専用のMuse Secure VM内に別AgentのSentinelを置き、外部操作とNetwork通信を必ず許可経由にし、Credentialは代理Tokenとして出口で差し替えます。ただしPrompt Injectionは未解決なので、購入やメール送信にはUser確認を残します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "fcb2103916fa3ee2b791d4cf277ea2647ada953ed5e312e94e91b0527726e557",
-      "durationSeconds": 25.997,
+      "audioHash": "a0f504295627739302439b9aa1b606fa2509f9796cbaa32ca61a79903b36276f",
+      "durationSeconds": 26.175,
       "durationStatus": "ideal",
-      "audioSha256": "4cf46882684e5a1f1bcf2613eedf219352b532b35a319d981dfee73e936616f4"
+      "audioSha256": "c50c252198c5d223660a218d2d7bf8d7de41bafdb52ea32aec802ce9d20b03f1"
     },
     {
       "index": 5,
       "type": "question",
       "text": "Amazon Linux 2027を本番採用する前に、何を確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "1d4605c9847f93d8c16b82b466b32bd14288cacf6b52c4c7fb98b1e3749c88aa",
-      "durationSeconds": 5.734,
-      "audioSha256": "b2d7ca2d9e574a72d19205df920e10925f9009c854228f158c9e04532c1e5580"
+      "audioHash": "7fb8484a8929b4fa030ec1af73a10f37336ab5c9d5dbbd733cbcadfe7a84c96d",
+      "durationSeconds": 5.825,
+      "audioSha256": "872e306eee42b0ea57a46d69ea8d9b308af37c6172a468aa2cf71a352d4d38eb"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まずPublic Previewである点を踏まえ、既存WorkloadのSELinux Policy互換性を確認します。2027ではSELinuxがDefault Enforcingになり、管理者でもPolicy違反Accessは拒否されます。Kernel 7.1以上やNeuron Driverも含め、x86-64とARMの両方でApplication、Container、監視Agentを検証してから移行計画を作ります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "f6513779dce346450fcb5b29ede5f74c97d244cc11821122d390a5eed5bc251a",
-      "durationSeconds": 27.946,
+      "audioHash": "9cc03f06342098d0b88a16bf4dc5eea810784f85df0720037419d47687ed8fa4",
+      "durationSeconds": 27.847,
       "durationStatus": "ideal",
-      "audioSha256": "9f72c288b8e37dfd646ef5b23a99fe29caa1b403e50c98f5f911a82549048f4a"
+      "audioSha256": "427a983a204f800d11aed11991d056d06b8e88a494193866e5d47b63dba5ccae"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AIを使ったLegacy Modernizationで、速度以外に何を確認しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "37acf841226c7265c3fc2c3d8bd09f205b6a26627d54c62f8843158db3c3424a",
-      "durationSeconds": 5.548,
-      "audioSha256": "9eb283501fdc613fb91a06b6a27adc064eb5e92088bb48bea1ead0ebd61ffc91"
+      "audioHash": "fe2e97ea3c003e9068821625e40c51a50aa76881ef0999069678f6b9aa8565ac",
+      "durationSeconds": 5.564,
+      "audioSha256": "3d7084a3954509b2e488cad0e9a0e9efd229f4bc024394f29288e33a43f2a1be"
     },
     {
       "index": 2,
       "text": "LLM Jackingが通常のAPI Key漏えいより深刻になり得るのはなぜですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "364cd2dfe6ed0eb8bb017d29f53d199d7b3b484c7488fccf6302e23f1fbd6d58",
-      "durationSeconds": 5.943,
-      "audioSha256": "a83512427fc755431a170d780f355bbaa04f1a3fcff021e12112a5afec6d8770"
+      "audioHash": "90e3da992be81908c08fd9c67c806f1965ccb156e79310c161999c4bcddda5d1",
+      "durationSeconds": 5.956,
+      "audioSha256": "78a77e23506cf69d9b3129b32970d344f6960525f475efa837bd1229a8b85cff"
     },
     {
       "index": 3,
       "text": "Agent Sandboxを導入しただけでは十分でない理由は何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "fbd5b9b815730fc6fee1c3f2a8097efd56816227c87f96eeddb7a78e3ed6785e",
-      "durationSeconds": 4.921,
-      "audioSha256": "9daee550984315c70b58a5a41b78260c2709566eda7b7361c7704c4e380814e4"
+      "audioHash": "cc18fcc8155b40d9269f72ad864e5bad63e0e286b50f75b9f05714fb739f5bff",
+      "durationSeconds": 4.963,
+      "audioSha256": "d606c52e934d89fbf27dc9c4d9fd5af33aef464c9ac5fb43b641a75b9f676119"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-15",
-  "generatedAt": "2026-12-14T09:47:33.696Z",
+  "generatedAt": "2026-12-16T04:19:50.128Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,37 +29,37 @@
       "type": "question",
       "text": "月曜号を Undo しても共有予定の水曜が戻らないのはなぜですか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "6176503c0c349b0edc657d65786efe0d75657db331aaecfa747310819d705ad9",
-      "audioSha256": "414bc4ef9a550b4fc34588b658a2662d30c8578af264c25c7682403a39424ca6",
-      "durationSeconds": 5.13
+      "audioHash": "ca21cc3c2be4f41f3a2119fcbdec61ec6f3ae37dacc6929216d49ea61e4548db",
+      "audioSha256": "0594a3fe420b1ffbc0f17cf63e27593c35bf9db47df6193e3d560ddb9c748df1",
+      "durationSeconds": 5.225
     },
     {
       "index": 1,
       "type": "answer",
       "text": "月曜号は保存前に戻しますが、共有側は週表と採用フラグの両方を sharedAfter と比べます。火曜号が木曜の休みを追加して採用した後は、条件が合わないので共有予定を残します。水曜だけを戻すと、まだ誰も採用していない組合せになります。その案を見せて採用し直す操作は、記事では未実装です。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "6a45e6e99e346ba4072e759f92f960e3b7c32ee78ded8277ba79f1b9283f60f1",
-      "audioSha256": "86d41b7a9456761177ac724fd5074ec52a939777fd84bddaf3de79a7b41f2a37",
-      "durationSeconds": 24.354,
-      "durationStatus": "ideal"
+      "audioHash": "87e5e767f5219a005c12c1f037aaaa13c91e418d5c1ed57018b024ada178ee98",
+      "audioSha256": "9e19cd6e3c464dbc4fe1c43c42415d8210d1a870dd8bf4b7cb06e4241e6856f6",
+      "durationSeconds": 23.954,
+      "durationStatus": "warn"
     },
     {
       "index": 2,
       "type": "question",
       "text": "Retry-After と毎秒90件の共有トークンバケットを、なぜ別々に計測したのですか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "fb8a0eb22e49e7ec8702d84092be2be8418e4084a731fd0c4efd6f6c29b6ad65",
-      "audioSha256": "c45c0aa723021b3c3f746dabd735b1a1a577c5b0378b1fb43df8d1841811ae72",
-      "durationSeconds": 7.163
+      "audioHash": "de23711b2b911b7d7e5a0fd356ec4337e72d06cdc18aeb8c26aaa93423594438",
+      "audioSha256": "d319531befe44c88f712b41003ea94ee066fc7a5582a6bfe756c9488c8b0a59b",
+      "durationSeconds": 7.236
     },
     {
       "index": 2,
       "type": "answer",
       "text": "Retry-After は拒否された後に待つ方法です。実験では再試行が四百五十回残りました。毎秒九十件の共有トークンバケットは先に流量を絞るので、千件を千回で送れました。一方で、完了に約二秒多くかかりました。ただし、固定ウィンドウでの結果なので、別の制限方式でも同じ比率になるとは限りません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "cfebcaa1ab56385a3f8356907567e8f7f5456ba0f9fddf2b9ea84de4f9484d99",
-      "audioSha256": "46e8354b448b5c5027e1f7a78025dae308ec20e0f04ebe089afbc3a0fe4eca6c",
-      "durationSeconds": 24.624,
+      "audioHash": "ccb3acb33a7371da6404418de9c491240209e810aaf71cc356bd4690f6d1edf7",
+      "audioSha256": "d045b5e977c12f85e3f3ac5dc9239650aa1760812a39be2d77ac62cc2edbf47e",
+      "durationSeconds": 24.973,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "Record<string, number> の在庫で、noUncheckedIndexedAccess を加えたら何を確認しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "e6ef7e150367ed32e440829399351974c8260499cb9204ed09b19bb9552d8fd4",
-      "audioSha256": "612a48cb4492bf7b0e4874692257d728983fb8eee275017f360886a45edbb29d",
-      "durationSeconds": 7.079
+      "audioHash": "05b86d525d2755393a83d4ba3fe0b96919c703019af29ae0cc13e6f3aaed2cbb",
+      "audioSha256": "cb119815fe2a518db0e87661af7de280cf35dba883563489fac473d541a923a9",
+      "durationSeconds": 6.975
     },
     {
       "index": 3,
       "type": "answer",
       "text": "Record で任意のキーを引くと、未登録でも number と扱われる場合があります。noUncheckedIndexedAccess を有効にすれば、読み出した値は undefined の可能性を持ちます。未登録だけを分けて、ゼロは有効な在庫として残します。添字が要らなければ、配列の要素を直接読みます。ただし、実行時の入力検証や、同時購入での在庫更新は別に確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "779121deb43166d2d372cad6e76096c574f789a7cb3e6b151d29bce59a78b8e6",
-      "audioSha256": "73c7e6f3a697a56662afdf582c2cbacb81395d31caf81bd566f24c554e5557cb",
-      "durationSeconds": 26.997,
+      "audioHash": "828e3341bf1bfa193c2c96e03ac007ba197698c30b9c2f5fd50d0a9a7b0c6033",
+      "audioSha256": "f9f3de52fa91771b86217081afefca26c2cb81f10dcc778069ee97ee516b9d50",
+      "durationSeconds": 26.88,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "小さい町ほど欠ける場合に、多重代入と完全ケースの結果が分かれたのはなぜですか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "732fa89a836eba533fc5cabef503efb141e10ff28667de42b84dbdf9a03634cc",
-      "audioSha256": "d4b86b4bfed7a4f6b0808cb274072322c4bd79296c1cd5ec8606a3afbe5ab930",
-      "durationSeconds": 6.64
+      "audioHash": "b83e9c16ffa42fb9f36be6eee2d2afeea274c1d182824a1e965a02f86b89b62a",
+      "audioSha256": "a7ccf7c755fc98faa0a1ce209663f71c68d140e149f8d7d874ddd2f703ffbf89",
+      "durationSeconds": 6.583
     },
     {
       "index": 4,
       "type": "answer",
       "text": "記録のある町では、持ち家率との関係が町の規模で違っていました。一つのモデルで多重代入すると、大きい町の関係を小さい町に外挿します。この条件のシミュレーションでは、完全ケースより偏りが大きくなりました。ただし、実際の欠損値は分からないので、どちらの推定が正しいかまでは言えません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "5ae53baadcbd9de1e228e8f7b7a64b23b0e8724adb0d62110865dcf43933bcdd",
-      "audioSha256": "77adddca32e9982ebb4404cb5e2ddc50b889697192b068d467995f8fb258b87f",
-      "durationSeconds": 23.365,
+      "audioHash": "44fbdef119a8d7879a7fd75544af55cbba553f71ec7f8596d45f21c358a9b9e9",
+      "audioSha256": "4b5d26d63afaabf05720c5b5e8b613b27e1ce04c941850df661f047623041955",
+      "durationSeconds": 23.066,
       "durationStatus": "warn"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "git log から推測した3層構成や公開用リポジトリの理由を、どう確かめましたか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "85f6e30c952500ac3a02ea01c2710dfcb73bde5bccc129470a45bc2787a5ef55",
-      "audioSha256": "9a3769e48248f3f99df7f20fec4c576c5bf00d6267eda737db3b4b638ab46a55",
-      "durationSeconds": 6.744
+      "audioHash": "30521978a1bb53c6804a5c0d33ed382b63ea37039e73cc0aaf5184f427ce4fb7",
+      "audioSha256": "00cf89befddd42d258cd8a7c138097d9f6bb2a4d7b1c8baf3fb5500128d0f3f8",
+      "durationSeconds": 6.844
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まず git log などで見た事実と、Claude が考えた仮説を分けて書きます。三層構成は編集の事故防止だと推測しましたが、筆者は教材の二つの版を残したかったそうです。公開用リポジトリも、理由は見やすさでした。後でできたPDFの道具にも別の理由がありました。ただし、一つの事例なので、モデルの正答率は分かりません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "a91632a3c7b60d173b5be84eff5a01e25068746bee39674fc355270011201735",
-      "audioSha256": "b6d52d81b317bf98cff1ebbc8d6f875cf58afe0a4bf90de10374f8670c790c48",
-      "durationSeconds": 25.637,
+      "audioHash": "55a480be68837bb28d4ce746a1851adfe35829681bcb3664372793bb20b5b3fa",
+      "audioSha256": "4f7ded0c89bab4f13a13d0513b7c8567f713e5de8bac99c4db42a1372eb5e496",
+      "durationSeconds": 25.966,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "Undoの実装や設計した理由を説明するには、何を残しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "123427f7a798df55cdbf938afb48627c7774e53e31770889795dad65db2ca198",
-      "audioSha256": "728a93e7870b9abdbf8af3cbfdb8d0f7959a706cfdc4e42bd0794bd23c8689c1",
-      "durationSeconds": 5.166
+      "audioHash": "d1f1409fbb5a6d4b7e3d635f694409e1e36d70b493488d130468293abc1a8094",
+      "audioSha256": "37cbeb4a4c99daa988feafad1eeb30a360e872b0ec7402cb4396a3c89cc3be3c",
+      "durationSeconds": 5.329
     },
     {
       "index": 2,
       "text": "一件の失敗で、必要な処理と追加の負荷をどう見分けますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "ca896bb592f63ab83f7ca00dd81df8e24b02cf376b5c9a487753c415b265c174",
-      "audioSha256": "a2916becc78eea0cf00e1fdd710055a91c250f8a3a088c80782aba2785e0728a",
-      "durationSeconds": 5.21
+      "audioHash": "adf6908b9772c0fa4635aadcc0ab6575e375df869dcfc304d0cc80809832d7b7",
+      "audioSha256": "1a37a24ac31bc20e487ae1b60d06f8c092208207f47de0356fc79ace2adab75d",
+      "durationSeconds": 5.094
     },
     {
       "index": 3,
       "text": "欠損をゼロに置き換える前に、何を調べますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "92d084c03f4ab350c975ce9b714cc297ccf212a7f5fa4d0aec187c490570bb7b",
-      "audioSha256": "762ca5b726b36da8b1937ee154ae25a74bd368824d358367bb4fc94fca0af6f0",
-      "durationSeconds": 3.83
+      "audioHash": "c58d3fb92ca3e83cd09f591137604977d9945cfc7fe1ced24fbe822bb6a55e1a",
+      "audioSha256": "e82fc22a7ee4005a73ef4d7bd9f9b7af62f22f383482775290a888bc36906fb2",
+      "durationSeconds": 3.84
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:19.053Z"
+  "durationMeasuredAt": "2026-12-16T04:20:27.702Z"
 }

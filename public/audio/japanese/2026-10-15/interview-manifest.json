@@ -1,6 +1,6 @@
 {
   "date": "2026-10-15",
-  "generatedAt": "2026-12-14T09:11:01.414Z",
+  "generatedAt": "2026-12-16T04:19:50.097Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIサービスの安全設定が、実際の入力に効いているかをどう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "dc8f644dc43e90c9597229929dd3a13202255936514035a04fe0c5bb979bdce7",
-      "audioSha256": "6ba5c4ac6a406d6b2ba4aa69e41897689719a3b0f4d5644687672c5a54bba63e",
-      "durationSeconds": 5.99
+      "audioHash": "dcb978c7cb020b9ee01f9b290831324dd469778816bc3b8dc563875f202a8eee",
+      "audioSha256": "9eb3e1868cea981fd5c4ec09c7aeb28690a51b346715d2b246c4c0ff0db55119",
+      "durationSeconds": 6.008
     },
     {
       "index": 1,
       "type": "answer",
       "text": "設定画面だけでなく、実際の呼び出し経路で確かめます。Bedrockの例では、ヘッダー指定とUser promptsのComprehensiveで、入力側の検出結果が違いました。入力用と出力用の拒否文も分け、どこで止まったか確認します。モデル自身の拒否は別に扱い、通常の会話への影響も見ます。三例の成功だけで、防御全体は保証できません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "564c2283a4f7838da9049c769d2aa7614233fb8e41cc9b7255026691e19ae1f4",
-      "audioSha256": "0f2ce7ced2aca35c7098112b35b88e58f15619eb99c0c5794a7b5f471d9ca57c",
-      "durationSeconds": 26.795,
+      "audioHash": "d43fee35b460424bb9abcca24c62858233bfc522c3ede89060dd278c430a2be3",
+      "audioSha256": "d7945e18e78c6357e3e42fe578a1eaa1cb86e2fa46adedab184f0e21cc82d192",
+      "durationSeconds": 26.854,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "React Nativeで操作が止まるとき、どこから調べますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "dc83626543ef8fa16d5843c175aa2fa114801c4029972752e0d67f8857eee741",
-      "audioSha256": "c641580cad10794e6383b8012a9df40203269e77d06882b62c8c39eb10f12b61",
-      "durationSeconds": 4.666
+      "audioHash": "5ff44906329e2559c164f55abf12aaf3d48a2a96423f8fd1091d6629ce6af4fb",
+      "audioSha256": "ce3816042f89a72696092e558dc288af810049d514218452fda05c73eb42480f",
+      "durationSeconds": 4.624
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まず実機でJSスレッドが止まる区間を測ります。今回の例は、巨大なUTF-8の一括デコードが原因でした。64KBに分け、TextDecoderのstreamで文字の境界を保ち、setTimeoutで処理を譲っています。Promiseで区切るだけでは改善しませんでした。操作の応答だけでなく文字列の一致も確かめ、ただし、効果は端末ごとに確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "89a46874c1483104432194529b95b4116030cfca9536ec750c5b4cbd4ee43a95",
-      "audioSha256": "5798585b76400e1d7ec87b9c3a41814db05779de1edd5578ab08393e8293ea15",
-      "durationSeconds": 27.206,
+      "audioHash": "3f714367baf76e7b30bb2c2f468ba77033abe339c710698c4c03e78786b4a160",
+      "audioSha256": "84427414c52f4573646b38ce1325b1ef7a6e29b7ecf6294302c303295b6ad524",
+      "durationSeconds": 27.272,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "私有接続を設定したあと、経路制限をどう検証しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "c057921c940a56a32360cdfe0b1a80b9860e2c7f83800464fb85c1857c0bd0ad",
-      "audioSha256": "bffdb9fce20c1e10f2d38b24e77385a3079fe78ba5a0f1c9c27ae8f1456d9a91",
-      "durationSeconds": 4.85
+      "audioHash": "52fbe14a1f7bdc52f900719aecc0558e1fea59b89797c197b1628bc525e9408f",
+      "audioSha256": "feddca5d109e4f2e3f86be6f6902dd0e8e9c4cc5f92feac079de19e502940e6b",
+      "durationSeconds": 4.859
     },
     {
       "index": 3,
       "type": "answer",
       "text": "許可する経路と拒否する経路を両方試します。dbtとSnowflakeの例では、CLIENT_PRIVATE_LINK_IDをdbt側のEndpoint identifierと照合します。さらにNetwork Policyで公開IPv4を拒否し、私有経路のジョブは通り、手元PCからの公開接続は拒否されることを確かめます。この条件はユーザー単位です。アカウント全体やOAuthまでの検証ではありません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "3eaf5657c30fcbff9340b14b53ab75dba2f8c97b92f375af35d8890203dc6169",
-      "audioSha256": "bef02a5635cc5560f25d77961f9642850e2136ae2a297463a3f47f96288a199f",
-      "durationSeconds": 29.163,
+      "audioHash": "6ff7af8d5eacdb9c262599efe0046d56bcebe414c359659b62c86e884116b16b",
+      "audioSha256": "9b727287873117cebf3464c3e57e2d078ed38553a1a7ffd9d354f24b13dcb1f6",
+      "durationSeconds": 28.839,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "小さい検証は成功したのに、本番に近い大きさで失敗したらどう調べますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "1f90cd2a51ab1a73341c94a4cf94c800f7364527e2fbbc4a0aa336bf04bb7bc9",
-      "audioSha256": "aaa07d03d37858f09d608dade1acc7ef9a93d7f484763f91c50f0ebbfd804a95",
-      "durationSeconds": 6.164
+      "audioHash": "24de92f5e8d0092b7634a1a4349ef2e26fb7a857af08a9cd76899827b471bd50",
+      "audioSha256": "2e8cfb06ee3b3fcd17701ccc7faf04127e32d3e77400137a14e141ef6db25cba",
+      "durationSeconds": 6.034
     },
     {
       "index": 4,
       "type": "answer",
       "text": "通信の開始だけでなく、長く動いたときの状態変化を調べます。VM移行の例では、小さいVMは通っても、100GiBではQEMUが終了しました。gdbでGnuTLSまで追い、TLS 1.3の鍵更新に関する不具合を特定しています。修正後の再試験に加え、暗号化による速度低下と失敗時の復旧も確認します。本番の移行も、握手の成功だけでは合格にしません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "a52ddaec46b790a4a031ef1a2834e376dafc358995f67bc651bfd3ba27a35883",
-      "audioSha256": "797687a57b66fd2e7d73937dab9e2d0253583f1f1cd4a8a9a3d9d8fa63145e5b",
-      "durationSeconds": 29.404,
+      "audioHash": "033b876ecef8038f48607676555412dd0dbf76bfbcd90b24d0ecb0517b8c3c93",
+      "audioSha256": "849343e7bcd11afbe323bdc1a6ff3d1639b4bd3929273f464a6e5763d607e170",
+      "durationSeconds": 29.1,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "外部APIから届くunknownを、TypeScriptでどう扱いますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "caa31ef3df7646ac66a67027064f4f6e47ac02fed01cdd4e4601afe77aa4f51c",
-      "audioSha256": "00d07a8e7d123faa2cd3d12aef500660029424535323a37a018330617f7425cf",
-      "durationSeconds": 5.27
+      "audioHash": "cd483959a074b7b667b5adbbe1dba6532475874a341cee1520ce6194574dc2c8",
+      "audioSha256": "becb9f056bc10dee5adc31e8ef5a54540679df17a09167ff6fea35c48a97a1eb",
+      "durationSeconds": 5.198
     },
     {
       "index": 5,
       "type": "answer",
       "text": "型アサーションだけでは信用せず、入口で実際の値を検査します。is-kitの例ならstructで形を確認し、optionalKeyとnullableで、キーの省略とnullを分けます。safeParseは変換せず元の値を返すので、補正や不変化の保証とは区別します。項目ごとの詳しいエラーや変換が必要なら、Schema Libraryを選びます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "8fc52ba1cf3a4b728e2a2279a062f1fcd06afe37fba0f729adfd175988dedec1",
-      "audioSha256": "0f168a4d63ff7ac67e2a703bb1015b8f7b64c0fde1267ef31568c18270a79dd4",
-      "durationSeconds": 25.053,
+      "audioHash": "e8dcc837d9f6535b75469af2e954af16422f8cb5827f83b05e85caa2110523d3",
+      "audioSha256": "dc8c8b8b5f4e9b1a5a9fa5a2dbb7a96597a6709e1795a207bdde75969c4afd58",
+      "durationSeconds": 24.921,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "設定どおりの経路を使った証拠は何ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "c91e546dd33d975af7d36b6cbecda18125da270b82ebbc67923d0994b061bb78",
-      "audioSha256": "40764be59bd3cb61ab024149703c859bb798d2b6f252c875e1dc4c482d32db23",
-      "durationSeconds": 3.436
+      "audioHash": "f1903eb67d18190b57577cc7aea736343552c79bae8123451e9f896317494ed8",
+      "audioSha256": "8023c27e4f49e8d4f4dc6bf765ee2abd5532081135cb2bc02eea22b380dfd896",
+      "durationSeconds": 3.474
     },
     {
       "index": 2,
       "text": "小さい試験では見えない条件をどう追加しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "bebf70f27a333e7624059919b8735b0a55b019c775bfa93c37b81ad5f8d25f17",
-      "audioSha256": "9fd46b47808c01a3c124b109dade67b5c88cd49d8ad2d7d7719db5986dcf4b11",
-      "durationSeconds": 3.865
+      "audioHash": "fdf37c0709746c59429880eede6316c24df5ce33ccdfbd39667e88322b89395e",
+      "audioSha256": "c0e043d4b4a23bc7e63f7d4cd7684d3df9694383d104c5493db29343e916da60",
+      "durationSeconds": 3.945
     },
     {
       "index": 3,
       "text": "型の絞り込みができても、まだ保証されないことは何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "0c3c97b8344d5758b339d669d21d41db2928afe24006159602038ae5b48b1887",
-      "audioSha256": "800702af1011e7d35b11e4aee8c09626ae67f046e28baece5c899d8b14c405dc",
-      "durationSeconds": 4.782
+      "audioHash": "30d3c62661224b70b0b279f89e1ba3d59cbbb5c89dfbddff1fb92ec7a4310e36",
+      "audioSha256": "3a2716c66cbc105cf21903280c05850ada5c1d896153d633d8ad091612d26eed",
+      "durationSeconds": 4.78
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:00.321Z"
+  "durationMeasuredAt": "2026-12-16T04:20:15.671Z"
 }

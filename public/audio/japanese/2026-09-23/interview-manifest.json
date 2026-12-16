@@ -1,6 +1,6 @@
 {
   "date": "2026-09-23",
-  "generatedAt": "2026-12-14T08:39:51.381Z",
+  "generatedAt": "2026-12-16T04:19:50.074Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "GPT-6 SolとLunaを業務で使い分けるなら、何を基準にしますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "7defdaa9cd5146172508c86dde0a27ba2638784585c366c61ba04bfc8951f7cf",
-      "audioSha256": "b34ba9a3bc89c0152affa22a44457bdfeacb5ba912e241cd9a0b35c9d865e4bd",
-      "durationSeconds": 5.781
+      "audioHash": "0586e50572e81b8f481277e5343045fdeef08c3caf0768234d3335ccdfba979f",
+      "audioSha256": "dbc598e7cd850a324ae59b70a5d293b8747c7f94d669c5d1ac7d092c9fd4c97f",
+      "durationSeconds": 5.773
     },
     {
       "index": 1,
       "type": "answer",
       "text": "複雑なCodingやAgent処理はSol、高頻度で範囲の狭い処理はLunaから検証します。APIはSolが100万Token当たり入力2ドル・出力10ドル、Lunaが0.1ドル・0.5ドルで、Cached Inputは90％割引です。ただしVendor Benchmarkだけで決めず、自社Taskの成功率、Latency、Cost-per-successを同じHarnessで測ります。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "b7128309e0dbd17f2af0a38dabc1136cd53d67d6987206db2baa69466f830a9f",
-      "audioSha256": "0f748978e4c64cfed0f2d533c104b961bbd0037f0706fea8049de00411942a4b",
-      "durationSeconds": 26.946,
+      "audioHash": "bd2860344c433f27ed2f8941858b0d6cf6b8fe7184cdd3298d4f7cd828f2abf2",
+      "audioSha256": "45ebcf9601debf7695d4b57c8133dbffe76f001a14d505df9f28a7042e99f44d",
+      "durationSeconds": 26.802,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "AI Coding Agentを評価するとき、Android Bench 2.0から何を学べますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "0c5fcea980648d8cd0bb156263aa455caaab53664ffc66bf509628ddff74cf82",
-      "audioSha256": "fcee5279b9623b645d774c2e48e48c46a3715871c128f4b2d094c647cc3ad9ff",
-      "durationSeconds": 6.454
+      "audioHash": "aac35c287b0e4633b16d95d07b2b67d83ca0afcaaaaf3593fa19934271d7df35",
+      "audioSha256": "c1d472fdfc8453ee5eeac7b7bf4180284a2b92e717c48405bb81a60a4330ad0c",
+      "durationSeconds": 6.374
     },
     {
       "index": 2,
       "type": "answer",
       "text": "短い修正だけでなく、数日から数週間規模のLong-Horizon Taskで評価する点が重要です。Android Bench 2.0は依存関係更新、新機能、ゼロからのApp作成、移植を含む30 Taskを用意し、首位でもPass率は28％でした。ただしModelとAgent Harnessの組み合わせ評価なので、Base Model単独の性能とは切り分けます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "9b893256187df4ea42e56e99267973d73ae59b39448fb6781dac91616ee73d24",
-      "audioSha256": "5fbdadbf36b621ff9562e85a7fd415d09e779db31848e5306b3ff5ab92c91a09",
-      "durationSeconds": 26.783,
+      "audioHash": "efe5b8a2a3ddcc7d21f0179b0cc61d32a13e108d1329c7a62d11a3ebfa739445",
+      "audioSha256": "5bd1820ca2b82bdc4169194694795b83c44b34c8fe4e85edd4e29ab1a12b547b",
+      "durationSeconds": 26.54,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "Browser Agentを導入するとき、BragJackの事例から何を対策しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "dfb4ce623bf3a99211678a1ec6bd4dabfcce33754d9dcfbf86d10c325c726893",
-      "audioSha256": "7ee09bf3f7f496b1c8cc9705e6a2411f2b4d5f1b91f2d96132c20e66d789df2e",
-      "durationSeconds": 5.873
+      "audioHash": "a3f8ea9daabd5ca40c7c886135f96ad2ddecb9106e3e743abdb3345cc86dad54",
+      "audioSha256": "bbb5cf95d0fa96fd4410867cd683ecbc01a6e29ca10dae11e83b1be0f7dbb000",
+      "durationSeconds": 5.878
     },
     {
       "index": 3,
       "type": "answer",
       "text": "ModelへのPrompt対策だけでなく、Browser拡張と権限境界を監査します。BragJackでは1つの悪意あるChromium拡張が5種類のAI Agent面を狙い、Prompt Forcingから履歴やFile、Screenshotなどへ到達しました。ただし拡張のInstallと権限付与が前提で、ChromeとEdgeの公開された経路は修正済みなので、条件を分けてRisk評価します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "f27cc936f810394433d51fe5bc53fe70c3d36f729a68b181084a817a154759aa",
-      "audioSha256": "9f8fd6c6b38ec3cb2f9402184250f567850809d6276af88592c647108bba7b7a",
-      "durationSeconds": 27.549,
+      "audioHash": "d7c7ab3a67196ab71c083b1dff22dc88b757eb0208f5b7a6134e5c2fd2953991",
+      "audioSha256": "05bc00d9951afa518fedede2aa804bd9ac66c6a40437cc663b2ad5ba26b1d413",
+      "durationSeconds": 27.742,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "AIが数学の未解決問題を解いたという主張を、どう評価しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "0cfff19c637bce202e18ed735faafb7ee4d3e6ce45308b0e0d43aadfd697ad77",
-      "audioSha256": "4d3091c9e4f61de3c9e423ddbacf4a006c6bbbab48f15b82025fa6e425c52d23",
-      "durationSeconds": 5.281
+      "audioHash": "a875c6d18b35c616c2e186f5acf4d0586551dd08d663ca4d13cd8ee4b4713cb0",
+      "audioSha256": "84912b809c17d41672b62705a4b5ca09a6f8efdbf1b1f27b43afd83dd21f9b02",
+      "durationSeconds": 5.277
     },
     {
       "index": 4,
       "type": "answer",
       "text": "生成結果と独立検証を分けて扱います。OpenAIは8月28日に学習開始した内部Modelが100件超の未解決問題を解いたと主張し、IASを拠点とする独立諮問Groupと成果の意義や公表方法を検討しています。ただしGroupのGovernance助言は各証明の独立再現を意味しないため、査読、再現、形式検証まで確認して評価します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "ecfa79cdbe900c3b033f608865f19e79230eb6467e3617f2679a71f0de1158fe",
-      "audioSha256": "661ff18fdd2bb97bbe91c1fffd8cb715d9fef9b8dc9ed16667058e6cf6d7fede",
-      "durationSeconds": 27.842,
+      "audioHash": "b9ba38f73b9e6b48d55e51c5ac4c50553f608a523decd3b6c68bc57b509196d2",
+      "audioSha256": "ea750a105ff17372032b68226f998f40a64f6bbf6be84dc8337ccded81a7ed39",
+      "durationSeconds": 27.977,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "少人数の情シスでNetwork障害対応を改善するなら、何を優先しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "ef2f375fbda21645cb6b54ef2f4994a65667d244384ff1707e76aff6d7b96f9d",
-      "audioSha256": "061bfd9e518e1049813035ffa8ac0ee91bfc380a9f0b2fb7d4db6a9b56669ade",
-      "durationSeconds": 6.082
+      "audioHash": "a2ba4c337b0d018003b364fde680cfdd51a53856ad8f3f6dbb5614a0ecb1c81e",
+      "audioSha256": "afe6e4825e091074bc8b8214ca4a33227eb9be376b29aaac978f4ace2d0b7368",
+      "durationSeconds": 5.982
     },
     {
       "index": 5,
       "type": "answer",
       "text": "冗長化だけでなく、可視化、復旧自動化、監視を一体化します。公立小浜病院は約500台の電子カルテ端末を実質2人で支え、VCS、AMF、AWC、24時間監視、Vista Manager EXを組み合わせ、原因特定を従来の10分の1以下、時間外復旧をほぼゼロにしました。ただし単一事例なので、効果を1製品だけに帰属させません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "826536b89253c8f1ba0ebf33bf6f93e6bf9ba787e0be3da80cf6a2efae110faf",
-      "audioSha256": "9f99bfb2b564dc81fa857244bd41c9cd9b791592c65ffc2aa283f6c578c16211",
-      "durationSeconds": 28.338,
+      "audioHash": "c6289336e9d05d18b4ad0fd99bbf5aebaa0c3550698a0046c8dd04955b734cc1",
+      "audioSha256": "bcd4912162aff56174d58bf889fbce595fc110624f32e055442b4647045fc8a0",
+      "durationSeconds": 28.238,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "LLMのAPIコストを比較するとき、Token単価以外に何を見ますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "23e7ed34251ea35ca564d3cfd1a8a6e1a7e15e846e5e3f61de46cdd7f6358d25",
-      "audioSha256": "9f2e87cb40ad00c6b0470c17e0856777c6288fbee3626ca9159fc232cdf8e59d",
-      "durationSeconds": 5.92
+      "audioHash": "3963abf3ca63bf485ad4728726c2e66677c003a0e0b4c33e58637d0380da870e",
+      "audioSha256": "02732980c047d122f6f65f69e4198a93c36d7ee9e9a372f4b33c1dc499dd455c",
+      "durationSeconds": 5.93
     },
     {
       "index": 2,
       "text": "Coding AgentのBenchmarkでModelとHarnessを分けて考える理由は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "79c2401e17713de0b087a6ed327a88165a9e20c03842249d643d657ada3fc68f",
-      "audioSha256": "4e00f5a11dda6d9d76e1329f45d6236fdd5a6abf50254475e51894816a983030",
-      "durationSeconds": 6.001
+      "audioHash": "7097f7ab20f831e66433e4984703e767fb8884398251fed1d853f3329c3b770d",
+      "audioSha256": "e4b54fcc2a8177f7d20c35a08e486829a061a4774df517e37018782934405ce5",
+      "durationSeconds": 6.06
     },
     {
       "index": 3,
       "text": "Browser AgentのSecurityでExtension権限をなぜ監査しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "d8e3ea05185953a6e6edc3e0818fda7bc50d66229902cfa57f2d4f150f2f4f6e",
-      "audioSha256": "671cd499c8ae7a5d284863aad637a5508efa95969354ce17bd2054352e60641c",
-      "durationSeconds": 5.2
+      "audioHash": "30def680d2bf36ba9d1f60ac1f649bf944728b8da1ac4d5fe3741fb90ada89b0",
+      "audioSha256": "03151c14cd4e698ff291d87033bf2bd22b6e4f8e81af18edab5a7a1c4265a6b1",
+      "durationSeconds": 5.277
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:46.879Z"
+  "durationMeasuredAt": "2026-12-16T04:20:07.304Z"
 }

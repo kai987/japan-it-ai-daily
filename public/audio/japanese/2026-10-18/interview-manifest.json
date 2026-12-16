@@ -1,6 +1,6 @@
 {
   "date": "2026-10-18",
-  "generatedAt": "2026-12-14T09:14:50.385Z",
+  "generatedAt": "2026-12-16T04:19:50.100Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "個人情報のマスキングを導入するとき、どのように品質を確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "1db05292e4cbba98396a6aa27ed3180f90432de86542bff21b1c95040a47bb59",
-      "audioSha256": "197cc4f7d336dfc4f6b5c1843bae482f833ac3dfd8438cbddcd738185ddc15ba",
-      "durationSeconds": 5.525
+      "audioHash": "099f8d59392a25e85188bfa2b72c20aaa47b0f51ff45d4d71f27385dd9e9747f",
+      "audioSha256": "513e0505c9609a96228ad7782f17d6ec5433b9f5a2ee4b6c610c5ea4f85ee3b3",
+      "durationSeconds": 5.538
     },
     {
       "index": 1,
       "type": "answer",
       "text": "検出率だけでなく、文書に何が残るかを確認します。SDPの例ではNFKCで全角をそろえ、正規表現を加えると再現率は96.6％でした。ただし、範囲を広げた後も16％の文書に漏れがありました。残存チェックも万能ではないため、外部提供前の確認手順まで決めて評価します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "bf81c6d62e21b0d895975b2dbb52e0d9e654c99a862588adeb02e1101230615d",
-      "audioSha256": "f4bc8d21e0305f65f3ea47973b585f92ff8d9b6ee48d12e7cf181e0bb6400b2a",
-      "durationSeconds": 24.807,
+      "audioHash": "b9ae56c634cf9a19e5218bb8832b3d0ac3ab4d678ff0a1b511ed29608b4d3106",
+      "audioSha256": "b96565de842cef6ef9db824b92143179b927f7ab187f74315cee5aea4d59628e",
+      "durationSeconds": 24.686,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "外部APIは速いのに画面が遅い場合、何を調べますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "eeec9e4a290d5ae3937f2a8642fdb2031ae42a08d9f0f4217628a0a664d907be",
-      "audioSha256": "647c77cc0cddf11ef358fee75c053fb078ebf56a6f5054449bfbc8d2fce75594",
-      "durationSeconds": 4.885
+      "audioHash": "bdac854c58ed399701994bdf51e56fc9f3c588ebb76e70dc4211308248103e2f",
+      "audioSha256": "1fa453d809e6df8654f9f8081873712aa1f49814338763dc011ef6b5cba99de7",
+      "durationSeconds": 4.989
     },
     {
       "index": 2,
       "type": "answer",
       "text": "API単体でなく、画面から結果が出るまでを分けて測ります。ContentfulではcreateWithResponseの既定の2秒間隔が待ち時間を増やしていました。App Signed Requestsで直接呼ぶ方式に変えると、5回の中央値は3186から1101ミリ秒になりました。ただし、署名が正しくても利用者ごとの操作権限は別に判断します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "1c6466c9aece9a3e83e46cdb4be4d4fec36027162385ff535c3a54d851aa0a7f",
-      "audioSha256": "ed13d79a86ca208643b8e00ce9983b6304c8ed9ee726814c1a761bf5dd1800ff",
-      "durationSeconds": 26.69,
+      "audioHash": "d8e27a9f9ffcbfe683f83f04843c6cfc2909f6e8a7041ffb5be3ef6947fad165",
+      "audioSha256": "54c8d8b1451c7cfa928401241915925b23c500ea2de4fff59d6a71c87cf5157e",
+      "durationSeconds": 26.619,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "JavaScriptの非同期処理は、すべてOSの機能で動くのでしょうか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "efba86f6df2d2a88d038207f07e5289385b4f9dde08fb272f368d64878338ae8",
-      "audioSha256": "ab118d6df706ff757734fcc339d25124f1671759b2eb407241e95d324aa31cca",
-      "durationSeconds": 5.258
+      "audioHash": "606157dbdb10012da4c7c35b7a1d71902684a4b094b083c025b093472b276505",
+      "audioSha256": "dcfa620fe9f15ab6cf9a9de63a5298fec4c61cd2b25b96b5cc9f06a9ae5b2b19",
+      "durationSeconds": 5.277
     },
     {
       "index": 3,
       "type": "answer",
       "text": "Promiseの続きと、入出力を待つ仕組みを分けます。Linuxの観測ではNode.jsとDenoはepoll_pwait、Bunはepoll_pwait2で通信を待ちました。一方、Promise.resolveの続きはマイクロタスクで動き、ファイルは別スレッドで読みます。ただし、この結果を他のOSや版へそのまま広げず、必要な環境で確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "37f74a63e6c79d505764c70b79490946a97014bd3cc8a058450ba2b101e1dbea",
-      "audioSha256": "22a924ad8f82c1c2f7fdbb4ef20bcf9f9a7b1cab236af89a879fed3a93269ca6",
-      "durationSeconds": 24.893,
+      "audioHash": "95f0c3146205cf100cf0419ad7a8a7123f532f0c2ffc0ed3c17714ccdc050412",
+      "audioSha256": "672e3b32220e24eb90bad0d33809c6a3c43f13e6887abcd2aa098fdfd8328b9a",
+      "durationSeconds": 24.973,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "データカタログへdbtを接続するとき、何を検証しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "5bc724a8f34f78bbe34ffbcf8d26ebc7c60d10d0e60fc228d62715f7071eb59a",
-      "audioSha256": "3cce68efc3d142523048f43089a8c618577d32f1c2a41bf86339749497665586",
-      "durationSeconds": 5.166
+      "audioHash": "1af40d2c04c7942cae7c2bd941c2aee004485c51ab0555d433923a1c1f21d9ea",
+      "audioSha256": "b5d42548bbba3ee81d166102498d0488d4aae58e0ea69836ff45b7d188ce951e",
+      "durationSeconds": 5.146
     },
     {
       "index": 4,
       "type": "answer",
       "text": "データ本体と、モデルの情報がどう対応するかを確かめます。Horizon Contextはmanifest.jsonなどを読み、モデルの説明やテスト結果を加えます。persist_docsがなくてもdbt側の説明は見えますが、Snowflake側のコメントは別です。ただしPreviewの検証なので、コネクタのUSAGEを含め、閲覧ロールごとの差も確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "ef558540b6914d01c671d4ef6ec148ae914ec0dca46a489852e8de35e96ed249",
-      "audioSha256": "a87c39094e464ea6b272843dc8500e663cf4eb9d6d8d031d0323596a9ed8e688",
-      "durationSeconds": 25.285,
+      "audioHash": "f365cd0facd480359b12c811fd88c8562fa54a2d1d99479228c638a6ff3a07ba",
+      "audioSha256": "8ff417da29fa81f9ee331a0d080b24ffa7bdb49221ad8bdb8d5f2e76710f4324",
+      "durationSeconds": 25.339,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "AI利用回数の上限は、保存先に障害が起きても守れますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "040d3a711c324fb81398f6fdbf3595148dc89497ff0008583a429e7e5e858269",
-      "audioSha256": "66b88311d04f08f4a71a579533ecf51b935d8efd3a6b6af79cf9cb9d37a9a2ba",
-      "durationSeconds": 5.34
+      "audioHash": "6cc44e92081f0bd419c7edf032db4c30fac77746da19c6928da48db6c7bdaa36",
+      "audioSha256": "420f4b6d2b47bb29a35f41b9f70bebe0f616170388b52e8587e7febc0acb9de0",
+      "durationSeconds": 5.381
     },
     {
       "index": 5,
       "type": "answer",
       "text": "書き込みに失敗したときの扱いまで決めないと守れません。KVの例は1通4回の書き込みで枠が尽き、失敗を隠したため数が250で止まりました。修正ではD1の条件付き更新とRETURNINGで上限と障害を分け、障害時はAIを使いません。ただし、旧動作は偽物のKVでの再現で、実際の枠切れやD1の同時実行は未検証です。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "448c43a8740d2a6fbcad22d1452f4a679fba588b1d7312fe0c81bdc77f550007",
-      "audioSha256": "6aab65b656ddf3d9925793aa4e4e442b075ea856b94e451626735456bdb78cfb",
-      "durationSeconds": 27.712,
+      "audioHash": "20b1af5754799e79a5948f23440a61e92eab8c697cf1d8ef326de1f85883c749",
+      "audioSha256": "5f739670302384bc99dbeb5ef5ce00744acde91e558b52236f8383c33a85e33e",
+      "durationSeconds": 27.794,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "再現率96.6％なら、文書はすべて安全に渡せますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "e1c14e72e1a1b0932596690dfb98536d9e93450cb2168f1cfc68dd40e5704f0b",
-      "audioSha256": "ddbab4dd7f1db2ce1f9e06bca487f75cb745ad31d9d2fb1c943e091d3c558b31",
-      "durationSeconds": 5.837
+      "audioHash": "a3010851c444f942a535fb3b960e0d14f7725ab165646d8e4db58446dbdd4351",
+      "audioSha256": "6cc22701b8c7ff4c17cc7706befe58df8811e5a6c1f8ba46314d46565decbee6",
+      "durationSeconds": 5.904
     },
     {
       "index": 2,
       "text": "正しい署名やコネクタのUSAGEで、何まで許可されますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "2217298a255e96ad8808fa439f2646350e62b0c02269a2a3e51067e0124edb63",
-      "audioSha256": "b3a15deb1607d22a12f8fe118250ab591466fe396375afafd3f2ea9436766987",
-      "durationSeconds": 4.968
+      "audioHash": "c5cd1aac79221b718dc3e8b797a4221bdf61a11dfa66675f024fbd72aa4fe556",
+      "audioSha256": "835adc89589908b29f47b56285fb2c620ce45ff054a231929422d0984b5a03cc",
+      "durationSeconds": 4.911
     },
     {
       "index": 3,
       "text": "回数が上限に達した場合と、書けない場合はどう分けますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "dd5775cd963348d0ea6bfc7bc9c3e69de745f4016db964b1d95e0c83e9f054ff",
-      "audioSha256": "99d7e1019965e600bca92f194825deacc9538f150768d933f27ee828fc4beb4a",
-      "durationSeconds": 4.794
+      "audioHash": "26a963dfdebedf23af3e84405556556e80c0a9cfb03d643fcb9f140633995976",
+      "audioSha256": "c69ba0288056d4e1de2656bf201b380d76c24bffba52703e8fa089621a2e9b30",
+      "durationSeconds": 4.754
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:02.088Z"
+  "durationMeasuredAt": "2026-12-16T04:20:16.678Z"
 }

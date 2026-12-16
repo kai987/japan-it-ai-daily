@@ -1,6 +1,6 @@
 {
   "date": "2026-08-14",
-  "generatedAt": "2026-12-14T10:19:55.108Z",
+  "generatedAt": "2026-12-16T04:19:50.036Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:23.566Z",
+  "durationMeasuredAt": "2026-12-16T04:19:52.208Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "蓄積したMarkdownを、エージェントから安全に参照させるにはどうしますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "323e78aa793e90c4fb947319e21a924f9d90e36eb79b58da1a05cdd32a94eca1",
-      "durationSeconds": 5.641,
-      "audioSha256": "53f971fd5ba06763f6d52692383d102ad2c238c3a516cb89f8e1d24170176ab9"
+      "audioHash": "4bcf81dff0d5cb63c4f8bf3e6c192b4c5443343e0c9563240321c3207082bfc8",
+      "durationSeconds": 5.616,
+      "audioSha256": "75d2409d732a902eb2bafb1956804bf7fc98870fff85006894990ec90d11a747"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "一覧、検索、本文取得を分けて、必要な範囲だけ渡します。mdlog-mcpはAND検索で行番号付きの抜粋を返し、本文は分割して読めます。読み取り専用で、シンボリックリンクもたどりません。ただし、取得した内容は利用中のAIへ送られます。公開用ログと機密メモを分け、接続先と対象ディレクトリを確認して設定します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "a6f033da89936d1242f02c311627975a8c7792c097c0e017b9cbc4fd119ef599",
-      "durationSeconds": 26.737,
+      "audioHash": "a15f89fb93473a55c8f1f2266a8a64bce4123551b89dab1be5d659df60c4ba46",
+      "durationSeconds": 26.697,
       "durationStatus": "ideal",
-      "audioSha256": "8a338f13fedb31531d54977bf785e7da5398ac8513384581394584b6064ce408"
+      "audioSha256": "75c114ecd9b7e01246b629ac1177acd71f4f9a3fa4010200dfb474714c34e851"
     },
     {
       "index": 2,
       "type": "question",
       "text": "AIが生成するフルスタックのコードを、どう検証しやすくしますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "11c54805f98ea61f9dd19012cad9dd24b3f686da0716d9da23d39a0bfce3547c",
-      "durationSeconds": 4.853,
-      "audioSha256": "c7f39528296518d536f051854679a6eb7a05c729ff2dc9f9355ac8a76bf8471c"
+      "audioHash": "00db331604119b7fcdbcff3c169b83840f9ff7d8f873d64428b599adced1ca14",
+      "durationSeconds": 4.859,
+      "audioSha256": "0c6fc58d6ada015a9fcd1cab81f0350123f4c0e6abfc5f618f0d86c23f9fe0e7"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "生成に必要な契約を明示し、誤りを機械で検出できるようにします。GurenはReactのPropsまで型をつなぎ、guren auditで入力検証の抜けを検出します。画面の型も検査対象です。型が合っていても、実行時の検証は別です。記事の比較は各条件3試行なので成功率を一般化せず、業務の受け入れ条件も独立したテストで確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "f9b411c6248d90e745086975f1fa7ec81b2a217b91d366cc511d9c0290b63eef",
-      "durationSeconds": 27.225,
+      "audioHash": "cc647d642572adbdb28cf5ce4beabd8bd8c4692d3ebecbda4b80081200909641",
+      "durationSeconds": 27.35,
       "durationStatus": "ideal",
-      "audioSha256": "7f35eb5ba29d4f40b52f800cb6a1a515fa483970d14470ad5cf0915ba1f9df90"
+      "audioSha256": "d18184d66993f4abbd164ff819ed73ba4a3a968cc91ef0cdc40872e28290fa93"
     },
     {
       "index": 3,
       "type": "question",
       "text": "自動作成されたLambdaの実行ロールを、そのまま本番で使えますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "bb645adad7e4f13d7e6651990123508bdf38caf1f9e635bf34d1810eb959a17c",
-      "durationSeconds": 5.258,
-      "audioSha256": "dbfc31d082e28ccdd598841ab71bd55f03f96e5b17542020120489c7b0020695"
+      "audioHash": "092b066a556e42daedebeae4b9b694ce46db132bca7fa40599786ea58368f56f",
+      "durationSeconds": 5.277,
+      "audioSha256": "ef1eaa18c5ab3f9a03c39a6dafabcb23915cc33d3f51560bf3d84eda2aed3aeb"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "設定が省略できても、最小権限とは限りません。記事のロールマネージャはLambdaにPowerUserRoleを割り当て、広い権限を持たせていました。同じロールを複数の関数が共有する点も注意が必要です。無効化しても既存の設定は残ります。AcquireRoleで出所を追い、実際のポリシーを確認してから、関数専用のロールへ切り替えて再テストします。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "96aed7cf66afa5d9ee53cbd411856033bce49950472271e5afd1f190e079234d",
-      "durationSeconds": 26.003,
+      "audioHash": "a39a6ad4be4cc6e73dc8f187c92493e06596399e8d85de7fb96d427c828f7b3e",
+      "durationSeconds": 26.279,
       "durationStatus": "ideal",
-      "audioSha256": "24dc45cb677164c114d44c66d0dfbdba367fe87245f07a51f4d9a64cc3b439e0"
+      "audioSha256": "a387b91920bce5630ba09fc9255c626cc834d4dc2d563e5c12bd3c3904deb56d"
     },
     {
       "index": 4,
       "type": "question",
       "text": "生成AIが作った評価基準を、どのように業務へ組み込みますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "42abc877957778a7d1458d87d9023ef53f16bcfb45f06cc2cdf88c1190a77c70",
-      "durationSeconds": 5.038,
-      "audioSha256": "dd16030581e0978c7ddad07c7558bcceaa118dc14316c25a9a6030bb5b76c473"
+      "audioHash": "88896bff39e4d28bfb818da5be6dec50ab975e2e2d5acda0e3a3ae5d1ecc0726",
+      "durationSeconds": 5.068,
+      "audioSha256": "d1e8f5855f552555a1b065ecc2713948f8b468c9696d24abebd88f8a072c2d51"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "草案を作る処理と、基準を確定する判断を分けます。Google ClassroomではGeminiがルーブリックを生成し、教育者が確認して編集します。既存ファイルの変換やSheetsへの出力も可能です。対象は18歳以上です。ただし、準備時間や評価の正確さの実測は示されていません。目的に合う項目かを点検してから、実際の課題へ適用します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "35a38dfa1b155c94ca1be26e173c82544db4c82b3ddbdca07dcbf9d4adb5d5fd",
-      "durationSeconds": 26.713,
+      "audioHash": "b1e3111b9a7bb1bd034e846c869bc542bafba729499b6c99d69df7cb8c6d8fb1",
+      "durationSeconds": 26.593,
       "durationStatus": "ideal",
-      "audioSha256": "9a382df556fc8d2cd5a3d712eafcb95f0a743ea3d6e00b006967a323c199dfb7"
+      "audioSha256": "964e43319dad85cb93d590a3e7b9567bc4e19bcdeab6a482af3d1caba340a5ad"
     },
     {
       "index": 5,
       "type": "question",
       "text": "テストで欠陥が見つからなくなったら、QAを減らしてよいですか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "7be231c67e517c70cd9dd5119f0431a8c94af50ccc7aed6c4404623f8c756c87",
-      "durationSeconds": 4.829,
-      "audioSha256": "211e09a7fe95f197deebe4552f001871558a7cc8a1cbd7e46d247ebd0eef681f"
+      "audioHash": "44d56807c10915b6fff9ca40884ddda7e8d9dc8023a395eb536d98429a3f8248",
+      "durationSeconds": 4.702,
+      "audioSha256": "f1ef4bfdc2db62a8f58fc327a9257903bac63d4cb0ef48657e15960e22478fbe"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "検出ゼロだけでは判断しません。LayerXでは252シナリオで欠陥が見つからなくても、環境差や設定の問題は本番で残っていました。CIで先に除けた可能性と、テストが偏った可能性の両方を考えます。因果関係は未確認です。検査の廃止ではありません。重複する手動確認を見直し、探索的テストと本番の観測へ力を配分します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "272e8948133398a33ba3f7ca390b1c442525f9b0287740e273ff9e9b2d9a6e28",
-      "durationSeconds": 27.46,
+      "audioHash": "bd414bf8c0ce0890207b31caa41172f6bb81ea2cff08be063f8628ffb66331ef",
+      "durationSeconds": 27.585,
       "durationStatus": "ideal",
-      "audioSha256": "99ad9c829391f4c02e980223788b64dfe5c722e258ac18ea73cf59f4fa1d81c5"
+      "audioSha256": "b28179947d4a9ffa5de3c1398e2aa5937ada14a569e5c791d39cf52fb85146b5"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "ローカルMCPなら、取得した文書もローカルだけに残りますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "266851f462e26177a9bac5df66cb664feff8e3e7c5ed74041cea84ce14c0cc31",
-      "durationSeconds": 5.154,
-      "audioSha256": "a5a5c1eadabea2d5e7ac28d34983876d38768e4cb04fccf400483bb3e5e4b371"
+      "audioHash": "4a49945fec36e8a652d3d14f85b3b5ec3e0734c943b8206cbf34dcd702a905f5",
+      "durationSeconds": 5.12,
+      "audioSha256": "ef912f12de869d49ac90f7638d9bc0d8f6037e4d586d57f91a1a22de2250aa4a"
     },
     {
       "index": 2,
       "text": "型検査に通れば、入力値の検証は不要ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "8f5a3841cd59690aac617d647ef7cfdabdc16c7408d4a15f8db4e66ca9664d80",
-      "durationSeconds": 4.248,
-      "audioSha256": "49c2cfacadf0eb95dec5a861497279910771b905ab9563be16c59f1b37db3996"
+      "audioHash": "b69f783c1db5a14af796569d1d92bee454a40fbd02e6ef39a65202e6a92d313d",
+      "durationSeconds": 4.258,
+      "audioSha256": "7c64c441973e544f46cdad606fd5a7319c34c95d6809f80f6b2b080fd464d8a6"
     },
     {
       "index": 3,
       "text": "欠陥の検出数が減ったとき、何を確かめますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "53bda2ff54c67ad42bbfa02331a9b8cc64f0a6e9b4780b7994810389740e3b1f",
-      "durationSeconds": 4.248,
-      "audioSha256": "c80eb7fc24b4cc863a433b1f98eb983ae42f594f77e54db445c336a1e71a3c2f"
+      "audioHash": "5b2c40decaa0de2f5bf45932e2c85a0ee23bf31ce7cc141df7425800325b54ed",
+      "durationSeconds": 4.206,
+      "audioSha256": "05b0be1782ee26943deaa613ce856715ce8cb0814a97cce905395b7285f2ceb2"
     }
   ]
 }

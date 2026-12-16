@@ -1,6 +1,6 @@
 {
   "date": "2026-11-02",
-  "generatedAt": "2026-12-14T09:32:53.987Z",
+  "generatedAt": "2026-12-16T04:19:50.115Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIが作った画面をクラウドでプレビューするとき、何を分けて確認しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "fa32783351c32f354fe48e70d3f86137013c154f4caa398571abb31f58ec5ec1",
-      "audioSha256": "b048ab60d6506ec6e7a7dd67c9b54a609598d6ff8a03e5336e3246ed6e465a82",
-      "durationSeconds": 5.862
+      "audioHash": "09fedb47a39109b81d9c9c8f6ecd40601d1e69d4e5174ec928df12a375c35f1a",
+      "audioSha256": "4977bd41207a469c17e70d12496a7009fde7501ee9353a7076da83e0403499f7",
+      "durationSeconds": 5.878
     },
     {
       "index": 1,
       "type": "answer",
       "text": "接続の許可と、サーバーの応答を分けます。Session endpointsではallowedPortsを設定し、IAMならSigV4で署名します。記事では許可済みでも待ち受けがないポートは502、許可外は403でした。ブラウザーには署名するローカル中継を使います。ただし、同じURLを再利用できても、停止後のファイルまで残る保証はありません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "ba3c0e6ea8bab38789bff1829f095ef73e89acf4391a205211b91f5b53747a04",
-      "audioSha256": "7ba9d116c7a5761a842b29783e2193b854cd891047874dbc13fc75129f77de97",
-      "durationSeconds": 25.713,
+      "audioHash": "8b91108ccff7a5bc19d9cd81e0f0ca72aefa69fc3dfe2edd8ddb840d1d1bc928",
+      "audioSha256": "a6f4392103018e28f3e2f309b1c487bfad6e982efe2bfc40bececae67a5e8a7b",
+      "durationSeconds": 25.783,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "サブエージェントへ作業を分ける判断を、どのように評価しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "4bde0015a478df73acd3dd9718aa0db63280669a2597dd8d78d858399dfe58e9",
-      "audioSha256": "fa4134b6db1d6f0c3e9751cdbbeed66dbefa76227892f6be2b372b49751f28ad",
-      "durationSeconds": 4.538
+      "audioHash": "3b8d39f3821df06b85631a2154fa3aebc316713fd97c3546683cb6ea64016e92",
+      "audioSha256": "6bea0761bc0f487676575e70bf43bf69d92ccc9a2fab1fab712941c559a36cd5",
+      "durationSeconds": 4.676
     },
     {
       "index": 2,
       "type": "answer",
       "text": "同じ作業で、成果と利用量を比べます。記事は四ファイルを読む課題を、単独と四分割で三回ずつ測りました。modelUsageの四種類を合計し、トークンは約三・六倍、費用は約二・九倍でした。キャッシュ読み取りが多いので、二つの倍率は一致しません。ただし、一課題の少数回測定で、時間や他の作業への効果までは判断できません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "5c8609ab501482f2b7b6618cd7047b331eff74f5b5dcf9dad6cd8e094153e905",
-      "audioSha256": "b575c49d26105e3a47387b733128060e8fc981c688032b8a5319e2e6b8c833be",
-      "durationSeconds": 26.632,
+      "audioHash": "41b023e97fa0a66df8e2b4b8c13fbe7a405cc303408a622c21286a3374422e48",
+      "audioSha256": "87b17323b638626e5e85b8b5d4ef056cce064ee811818b083bff428a8ef1dc88",
+      "durationSeconds": 26.514,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "ローカルLLMの応答が遅いとき、どこから調べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "b544e43d05bcc2aae2310d3555354bfa738a94f7c61331005a4c84448f7b976d",
-      "audioSha256": "0e7bab6fde3aacab8c9f86230ea39a25ea06e986b9506abdf230752d49545f2e",
-      "durationSeconds": 4.641
+      "audioHash": "e05f73582c90aacc33990accd83f6daca7637f1655d054bb04acadc4c4841230",
+      "audioSha256": "02e62bd6c0d567dd23e5265a67ab141d9537c4d15d66854cafbe1544c71f9461",
+      "durationSeconds": 4.728
     },
     {
       "index": 3,
       "type": "answer",
       "text": "入力の読み込みと文章生成を分けます。DGX Sparkの検証では、ツール定義を絞り、動的な時刻を入力の後ろへ移すと、約四万トークンが六千になり、応答は約五分から二分になりました。Mastraの承認待ちも使い、調査と書き込みを分けています。ただし、複数の変更を合わせた結果で、他のモデルにも同じ短縮を約束できません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "761468a9682940d01e4e23312670ca8b59f7bb5cb8c20e2a286023e78e76f81b",
-      "audioSha256": "b9a829060e024a261d12819148fc3b86b87e4f8bd7c20f365d763bf7985add1f",
-      "durationSeconds": 26.609,
+      "audioHash": "4057cfe30a920ae4d51fbf7020baf2030b3e836e64e42e9c916da13f40600d8e",
+      "audioSha256": "bf707628763b375e235bc25d02fbfc7f30326bd0acbac7126cdaa70872d5b88a",
+      "durationSeconds": 26.41,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "多言語ページでは、未対応URLと共有用メタデータをどう検証しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "cee00506c9a837c7d2817be02d11b6996343033e9f8a84a858e3d4f9ed11044c",
-      "audioSha256": "7eec7660d66479e4d6686ab7b5c8b31e6ca211b416236a33b5657003a099c683",
-      "durationSeconds": 6.141
+      "audioHash": "3b2e0b1370ff2579602809bea4a99152c5ca1e14cf6c96baa59b9a530da6b0ea",
+      "audioSha256": "c9214c33d94debc2f1ba14d1fed35401b5fd623ec503565b01e3cd951d615171",
+      "durationSeconds": 6.139
     },
     {
       "index": 4,
       "type": "answer",
       "text": "生成パスの列挙と、未対応パスの拒否は分けます。記事ではdynamicParamsをfalseにし、ページと画像の三つの未対応URLで404を確認しました。またopenGraphは浅く統合されるため、言語別HTMLでサイト名や言語も確かめます。ただし、対象はCache Componentsを使わない構成で、SNSのキャッシュや負荷削減まで確認した結果ではありません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "1b32375cd044a36c39ea894bc1280a57a458c9d29ddf854023b3505c9a54b19b",
-      "audioSha256": "706300cd2a2bc0b7c1c0179d569fac15b42427ffda8755dcbe18977d59057c70",
-      "durationSeconds": 28.244,
+      "audioHash": "6cc66fc408b0ebbee97f5e513793be49ef24cb4c4f268d5df4109d1f6efd6995",
+      "audioSha256": "d03207ab9932a32ad021af7f6de11213ff9c0ac2852a4464fec9c803a0735844",
+      "durationSeconds": 28.082,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "データウェアハウスを起動せずに、ダッシュボードを表示できますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "5c7e9ee852002c10ad056ebbed678c65d3b07fec7f0866e8e38c2df4e0822926",
-      "audioSha256": "09777c03a0b6fc8cdf1afbee19f006a5fc5985bfc27034aabb205b0749a1fa32",
-      "durationSeconds": 4.422
+      "audioHash": "66dc72e8bc069e1b23cafe14561623c399b41c44d99e04525e16c484c8f43789",
+      "audioSha256": "ed71d501b0da7997e4bfd10ae879f6decb2900b9388ab6c4ab82a4d92a411fa8",
+      "durationSeconds": 4.415
     },
     {
       "index": 5,
       "type": "answer",
       "text": "静的HTMLなら、閲覧ごとにウェアハウスを起こさない構成にできます。記事ではHorizonからメタデータと一時認証情報を得て、DuckDBがS3のParquetを読みます。ログイン十回に対し、SQLクエリ零件を確認しました。ただし、再生成やカタログAPIの費用は残り、利用者ごとに異なるデータを出す構成も別に検討する必要があります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "5cea2cc776751e79d0325237651c2c2ff25a65ad6750c53cfd16544bbffdb906",
-      "audioSha256": "095dedb21914a5f8a4276855f49c3a62e9756003657c82218d9b9deec66c6131",
-      "durationSeconds": 26.713,
+      "audioHash": "aa0356c8f730458dee3882c295d97c1f1ef485f00f7353d4553ffadab24c8f05",
+      "audioSha256": "e373b8d53d09d179b85548e788d2aa6d27b36ea5bb462483adf8f25517b4d1dd",
+      "durationSeconds": 26.488,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "入口の設定と、実際の応答をどのように結び付けて確認しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "fdcf6f110c8683b9889cf58ef970fca22d35f4ef91a4f8dce0aa578fe1b9d98e",
-      "audioSha256": "a6dc52368de8759609bad2a74e41a16c29c5bfda7a20cf08c333e8978b9c6e3a",
-      "durationSeconds": 5.56
+      "audioHash": "284bca87094020c3733bd08d27daed0f1a37b80ee032afb187b259b5e424b99f",
+      "audioSha256": "f3748673a0805f63e9da1f0dbcb8e62ff93299d64b0bf3ccb77866a5a4017a3c",
+      "durationSeconds": 5.512
     },
     {
       "index": 2,
       "text": "利用トークンや応答時間の数字を、そのまま一般化できない理由は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "cd663d04db194a03104203868d39a23ac089fbf4f9ba58a7fdbe0071abe5ed65",
-      "audioSha256": "b99d57c6b489755c403fb870749da20522b2980b35b4e73963e9f1a6051e3391",
-      "durationSeconds": 5.885
+      "audioHash": "8ac4b831e7458a99e7ba6786c6cf9466ecfc7625594a808d56552962bc6071a3",
+      "audioSha256": "a68a5086759c20ee9b5a255a70eb1226d274046a2657701f00c5cbbd69ed2fbc",
+      "durationSeconds": 5.956
     },
     {
       "index": 3,
       "text": "SnowflakeのSQLクエリが零件なら、費用と権限の課題もなくなりますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "885160060f84b9bb43e0bf79e777ac678dc95fbf5bd14df1e9ec5fa32a44ce8f",
-      "audioSha256": "e1be5539ed759a31cc5f751121115a1b00a522b67453e374b45c9fc2642246e0",
-      "durationSeconds": 6.303
+      "audioHash": "c0195bdc748e406f3a386a7f7ccbbfca22bd2df220435b7dec983fb9418e6e87",
+      "audioSha256": "380932f7a6a14d5b2865c16c2d17b79ca1c7fa4dc1bd0d3f51c60848276cfdff",
+      "durationSeconds": 6.374
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:11.091Z"
+  "durationMeasuredAt": "2026-12-16T04:20:22.409Z"
 }

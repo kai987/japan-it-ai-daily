@@ -1,6 +1,6 @@
 {
   "date": "2026-11-14",
-  "generatedAt": "2026-12-14T09:46:33.330Z",
+  "generatedAt": "2026-12-16T04:19:50.127Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "業務テーブル単位の進捗と、legacy_id を使った再実行はどう組み合わせますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "d54d457a4ee088fb58a013fa49a4a41f9890d3744eb506e96672a861c97e5a35",
-      "audioSha256": "6f5cee80d2a2563a5c1f487bafbb3a3f9414dea9bd07b8377b06a39373f6d692",
-      "durationSeconds": 6.234
+      "audioHash": "dc970cf08305b03fa051fa84fcfa766757489f83d2b8c924f1b69c89ff8a8f6c",
+      "audioSha256": "9561ef6c363b8478aaf76acee41ed4cc3eaea94ffb9a33d7c68f38acb4f3991c",
+      "durationSeconds": 6.374
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まず受注と生産のように業務テーブル単位で完了を伝えます。表の中では一件ずつ書き込み、成功してから legacy_id を保存します。再開時は同じキーがあれば更新し、なければ作成します。書いた直後に落ちても同じ行を処理し直せます。ただし、これは当時の実績ではなく提案なので、同時に動いた場合の一意性も別に確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "483b7c4a0214ed907e252cd5b51914d427f9c61e8920d8bdee5c1f66b4fc5181",
-      "audioSha256": "802ddd70c7c92a84f1f37115d6e080b86414600241c1945915e6b64cd2b9497d",
-      "durationSeconds": 26.644,
+      "audioHash": "20ed8c3626d4ded67220744b795efc4ebc2152348bb54246a75993f14ad2f8d9",
+      "audioSha256": "b9e495dc4ff91fc4a5d13a7a582e3e2e9d70cf7f3ab2402e71a6eafbd48b2c16",
+      "durationSeconds": 26.514,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "Weston の DRM/KMS と、weston.ini の keyboard、terminal の役割を説明してください。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "253da063790c87cc2c0bbe2669964786d35d8746515ba016357a80fd855d9c55",
-      "audioSha256": "a39ba4803f7a1726f3693fde9c16e8a545057a0f06ac2be60ac8f572a65ad95d",
-      "durationSeconds": 8.242
+      "audioHash": "986ac9166d95b9248c3b700f47e101a48df896ec67432a0d46af17db0d34b373",
+      "audioSha256": "d2e5c4802ee13a969d3042fe4a43b84ff0b32151c3da4974a1668b61a0558eb9",
+      "durationSeconds": 8.15
     },
     {
       "index": 2,
       "type": "answer",
       "text": "DRM/KMS は画面への出力を受け持ち、ウィンドウを重ねるのは Weston です。実機のコンソールから起動して、複数のアプリを動かせました。weston.ini では keyboard が配列を、terminal は付属端末の文字サイズを変えます。ただし、配列を日本語にしても、仮名漢字変換には別の仕組みが要ります。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "b1dc1b5485ff6ce5e1bf930216847abb16b731689fcd069729dfb12f10d451c2",
-      "audioSha256": "9839cfdfc71f52ccd774624fa051c1bebe52b98b0c307c0b43f5b8c45240b541",
-      "durationSeconds": 23.686,
+      "audioHash": "3785ab259afad2ee291a7d3dcaba0844b401fcf200459c760201f2f421f62b0f",
+      "audioSha256": "68a667f58f6c320178254581722eb91fff2322a4dfb27e805ccc8db1abd64d67",
+      "durationSeconds": 23.693,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "PutRecordBatch と、Firehose に送る前に60行を一つにする方法では、何が変わりますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "7b3b72b7eaff8d1d78b9158ea5430f9a2d49420be1f5af6148979e29db995547",
-      "audioSha256": "dca471b028485b8bf0d947e6c7018173fdf411d61254f8af36d673e921780dcc",
-      "durationSeconds": 7.418
+      "audioHash": "d0428a90d689f00b91571f5e2045c5717f05ef1375b1b118c93954e174e52ffb",
+      "audioSha256": "b57d8a55f5d2991bdc60a86fcdca93c1ea100d764235241d592bd568a8804311",
+      "durationSeconds": 7.34
     },
     {
       "index": 3,
       "type": "answer",
       "text": "PutRecordBatch は呼び出しをまとめても、切り上げの単位はレコードのままです。200バイトのJSONが60件なら、各件に5キビバイトがかかります。送る前に60行を一つにすれば、切り上げは三単位分です。ただし、効果は行の長さと件数次第です。送信待ちが増えるので、失ってはいけない行は保存方法も考えます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "dc610078a65c9daa2bec84f84e9ff8ada96f348146c0e04c589ff4262f1c83d1",
-      "audioSha256": "f0eb12c37c998b2136b107e70a438bf706560d2b55b7d64769004df7de8bda4e",
-      "durationSeconds": 24.838,
+      "audioHash": "ecf6c857d69cd875f300b80a9fa68324696dbcc77cce0719e2068b3c23c4f6f8",
+      "audioSha256": "56fb6808a65ee598305f8e53be330a657ef145fd294031e112bacc54559137b9",
+      "durationSeconds": 24.764,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "履修の NoPrerequisite を型にして、入力チェックと Decider の判定を分ける利点は何ですか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "383af7167a0211b95b4106c7a9389022fdf786e93040687cc9dbe6f5811f94d6",
-      "audioSha256": "b3c512cda10493d369b48c36b67a7117d5228ae0493d4d3b79b7113f7977ccfb",
-      "durationSeconds": 7.174
+      "audioHash": "bbef347796b73c6580b5b08c1748edb920e365ebec6c17177d77f2f96fb12ad8",
+      "audioSha256": "284dfedbbca77dd7d8cf70326825fe2983c30dac340ccf1826b3919fd460dddf",
+      "durationSeconds": 7.21
     },
     {
       "index": 4,
       "type": "answer",
       "text": "前提がない場合を NoPrerequisite にすると、履修済み科目が必要な場合と型で分けられます。まず値オブジェクトで入力を確かめ、Decider は過去のイベントから残席や履修状況を見ます。拒否なら追記しません。ただし、closed record と DU で表現が似ていても、JSONの復元や配布方法は別に確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "f284bfb964a8a61ccea4b2d650bcb519e32a3a1098f6839d4d810ce2be37a685",
-      "audioSha256": "67180d8066a15959564e0102869215c86593c0c47ed6e2fcc1e38698d6b32aed",
-      "durationSeconds": 23.438,
+      "audioHash": "99de6e64a46c125ca800f9564e02cf92999f203cdefb3cb924b78849fe3011b9",
+      "audioSha256": "5ce572d925b9bec2f2c8c251e8147df36ea1a639389b817e922540c52c5b6478",
+      "durationSeconds": 23.719,
       "durationStatus": "warn"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "day と weekday を別々に読むと、献立表の一日ずれはどう見つけられますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "a9b8acfc4751fb2f4a48af30cd4b95738d7fa02250ac4d93355ff3f1c795bc64",
-      "audioSha256": "4ef0f5c5312fcddb2f01db8c46da70b32bed84c5c7ea0762020f052f887855ab",
-      "durationSeconds": 6.152
+      "audioHash": "0b7b03309d2cfa0e6dff5aa9220aa9081e6b1c74b28d59b22a65a4aa73526da1",
+      "audioSha256": "dffcce7baf9b36b7850b14bd5bbffa0b68e17b1101ae8ec63b6d535820d10c48",
+      "durationSeconds": 6.191
     },
     {
       "index": 5,
       "type": "answer",
       "text": "紙に印刷された day と weekday を別々に返してもらい、Pythonで日付の曜日を計算します。合わない行は保存せず、二割を超えるか同じ日付があれば、表全体を読み直します。ただし、モデルが日付に合わせて曜日までずらすと通ります。月末を原本と見比べ、行がない日は読み取り漏れも考えます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "6374c7a6760f670d9c84853f5ecae1b70c600b5ca3cfafc6b3b416b4967922dd",
-      "audioSha256": "a4f3e2313f0d10ae596961e9b105aa7176accc9d8d10929785430a004b073fd5",
-      "durationSeconds": 22.479,
+      "audioHash": "43fafb4f75b4e46967bac227ae49084bcd82ab6e2bb7cf16b8938882ef22297d",
+      "audioSha256": "6f50b74c31af99ce2cfaa2381fd88137e6cba589f16be9eb8b61685a35005980",
+      "durationSeconds": 22.309,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "移行や履修登録をやり直す前に、何を確かめますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "295ea34f8bc6a46e93ad21f0c624306eaf0270205d5941b4f1a5b2ca42608bb4",
-      "audioSha256": "10b6667b2dcc6d1dfaf94acfa1ffc6c40bca4670de56346a2580ec7771f0ec64",
-      "durationSeconds": 4.504
+      "audioHash": "5795446a80a8923964846c349cccb51373fa2247c6aa2a14d6cac4f1f3ea6b29",
+      "audioSha256": "694d097a026592fa8cbba9c0ddd77dbda224a5b324e7ebc3c94ed0cfe3ba23fc",
+      "durationSeconds": 4.571
     },
     {
       "index": 2,
       "text": "画面表示やログ配信で、どこまで動いたことを確かめますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "d27c0f17f34e337092b4230f5125558b25f063e27bc25098b09580178b3b7efa",
-      "audioSha256": "ae9537612c72bade7be6294a80be4789c1aaf63e983bf1169cce7161e3c51acc",
-      "durationSeconds": 4.873
+      "audioHash": "c20c2a0f1b3d31ef32e689f93e0cf2901bf41f1337282a9e2c31af050f44417b",
+      "audioSha256": "d278f51e4beaecbbc71b490a99ef51b6f49af577813d576f1ea03e281f028ca2",
+      "durationSeconds": 4.833
     },
     {
       "index": 3,
       "text": "まとめたログや読み取った献立表の件数は、どう確認しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "9c5bca67ca2b09aa8c2446703e1f097e18e8d14c3e6396c8ccb68e618de63cfc",
-      "audioSha256": "e845df41cca08e070f4585b9d52faca1f6e42815467817618eba59a9784695f9",
-      "durationSeconds": 5.2
+      "audioHash": "841099a69c7336e03577ef3cdc5cdcc8765056508b7b0378c01be111a36e781c",
+      "audioSha256": "a67510f9ebd002e74ba3d5dcce0afe6d5017290ba380b2eb22bebf55da5ff72b",
+      "durationSeconds": 5.251
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:18.413Z"
+  "durationMeasuredAt": "2026-12-16T04:20:27.175Z"
 }

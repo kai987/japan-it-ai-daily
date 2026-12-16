@@ -1,6 +1,6 @@
 {
   "date": "2026-08-18",
-  "generatedAt": "2026-12-14T10:20:22.899Z",
+  "generatedAt": "2026-12-16T04:19:50.040Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:25.838Z",
+  "durationMeasuredAt": "2026-12-16T04:19:53.801Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIサービスの費用を可視化した後、何を確認しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "cb622de053b91fd1faad97e9d99998b4ddc6e66f89b441edcd30406c9bf8a10b",
-      "durationSeconds": 4.536,
-      "audioSha256": "5eb9a640ae59be978d6eedbdcdf20602e32c00b9a48d4cc57f46d1c33db40214"
+      "audioHash": "4aa25c64529e2097f09f27adb7c5fe00121d74230e13f82c759f376827d5b7be",
+      "durationSeconds": 4.545,
+      "audioSha256": "07273ee4ae5bfc3ea45ed5b702ee2662df7434903fbd010adc4f1ec8fd5ad714"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "集計が請求と合うかを先に確認します。クラウドAIトークン管理はAPIやCSVでChatGPTなどの利用量を集めますが、ただし、記事は提供開始の発表で、削減効果の実測ではありません。取り込み漏れや集計期間を点検し、部署ごとの使い道と成果を合わせて見ます。利用量が多いことだけで、効果が高いとは判断しません。請求元も揃えます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "f01357a72d897dfdf553ef40f2dde397505f19637c13a3a7a45861daaf824dba",
-      "durationSeconds": 28.395,
+      "audioHash": "b8686b3c43ec3f14ba8fb88443b2704d26a66755f4cbbd390a0b2874f9b611f3",
+      "durationSeconds": 28.082,
       "durationStatus": "ideal",
-      "audioSha256": "428d1d777a71f4f88402fae6d005123c5155346f669f067bfec52d064cd52415"
+      "audioSha256": "277244d0ab32d9213f352ea43171576ac65bcfb153515d4e623fc66eaf76914e"
     },
     {
       "index": 2,
       "type": "question",
       "text": "画面を変更した直後、効率よく確認するにはどうしますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "f5a428b1d039b3c2254b23af7d8ae67cf6eb4218a9683c46640ad5b7a7d08c46",
-      "durationSeconds": 4.968,
-      "audioSha256": "29d814f4761e5d443caef02568a527484306078c997f703fcbecf266478f6a37"
+      "audioHash": "cb70452f66cdb63012ffc354cbdca2c96c899278c116d75f33cf5960c2beaac3",
+      "durationSeconds": 4.989,
+      "audioSha256": "8f8ff5eb469289469b4d42c9c84cc1b96db4c3018b97435ccf83d5fdac78f26e"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "保存した変更をすぐ表示し、必要な操作を自分でも試します。VS Codeの内蔵ブラウザーはRefresh AutomaticallyでローカルHTMLを再読み込みできます。ただし、見た目が更新されても動作の保証ではありません。フォームや画面遷移も確かめます。長い会話では固定スクロールを使い、どの指示への変更かも確認します。本番環境でも必要な確認は残します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "8c79e13e66fd8d15439237ce55f359b560ef2490d6ac771c1282e4135a37723b",
-      "durationSeconds": 27.748,
+      "audioHash": "3be73f8900662c768f279f1228b85348eb612e9a4f66103fb55f9ae2029b180b",
+      "durationSeconds": 27.481,
       "durationStatus": "ideal",
-      "audioSha256": "eb6641e87f0d54c7824cf8d8fe245b72ad6542ed4c2efc4ad22636cae249f989"
+      "audioSha256": "abab8f08499b84dd38aad7124d322d4dc14354ba162f594df5305a3595591882"
     },
     {
       "index": 3,
       "type": "question",
       "text": "依存関係の自動移行が成功したら、そのまま取り込めますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "f5be75b37ec8e817c0028ba56f01a7bf12693adea9fc8fcbab8e9a3a3e4ce3d0",
-      "durationSeconds": 4.934,
-      "audioSha256": "77d9f54a9372d0de2f1eb8c4f14a9bb2e3a17dc44cefd1ba98888d7c8b5c75e8"
+      "audioHash": "927f686171ab718f090033dcb6ca5465eaea96aeb1c305cec1624429f85b7574",
+      "durationSeconds": 4.937,
+      "audioSha256": "b7b7d99ac32a9daae344780d039e590dc1ea0d8ccf3447f240855aa83a419fa2"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "変更範囲と業務の動作をレビューしてから取り込みます。AWS Transformの例ではSDKをv3へ移し、DynamoDBの実装も変え、Jest五件が通りました。ただし小さな検証アプリの結果で、Node.jsやCDKの更新は対象外です。残った依存を確認し、必要な回帰テストと反映後の再分析で移行を確かめます。選択した修正は一つだけです。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9bb9abfb74295c9dda555caa53b407e6ff2be70e20ce72313c03360dc11adbe3",
-      "durationSeconds": 28.329,
+      "audioHash": "3aa5592ffb5e65a79043c87394a723dab1f669766e69679ac53dd35e8f42b556",
+      "durationSeconds": 28.474,
       "durationStatus": "ideal",
-      "audioSha256": "918575a6f0eade6ff7513fd7103952fdb5f0bd82e53e2611a5537f696871d021"
+      "audioSha256": "c6af15ef6d9a488d646792b07f3442b7cf041d693f33008e4c4e4ff5cb09e10e"
     },
     {
       "index": 4,
       "type": "question",
       "text": "コンテキストの設定値を増やせば、長い入力を確実に扱えますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "5ee39788d94e321754c76514db839d643c6ef7650b05203f3246ebdcba86f6fe",
-      "durationSeconds": 5.409,
-      "audioSha256": "9657838e16c2171d277a87874fe91eaaaa34715ac174ab3748b0d6e678bdd531"
+      "audioHash": "5751fc5115df6409e1c421431e60958fc67a0183dbeee84cdcc55068298a8cab",
+      "durationSeconds": 5.486,
+      "audioSha256": "10d37ffd1aec5dfa61373841f4cddaddf4d71aea4547ac726b288100ff2b41cb"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "設定値と実際に使える枠を分けて確認します。Codexの記事では一百万を指定しても表示は828Kで、model_context_windowの値と一致しませんでした。ただし、これは表示の観測で、内部の上限計算は推測です。自動圧縮のタイミングも合わせて調べ、長い入力で必要な情報を保って答えられるかを検証します。表示と品質は別の観測です。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "73f3b68eba6987de74eaba8eacfa959a1e57140461013f818340dc8b56a31db2",
-      "durationSeconds": 28.098,
+      "audioHash": "fa432e0cbbeae119b828e18288ecff4d9e5d293246857f3055227fbd5f34342d",
+      "durationSeconds": 27.951,
       "durationStatus": "ideal",
-      "audioSha256": "8d59faeb70495f100d46e824feeb549862e0e7db6a4b775b83bc6278d38cae5c"
+      "audioSha256": "3359ed74929f4ed880c4a383e44a2e47a453023b3cc02fb37f67df3888ed6513"
     },
     {
       "index": 5,
       "type": "question",
       "text": "AIの分析を人が承認する運用なら、安全と言えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "62837d97c9b291a4d8d95a34db4ea5a4263087cc5e47523f3c95d1cb074080aa",
-      "durationSeconds": 4.77,
-      "audioSha256": "69d4b84acc429acd60051ff7422d18619a44e3ade89ca3ae305e875b863590b8"
+      "audioHash": "62271b573106046210d392ed51564d88b0535ca22ca64792d5faa307f1eccb29",
+      "durationSeconds": 4.78,
+      "audioSha256": "748f39803efefa7c62601fb48388fbc83befffc60f1cdf28749d9dfec6feb65f"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "承認の手順だけでは十分ではありません。記事のS2では、推奨に慣れて自分で分析しなくなる危険を挙げています。AIの提案を見ずに判断する訓練と、反証を探すレビューを残します。S5の教育も受講数だけで評価せず、報告率や初動時間を見ます。ただし、これは業務設計の論考で、効果を測った比較実験ではありません。判断力も点検します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "0efd2be39faf918218a1739f871c98d330d27d2dbdb124e0e0126fac8e761c8e",
-      "durationSeconds": 28.313,
+      "audioHash": "8bd40f70ae8fae05de0d2946747ae23f574ca74071649e629269bda14b1528bd",
+      "durationSeconds": 28.474,
       "durationStatus": "ideal",
-      "audioSha256": "df6beb0cc324502c8866802a40df60c95c9da9663ae61e1d738c3e37f492da4a"
+      "audioSha256": "a7966c969cf3bd47b449a73935c3361df675dc5016b530969f8dc60094593924"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "Agent minutesと、実際に待った時間は同じですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "458c6e6f6994f7e33b4f9a42dec2d04c595475eb096613a2150c1e12ed46abfe",
-      "durationSeconds": 4.236,
-      "audioSha256": "494c4fb81ac926fdc4c66eeede21cd3851344b93b19956d9836949a3b8d461f0"
+      "audioHash": "1f82920f36b486e82bfa93ffff632dfa3fd4d204506a0149031834e12023d2b8",
+      "durationSeconds": 4.258,
+      "audioSha256": "e13dff7d6a5a07b4a2bd4e43f7eca3c0c8fe71911dca8eefbef8bc9dd70c05e6"
     },
     {
       "index": 2,
       "text": "Codexで828Kと表示されたら、何が分かりますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "abd0de9c80e779b0b11d22a2f3bf854017304b1840367155fc67d1cf48205b00",
-      "durationSeconds": 4.968,
-      "audioSha256": "ef91ad65b2820cb069f5eeb9d3b57c1fcdd89f80a63fb34d78d12baad838765e"
+      "audioHash": "c562f368fd1eb9ceebf5360c420b5468617c9c0c9777cab8887d6832c198b71b",
+      "durationSeconds": 4.963,
+      "audioSha256": "13f6a3e9f8e84e56b209fda06316b608521b42bfb86b6c5330e906a50cf4bc7e"
     },
     {
       "index": 3,
       "text": "教育にAIを使う場合、何を成果として評価しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "768002867a3063f1043d1ce974da035941de2c00dfb6a4b2d0dd5359510c14a0",
-      "durationSeconds": 4.585,
-      "audioSha256": "0cbe270fb698435bcbf4852db87ff99f9069c15c7876f5be30b35080dcb65b52"
+      "audioHash": "16498ae1f8affc1776e0e5a5505958098fcf1d9f535982953cb50b3526cc3afa",
+      "durationSeconds": 4.728,
+      "audioSha256": "92be9c8dc0c6a523492f86a8895379a4e9491de70a54bfedb0c6ce7a08fe7e89"
     }
   ]
 }

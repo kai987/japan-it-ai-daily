@@ -1,6 +1,6 @@
 {
   "date": "2026-10-28",
-  "generatedAt": "2026-12-14T09:27:03.181Z",
+  "generatedAt": "2026-12-16T04:19:50.110Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,17 +29,17 @@
       "type": "question",
       "text": "分類の確信度が高ければ、ファイルの移動まで自動化してよいですか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "0020dde617ecb3f5fb7a6eeadfb65fd623268a2a9e4320721922da4bd80c2ba3",
-      "audioSha256": "dd5be5a0cee17ea11d8c27ae271b962f9329f26d25d965b48af63e068110ecf3",
-      "durationSeconds": 5.154
+      "audioHash": "09f32135ab1a4510638fa710eb79eb0fea829a90230f25a828905637569939e0",
+      "audioSha256": "f1ddb9ce9004189a6c9386c9c2e5929e06da52a0396c734acc2307e92ca9b40a",
+      "durationSeconds": 5.251
     },
     {
       "index": 1,
       "type": "answer",
       "text": "得点と誤分類の影響を分けます。記事では、得票の一位と二位の差を使うと、弱い候補が一つでも確信度が満点になりました。重み付きの占有率に変えても、候補が一つなら一になる点は残ります。ただし、しきい値0.9の的中率91.9%も、その職場での結果です。時系列で評価し、誤分類の影響を確認したうえで、まず提案一覧から運用します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "c0e65ad2ef6f9cafb7556abe38149b494991a9e0c3a31a53625d36c8fe319c38",
-      "audioSha256": "9aa7bff3f82ca1656b594be80385eb53452c53eba8f2c9ccde2bbc9b636aca70",
+      "audioHash": "2ced8dd98f1d50f9689605c3b39b24ad71f85667e7e66f76d07a713203fafd3f",
+      "audioSha256": "ef63766e90835d08e9d5613ecb06d4c5b53780b724aaa7f7254be17b17bba7ba",
       "durationSeconds": 28.735,
       "durationStatus": "ideal"
     },
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "ブラウザの演出を動画で保存するとき、どこを確認しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "c0fd9f2d52a3168ee7c7657f55c3abc49cde2640161dea8be83b88b32e994af6",
-      "audioSha256": "d2c1568f0ecc77ee5e7ab3d8bb6049666acaf84bff91cc103c09d5b6d8722060",
-      "durationSeconds": 4.91
+      "audioHash": "a357de61cd56cb7918100987370153f78d138194a6e6ceaa2c3bc0e0c56bf567",
+      "audioSha256": "3e5f5e2d92d35a6601b2fcbb41d03e38bf47ad30453879ce516efe07d070c930",
+      "durationSeconds": 4.963
     },
     {
       "index": 2,
       "type": "answer",
       "text": "表示中の部品をそのまま録るのではなく、時刻を指定して同じ絵を描けるcanvasを用意します。最初の一枚を描いてからcaptureStreamを始め、MediaRecorderの終了通知を待って動画にまとめます。フォントは実際に使う文字も指定して読み込みます。ただし記事の実装は、裏に回したタブで描画が止まります。対応形式とファイル共有の可否も、端末で確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "07c8979cf871af93ad31ebf116bdfc76ba19f610ab6bb0cebf8d880771b4680b",
-      "audioSha256": "42d3d27a4342a9008c970d3b24bd33f9406f35b1950644c5f6b0ae6df324ba06",
-      "durationSeconds": 27.385,
+      "audioHash": "8346573dd90d56a00126b5b450fd9a5aaf3028b32c60ee62b326b02a8fded54f",
+      "audioSha256": "a52d4e5848e55d3a3c173af3966b2b6aee3e7c964a76e00c5993e3c0384d5a9c",
+      "durationSeconds": 27.585,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "RDSのCPU使用率が低ければ、データベースは余裕があると言えますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "9efc6815d2397b68ac504b1d0d66b3167bf834fff8e5e0a1e6824fffac9839b9",
-      "audioSha256": "9be7a1470bb6cc23f0599ad383038060d10890aff6ac1b0b204297d57780eeb7",
-      "durationSeconds": 5.828
+      "audioHash": "986db4b51a4921263137d37be31b1b1a70650c7e905efaacd62da12e7bc13e79",
+      "audioSha256": "6fa0d3fe73b3e5a2386e4516e2c26e1f6e4a6ac764e93d45d02ed8355986b1f0",
+      "durationSeconds": 5.825
     },
     {
       "index": 3,
       "type": "answer",
       "text": "CPU使用率だけでは判断できません。記事の2 vCPU環境では、一つのCPU処理でも平均は約50%です。ロックを持つ一つと待機する20セッションでは、DBLoadが約21でもDBLoadCPUはほぼゼロでした。そこでCPU待ちと、それ以外の待ちを分けます。ただし並列クエリのワーカーやCPUクレジットで条件は変わるため、実際の待機イベントまで確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "5ad55090ad5177f049c98f590c82f6662f37787f7f07193fe1484351527aa4c0",
-      "audioSha256": "780499368e601e571b5864849261dfdd2e120573c8f2b8bb17aa8fc459e69c25",
-      "durationSeconds": 29.999,
+      "audioHash": "9787ca5e531df5f82d175ae7c475b541f6c7f4e7e8f43101c0819939f790064f",
+      "audioSha256": "f93a4e341e2a3a50d400bd0387239864ea456372251ca63223fdc17f2ad01798",
+      "durationSeconds": 29.78,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "依存ライブラリのパッチ更新は、自動で取り込んでも安全ですか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "af3ff9c76e8c018af588300cdce4d11efbea8e28e9ff4d2d57fa76331112d333",
-      "audioSha256": "4ec1cfb275f7aef9aa42872fe56dfae409074f53993bd2fc464a90534f1e5560",
-      "durationSeconds": 4.864
+      "audioHash": "7c134df80bdb281d98e1201ce8bd4c7ce2d7e4e6f762ee581038d3c3c2e6bdad",
+      "audioSha256": "f42b8a5f977c7c15b1e0506ac23cf17aad30cfa1a2ac8a5554698facf0fdf8a5",
+      "durationSeconds": 4.807
     },
     {
       "index": 4,
       "type": "answer",
       "text": "版の番号だけでは決めません。記事のzenn-cliを0.5.4から0.5.10へ更新した比較では、依存パッケージが90から371へ増えました。実行はコミットしたlockfileとnpm ciで再現し、更新は別のPRで確認します。記事一覧の出力比較に加え、直接依存の増減も見ます。ただし六つ分の更新をまとめた結果で、どの版が原因かや安全性までは分かりません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "1090d1217117f98287dc341ad17e49afdff4a18c0893a1af3ff835d67099366a",
-      "audioSha256": "c27d543ec6ec0b5aaeaa94fc2a31b7374377032cae25a9ab8bf9d6ec80e6c6ec",
-      "durationSeconds": 30.974,
+      "audioHash": "1654ff748ccc88aecc44a97e3377ec0ea143602cdbc75a81b20eb2cb7418cb65",
+      "audioSha256": "ca258327c7299272cf31a1c9af780e93edab46c2122240f72a0b6a0574eec1d6",
+      "durationSeconds": 30.955,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "AIクローラーを名乗るアクセスを、名前だけで許可してよいですか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "141f0325b8464f29ad5da58f35ed401d8bdd64892f499eab95c729fbab391a85",
-      "audioSha256": "213a59be01169f37f8cda6723b4df7acfc9615e980490a353eafbbca6f82e6c3",
-      "durationSeconds": 4.815
+      "audioHash": "a52537b4cdbcfe73235850dae9d0dbd73184b0ca4dd18bec68782a279cb05df1",
+      "audioSha256": "015084586d0c5fdd452a04d37fbe26780bf0787e156d4dff246d816ca3770440",
+      "durationSeconds": 4.885
     },
     {
       "index": 5,
       "type": "answer",
       "text": "名乗りは自由に変えられるため、要求の中身も調べます。記事の観測では、28種類のUser-Agentを回し、すべてのGETにミドルウェア回避を狙う形のヘッダが付きました。robots.txtを取らず、秘密ファイルを探す要求も多くありました。ただし公式IPとの照合はしていません。企業の関与やAIの自律性とは断定せず、許可条件と行動の記録を分けます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "93c99cd29808d84cc5ecbb754b48d2773eae6638b7afcc216330cfd5258884eb",
-      "audioSha256": "60a5f72136761b288e3ccb99e1aea5a1433e953f59cace8fcadd581771b58dd0",
-      "durationSeconds": 28.383,
+      "audioHash": "9019699a15a1b370c3d2771233dbcea9241e04da0c0939e3ea1dc2f854878523",
+      "audioSha256": "83d621cb82207a22bfcebe802b40d5b9d9279815981d0b5d19e678fadd2042a7",
+      "durationSeconds": 28.395,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "高い得点や低い使用率から、何を言えて何を言えませんか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "3b9b512357e619e7bccbae9c974504e13e437d82422ca4da2b03d838beb6d605",
-      "audioSha256": "7a2e337e743bdd6103d81f9983db3015a28fe3ee626250b829e1e1021bc7c809",
-      "durationSeconds": 5.107
+      "audioHash": "158b43fe2fa611575ebe6322055e3bfde8804ef0744c11a409d19db6ff0df275",
+      "audioSha256": "b0708d0698ed65937f3464cb7e6d9cb611d75c03ea4908838182329597461e07",
+      "durationSeconds": 5.146
     },
     {
       "index": 2,
       "text": "同じ結果を再現するために、どの条件を固定しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "88291749680567c3a728c278c0b6c796f256773787c7700ee860079da84e3df7",
-      "audioSha256": "297888086b0113eea6f20fd23662493e0408e05dfb518eebe0677ae47a1cc660",
-      "durationSeconds": 4.62
+      "audioHash": "bf7e75e4384b7afeb367453688acbbcd8f6702ba5448b0f9c4ac22dc982c12cd",
+      "audioSha256": "1ee1bdedecc9ef255499adad2cb84772f2622ce59b423fb2427d3c5e968b8f3f",
+      "durationSeconds": 4.598
     },
     {
       "index": 3,
       "text": "変化に気付いたことと、原因を特定したことは同じですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "cbe48341d361d029dad08a706f7d8485ff34ec2ac0098b535f90ba05cc9852d5",
-      "audioSha256": "f15d696bbe361b9d4b588c7d1017af702c36e7b4bd0e8f46608b1724cfcf2d8f",
-      "durationSeconds": 4.783
+      "audioHash": "f7555199ac6298ea414d6ad6ab2575b14c0dc12c1f7cc5e0de2f3fc0c1e790a4",
+      "audioSha256": "5770b8a8d2bb740edb8af1b1feb3846c3d02b7c095171a11032fa82fc11de1b7",
+      "durationSeconds": 4.624
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:08.114Z"
+  "durationMeasuredAt": "2026-12-16T04:20:20.430Z"
 }

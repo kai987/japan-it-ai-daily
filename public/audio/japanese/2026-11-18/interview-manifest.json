@@ -1,6 +1,6 @@
 {
   "date": "2026-11-18",
-  "generatedAt": "2026-12-14T09:51:08.317Z",
+  "generatedAt": "2026-12-16T04:19:50.132Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "静的解析をoxlintへ移すとき、失う検査をどう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "b982c5f3f2b102e90c4c18c1bff1568d04abafe218dfd5d14f34b064738bf0cc",
-      "audioSha256": "7e0da9bfdac76f5885224e3606c37e301e1d6abde262573f0d8c5d672be7430c",
-      "durationSeconds": 5.804
+      "audioHash": "78c58867801d0e0425d88d60bdf74b665a88880fd8fc87efa3ceaabadc9cbab6",
+      "audioSha256": "eca1530d54e531ba12d64bcc08e0ed5c0975dff2e62c118bae89602fcd5da903",
+      "durationSeconds": 5.747
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まず同じ三千九十一ファイルで、キャッシュを外して比べます。この記事では二百七十一秒台から五秒台に縮みました。ただし仕事は速度だけでは終わりません。移せない百十五ルールを調べ、画面に意図しないゼロが出るような不具合を拾う検査はESLintに残します。型を使うルールは、type-awareの指定と、実際に違反を見つけるかの両方を確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "47b9f733d999bdb788644c1127dc38734295cd8b458790cca74820ebd2ad780d",
-      "audioSha256": "48e78dc334a6f7cacf07808b9da29fc6743d14cc148ea3ac4a4454df3dd34a2e",
-      "durationSeconds": 26.876,
+      "audioHash": "7780c63fb09269f0e3dd5ac86dc87dad9c64a085751626eab6327755e731e41c",
+      "audioSha256": "c8a9806a4c2dc63c62f020ea7df589b0dc84c7dccebe278b838a40b541159001",
+      "durationSeconds": 26.802,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "手元で使う日英翻訳を試すなら、どんな手順で結果を確かめますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "1a2f2d2557a0a58dd9bfb688019591e7c4d1054d27be109dc5ef4fdd228c91a2",
-      "audioSha256": "4c6e8dd0d0531a843263c411d3122e9d5e24b61a6a517c04de814adeacc5c3e2",
-      "durationSeconds": 5.734
+      "audioHash": "b386be6a719e71de1ff39248085f263068a865b908dee9e709477db66c7ad7f1",
+      "audioSha256": "523cc628145f0cc8b5a8d8a8f253f3b200dd091c5dec5449a1df30ff4d5bdd72",
+      "durationSeconds": 5.747
     },
     {
       "index": 2,
       "type": "answer",
       "text": "記事では、DockerのCPU環境でPLaMoの二十億パラメータ版をQ4_K_Mで動かしています。ことわざとビジネスメールを英訳して、日本語に戻したときの表現を比べました。同じ英訳でも元のことわざに戻る場合と、場面をそのまま訳す場合があります。ただし試した文は少ないので、使う文書に合わせて、英訳で条件や数字が落ちていないかも見ます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "047f8bb6b4a3f429e7d0b01e294733ad7d8b81a9afc8d336538ee6f9a11df989",
-      "audioSha256": "300a4ee15b8dc03fea4ca82c09324dbd51a646121a799a688f6fab2503e20b26",
-      "durationSeconds": 26.655,
+      "audioHash": "093d58207ab471af609fface04a31590952bf2e28c31357e887f3e18216b8c6e",
+      "audioSha256": "e9284b1f589e3daef04697353ba6359729c93275c52d9d640fe85242134a6a76",
+      "durationSeconds": 26.54,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "S3のログを別チームが取り込むとき、デプロイと実行の権限はどうしますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "0b5c3aa1cea683bfbaa485e5bf4a5cd51dce3cadd05045312f63670f9bd80611",
-      "audioSha256": "4a917e39a5574dba8ad8cfce3af9d9341f756dd10676d84f6d2e8e047fb4e814",
-      "durationSeconds": 6.106
+      "audioHash": "cc6b700b92403c4ffc208bb152b25c3ad56d6a38e30c1c9738b1167264b85bc5",
+      "audioSha256": "04c4a89fc71ba9a5a41aa41f447ee947c47592343eca6e2d8f4ea719c88dabc9",
+      "durationSeconds": 6.113
     },
     {
       "index": 3,
       "type": "answer",
       "text": "今回は接続元に制限があるので、開発者はVPNからDABsで共通フォルダへ配布します。実行はrun_asで指定したサービスプリンシパルに任せます。S3は読み取り専用のExternal Locationで開き、表を書ける場所は環境別のスキーマに分けます。ただし、この配布方法は一つのワークスペースで急いで始めた例です。頻度が増えたら自動配布を検討します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "4a35d67d9ce58b2e09d6a9a7d29a04351ca5825297e503243817b559af35774c",
-      "audioSha256": "533f90cc6727b991ca290019cd88728c2b3429bfd5c656ae3d71fb7c08468187",
-      "durationSeconds": 27.81,
+      "audioHash": "05cd2bea5465782fefdde6ab7162918e78b206cca3d406631cdd31237288604e",
+      "audioSha256": "3e0f5534efa8366e60734040090ee43112cd20c4fcdd0e2ffca237622b7e2c7d",
+      "durationSeconds": 28.056,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "画面のスクリーンショットで短いアニメーションを作るとき、何を測りますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "768960831bcd73d7a35101aba24a81213123a682d94069f7437852c5fe572681",
-      "audioSha256": "c17bba42788acdab142155d6f9590a3cee8720b748c6b7e729589e2190374f5e",
-      "durationSeconds": 5.455
+      "audioHash": "13941b79579e7612c9ab316cc8b0aaea6ed24f9a45815fba98e24ac4a552483b",
+      "audioSha256": "fe753c3c0f8109d3f5a58c6dbaa003cbcf62b607979b826fef63d76604ff5f20",
+      "durationSeconds": 5.486
     },
     {
       "index": 4,
       "type": "answer",
       "text": "記事では、七百二十かける四百八十の画像五枚を使い、WebPで九十九キロバイトでした。まず、sharpのdelayをコマごとの配列で設定して、実際の表示時間をメタデータで見ます。圧縮のeffortを四から六に上げると、二キロバイト減る代わりに、処理はほぼ三秒になりました。ただし画面によって値は違うので、掲載する実物で文字と容量を確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "d4e8b7bf49e734f5ecdd4965dab60b07298249a7dfcf911083569b74e9731b37",
-      "audioSha256": "f20f88444f0e11387a68a1f03538ab53a90849189fdfb98e635ce34050d735b5",
-      "durationSeconds": 27.549,
+      "audioHash": "98f20051c2be6e253e0047ae366410ad6458e79d3d9d3409b1eb3f5d24ce742e",
+      "audioSha256": "362c8476e379d57b7a1c53bc9a9d13f8046299fe257ecf22167c10834c4fefc4",
+      "durationSeconds": 27.507,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "古い記事サイトを静的配信へ移したとき、利用者が困らないように何を確かめますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "413459312826fa11388fee57a0bdd3a35124d4f3adc5b887e067c3997e2f5901",
-      "audioSha256": "09f60a304c5f9367c5b836f4013454ee94484a229221e4c8a5f298b38cef3ba8",
-      "durationSeconds": 6.965
+      "audioHash": "81c39ecead7ff670c55002a4167d866df5502483b5ee5456e82439544255f2a1",
+      "audioSha256": "286e3540ac7d659a48759a6db6d2031ee7846cd476846b2e50c01abd129ef1bd",
+      "durationSeconds": 6.896
     },
     {
       "index": 5,
       "type": "answer",
       "text": "旧URLから記事を開けるか、HTMLとJSON-LDが残っているかを確かめます。Pagefindは本文と見出しを索引に入れ、日本語の検索と該当なしの場合を試します。旧サイトを一度止めて、記事が読めてから設備を撤去します。更新はGitHub経由になるので、編集担当者にも手順を試してもらいます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "e8fd37ca845d9e8e1b3ca0735ad974b8e90a7893e069f3332ee0f2653e05a976",
-      "audioSha256": "ff44b1e750ec79e118257b126b3ed6d9b6613ab183142181190e6b6346ff84f1",
-      "durationSeconds": 23.848,
+      "audioHash": "3f3ffa6b44a8b7708945989c797418cb0214d2f707d71e2189b21e6b26ea9ba6",
+      "audioSha256": "95766f91ffc7a20704d45b1604d67d412d121e2776134c3b12a91591df43dbd1",
+      "durationSeconds": 23.589,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "速度や容量の改善を比較するとき、条件をどうそろえますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "9fe9785e320dbf4a21578f3da1901c1902770f08b443b4491402f68b7e32b880",
-      "audioSha256": "4ce0bdc6f9a6beb85e146698c8964d429cdb2eec5e8125463eeb1bf8c27800f7",
-      "durationSeconds": 5.204
+      "audioHash": "5f453cb789c00c7d3c92894b9d759e4abda59fc56ffc7ba66a3f482e7f9910b4",
+      "audioSha256": "bb59260af53b0fc51b6e8f1e5f5a9cf28a137a4e0c43ab542b9ba18442eeac50",
+      "durationSeconds": 5.146
     },
     {
       "index": 2,
       "text": "新しい仕組みで以前と同じ情報を探せるか、どう確認しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "8b8d58482c3bf963ce3155aeba3c68b7a3846db27cde92ed08616b827fa68055",
-      "audioSha256": "25b349a23466d10faf5f1c90396cafd4d56ea71bd80a4a07cd2faefd3d3ac7a4",
-      "durationSeconds": 5.386
+      "audioHash": "920626f37c1ff2c6d862201f90eee85caa8aa3fc9bbbee05829b1aa193f2e04f",
+      "audioSha256": "749eafbfec3835b7622eb6e62ca0a9a93bd9fe9f7f75b0fff074f25ebcbd4140",
+      "durationSeconds": 5.251
     },
     {
       "index": 3,
       "text": "移行にあたって、誰が更新し、誰が使うかをどう整理しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "7c1eac541819188fd00a1056878cdc0662b5f7f4b23782568d5cc555b95e5749",
-      "audioSha256": "58716c5643c2f6fc8ec5b720263833424f84dccfa13fbf5331231021e293a590",
-      "durationSeconds": 5.194
+      "audioHash": "b77904e45e13d1ec0dda4b84c1b65430898617be4e6f28ef2e94bca17efd9b04",
+      "audioSha256": "c0d888c82439037c439f5deac9a4c524a7b5e86a116b23ff1c5bf0056d6becec",
+      "durationSeconds": 5.303
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:20.938Z"
+  "durationMeasuredAt": "2026-12-16T04:20:29.501Z"
 }

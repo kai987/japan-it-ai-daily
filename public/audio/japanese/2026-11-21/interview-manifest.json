@@ -1,6 +1,6 @@
 {
   "date": "2026-11-21",
-  "generatedAt": "2026-12-14T09:53:57.936Z",
+  "generatedAt": "2026-12-16T04:19:50.135Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "日本のレシートを読み取る機能を作るなら、モデルの候補をどう比較しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "4da1c116946d85268110320a2697fcbe14fac34c81233cf4c2174d7224255f5f",
-      "audioSha256": "d4230d75463273c2f9cd075b1bb447bd18a510ec0f3f7f1bf4b6d62061b55cd2",
-      "durationSeconds": 5.665
+      "audioHash": "dca6d88518e63d7c1d365c6a7fedceffc67254b31cd43a0c82780fbf8dce74bc",
+      "audioSha256": "cd8324017a3ba3fd896e9cded0dc1ffcd2f0e96b51e13cbe9e1a36f58d6e436e",
+      "durationSeconds": 5.747
     },
     {
       "index": 1,
       "type": "answer",
       "text": "私なら、品目名の完全一致と金額を拾えた割合を別々に測ります。記事では軽量版で読んで、信頼度が〇・七未満の文字列だけ通常版に回したところ、品目名は九十三パーセント一致しました。ただし、十一枚のうち一枚に品目が偏っています。自社で扱う書式や手書きも加え、検算で合わないものは人が見ます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "e8653e9e35e412337538da3f07f7d7499d6054ee0b3151d8e96cbe92efa2f826",
-      "audioSha256": "3dc52bfc798fb5551854f9dff2235a6e6dbd4e5607bd52324a3fd551b0bbe57b",
-      "durationSeconds": 25.817,
+      "audioHash": "36120a1de893e0b808044e4bfb74feb34fa5c926d2d3e0d3ddaa4e149d5b39af",
+      "audioSha256": "261a31f08bd90623666416de4a749c78672a9f13a3b578d702724809c3de2467",
+      "durationSeconds": 25.548,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "途中で何度か待機するLambdaの処理を調べるとき、どの記録を見ますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "03e7bb7138384672cb4fdf04efb82912a3828fab90189998a222a0a5ea034a8a",
-      "audioSha256": "9b881d7e62bbcb9df7f6e0e49fb7123c4ddda616cb912d5d42dafd5513ec2981",
-      "durationSeconds": 5.692
+      "audioHash": "83ad6f84a43af0575a1d924eb0ad4963d9089372bf08eb2af1594629293f4538",
+      "audioSha256": "5f43ede49a528f367b578014480aab1450f0493067f70004da042296dd408d5b",
+      "durationSeconds": 5.616
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まずトレースIDで、再開前と再開後の呼び出しをつなぎます。遅いステップが見つかったら、試行ごとのスパンで失敗と成功を確かめます。記事では約五秒の再試行待ちがステップ全体に入っていました。呼び出し別の表示では待機の開始と完了が分かれるので、二つの表示を見比べます。ただし、五秒はこの試験の値です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "d7369923808a051ad5d283e3fc865505b1b2835b56c99a131920a36453425a02",
-      "audioSha256": "78900a9cc265da74ff50db8ae005cd68b693116ef29b1095ba62fc935cc1c205",
-      "durationSeconds": 24.261,
+      "audioHash": "fb49cdafec7c35bdcf3f4da988fe7f63b717129d2ae661b282fb6428c3961553",
+      "audioSha256": "ec186ad6f2ef9146afe9315ece10f78d51bbe2b6a45e5b1d3255cb38e323aad9",
+      "durationSeconds": 24.32,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "EMR ServerlessのFlexを、締切のある集計に使うかどうかは何で決めますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "705b1826c056249be5cfc642e1c47c3afa662db45186438c6e29562292644708",
-      "audioSha256": "82d8cd2b40b4a4f8ecfcc8679d5b9ca1921636095f382ea1ff069e9b15e7b15e",
-      "durationSeconds": 6.512
+      "audioHash": "163a30cc4da43d842cdffbe45b10b38102594e7bc509ff48f8e8561f37078614",
+      "audioSha256": "2bd34845206412377617cc657ba6b24ac718cf28756e7938913874cc0bb2da03",
+      "durationSeconds": 6.531
     },
     {
       "index": 3,
       "type": "answer",
       "text": "ドライバーは標準のワーカーで、実行器は余剰容量で動きます。私なら、まず締切に余裕がある集計で試し、資源の確保を待つ時間を測ります。二十分たっても実行器が参加しなければ、標準に自動では切り替わりません。再投入の条件を先に決めます。記事の合算された使用量だけでは、節約額も判断できません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "0b38416819e8c5002438dcb17670c59569b6cbcef0d4f0013ac45d1c5c6093eb",
-      "audioSha256": "7c740a0241b1cfbfc0548752b7651a4fbc8f91d7d1a966fddba5c9213787d812",
-      "durationSeconds": 24.6,
+      "audioHash": "c3912794ba9a82cfdd71efda18fef52f016c417f66583ffdf531834c2cc46e92",
+      "audioSha256": "9927999b4e34cae80b62a45535a764e78385e75382dba4af9d7dd2f099b047c1",
+      "durationSeconds": 24.503,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "東京のS3 Tablesから大阪のレプリカへ書き込みを移すなら、何を確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "b82b39a3c656c1a511769fbf79ee3f14fb9321a892a2947b2b10ee59f71f2853",
-      "audioSha256": "05f2ee74d4af084e0f02e3472bd91ea757e6c50c84bbe333342b407a42e5da2f",
-      "durationSeconds": 6.767
+      "audioHash": "0f53b3badde7a3a401ae634fc49a3eb547ef2d52b67628f68a0aa912a18d3801",
+      "audioSha256": "06bb570d916258120afb77659813cfd17ae2bbbff00b626d0f5f553bc677f500",
+      "durationSeconds": 6.818
     },
     {
       "index": 4,
       "type": "answer",
       "text": "東京側の書き込みを止め、最後に複製されたメタデータの場所をソースの現在値と照合します。そろってからレプリカを切り離し、大阪のアシーナで試しに書いて読み直します。切り離し直後は四〇三が返ることもあります。ただし、元の複製関係には戻せず、記事では逆方向を試していないので、戻す手順も別に検証します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "a5353159a7eb4c46ccaf07120ebefa207c1607d6ac433bb7eba34a936f687d77",
-      "audioSha256": "d15f9de43af26846ac869646b8130ab6df3394051bee4e1cb19af0a007da0148",
-      "durationSeconds": 24.695,
+      "audioHash": "166db25e43a934624625014a6e2faafe00fd5e81841bb348e0c47716fa231487",
+      "audioSha256": "d08bb104d38a35ea9a5c3aacb4892cf7ac92451fdf50d0233add6f42de9c7f72",
+      "durationSeconds": 24.947,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "内部ロードバランサーを切り替えたあと、利用者側での復旧をどう確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "da85ca9440d9b0f12890014bc81325538556dbb949f7021bc9a394c61c512b41",
-      "audioSha256": "f67fa7be458c518215d62af5bbc5aaafbfb06d41694c86895e0db611847a7d56",
-      "durationSeconds": 5.7
+      "audioHash": "9ef9e61f4036d93bd9a6773dda20bb7b29ac4b716db78ade35c177796a62b1b3",
+      "audioSha256": "f67e622d6803a0d9595d3505e645068bc3bb0bc0b3d326f4dd312d8d7ac64d4b",
+      "durationSeconds": 5.799
     },
     {
       "index": 5,
       "type": "answer",
       "text": "DNSが副系のアドレスを返した時刻と、VPC内の呼び出しが副系の本文を受け取った時刻を別々に記録します。記事では三十秒間隔で三回失敗を判定する設定で、本文の変化はDNSの観測より約四十五秒遅れました。この差は一つの環境での測定値です。実際の呼び出し元から同じ条件で復旧を確かめます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "8d50d6b7ec6859ed176fcb4b857b69773b0b6b7027bf40c7dee4477aba85f363",
-      "audioSha256": "80ccb065e4125a830498ddc96ee432dc9dac44a9c0ff1452ec8838e6f9979d5a",
-      "durationSeconds": 26.444,
+      "audioHash": "554c7e53f940c9da6cbd7378e3a04ec453b20b9643a959333841c11e76d4301b",
+      "audioSha256": "87c5c6cc490922bf293bd3fd53ef637845658741564389053778cf114a7ea6d3",
+      "durationSeconds": 26.436,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "一度の比較から言えることを、面接ではどう伝えますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "9829e04edacf081907f84d83b72c1c8b7cc60041db905dc0005d04207667abcd",
-      "audioSha256": "1ac36214a23b85fc2bd8cbaab61cd1798c88a9aec05dd5f471dfa22b71304b94",
-      "durationSeconds": 4.492
+      "audioHash": "6b4c086f9f80b5eff33902049a215e134210008b152c001d7d1f8fc20e586443",
+      "audioSha256": "7fad5a312a5db679ff735cc086b05f5d60c6139cfc89c34ed49e556abf5ff78b",
+      "durationSeconds": 4.519
     },
     {
       "index": 2,
       "text": "切り替えを完了と判断するまでに何を確かめますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "29eac29eab04e2c25bf8978080ba9f72cdba006b9fc9151a0b791393f3f8fed0",
-      "audioSha256": "e2f0fdca5606d958c68dc89d9506ef1319bd3ce44d0daa3e12e8d16972a5717f",
-      "durationSeconds": 4.353
+      "audioHash": "31e08b0b78944bfd04c2cfa08c60e9832d6a7cc794979bba7c5723702181c99a",
+      "audioSha256": "daa0aa96b81f860a11e6d5f3e17a0c9a2a8bb56cbedafc13973609ab08a8a814",
+      "durationSeconds": 4.415
     },
     {
       "index": 3,
       "text": "処理の時間と待機の時間をどう見分けますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "8742918d1adc781b2321f872ba6ba4768e3e0a4a3e8385ddadc67af94162d523",
-      "audioSha256": "35c6b98a8ce38f68483844453c98709f2fcd6015ad6a938ce9310535ab546fd5",
-      "durationSeconds": 3.68
+      "audioHash": "2a44d62fe2a51ce58b67e6517e03f9a91e0683a13f562dc600bf866dd9990bca",
+      "audioSha256": "54da80f2f69e9fde9402902eab9502996ca37d6bbf48689458d941b4cd87f69b",
+      "durationSeconds": 3.605
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:22.777Z"
+  "durationMeasuredAt": "2026-12-16T04:20:30.833Z"
 }

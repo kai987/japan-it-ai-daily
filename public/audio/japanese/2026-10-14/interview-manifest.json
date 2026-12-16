@@ -1,6 +1,6 @@
 {
   "date": "2026-10-14",
-  "generatedAt": "2026-12-14T09:09:39.393Z",
+  "generatedAt": "2026-12-16T04:19:50.096Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIサービスをまたぐ処理を、自動計装だけで追跡できますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "8140c164f5ca8eb9bd846fcfd6a805849d23fdb17265fc48b3b687992e0ff0ef",
-      "audioSha256": "5894178e9fccbf8fec529177325564557d0a5ab31a3afc06516fa38d92f001e2",
-      "durationSeconds": 5.015
+      "audioHash": "42d6b61573c44c359d4902769b49b8c74267c1d9835812421faee88db97becf1",
+      "audioSha256": "6bc81246d1a1bcdab6216da088ec0b3ce7d3157717d60e288d0eaf593ff05634",
+      "durationSeconds": 5.068
     },
     {
       "index": 1,
       "type": "answer",
       "text": "自動計装の範囲をサービスごとに確認します。SageMakerではtraceparentのHTTPヘッダーがコンテナに届かないため、CustomAttributesで渡し、受信側で親のコンテキストを復元します。ただし値は1024文字以内です。呼び出し側とコンテナのTrace IDがつながることを確かめ、モデル内部の処理やトークン数は別に記録します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "3a23339dda64c2685a471aa5181a1eab0fd65edcb8306389557a27f0fba4ed27",
-      "audioSha256": "e5c943c608fbf6e567148c26b60078ff8ff926415c2ea0004c9b211bc9c1cee0",
-      "durationSeconds": 26.203,
+      "audioHash": "40cc35219d02a69182ee47055a7efe878ff331c296a798e718ea3c26b7be521e",
+      "audioSha256": "3b93454e4d0488cdd75582fb68e385cc3756c19798728d4e93f17d74900ee037",
+      "durationSeconds": 26.279,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "SSRで初期表示を速くするとき、どこを測定して改善しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "324bc963c09b2244e02122a9f8dd9773b17f928cffb0aa6c08e87664997d3735",
-      "audioSha256": "7733f4ba23211d0a957dde6b633dd6c4ff6b1041afe53eb23569b01453edac84",
-      "durationSeconds": 5.537
+      "audioHash": "1f005b36afbf31d039af10997bf1a0dd06bdb6b5285e97f4f596070ad0587eae",
+      "audioSha256": "bf86ee50e0d13c1a96cfa4292499a46b58338137711a44d8c0a5d9241da956dd",
+      "durationSeconds": 5.486
     },
     {
       "index": 2,
       "type": "answer",
       "text": "表示開始だけでなく、サーバーの待ち時間も分けて測ります。LINEスキマニの例ではqueryKeyを正規化してSSRのデータを引き継ぎ、API待ちにはSWRの別キャッシュを加えました。QueryClientはユーザー間で共有しません。開発環境のLCPは387ミリ秒でしたが、求人の初表示とは別の指標で、本番の効果は未検証です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "3a9b0f568256c1a08ed8e6f4241a65064047d80956bfda236d88df69a28341ce",
-      "audioSha256": "a687da3760eac1cbf56e8a77965c61862967baaf3b83c9f4fcf7f9a018654c33",
-      "durationSeconds": 27.073,
+      "audioHash": "486af6ec595ca8d378a4d845d2972eaf60a36d3694213fd38ec6d97e37055ca2",
+      "audioSha256": "42afef7ee77d6bc6f05d06d62d0e0380b325f92fec0f1798adc7f70f6e45853c",
+      "durationSeconds": 27.141,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "新しい配信基盤のベンチマークを、採用判断にどう使いますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "33d0b62d32e6ffc472fc2fe3d9e1374e2f53d3a904fb95cfbe0fb16870b7e777",
-      "audioSha256": "f8df26f5e07bfec3b4206c87939cb68ae0f98930708ecc11f384ad00858ba3d8",
-      "durationSeconds": 5.188
+      "audioHash": "befc2715ee3a59b6c7c6e849db39f9f72e0fc5aa607ab0d5a99a7fd7730a0c8f",
+      "audioSha256": "5925a0706537389423bfd78e0e5e16feaea3f501c69429974496ce54f456e832",
+      "durationSeconds": 5.225
     },
     {
       "index": 3,
       "type": "answer",
       "text": "測った処理と条件を先に確認します。このk6の比較は157リクエストをキャッシュなしで取得し、各条件一回で約1.3倍のスループットでした。ただしCPUや配布形式は同じではなく、多重処理だけが原因とは言えません。ページ取得と描画の時間を分け、自分の構成で繰り返し測り、必要なアクセスログを足した場合も確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "a6977ea6fc6657068127c6051f8e36e99e726696e99bd8a4e619d4dc6d93df52",
-      "audioSha256": "fe6d42c5b2026185507c7936e796a2d581b6a0293ee480c36eb884f7133f596f",
-      "durationSeconds": 26.562,
+      "audioHash": "d1d08921c307d47b3b482b1450a9e8d436736fa56f206cc7c2b776e12e544926",
+      "audioSha256": "88af5f4713dd3a2d1ae7b57ad1a5578345168b2b851be4266a3e720f51e732a8",
+      "durationSeconds": 26.828,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "共有する集計結果を、利用者の直接変更からどう守りますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "148595e65a85bef865e82011ce5c808c33c2d8512cef5c1956d252a144cb5872",
-      "audioSha256": "8ec2efe759574580078f4beedbfe43a4930a7de9efcd9e1af0b9484c3cb565ca",
-      "durationSeconds": 5.368
+      "audioHash": "18b0f1e3a5ec2990e4babe0ea14d49ab1d08167369bfce42aeeed9632e2232f8",
+      "audioSha256": "5edfe41c6b330be8c32038e3d6fefc129c800abd584b0f1d2cec8a3e5899a216",
+      "durationSeconds": 5.407
     },
     {
       "index": 4,
       "type": "answer",
       "text": "データと定義への書き込みを管理する境界を設けます。Glueのシステム管理型ビューはS3 Tables上で利用者の直接書き込みを拒否し、読み取りや刷新は可能です。ただしGlue 6.0が必要です。運用では命令の成功だけで判断せず、DROP SCHEDULE後も残ったRefreshSecondsの例のように、設定と実行中のタスクを読み直して確認します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "9f2a9a19cd4db4844eb5103da08d08e0976083c5ea76ee061e6a89b64e09dd3d",
-      "audioSha256": "2990e86a3fb5145a87586dc332ea9dea1489d65f3775521d6c7eb765f9deb12e",
-      "durationSeconds": 26.4,
+      "audioHash": "95252a27d821ea543f85cd8cbf4c852287ba9a8ddc9bf34cec5fb69e2c9c16b4",
+      "audioSha256": "f69d50eb9c1e408b8b58da40bf99c0ae099d7ca4fa9d71ca997f28ce8a29070d",
+      "durationSeconds": 26.462,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "企業のAI開発ツールで、許可したアカウントだけを使わせるにはどうしますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "43a12e028a0221585d89615b00c613a0c18eb302179033a4990f66184ff3a9b5",
-      "audioSha256": "6792e70c4e3bf9dd1b3dd703c4d781ec85807b75aadebfe2b56463de4fbfbcde",
-      "durationSeconds": 5.758
+      "audioHash": "c797012edc14d564a0b71d0244dffce956d8016dba51e4b91ccd5870f71bde0e",
+      "audioSha256": "b08cd422b9fbb67665a101643a3b3929ce93d5f2856f47cae3cb7febc1f2ac5f",
+      "durationSeconds": 5.773
     },
     {
       "index": 5,
       "type": "answer",
       "text": "設定の配布と、認証結果の拒否を両方確認します。Kiroではmanaged-settings.jsonのdenyルールからidcだけを除外し、組織の認証を残します。URLを編集して個人アカウントで認証しても、戻ったIDEが拒否した例があります。ただしWebやファイルのない端末には効かないので、配布状況と対応バージョンまで管理します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "71d6af4d9fbc52b38c0d6cac839675c47301e414066f4254f6e7ff5289c00bed",
-      "audioSha256": "e7394428bb46e1e6156363f9dc58c750af8d4de467b9a6eb0db3adf753cf2bef",
-      "durationSeconds": 24.754,
+      "audioHash": "6d225f5141b28963f4220fe0efe5d9f45e2c56409a36fe4e81744d49b6d8f868",
+      "audioSha256": "b0e0acc22e27a8f64a245ffc37d353e0304163853ff368b70244d451b2cbb273",
+      "durationSeconds": 24.738,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "SageMakerでtraceparentを渡す際、HTTPヘッダーとCustomAttributesはどう違いますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "3894f5dea691fdf5fc14cc70eead0d0c8277e73c76f66e48d87ee0156d3893b6",
-      "audioSha256": "f1f6dbda71dcb7752bbc95537389884e1e26d42fca07343a9636d8d3c3d0376c",
-      "durationSeconds": 7.592
+      "audioHash": "a6a6a20577e02001a47d364bee4887638ddd6fc335ff9df7bf092b0d11b80432",
+      "audioSha256": "8bbfba2f16f210fac74f6cb9797161c2cdc80163389c62b2e1fb9444a7ebe570",
+      "durationSeconds": 7.602
     },
     {
       "index": 2,
       "text": "求人初表示、LCP、全アセット取得時間を、同じ性能指標として扱えますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "c44fcba10dd3702bcdc09e2a07650a2425738e49315c4b6d4393569ba0153e02",
-      "audioSha256": "3fc85bcb72c6804e334b928e6c6536b4a7197b27dca99738c002709effbc91dc",
-      "durationSeconds": 7.348
+      "audioHash": "3cc4de892418e2db787114a8bb1e54474b23428b3f649dcdd141ceaa7eafdbc1",
+      "audioSha256": "4ca33c0112cb0d70a87217185a8fcd477649624b90396598b0aafd03842fc093",
+      "durationSeconds": 7.393
     },
     {
       "index": 3,
       "text": "管理コマンドやブラウザー認証が成功した後、何を読み直して確かめますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "0b88d1e24cc7ad91503dfb52849300fcefe7b899447442c21de65b84d5ff4ddc",
-      "audioSha256": "5fd8fc7336c5f9962be9199ae3827db5bee2661820ca72096e4c3af8e12acb18",
-      "durationSeconds": 5.839
+      "audioHash": "22b3383233ffed3d41451e876cda5fabf8d158dc012e146b45db8e821ec529a5",
+      "audioSha256": "dc47377f2dba88e95e913bc8c91ec4d7b6a58df606000a15eb31a303b3bd6c36",
+      "durationSeconds": 6.06
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:59.677Z"
+  "durationMeasuredAt": "2026-12-16T04:20:15.355Z"
 }

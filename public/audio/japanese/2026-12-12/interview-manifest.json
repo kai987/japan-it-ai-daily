@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "generatedAt": "2026-12-14T10:17:08.038Z",
+  "generatedAt": "2026-12-16T04:19:50.164Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "GPUの台数と理論性能だけで、学習の速さを見積もれますか。ほかに何を確認しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "8146c27dfb52141f5aec4c7219f7bf6138ef2483ad68209d0252703a34f9a506",
-      "audioSha256": "884f86e62d2ff4eca6e5339496060e282d35273df8bae3ffe1646c204fb3bb43",
-      "durationSeconds": 7.859
+      "audioHash": "54ca97d99ee256218953cbfc7bb4bb357554fc53804518ca95299a2f558fe456",
+      "audioSha256": "92ef8e3c0db043ea804f1ffda1e0269cfbe5ff2a3e117d0162aecb3877d3703d",
+      "durationSeconds": 7.811
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まずGPUの内訳を見ます。B300とMI355Xでは、同じRoCEv2でもノードに入る回線数が違います。それから、データの読み込みとGPU間通信を分けて測ります。ただし、記事の2.32 EFLOPSは疎性なしの理論値なので、富岳との比較だけで学習時間は決められません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "c9f4da44ae93e45eaf02e0c6708f619f6ad1a4aa77e547e8e756e5d74f6f24e4",
-      "audioSha256": "486e802a88a21ea50edd9d50631041d64fac89cdc5ed1d18d187567dcae44ff2",
-      "durationSeconds": 23.556,
+      "audioHash": "bc90b5a91116ca55f7e84bf73a7f82b2d33e1d79e9197a027212055dfab4bdb2",
+      "audioSha256": "5444c87d531e1b11468ec6e34bec475de7ee35ad53fa4591a6a861980301ebf0",
+      "durationSeconds": 23.38,
       "durationStatus": "warn"
     },
     {
@@ -48,17 +48,17 @@
       "type": "question",
       "text": "部署のAI利用上限を変更したら、現場のユーザーにも反映したことをどう確認しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "bf6167d5705585382c792719510e7aed157b09a47a4048764f6d93c4cd0a3af0",
-      "audioSha256": "e385154b91421d8dfbc74e2c89fb95689a061ef90d0812de7e0beff031f541a9",
-      "durationSeconds": 6.552
+      "audioHash": "2e0f0b18c6f10bcf77007c829ce69d688db32d700281ee392395e515a1a511cb",
+      "audioSha256": "12004e82708d14154441e9ab0c1669694ad512907fe2388aacf0112fe67f6be8",
+      "durationSeconds": 6.74
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まずGroupHubで対象の組織と利用上限を確認します。共通設定を引き継ぐ人もいるので、画面に保存した値だけでは判断しません。各サービスで反映確認済みになったかを見て、後で日次スナップショットの差分も確認します。ただし、差分では更新の分単位の時刻までは追えません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "2f2becb43b4296480833ba5739be10ca7790513a9032f9c6eb4e2dd41705181c",
-      "audioSha256": "e06f24f7875667c847838f19114adb6227db1011a3bb8e1dc4304e61d420e029",
+      "audioHash": "65eb3544f6529081e0766968fb60f6b5a14aa2526c0587ba98e95ce933477413",
+      "audioSha256": "9143c414cefc96b4e2b4352176fa481628e69af0e3851efff2e9410db9eceb53",
       "durationSeconds": 21.708,
       "durationStatus": "warn"
     },
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "DBの変更がフロントエンドを壊す問題に、生成した型をどう使いますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "ab77b42059537345018a0a1abc435faaebf25891647397389a5f0cfd43d29b37",
-      "audioSha256": "cb1c68868f598aaa1856d009eadb1f27d28108be7616ff6eae83cca3605c5572",
-      "durationSeconds": 6.071
+      "audioHash": "8fd7be6bd7f7f7c85907bc92e5a1414b8bc9bf7962a723f23fae81860dda8d50",
+      "audioSha256": "d580d0346619ce8d0e65b89ea1fd2cb8f7a28a85a447626c2b25df1269711f22",
+      "durationSeconds": 6.008
     },
     {
       "index": 3,
       "type": "answer",
       "text": "マイグレーションの後にgen-typesを回してから、画面の型検査をします。たとえばQueryDataで関連先の形まで取れますし、Insert型ならtenant_idを入れ忘れた時も気付けます。ただし、コンパイルが通っても利用者がその行を読めるかは分かりません。権限は別のテストで確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9fb040c9bb0ce35df265adc88d4658de8f2707f1b9b9601e9b3920258733552d",
-      "audioSha256": "7bdce2e4270d38ffc2f8d6ef1e7cbaccfa1fe501d9aab6b3ac88328e36ebb88d",
-      "durationSeconds": 21.164,
+      "audioHash": "77aabcc03bb5d16b4b2eafb0e8b39f62b6dac222141466a8d60d77c819145ebf",
+      "audioSha256": "fbdd7e061f0c820192239a4d510279bb770be37298cb4c47e10b1c0a9a4eb242",
+      "durationSeconds": 21.211,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "SSMのコマンドがタイムアウトした時、配信と実行のどちらで問題が起きたか、どう切り分けますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "2f99eb3f622f1eaa1a4a3d15c2bbbc1bb3c4ef4d62fc8a0a753e28484df8abc1",
-      "audioSha256": "e4a9958544839605891f4a78484165ded73c4431067f1ff93a47d74e06ea7e00",
-      "durationSeconds": 7.706
+      "audioHash": "e864627445aeb3d54b5a36d9a59e994172a3e7c7b6b42dd31fa79427c89ecd84",
+      "audioSha256": "ea377dff04dd71e00e44a7aa76dbfbb9704726f514c079a5377281cf54e0216b",
+      "durationSeconds": 7.654
     },
     {
       "index": 4,
       "type": "answer",
       "text": "コマンド全体の表示から、対象ごとの詳細に進みます。ExecutionTimedOutなら処理が時間内に終わらず、DeliveryTimedOutならAgentまで届いていません。記事は各条件一回の試験なので、送信時のエラーも確認します。画面のOnline表示はしばらく残るため、到達したかは別に確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "6732c5f4db21d468d3e967b7f383114de7bf6c75ebd0655648cfcdbdc86439c2",
-      "audioSha256": "ca00632305e8a54952f0bc31d7437eb08a68ff359576da30f81ee150796e02c3",
-      "durationSeconds": 23.068,
+      "audioHash": "0520939259c0eee2e0bd0454be2a552ff7527fcfb4673ea63d5b70ed583b5c7e",
+      "audioSha256": "dddc810693f033e9414f0f524522f6b15bfb7c9f4b701da9322241d125d76965",
+      "durationSeconds": 23.04,
       "durationStatus": "warn"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Aurora DSQLで誤更新の直前に戻す場合、どこまで確認してからアプリを接続しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "bc504ab9c6a896ebe50b2a85ab29dd1af841562feb99403cdb2e20d1b0e08e87",
-      "audioSha256": "6fa46bc232eec823af7523415e58533f6b52520943dd7f6226f5bc589300157e",
-      "durationSeconds": 7.407
+      "audioHash": "1dc08bd6250dc678f1fbe96ddbff74a6e694aac325a7b81741f280c6f7aaedb2",
+      "audioSha256": "7cb8209b37e817244bc315600e01ab923987b6b1147baf71f8233c5e3b534ae5",
+      "durationSeconds": 7.288
     },
     {
       "index": 5,
       "type": "answer",
       "text": "PITRの保持期間を確認して、更新前のUTC時刻を指定します。新しいクラスターができたら、件数と更新前の値を照合します。それから接続先を切り替える手順を確認しますね。ただし、記事でACTIVEまで一分足らずだったのは三行の試験なので、本番の復旧時間は別に測ります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "4ac3afc0e555d78b64258fe33ec1b3cf733ca430f592f0d9373b35aed3ad300a",
-      "audioSha256": "bc2604ebf97e3fc9720095016e7de0cc07723a111b2b7d4d6235f6a27a1828ed",
-      "durationSeconds": 22.982,
+      "audioHash": "65c7d584556883fbb3eb1b6ee7cdd7f0311e09086fae1766c4c084b2203a23ed",
+      "audioSha256": "c67a332de172f44aa4b4ffecc177c3f3d681a190fd4e2288b7aa7061f2d45533",
+      "durationSeconds": 22.988,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "GPUの理論ピークを比較した後、実際の学習で次に何を見ますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "e4494c9318e6734cc24521ee4150478f91fe2c4ad3b669072b20b3f0b36369d1",
-      "audioSha256": "03d5c7ba318cba435b9cadbf3a4897c5b5663ed3a903b5b08205e03fa143c0ce",
-      "durationSeconds": 5.931
+      "audioHash": "12897bf6c608c99446f4453cc5f525805ac4d508dc79bbac52932291947d8a9e",
+      "audioSha256": "5bff7007fc6eddd15bc554c15d951ec6ecc1b4e7949041a2d64b35d568478f34",
+      "durationSeconds": 6.034
     },
     {
       "index": 2,
       "text": "同じタイムアウトでも、次に見るログが変わるのはなぜですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "a5511a085f8134d348f6f6e1f774b148320332c422dbdd3087fa00510813cb89",
-      "audioSha256": "6720b6634ecaaf9550b6e466e8632ce5df50018c2108963c41c94ee4692f5bd9",
-      "durationSeconds": 4.806
+      "audioHash": "7824264f7d73c12a208bd1f9bcf03ffb71febf4d3bd400f96c784eda3b504ba7",
+      "audioSha256": "ac6f5dca96a5884cb2770a9cec58fd0256c88ffb6be9b9349bf0b0d76b6ed7a2",
+      "durationSeconds": 4.807
     },
     {
       "index": 3,
       "text": "時点復元で件数が元に戻ったら、もう一つ何を確かめますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "ead59641e1cb7b9512bd6f5c8fbd4a4eac5b5c3fa25de6702947a252f6fd2e12",
-      "audioSha256": "cbff9b78887c4ba4f01e220458ee72d713f3df99d7171947e5fa8fef6752f399",
-      "durationSeconds": 5.42
+      "audioHash": "050bf252b827cffe8512be6977c6800afb889e8716ce0cd4acbed1ccacba88fe",
+      "audioSha256": "bea2ccd16fdc9aa01ff5bd167c630fcf7b390b35127ee85809edad5f116a239c",
+      "durationSeconds": 5.434
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:35.136Z"
+  "durationMeasuredAt": "2026-12-16T04:20:40.355Z"
 }

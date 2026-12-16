@@ -1,6 +1,6 @@
 {
   "date": "2026-09-16",
-  "generatedAt": "2026-12-14T10:27:12.241Z",
+  "generatedAt": "2026-12-16T04:19:50.068Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:42.751Z",
+  "durationMeasuredAt": "2026-12-16T04:20:04.933Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIコーディングAgentの品質Gateを設計するなら、何を必須にしますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "9e6bfa308b21dd7ef180b82a464dffad02f47f9fd6cc9dd18a60586bd4117428",
-      "durationSeconds": 5.537,
-      "audioSha256": "812920d99485af5ea371ab5f0e1a56af54ae8545002e6a0efc3f9d02c4df6905"
+      "audioHash": "14778e1942eaa60922cb4d8811e4b031d255e4945c44f6db982dd5505ed9c43b",
+      "durationSeconds": 5.564,
+      "audioSha256": "b54917fd54042e40b505e42d887702fcbddea686fcda5a352b098fb7d16706d2"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "生成後の静的解析を任意ではなく完了条件にします。Kiro IDEの約150万会話ではdiagnosticsを自発的に呼んだ割合が2.74％から22.26％にとどまり、Opus 4.6ではJavaの静的エラー率が26.7％、Pythonは4.0％でした。ただしdiagnosticsがCleanでもRuntimeやLogicの正しさは保証しないため、TestとReviewを別Gateにします。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "c8378e7ffa4f81c3ad3cc08ca35f153db58983435cb77a3bcd4064f0596c91df",
-      "durationSeconds": 31.021,
+      "audioHash": "e2d79b7f0c11a540c8f73d50168b35328d06162abfcf9955d8d336e76866d7fb",
+      "durationSeconds": 31.034,
       "durationStatus": "ideal",
-      "audioSha256": "a59811f254cfa846aae7151b93b58ef26358d8c71b257aeede46350ad3c67d6c"
+      "audioSha256": "85db1f1b756d0ff0478fc2bb2739980b4467fcf3e3dd6660dd35b5fb46a6a411"
     },
     {
       "index": 2,
       "type": "question",
       "text": "GitHub CopilotのAutoモデル選択をTeamで使うなら、どうPolicyを決めますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "88530a573b2e6bff09add0db98b5b3348d8f0c13e0e4c4160fd662322b29ebed",
-      "durationSeconds": 6.396,
-      "audioSha256": "3f0ad51d232d40dc560414cdbb91957cf748504a93ef3cb3e849fa96ee52ae6b"
+      "audioHash": "05e5732dd6bfc62039c3a350c3a285931dd1c2e93befb24b8752e6a33bb5bcff",
+      "durationSeconds": 6.348,
+      "audioSha256": "a6e29445b655413aeedc5abdc13dd08b81522c80f5c44425e7794c87c6df61b7"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "TaskのRiskとCostに合わせてEfficiency、Balance、Intelligenceを使い分けます。AutoはPromptごとにModelを選び、有料Planでは選択Modelの料金から10％引きです。ただしVS Code、Copilot CLI、GitHub Copilot Appで候補Modelが一部異なり、Admin Policyでも制約されるため、Tier名だけでなく実際の選択履歴とTask成功率を確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "5bc9f7a4a4e9038628908bcc72cb5d6f5c70e49abd9605c724e6616cb794baed",
-      "durationSeconds": 28.927,
+      "audioHash": "9d49c02fbfe6889a710b1e81c9a1365320225f08a17c587e341c1c2d7bd01ee7",
+      "durationSeconds": 29.074,
       "durationStatus": "ideal",
-      "audioSha256": "6b652c7e91355cf77afca2b926d013c84e3dcc0e325774ea9395ab85d1e04a06"
+      "audioSha256": "601ce6797a2c361e7a75b8caa16664ef21da6bddb1cc92251662962af83ddd93"
     },
     {
       "index": 3,
       "type": "question",
       "text": "MCPを社内Agent基盤へ広げるとき、次に何を設計しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "b87def1dfa64aafaf13a8d4e31ab368bbf3633743779c8a8327ad014754166a1",
-      "durationSeconds": 5.665,
-      "audioSha256": "510c898fe23fc96b20b6175d37abd2bab0a112a3c2de7ffd4ff7068b18aa1243"
+      "audioHash": "bdf838f47f3ab4fd7df34fea19439caab018a20ecd5f208b3390f5796aad3da2",
+      "durationSeconds": 5.695,
+      "audioSha256": "85fc3b007d2eb145a9d57f1e99a5fffced6902e2cc0d60dba247028a9eb5623a"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "Tool接続だけでなく長期TaskとIdentityを設計します。講演ではClaude上のMCP Tool Callが累計約10億件、SDK Downloadが月間5億件超とされ、今後はMCP Tasks、Skills over MCP、認可とIdentityが重点です。ただしRoadmap要素も含むため、現行仕様と分け、誰の代理で動くAgentかをAuditできる構成にします。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "f2f30ced0b5669370a886bed4da2fb3b485a70383c65c38eac36985fb27f985c",
-      "durationSeconds": 28.355,
+      "audioHash": "b166b4a317aa831668ae397c2338db877e14f1980374ece2bf8c4b66314ca46b",
+      "durationSeconds": 28.474,
       "durationStatus": "ideal",
-      "audioSha256": "b4e237e897255e9f067ca0d5efa17a829e92150e554bfbb18803ec4cd8b3f329"
+      "audioSha256": "0a3cb018b1e799d983f70471a4a63f1fe2b796e77b6fcfa9dc8a418bf9cb8d70"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AI WorkloadのCloudとOn-premを選ぶとき、何を基準にしますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "50625bda73adfd32cc69a79683b1fdcc0732ae281a67da216a8ef4ec9a6025a1",
-      "durationSeconds": 5.583,
-      "audioSha256": "b4001e4dc0289030dcf95a127375729e09133a4c6d228dfa1920723ba0a37c7f"
+      "audioHash": "ae5b9e4bbed4f08dcadeefc7c249a5c89538561ae1f025892ec106d29ce4fcd8",
+      "durationSeconds": 5.538,
+      "audioSha256": "763fa5ab820d0aa0facf915119036d3d25a14013063e0db2699b97213286c7a7"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "Cloud回帰論ではなくData Governance、Cost、Performanceで配置を決めます。Clouderaの1500人調査では66％がAI WorkloadをPublic CloudからPrivate CloudまたはOn-premへ移し、日本では86％がInfra Cost増を回答しました。ただし自己申告のVendor調査なので、自社ではData移動、Compliance、運用人件費を含むTCOで比較します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "044e1901c14794d94abf57d717b58d12171d769554146499f0375f7904c2d799",
-      "durationSeconds": 29.407,
+      "audioHash": "625834c9f38493424b675f9a2558e879559e5ac4dcf3aedd7fd31e19e99568a5",
+      "durationSeconds": 29.388,
       "durationStatus": "ideal",
-      "audioSha256": "30179d37ad0bdf8bec99368c688a1430ac4c19b599c3551d1caeb3563abd18f6"
+      "audioSha256": "0bb2802e242197faafd9be66f7c88acbb126ccbab1a781e83cf3e16308c5e74f"
     },
     {
       "index": 5,
       "type": "question",
       "text": "生成AIやBIの前にMaster Data品質をどう整えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "95eeedd1afba65deb93da9f09fa11b3f8ea3209898119a35171156b5d5b927ba",
-      "durationSeconds": 4.98,
-      "audioSha256": "ac6ffa47a5f76afb648242532f381a113f454c82c2e2575ce9b48c5ce7c31523"
+      "audioHash": "bbe12176a82d7eaf4a237355a6b8fa4d5db5f361f11c113bfe21c5cefd07292d",
+      "durationSeconds": 4.911,
+      "audioSha256": "15784a6c5ef4057dc5568fa57a91ac9d0adb642925b53e044ac34563c4a93c93"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まず同一企業を同一Entityとして扱えるKeyとCleansingを整えます。アイカ工業はSansan Data IntelligenceのSansan Organization Code、SOCで複数SystemのMasterを関連付け、表記揺れと重複を自動Cleansingしました。ただしAI精度向上率は未提示なので、導入後は重複率、更新鮮度、検索・回答精度を自社KPIで測ります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "34ee0629224fa0524064834b9e72e5611b835fe3a77e07aac981bef11c89f6a0",
-      "durationSeconds": 27.723,
+      "audioHash": "e19091e1de9d8e8575190fb20d99e2a7b8f8ace62a5057136463f87388eaf655",
+      "durationSeconds": 27.533,
       "durationStatus": "ideal",
-      "audioSha256": "4b7ab58ea1c4507c9c23b608fbbbf54c574556bb02cde27c3c95d080bd3d37f8"
+      "audioSha256": "b17653f67683c3ad5bdedf8f2c9ab221a723a5d853819d48c4925b95ce7225e6"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AI Coding AgentにStatic Analysis Toolを渡すだけでは不十分なのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "4de8de1569b7330fe322746fdd2e043cbae068034cb5522f36de67ed9bb4471f",
-      "durationSeconds": 6.408,
-      "audioSha256": "601b9667b02b92cf0ffdb6a9393764b2433e55d26d02bc8f1dafcba0234d9e7a"
+      "audioHash": "13208899ffca6c58a7cd2046697209a19c0ae4ca857c6ee513521059be9271a5",
+      "durationSeconds": 6.348,
+      "audioSha256": "d5dd0d9a5e9856098e5dfd9376c3188d45e59121a637cc0553b2ef9d41c90aa7"
     },
     {
       "index": 2,
       "text": "AI WorkloadをPublic Cloud、Private Cloud、On-premにどう配置しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "c306ef4b2d8ca841c4a4345cf0533f637498c9cf91940971346e92c14bea94d1",
-      "durationSeconds": 6.303,
-      "audioSha256": "11c2a369305941e13d02585550a019a6829e2df29c75b013ab4ab7bab0eda227"
+      "audioHash": "c628c9d84bc106f20a5384180047166e351169dcf63a677cbc0760f17737d6dd",
+      "durationSeconds": 6.165,
+      "audioSha256": "81985df7c1c1ba27aa75d2c2d22f66e4ebe1b0a8d57ba26c6f34ff57b2db601c"
     },
     {
       "index": 3,
       "text": "RAGやBIの精度が低い場合、Model変更の前に何を確認しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "e5b014096576ef616129392b8397b7d7bcb3b3f284252b697aa6bf9a26c969d4",
-      "durationSeconds": 5.769,
-      "audioSha256": "c1557b0f1508090c20d237c8b83fd56c43808b5f7975b5cb4ca02f1803eddd66"
+      "audioHash": "05bdbee424272782796cfecac66a6d5f8f18fec1de8c8f4184dbc27fa9143bf5",
+      "durationSeconds": 5.695,
+      "audioSha256": "c0e3f36721c5209649edb3c2294d4fdadd00a96ab5d1400e62c06cad9199e233"
     }
   ]
 }

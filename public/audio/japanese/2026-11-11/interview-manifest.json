@@ -1,6 +1,6 @@
 {
   "date": "2026-11-11",
-  "generatedAt": "2026-12-14T09:43:39.863Z",
+  "generatedAt": "2026-12-16T04:19:50.124Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "RAGが分からないと答え続ける場合、どこから調べますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "1bb2815e8b172579599077412a870e258d59f724fda42235eb9f34f48f0803b0",
-      "audioSha256": "adf8f12423538910bbbb683184aba8756bd73a73da622833d30cbe64e64b539a",
-      "durationSeconds": 4.643
+      "audioHash": "784199950d7876d20aa10a2f286b27794872c74414774f4693015f073548aece",
+      "audioSha256": "bc134350a163cf82bbeca18b36a341431ef54e4b5c6bcd50ba19202783891d3b",
+      "durationSeconds": 4.65
     },
     {
       "index": 1,
       "type": "answer",
       "text": "根拠が検索で取れたかと、答えに使われたかを分けます。記事ではqwen3:8bに25問を試し、初期設定の誤答12件中11件には根拠が届いていました。言い換えを許すと正解は21問から24問に増えました。ただし三ページの資料を各設定で一度試した結果なので、実務では長い文書と根拠のない質問も加えて確かめます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "c2b59a7c831c5d307858b43890f9c5a96f7228b554f3c0c6d4deee3f51a5ee35",
-      "audioSha256": "d0d65f57e693be659c9340f320f049f2af02d2cef86b63a434265504060c808f",
-      "durationSeconds": 28.025,
+      "audioHash": "15ac9f0378ad29a4a638553276a9534c9021313f9f7a1b41d1f3dee7d0623d69",
+      "audioSha256": "e4b2a01d6931750eb858671feb5e4babf657ac9451cfd36901ffb9fdb3540ca0",
+      "durationSeconds": 27.873,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "D1の一覧取得で、返す件数より読み取りが多い場合はどうしますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "484c35c85ff601528a5a96c910ce466679ed5bef3245a30b81619a2f3f03e816",
-      "audioSha256": "67d996f860209c973600d6026031ff1849f1befc56b06ca998a64efb1b257e2e",
-      "durationSeconds": 5.432
+      "audioHash": "3219a4567b8d35246c60020f0f5e75924d1abc00848a9435889758a306a5b098",
+      "audioSha256": "aee77c68d65f3bff39e4db704c1f5ef50dad8712fda4426a1d974444404ff10b",
+      "durationSeconds": 5.512
     },
     {
       "index": 2,
       "type": "answer",
       "text": "実行計画で、表示前にどれだけ読んで並べ替えているかを確かめます。feedgeではNOT EXISTSで除外条件を照合し、公開日時インデックスの降順走査で二十件そろえば止まる形にしました。ただし同じ計画になるかはデータ次第です。購読に偏りがある例やNULLも用意し、読み取り行数と記事の順序を変更前後で比べます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "42d00f6ef485e69146b927397928c484da3d52354303101dfef1ee2c2359e4ab",
-      "audioSha256": "1357bf732f9d0b07723094e67cdaaf64f9977c6ff28bd549baa82fe79993d6a4",
-      "durationSeconds": 24.714,
+      "audioHash": "028fb2dc58e3950b3439e68dfb4e9aa52b52f5836869ffd1be38405f363c5516",
+      "audioSha256": "f5a8ed30061dc64761b7678892f52fb580c189e4a013ca1fe9b6b0c98fde502e",
+      "durationSeconds": 24.842,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "Goのテストが通るYAMLに、構造検査を足す理由は何ですか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "eddc6e5207b94ffa5254cc0bbc43f5760aa40db0e21e02b3dfb810e38d6210ad",
-      "audioSha256": "5353f2d536c3db2c15b6dc4845c85caed5b8c0f59a356a8c6a5918060bceae4e",
-      "durationSeconds": 4.852
+      "audioHash": "e61cfc25daf4ed778483e99547b641554e1ae37fafdf4b728fbae064df8c601a",
+      "audioSha256": "f72ec227151c0eaedba941ae5bbdae556552809ad855b16a522a4057f9a44318",
+      "durationSeconds": 4.78
     },
     {
       "index": 3,
       "type": "answer",
       "text": "デコード後の値だけを調べると、必須項目の欠落が空文字のまま通るためです。記事のJSON Schemaは通貨を必須にし、yajsvで未知キーも検出しました。ファイル名付きのエラーをテスト実行前に出せます。ただし構造が正しくても注文の意味まで正しいとは限らないので、金額と通貨の関係は業務テストで引き続き確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "5cea39800ab33a9837f994c87afd73fd7d78874c1497c33ef21c1ca84988c887",
-      "audioSha256": "51b8de03b2dd9a544b1e311f3d8d5d51ea325dff04a9e583e8fb10d92d6d16e1",
-      "durationSeconds": 25.622,
+      "audioHash": "007bbe38e74ff40c61c1339bd7cc660943772bda33a01d85f2d2b4e546aa81ec",
+      "audioSha256": "c5e29cac9f929ea80cc828fd8ef2607d6e5e92ae7339feac864431fe8dd32426",
+      "durationSeconds": 25.391,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "縦動画の余白検査で、左右の差だけを見ると何を見逃しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "51152e3b7aaa963a21c3b81109ca7d6524e9181995b711e46435336e0700a45b",
-      "audioSha256": "97cb89172996372f092e531e4bbe81fafb53eaad43d903fac09e78b513651ef2",
-      "durationSeconds": 5.572
+      "audioHash": "6ed6affee71ff5a61ce9009a982490b50e4724c82f95a5a03b50afe9da1c51c5",
+      "audioSha256": "bd929141ddcc46dfa049601465e4669111a21cd5bfcbb2e5b3d584d6d29efc40",
+      "durationSeconds": 5.616
     },
     {
       "index": 4,
       "type": "answer",
       "text": "両側が同じように狭い見出しを見逃します。記事ではMARGINで片側の最低余白を調べ、ffmpegで毎秒四枚の画素を取り出して、連続二枚の違反を区間として報告しました。ただし文字同士の重なりは拾えません。合格すべき合成動画と空ファイルも入れ、映像を読めないときはUNMEASUREDで止まることを確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "ef2fd4117da88aa933f254b7501c99336539af13656255b012c25477d8445ac2",
-      "audioSha256": "c754b06d424179315d53f1fe7a2531b9e23327cb7be9450a1017b73c675f3bba",
-      "durationSeconds": 24.671,
+      "audioHash": "31112a1b1b62fe24999960da8d5b3616bb8d897ebe822744cc60a8f7d2ebea20",
+      "audioSha256": "ec4c6b08d84570694db90c0ea9489098886ccfe30daf05d42321770a031f33d8",
+      "durationSeconds": 24.712,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Snowflakeの定型ダッシュボードを共有する際、何を検証しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "672e497f2f4f113044f98ee54f79e1ad45abe7705dad14ef8390f256da3efa71",
-      "audioSha256": "860c84a330fc99b768cd232b50cab79d3b8adb7bda81ef15512ae7fc05e2beac",
-      "durationSeconds": 5.357
+      "audioHash": "9a922ce73a52e53c4b6ee5f9a873195c4d941862d0fa40615be6dc03a2778874",
+      "audioSha256": "ab5345c5b58a428a6b4a077bd4606fe28acd84b4550f1d29972b72d45d2a01ff",
+      "durationSeconds": 5.303
     },
     {
       "index": 5,
       "type": "answer",
       "text": "共有先のロールと、元の表を参照できる権限をそれぞれ試します。Dashboards 2.0のタイルは閲覧者の権限で動き、Vega-Liteで図を描きます。CoWorkで質問した場合も、違うロールで見え方を確認します。ただし記事は費用の比較実験ではないので、利用人数と更新間隔を決め、実際のクエリ費用も測って採用を判断します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "9668a4eb3150b59f63ac115fc77ae6baace90a043787deb3b1f502809ca5b188",
-      "audioSha256": "53f07d1f5ebdf43ab420d62591eaf7231e3fe3fc8c8cf562f99fcb69e6e9a87c",
-      "durationSeconds": 26.043,
+      "audioHash": "da64d87551bc456695c1c10b320f53e142715bc1372b25a2c1a7f23bcb12808b",
+      "audioSha256": "e83b93ac8cf2b23af89bb7de2f23d25e7bffc7dc063d4c8da54556f461ee0882",
+      "durationSeconds": 26.149,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "RAGの検索成功だけで、回答の正しさを保証できないのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "7ba4cf20096877c823921c1036cb17c05222ad598993442de9ce0a87d167416f",
-      "audioSha256": "408b1d28af48a50dc4f062dabb867b30d7ad8b7c04f1309f50d1273cda821982",
-      "durationSeconds": 5.537
+      "audioHash": "366be86fc85099e3c50024dd7276c55eceb068080b729ff46c6b318a82ba2daf",
+      "audioSha256": "e54237187080564c1625935abdbcd8af2608d09449218f5225c66504bbdbc628",
+      "durationSeconds": 5.59
     },
     {
       "index": 2,
       "text": "YAMLと動画の検査で、合格例と測れない例を用意する理由は何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "05f7e24ca20333a69159d6ff85101abbd28ced59c2bf9ef745e4a4d00e3cd820",
-      "audioSha256": "f55cac2b25751148111de4af7304039c70a014e539556ea4c80fe5cd68bd890c",
-      "durationSeconds": 5.769
+      "audioHash": "c8c684fdcd9510587cc63472452972595054414ee3dca62a6250e8a432f5c131",
+      "audioSha256": "b4847aaac92c5686e6d0d5d4e6fd4d86d43e9ac44523c17be10d26fe578f756e",
+      "durationSeconds": 5.878
     },
     {
       "index": 3,
       "text": "D1のキャッシュとSnowflakeの閲覧権限で、それぞれ何を確かめますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "cc226fd38676bd0f5dae3ac4a597399a8fa34a6385d8b7d9d4d3079cc09ea66e",
-      "audioSha256": "f017143997f72285250ec566894c49074f9bbeae7dc3b73f79ffda25e331914b",
-      "durationSeconds": 6.164
+      "audioHash": "24ff6030b1e9dceca14d1aa685ae49d610d31bc5a350f8673656121fd0954b43",
+      "audioSha256": "785e4e76d15d20995f6138e869e8c7776acb1d74cb8f40576e70c90726e2d5ab",
+      "durationSeconds": 6.06
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:16.561Z"
+  "durationMeasuredAt": "2026-12-16T04:20:25.954Z"
 }

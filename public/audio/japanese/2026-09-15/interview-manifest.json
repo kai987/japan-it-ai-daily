@@ -1,6 +1,6 @@
 {
   "date": "2026-09-15",
-  "generatedAt": "2026-12-14T10:27:05.795Z",
+  "generatedAt": "2026-12-16T04:19:50.067Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:42.195Z",
+  "durationMeasuredAt": "2026-12-16T04:20:04.609Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIでGrafanaダッシュボードをIaC化するとき、本番変更の安全性をどう担保しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "b809c9a31a91bd29c871f0ef67f6bb76542af546ab9ce52f0218998f6b380d93",
-      "durationSeconds": 6.628,
-      "audioSha256": "2161a46db10c5f435e2fd460e3a32759d3e28726747092f2e6080674b5177a07"
+      "audioHash": "fa8d569688c70b315282904373a2291090820dab70aee4aea18c4279bda0f75c",
+      "durationSeconds": 6.609,
+      "audioSha256": "347f4783668adecff9cb6629ce49b5707e52944ee9fbd69458ef2917a12e0c07"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "AIにはmcp-grafanaで実データや既存Dashboardを読み取り専用で調べさせ、Grafana Foundation SDKのTypeScript案を作らせます。反映はnpm run build、npm run validate、PR Review、Git Syncを必ず通します。ただし型CheckではPromQLの意図やPanelの見やすさまでは保証できないため、Grafana上の表示確認も残します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "145fd650783956a15b0a22e9c4ba025dfd940e513e7f7057c945984cf3fce1b2",
-      "durationSeconds": 27.226,
+      "audioHash": "64363d26400719d16b845ae39a316124e209eac341b497c98abe42340f8db7d2",
+      "durationSeconds": 26.985,
       "durationStatus": "ideal",
-      "audioSha256": "eea1d0e3276e54e2943a4f7435ab03c2f0203add7f4d5adb0b72661afce59574"
+      "audioSha256": "42048daad57f106c5cfb08998c0fdb2cdb9c0444dc9351b71e1854fcdc783297"
     },
     {
       "index": 2,
       "type": "question",
       "text": "Claude CodeのPluginやSkillが本当に効果を出しているか、どう評価しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "2927e5638c0caa76dcd670bd54012e70b20a7a126e9362e7d9969bf4e180b373",
-      "durationSeconds": 6.034,
-      "audioSha256": "7ed2011908c55a8038f448f8b82e9f487f49650ef11b4c78bcb95a76b5188784"
+      "audioHash": "fc6758d13f7b29b288ad554f8cb52c66880063b278dd3cfceac141dd9169b551",
+      "durationSeconds": 6.06,
+      "audioSha256": "5b7b1ef109ecf67d87b089a7cf09e91bbe1437be20206a83bc0d4efbd4fbe6f0"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "claude plugin evalで同じTest CaseをPluginあり・なしの両方で実行し、Defaultでは各Caseを3回ずつ回して平均Scoreを比較します。MCP Serverを実際に使う場合は--allow-real-serversと--allow-toolsを明示します。ただし評価結果は用意したTest Setに依存し、Token Costと試行ごとのばらつきもあるため、Baselineと複数回実行を残します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "d6e09fd341066c517eb035f1b2a5762f1fe5eef17e455934567bf2c10667be71",
-      "durationSeconds": 27.166,
+      "audioHash": "5940af41dfa80a350ccdc5daf6f0d16beddb819f93ca0f349a8418061aa0e4f9",
+      "durationSeconds": 27.011,
       "durationStatus": "ideal",
-      "audioSha256": "207951d09708fc00b242d42ec02335e4592e70f55bb0894c8bd0970d5c0e537c"
+      "audioSha256": "c85348fcb4184ca0779e80059860fd2b12aa9c93d6ecec7fd05be359ad9a2556"
     },
     {
       "index": 3,
       "type": "question",
       "text": "S3のCost最適化をAIに支援させる場合、どんな順序で進めますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "be61caab8fd9f2be806f5ac68d7b47303a094bd7b49dac063dbf4a08fcaaaac9",
-      "durationSeconds": 5.932,
-      "audioSha256": "a1206e3c6cdfd343ada95318eb8d65cf7de98a87d7a86566b19b25b8249d4871"
+      "audioHash": "12651aea0d809ad03c2da67fdf3e16b7f9f12bcb601a2ecfb6d3221e5a61c117",
+      "durationSeconds": 5.878,
+      "audioSha256": "4cf2b30d512cba6726fb090f20729c419531a9a35b380fa8b165c10c65bde906"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "WeatherBugの事例では、S3 Storage Lensで数百Bucketの利用を可視化し、Kiro CLIでAccess PatternとLifecycle候補を分析しました。その後CleanupとLifecycle管理を進め、6カ月でStorage Costを80％削減しました。ただしこれはWeatherBugの環境での結果なので、削減率ではなく可視化→優先順位→検証というLoopを自社Dataで再現します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "97d0b67b5706744e0811b795dcf59d9b44449e114dc3a09f32ba51d02ddec516",
-      "durationSeconds": 27.712,
+      "audioHash": "066bf5617845a7c5018d8602b4b40697850c56cbeec06a6cb15f86e2c0b9f2b8",
+      "durationSeconds": 27.768,
       "durationStatus": "ideal",
-      "audioSha256": "b6b75eb2791040fdf97f79a2b79a54e0a55a4a43877cdd1a4195b3899e152211"
+      "audioSha256": "9c158bfd0e8261db3765f54d656e282d09f6022e7d02620b3d7a741ce42a6aa2"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AI AgentのHarness Engineeringは、単にPromptを書くことと何が違いますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "369dcf5679d41c50b559482caaa3507e2357c2b0ba66267a0d71e7bc14f8407a",
-      "durationSeconds": 6.559,
-      "audioSha256": "4c7ed82a406b3487f41f86efb3edf6f5f3224b0ca772631b13c8c3847d816296"
+      "audioHash": "5e4600f44efa31358dac45f0fd7837e8e70a498679aa166fe07fa1d0a5a16e9b",
+      "durationSeconds": 6.635,
+      "audioSha256": "e61df02805e7cb49d1bf208c2d8347e862d3bf196f7edf96d7c349d910c09e44"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "GitHubの整理ではHarnessはModelの外側にあるTool接続、権限、Memory、Context、Orchestrationまで含みます。さらにLoop Engineeringでは、Issue取得からAgent実行、出力検証、人へのEscalationまでを反復可能にします。ただしこれはGitHubが整理した設計用語で性能Benchmarkではないため、実運用ではEval指標とFailure条件を別に定義します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "6b708939b6f278d5307a94872e6d9ad0cca13ccfea09c64ef81bd067f35c45bb",
-      "durationSeconds": 29.36,
+      "audioHash": "8270f055960ac9f2f99a44c554432d0327b1cd5d17838e27dd0654c75247fb13",
+      "durationSeconds": 29.179,
       "durationStatus": "ideal",
-      "audioSha256": "4fb30160ca55d697ebee4fd3de95f806d7beb6bd53b361724ef9acc8d21601ee"
+      "audioSha256": "21fca235a02343b18f989bdac18e12f59bc74f716d2f740e4a2d6731663dce08"
     },
     {
       "index": 5,
       "type": "question",
       "text": "生成AIを禁止するだけではシャドーAIを防げない場合、何を変えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "6916c2cb8962730feb4dd1a33fa3e3f7516689c246a149685a7ba40bae2ee4c0",
-      "durationSeconds": 5.619,
-      "audioSha256": "0cde0a1300e13565f61d6a463aaca2b61fdfdd0129a565d2ea155c73959783e4"
+      "audioHash": "f02cbb011c166b7de2f42181673dcf0bfcd0e735aacf39cf26305ab2b3071230",
+      "durationSeconds": 5.721,
+      "audioSha256": "6319d0879240c65aa97f561cbc97e469c0668dc16ef7032ac23f120e25d3657f"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "＠ITの記事では、生成AI利用者360人の調査で、会社が禁止しても19.2％は個人的に使い続けると回答しました。通達には代替Serviceと相談先も明記し、公認Serviceへ移行した件数と回答日数を測ります。ただし対象は既に生成AIを業務利用する人なので、比率は自社へそのまま一般化しません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "1b6c6e4bdf4b609886f44bb8fecbae454982516ee1eb787acdbf086e82941e66",
-      "durationSeconds": 26.021,
+      "audioHash": "e3efc630c87915a07904685f5d8842e9de5dc1ca40dc8704131a8ee79c9d14df",
+      "durationSeconds": 26.175,
       "durationStatus": "ideal",
-      "audioSha256": "e4ca9b06f2c5ab89ea49ef0998b60ae4520ff8879bf91a50f1b32a39ad0fc21a"
+      "audioSha256": "8492da76b76b026142f3628ce5a6336691758737adb040059d1ab64d41e6d7fd"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AgentにProduction Dataを読ませる場合、Write権限も同じ経路で与えるべきですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "a20bd5cdd7e98f77f3c163ba93cfa6a95285c63f5acbc97af0f59da5fa54cc87",
-      "durationSeconds": 6.349,
-      "audioSha256": "1027b32062d7ee6b1fb52854000acc5f1a16adc39ec9a6c2a4034558029308ef"
+      "audioHash": "a9106d1c732c2b775c8b465d98fb497a1691c1f676b520961edc3f59ad5941fe",
+      "durationSeconds": 6.4,
+      "audioSha256": "8b95b6b3b65ccfe2f0e05371e3ebc475f0ad596dd1bc30c24e2482a674fbcf42"
     },
     {
       "index": 2,
       "text": "AI Skillの評価でBaselineが必要なのはなぜですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "d0a756b9e05a1dce6ad75679ade4cc8c4de661a4f22e65ae4175a28b0f901103",
-      "durationSeconds": 4.411,
-      "audioSha256": "dbaa753caabc3ce3f748b4a0a50cf2dbc0deff8075dc2ad02581d22e3888b384"
+      "audioHash": "44d178e49e15cb9dc1552be58a032d3e51a97c350b15dc2a2e72bfcef700a1df",
+      "durationSeconds": 4.362,
+      "audioSha256": "bfdf9d9f0dbab253cbe135e2474fe156fe72a0c1ec65d3e96c0571ae1cb48d34"
     },
     {
       "index": 3,
       "text": "AI Governanceで「禁止」以外に何をKPIとして持ちますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "bd65a8cf5119e62b40e52d5107ae2ee2f5d97f0418503b7efb32ab2e94f463ca",
-      "durationSeconds": 4.678,
-      "audioSha256": "cfe29479c9c24411e7402e7a327d3ee2769e7826d7fad07ec430347b8a967bd1"
+      "audioHash": "350808ca1266ec372955907b333cd75d2e89ac5914c1c5e764753095c62749be",
+      "durationSeconds": 4.728,
+      "audioSha256": "77b39ead3c7725e8a070dba6bf18066f7f2b84434b7343f9ae659999b6d472d2"
     }
   ]
 }

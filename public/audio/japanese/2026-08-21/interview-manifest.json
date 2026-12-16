@@ -1,6 +1,6 @@
 {
   "date": "2026-08-21",
-  "generatedAt": "2026-12-14T10:20:41.867Z",
+  "generatedAt": "2026-12-16T04:19:50.043Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:27.650Z",
+  "durationMeasuredAt": "2026-12-16T04:19:55.054Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIによるデータ分析で、SQLが動くこと以外に何を確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "1597e14524824925ab7204d612cf7ceec3cf167fd91e4928a181de6843bdcd62",
-      "durationSeconds": 5.769,
-      "audioSha256": "ee02c76caf41871f868bb000cdf5eec3290cbf1572fbc79486aa54570b4d318d"
+      "audioHash": "140cec94d41a6f883ee3b162bf35f7a9b16c357480a391b9c9b37e3bd11f8549",
+      "durationSeconds": 5.799,
+      "audioSha256": "7c84244ab18374eec560c65d5c947d148f508c150f546b2088a22fffe529c034"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "指標の定義とデータの鮮度を確かめます。SnowflakeのSemantic Viewsでは、アクティブ顧客の意味や検証済みクエリを共有します。集計を速くするSemantic Materializationは、例では一時間の遅れを許す条件です。利用件数を正答率と混同せず、業務側で正解を決めた質問と、更新時刻の両方で評価したいです。定義の変更も版管理します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "d1bf247a10ef0d7de8f22b4c4a8cd2c989d3141f04445b7a7dc46e1895468835",
-      "durationSeconds": 27.626,
+      "audioHash": "3b64c30240f9240fb2d6f9b53d2ce1426b5d7eb6264483afbd15de54f9dff273",
+      "durationSeconds": 27.638,
       "durationStatus": "ideal",
-      "audioSha256": "f7eec4ec33dfb151aca082fd8f4170d044d79f5fcdadf4f6df39e356a3f92965"
+      "audioSha256": "ea6f774db6b01a7cee2725116ae8b14a50a5aa911a3a7d3abc43b73a1002c4e7"
     },
     {
       "index": 2,
       "type": "question",
       "text": "AIで旧システムを作り直す際、機能の抜け漏れをどう防ぎますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "cbf5c69535abe02ccefc3ea0f3a764365cc95e02956d70447074e23172c6371d",
-      "durationSeconds": 5.223,
-      "audioSha256": "9a80742a96e490b439a95252aa79c3f226952c8e0956b8cbb82bc979de46817c"
+      "audioHash": "d0705060f1f866d87edf2cc6f729f7c9d68c7f087ed2a2ec37fc7c5fe551f1dd",
+      "durationSeconds": 5.277,
+      "audioSha256": "d5dd4aebeaf0530be2f31388a92f6b508a95120110f7286fa6faa025204fc5e0"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "新コードのテストだけでなく、旧システムの機能を分母に確認します。記事では編集URLが動いても、一覧のボタンがなく、直接遷移するテストが通る例があります。モーダルやウィザードの段階まで仕様台帳へ載せ、原コードの読み取り範囲と対応付けます。ただし旧テストも完全とは限らないので、利用者の操作経路も照合します。未読の資料も区別して記録します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "691b76217d2bfc57760f9d4a0a467e12079865af52a350086dee5e3584ff4272",
-      "durationSeconds": 27.779,
+      "audioHash": "239c07fb86b942412e485d2e70a0fb46d3269b69e996a3b9001daf6a67ea348d",
+      "durationSeconds": 27.925,
       "durationStatus": "ideal",
-      "audioSha256": "8639c81900f29b16d6e9011b2f2168f1a40ac5e90fa04124611d659a065278a2"
+      "audioSha256": "97511f53cc8659466e9f883d3de33f1aaeae61372387326e12dc9ac2f6402950"
     },
     {
       "index": 3,
       "type": "question",
       "text": "複数のAI開発ツールで設定を共有する場合、何に注意しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "219326c6c10ac23ccb82f9c27551e15041e80d75afaab4da26e287f04be8ae00",
-      "durationSeconds": 5.535,
-      "audioSha256": "4564912d1692868ba54400336b0ce42dde653a1c645d68a5b06e4780ad3686aa"
+      "audioHash": "9d6f78d4b056f46f6e7ed5a74798425b4db381fd0e0164ecfcc21cdf7cbd500f",
+      "durationSeconds": 5.538,
+      "audioSha256": "81d6a6e56b0227fb23482623a22c38a556299ab0b78c6facf7f84b0506f7e8ae"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "共通の指示と、各ツールの配置先を分けます。chezmoiのテンプレートからCLAUDE.mdとAGENTS.mdを作り、APMはパッケージ管理に使う構成です。ただし同じ生成ファイルを両方に管理させません。記事の再帰探索の不具合も、ホーム全体から探索範囲だけを絞っています。共有する範囲と、設定を更新する責任を明確にします。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "46e48825bfb0086d33afe3ba953e6224f9c0d04ba447fce5eb266cab6f52e9bb",
-      "durationSeconds": 25.856,
+      "audioHash": "3f30fc69d1784be7ff939bee2b95cdce3d523adf3ef2144626aa7691a8da22c9",
+      "durationSeconds": 25.861,
       "durationStatus": "ideal",
-      "audioSha256": "cde9a77e96a9daab018961d79b807e90af76d127e427de75060093ae9d05a7fa"
+      "audioSha256": "41e4ce45afcf6ff5c4300bec4396add40e8af4142a30cf140b380bb74079c783"
     },
     {
       "index": 4,
       "type": "question",
       "text": "生成AIを導入した企業で、業務への定着をどう確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "f0a2e14c4fa43ec6b152e51d67280e0a0f8432b235506f74a7254d77c7488f7c",
-      "durationSeconds": 5.293,
-      "audioSha256": "825a5652684ce704cb44a00bf03f6c0e0a8d25420f975b914490953a6ff409bc"
+      "audioHash": "09eb75f9b815e96de3d88878690413fc1b9e1ef7a3c643d20d3750a541d7121a",
+      "durationSeconds": 5.251,
+      "audioSha256": "c1481f7fb60b6f7a3836e00666f1f5e784193a4919e2f15bdf56638728fcc503"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "利用回数に加え、起動から結果の反映までを確認します。Merの調査は、生成AIを使う企業の担当者548人が対象で、67.1%は人が起動していました。起動・接続・反映・ログを分け、コピー転記や例外処理がどこに残るかを調べます。ただし日本企業全体の比率ではありません。自社でも処理記録と業務成果を対応付けて判断します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "820f2725bc4055edfe3272ab4b81984efff8cb023cc0143a105530979a21c8d9",
-      "durationSeconds": 28.503,
+      "audioHash": "81543885cb3c3a185c19ada92a8ed665b038e0971779109be92931d9cd8da2e7",
+      "durationSeconds": 28.5,
       "durationStatus": "ideal",
-      "audioSha256": "7a9af33f9319c7cbe195d5cd8a62192c59be384e6cda9c98e46b72eeaad2fd6f"
+      "audioSha256": "3c39535207af6532b11c4c9bb383a5c04f3ffcc7269d961ba66ba04c2fd55271"
     },
     {
       "index": 5,
       "type": "question",
       "text": "Gitの読み取りを多数のサーバーへ分散しながら、整合性をどう保ちますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "ef801d660071e4975ce41df3d246942e7b02e77a19d0c64107da906dd002a96e",
-      "durationSeconds": 5.769,
-      "audioSha256": "d680a4919bc8af483f71603716052310310cde5660239d53f306754b5fe7c4c9"
+      "audioHash": "9a77cf4223f66d7d6a6560b0051c485e0567986e43e1beb19b7d7fc9cb88be70",
+      "durationSeconds": 5.747,
+      "audioSha256": "2d8decbe6c208bf0d45239772d548119fd8777d8f5174a34422ebe045708a362"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "CursorのContinuityでは、S3のWALを正本にして、ローカルのGitをキャッシュとして扱います。参照の公開はCASで決め、読み取り前にはETagで最新の索引かを確かめます。通知が届くだけでは十分ではありません。ただし100レプリカの結果は提供者の合成試験なので、自社では復元時間や圧縮整理中の負荷も含めて確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "eaf1c15d4c37aba3a1adc4dc5434484f7524be1d97deec45c0f2b90535dabcdd",
-      "durationSeconds": 26.398,
+      "audioHash": "94e22de03d9b080fa0754b4e54ce6cec57aeb5b4a4a30c5189fd7d40a98515e6",
+      "durationSeconds": 26.619,
       "durationStatus": "ideal",
-      "audioSha256": "41335bc9fc047386aa78c7e19a2e4cd2f29a511d58a8a16ba0143048ea939f7e"
+      "audioSha256": "26709b8e1b3b2abe2d6590b9b8d83bf0c481f1329413e7ee3035062757b98618"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "セマンティックレイヤーがあれば、集計の鮮度も無条件に保証されますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "efdc821a02b923e2e5dc8cb9ba1e1738bdd081d3c4ddb70dc0f35301ae66c57f",
-      "durationSeconds": 5.258,
-      "audioSha256": "517476581067763ea17adfec40309478f2a037171c4a68cfd9563e77eb26f3c3"
+      "audioHash": "272d9823900f05ec847f3092c69b7cc5f5ceb9e7fd1096af7a13078aa89c1376",
+      "durationSeconds": 5.329,
+      "audioSha256": "72cfa1fa8edebeba1c86e6a358cda3b2c09e5996b721d4e3dc24a069655bc5a8"
     },
     {
       "index": 2,
       "text": "新コードのカバレッジ100%で、移行完了を判断できますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "1d6fa7f90257f9f09e73da66121f85631b2e4464bf8ffd2e92603db0e7a202c2",
-      "durationSeconds": 5.235,
-      "audioSha256": "10ebd2cb02a5e5896b0cae2ecdabc354d4f3047b1d42b4043cdbb61309af8312"
+      "audioHash": "91349fc91a8629b3eecf789e2df33f4c1a51fa9eb9de707de5c65c0b2050fd61",
+      "durationSeconds": 5.068,
+      "audioSha256": "6b64760b22b6cc85f7435a3f8c6f9a7217adcca4e5d3a049b21414042bdf2297"
     },
     {
       "index": 3,
       "text": "UDPの更新通知だけで、Gitの最新状態を読めますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "65c104efd64d8bc6eafdd17010f4161d0c87725e413127b5f83429ce2b22a5ed",
-      "durationSeconds": 5.107,
-      "audioSha256": "875ae6f5f9f3fa3856b1fa17c56e5c6a24befa7d15ae47f61622b44b0ebbeca7"
+      "audioHash": "78edbd98a28660d77801cf9468e4f2bf69de4c351d3aa57a91f7335925bdfbb0",
+      "durationSeconds": 5.016,
+      "audioSha256": "1f6e1c49453c1d9c1ae8abdcf30029567dd1a85a658e8931acd019f2294f06ca"
     }
   ]
 }

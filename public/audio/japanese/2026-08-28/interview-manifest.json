@@ -1,6 +1,6 @@
 {
   "date": "2026-08-28",
-  "generatedAt": "2026-12-14T10:21:35.603Z",
+  "generatedAt": "2026-12-16T04:19:50.050Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:31.854Z",
+  "durationMeasuredAt": "2026-12-16T04:19:57.682Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIエージェントからのWebアクセスを、どう観測しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "05deba2098389445dfe50d817794476eeff60cbdfd72327dfa6cd6edb7c9ee31",
-      "durationSeconds": 4.524,
-      "audioSha256": "198ab462441e9783725ed8c6cefd397dc0e93b57b087e6fc96668bed1e894fbd"
+      "audioHash": "e40743d71c963d9ac1547d398b7f36b8430aad79cc256d7fc318b4cfdc6b2912",
+      "durationSeconds": 4.441,
+      "audioSha256": "a0c204b4b264cf31023a0735db45433b9ab26c1766865f189f53864501abdf5b"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "一回の要求と、セッション全体の振る舞いを分けて見ます。CloudflareのPrecursorは、操作の時機や画面の表示状態を集め、エッジで整合性を評価してbot scoreへ反映します。ただしHTML要求の約六割がボットという観測を、自社の比率とは扱いません。許可した自動化が誤って止まらないかも確認し、検知結果と利用者の負担を合わせて見ます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "13a538cd9da3462d33a397af3ffed8c53c64a4aa2ba0d0861c663020dd25eee3",
-      "durationSeconds": 26.824,
+      "audioHash": "12bb8004621b25170a267d99ece34c657e438b619552575ab5ea0f5a3e9b3c9b",
+      "durationSeconds": 26.958,
       "durationStatus": "ideal",
-      "audioSha256": "dc89135d814f80ce4b59c8bb8244e6995ae4e3c9287203fe259e3399e95b8dbf"
+      "audioSha256": "f573bec8248bcd5938c4382399a10e254db77ad311a8dba364faf7535959aacd"
     },
     {
       "index": 2,
       "type": "question",
       "text": "エージェントへテスト追加を非同期で任せるとき、何を決めますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "b80bbe8ffa90069e440c2e3ead06594feb5a29352000dcd3f59a55c23ad9f0e1",
-      "durationSeconds": 5.026,
-      "audioSha256": "e45875056eac289cf02ede5be55eed6a5f8bd55c064a4b9699cbe4edfd7efa4f"
+      "audioHash": "e9c9c7c33d9d57b60355813ab8faf05bdfa0f38a4e0fe95c6cd9b984e7abc636",
+      "durationSeconds": 5.068,
+      "audioSha256": "050fe5b676c4139e125e2d7cf9418981224d6692856adc3c7120aae2a32a8cac"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "合格条件と、変更してはいけない範囲を先に決めます。Devinの記事では、新旧テストの成功と対象のカバレッジを基準にし、本体を直してテストを通すことを禁じています。ただし数字だけでは不十分です。呼び出すだけのテストや、モックの戻り値だけを見る断言を避け、実際の入出力を確かめます。CIを一次判定に使い、PRでテストの意味を確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "e7952411c7ea2f4b0db1149e87a1a6065e0a82b2cbe05edc8a835f9410fb7337",
-      "durationSeconds": 27.55,
+      "audioHash": "ed06a7c4dc23523b37a08b733ee39ce4810e52fe638e1ed43fa77b6ca099d747",
+      "durationSeconds": 27.455,
       "durationStatus": "ideal",
-      "audioSha256": "521a9d37b1c2a5836906ddd9e8af7ca675a3c07676a552cfb03c0f9a7b47c3ec"
+      "audioSha256": "9a7108f37b533d28b606b619ca533c13a1cd5c592ae564c1f44b5e6c4916a1bf"
     },
     {
       "index": 3,
       "type": "question",
       "text": "AIエージェントが使うAPIを増やすとき、何から管理しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "23a76ccf3f76fb807d08bc738d09a9b40a1bf9da2d9a14c6a87780e922ffdb1e",
-      "durationSeconds": 5.342,
-      "audioSha256": "dbeed194cb8d609c0408add40b3da9aad468d574b5ec2518e59a6dbbd693980c"
+      "audioHash": "fbfa931ebaa3c2e8138b1be4b00c5af336559786532137af79bced7005dba859",
+      "durationSeconds": 5.407,
+      "audioSha256": "359ffa3c2cc6cade605ce8104548f10932067763b4ca32107e8c007b7e18e127"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まず、自社APIと外部依存を台帳にします。Gartnerの記事は、通信の分析とコードの走査を組み合わせ、開発中と稼働中の両方を探すとしています。そのうえで機密性、外部公開、エージェントの利用を分類します。ただしWAFだけでは認可の不足を埋められません。OAuthとIAMで操作範囲を制御し、変更後も設定と不自然な利用を追います。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "db64a471f6fe43ee7293a9e6def012ef407e15b4ab293526ab49d202d788fef1",
-      "durationSeconds": 25.845,
+      "audioHash": "7f1c65257f1cfebef75e1ab56f9a2635c14f130a928198bb557e2e2dabbb44d6",
+      "durationSeconds": 25.835,
       "durationStatus": "ideal",
-      "audioSha256": "bbe693cc641d6d7527a26b32cfc96c333183d9ae2c34a04ea516354d88f2971e"
+      "audioSha256": "ba8f86607e33778b715e67a31ebdef14d9948c21529be8d0b2d2dda5bafecd9c"
     },
     {
       "index": 4,
       "type": "question",
       "text": "APIコスト監査ツールがレポートを作ったら、改善完了と判断しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "2a3d2e093cfafbe7d138c574605d98a9b62c05706a35fdfa2b7af36108a15158",
-      "durationSeconds": 5.583,
-      "audioSha256": "1b7509e7e08108c10141222f29e46296291e34e7dae269518c651a0c0cfd0f58"
+      "audioHash": "e190fec45f93fd0c8d20b9054a0fd7551ec41768d04b79ffbb2189f0993ea8cd",
+      "durationSeconds": 5.747,
+      "audioSha256": "71247f0555b82fe0f3dc9ebd9009050dc3572613b06c2186d52cbae2c4689840"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "レポートと、実際の費用改善は分けます。Claude Codeのcost-optimizeはキャッシュやモデルを見直す機能ですが、記事の試用ではリポジトリ調査の報告になり、削減額は検証されていません。まずAPI呼び出しの基準値を取り、提案を一つずつ適用します。同じ条件で料金と回答品質を比較し、効果が確認できた変更だけを残す、という進め方にします。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "2d56d744bd5407de774627bacab931f7d340772d3c0ef6e23795ce1615304a9e",
-      "durationSeconds": 27.76,
+      "audioHash": "1f6394eb105c254e11d75d2c6cb4dd1fea7dcd4db402d9f11210ad10e5050d7f",
+      "durationSeconds": 27.794,
       "durationStatus": "ideal",
-      "audioSha256": "d3e3677a0ad971c21f3a860ae08ce944ecb5985d5b33f62be5508555f28e0ba2"
+      "audioSha256": "9da06a9a81e89d215e9fd09f5e013420760f643d057577b004fac12eda865bdc"
     },
     {
       "index": 5,
       "type": "question",
       "text": "MCPのツールを変えたとき、配信するスキルとの整合性をどう保ちますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "56b9ec29d4bc40c1523bb57de38af68c250c90e06844e21cc387e29c9567f406",
-      "durationSeconds": 5.897,
-      "audioSha256": "cdfd3c44ead681073a054a1ee8b35d0c2f6da43a9e45b99fb5e93a4cc73a0527"
+      "audioHash": "4ad687b65c1cb3f4111fdc19d5029edc4ed364487fc7e5cf37a4f77841aa23d0",
+      "durationSeconds": 5.904,
+      "audioSha256": "4410cf8dd77596518c1bfbc18762ee6577c89d28043310ddc4ef051c45db0d60"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "ツールとスキルを同じ場所で管理し、公開版も確認します。OpenAIのSkills Over MCPは、Scan Toolsで提出時のファイルを取り込む仕組みです。ただしサーバーの更新だけでは、利用中のスキルは最新版になりません。再スキャンして内容を確認し、新しい版を提出します。digestの検査と、手順が実際のツールで動くかの検証は別に行います。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "e791bb1c8a94d5c17d4842e5d24949bce0c5865cb04718ea8738bda0e6ee57d0",
-      "durationSeconds": 26.644,
+      "audioHash": "4efb26f418fd1b40eca0e43bfc3a3451c03c680084176045c44d6328d212d62e",
+      "durationSeconds": 26.749,
       "durationStatus": "ideal",
-      "audioSha256": "9b0b81aefa81507c03668c37f864b0c4ab14174a6f37a9f1e2f5bcd751e46afc"
+      "audioSha256": "609cee956ce3eb0b6fd4d5eb5359e26988bb2920f4768d76d7461165e4a8c01b"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "カバレッジが高ければ、テスト追加を合格にできますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "aeebea1922610365bc56eb084ddf5228dbd0beb873eec55974a5dc0eff1c4d40",
-      "durationSeconds": 4.515,
-      "audioSha256": "66b318ae93827dcd5be59b8fb0e982b4c39218c0f59af7eee34d6068a54f0eca"
+      "audioHash": "19609fbd47eb1c35e853cabac54c83f28addfe521bf318c13deec33b1a07e40d",
+      "durationSeconds": 4.441,
+      "audioSha256": "13f421dc34fdfe67a186c73aa2b4cb6db6ec8516893061fbce0be2d9c6600a3b"
     },
     {
       "index": 2,
       "text": "コスト監査のレポートは、削減効果の証拠ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "1c82d9ed5917f97f0569d81c78562947770b490da3681dd0df93c7e3ecb94ea3",
-      "durationSeconds": 4.26,
-      "audioSha256": "2b6d06b4ff0715578dc9e640884d5c2f3f197de2cae3a8f30e91dc1b60c1766e"
+      "audioHash": "fb591c838b9f5da602ae3c7c6594eb319ca79ab552e5645c2a64bb00294ebe29",
+      "durationSeconds": 4.232,
+      "audioSha256": "05857df67060fdd93a27147774939f7bb8a5458c1e9a25815e766277d872ef43"
     },
     {
       "index": 3,
       "text": "サーバーのスキルを更新すれば、公開プラグインも即座に変わりますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "a84067e3bed768651ffc233168c2de388af0cad10b1e77b3c82e2ef3e406ee7c",
-      "durationSeconds": 5.235,
-      "audioSha256": "858348751e1aba8ac14b0b931e47441f832c3c84add7d26e21ce17e69628f065"
+      "audioHash": "8ce28ba45e6216a2dd42d53a9dbd6447a551308305fd737122f1721d1b16140a",
+      "durationSeconds": 5.251,
+      "audioSha256": "64f66128915b147cbc4149acb99709c3c9a3e21fe2834d01e86a629537b21055"
     }
   ]
 }

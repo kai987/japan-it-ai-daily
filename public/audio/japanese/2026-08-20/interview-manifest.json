@@ -1,6 +1,6 @@
 {
   "date": "2026-08-20",
-  "generatedAt": "2026-12-14T10:20:35.980Z",
+  "generatedAt": "2026-12-16T04:19:50.042Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:27.061Z",
+  "durationMeasuredAt": "2026-12-16T04:19:54.635Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "書き込みが遅いのにCPUに余裕がある場合、何を調べますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "52a1046cedefd289d34f54718b315268245dbab1ee61bd2475346f59e35894ef",
-      "durationSeconds": 5.003,
-      "audioSha256": "555acc30840725b5cc01f129332d4cdc4d769077dad285904fbca30ce5f1e430"
+      "audioHash": "91b63928964febe505698eb6f5199beea1605647dfab154e2ce57c9b5e955937",
+      "durationSeconds": 4.963,
+      "audioSha256": "0c71128cf0a52dec30b276244c04656b9e037455f8d7fb929f65f7a53c14f8b9"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "待ち行列と、裏で発生する読み取りを調べます。Langfuseの例はRedisが滞留し、ClickHouseへイベントごとにSELECTしていました。S3に全履歴がある条件で読み取りを省き、負荷を下げています。v2からの移行では古いイベントがない場合があるので、設定をまねる前に履歴の保存先と保持期間を確認します。EFSの読み取りが手がかりでした。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "9eb58f2ee9a2cc835bcda9dd5e02d6506e553e4f0e63f4327b6f9acc4f3da038",
-      "durationSeconds": 26.62,
+      "audioHash": "aa71f328e653602f759a9c2d58e68f73d5065829eb0fb5002d8edb0115a92ced",
+      "durationSeconds": 26.828,
       "durationStatus": "ideal",
-      "audioSha256": "528a57083392d9a67599ee8682a0faef4da008b2587046241c657e8ad408c201"
+      "audioSha256": "4436357b369c1ba6f9b67bca8645d0394aa05f4b5c3f52cc9596ae9cd0110f9f"
     },
     {
       "index": 2,
       "type": "question",
       "text": "エージェント向けのデータ基盤では、データ量以外に何を整えますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "e75de4aed6355d62ca1a8aa1cd0e16c8dc612df27d2e412dfe7e44b86883086a",
-      "durationSeconds": 5.175,
-      "audioSha256": "93d75b2a5eb4b6bd2ba99c8a7e7587362fb2a5d16e901b0ebb06ff8ddf6a6778"
+      "audioHash": "29de37c1ce49f34525c7a12058f03fe42964e286e5464f8ef3c73d4cff2cd9be",
+      "durationSeconds": 5.251,
+      "audioSha256": "8e5baed96751bac7a3849f27838d952b879aa294cf93d74a029fb0e9d4f67175"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "指標の意味と、使ってよい範囲を整えます。記事のOmni Appsはセマンティックモデルと行レベルの権限を引き継ぎ、外部通信も制限する設計です。一方で、データの定義だけでは外部APIの実行認可は解決しません。売上や顧客の定義を揃えたうえで、接続先の操作権限と、各機能がGAかプレビューかを確認します。公開段階も判断に含めます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "f68dea6d1ef9a15a9cb029e79197024f6574decf9f8c38487a4ac45faf3a4e1b",
-      "durationSeconds": 27.714,
+      "audioHash": "9ffbc466b20fdc99f50fff7261b988ad7960bac9af0c188794dd2f6e372a8327",
+      "durationSeconds": 27.82,
       "durationStatus": "ideal",
-      "audioSha256": "e5f341d90b8f74ec712b6c47ef1987aa93ead90a062b436f56a091ae28111f00"
+      "audioSha256": "dd2ca21c1944983f87a60855aeee37b0a06cfec24a14f08e81056d86164c8868"
     },
     {
       "index": 3,
       "type": "question",
       "text": "推論のeffortは、難しい場面ごとに細かく切り替えますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "2e81dda17b620662d8aea980f0d1bb4c4c6171dd82145a1c53657904aa52555f",
-      "durationSeconds": 5.084,
-      "audioSha256": "35d0b323d55f80cb8425ef93f4caa0c8ab9915772be916ce24488586af69da57"
+      "audioHash": "44c833fb97abc386ce63d3d2d37961b6e67201cd0615e364187697f9b2eac759",
+      "durationSeconds": 4.989,
+      "audioSha256": "9f644cc272c3d863167948bd96183a82a3beffe7a5e115170e672275136e5d52"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "必要な品質と、切り替えの費用を見て決めます。Claudeのoutput_config.effortは要求単位で、説明やツール引数にも影響します。会話の次の要求で変えられますが、記事ではキャッシュの接頭部を引き継げない点に注意しています。長い会話は設定を安定させ、同じ課題で成功率と待ち時間を比べます。同じ課題で費用と回答品質の両方を確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "813cfae07a1da6364d622dd083768b36033ac1df2d781034f6266d40f19eadcf",
-      "durationSeconds": 27.417,
+      "audioHash": "5326722337021b864cbeed1f1c7033ba8fccb6dce5b626d5807475b2b30ab01d",
+      "durationSeconds": 27.664,
       "durationStatus": "ideal",
-      "audioSha256": "7ebc2cc06a0f7b184a61a8f1e5f7a114e5f9fef1d4830c86790bfec72e6a3d0e"
+      "audioSha256": "09051855a89f10615cb1ae8be905c662203a8a83b8c4739dad0b43bc036e4f0b"
     },
     {
       "index": 4,
       "type": "question",
       "text": "複数プロジェクトの会話を管理するとき、見落としをどう減らしますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "a278c8c122b8bcc441df522207213412921c5f38d1259813c2501ce1aded9560",
-      "durationSeconds": 5.293,
-      "audioSha256": "84cbb43419e1c944e5b00eb3d54f8daf3ecb2dce2d154da72ce0a33d95058c6d"
+      "audioHash": "92184f81f63d7cd79a57c3150ecd243b4bed3384fdb117c2644a5ed49e34dc94",
+      "durationSeconds": 5.172,
+      "audioSha256": "30919bad190112f93a0d52029f01d33dba4b5d8f189954896c2b9427d5de619c"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "注目する会話を固定し、実行場所が分かる名前を付けます。KiroのPin Sessionは一覧上部に置けますが、プロジェクト名が消えるので改名が役立ちます。Cloud Sessionsは別の区画に固定され、Previewではトリガー管理も対象外です。表示位置だけで判断せず、対象のリポジトリと完了した成果物を確認します。表示順の固定と実行場所は別です。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "c8598c9b1263e4c3e5640acd574046ae4add723dbd83f87e8d5e8e9025e10f12",
-      "durationSeconds": 26.725,
+      "audioHash": "63eb18c9136e3d294c64c30eca72c0a7b8d4ce1b212ff6ae93f293a156c1e1b8",
+      "durationSeconds": 26.958,
       "durationStatus": "ideal",
-      "audioSha256": "4cb836338d1650c8fdbccf27b15b39fe73c889153ff2a7573af60f8e15d27029"
+      "audioSha256": "26294e0cfdb78c74b7cf380f52fea087a6b97f70101ed7ed0887fabe0544d84b"
     },
     {
       "index": 5,
       "type": "question",
       "text": "エージェントには、人と同じアカウント権限を渡してよいですか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "ec679bedcf59a50864b7eb9bc38766ca8d8157a25608f20718532e4451048415",
-      "durationSeconds": 4.596,
-      "audioSha256": "a676afdc986ddc251144bc4c4ed8100f725bae1913f631d382757c53fc468bfb"
+      "audioHash": "8934af3230abd674f34cd060b50dbf610ba8200d27bae4c7c81189556be7e44b",
+      "durationSeconds": 4.519,
+      "audioSha256": "884e83bb11a76c01848b653ebe4a8a313d78fc7a1cd3f60157afc4a1ea3bf6e5"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "役割と実行する操作に合わせて権限を分けます。SailPointの取材では、クライアント側とサーバー側を分類し、レジストリで把握する考え方を示しています。ただし、登録だけで安全になるわけではありません。誰の権限で何にアクセスしたかを追い、利用者が代理の行動を監督できる範囲かを継続して確認します。成功率の計算には、各工程が独立という仮定もあります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "9344c6439adbad5f7fd8e35854b39ff7dfb6a96c69e05aeb37a640b162ddf04d",
-      "durationSeconds": 28.095,
+      "audioHash": "5a023c470dd68dade96fcad37423e7df7d2136f31b2097473e89e37be874b54a",
+      "durationSeconds": 27.977,
       "durationStatus": "ideal",
-      "audioSha256": "842506a67346e51f137b1f606a56bf3da33f5c89c97707948748fbb35356fa0e"
+      "audioSha256": "5cc789250461525dba20384253ef8821e126c2fc30d1c8899ccc2bcb64ff43b3"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "LangfuseでClickHouseの読み取りを省く前に、何を確認しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "b2f2956742e82124864a0277a05bb8bb6225c773bd085e4667a2b4619a702adc",
-      "durationSeconds": 5.421,
-      "audioSha256": "2d35df31fa32b6ce63dae1bebc639400b920abc8103dab67abfcd2601fcdb28f"
+      "audioHash": "bef977ba8b75aac612e821413f2ec229427f9ebedbb9c935e0287512ee439380",
+      "durationSeconds": 5.46,
+      "audioSha256": "240d14d0f6cf2e43cf2d45002ac17e9a3d9fb58a7e22fccbed4c5eb617276699"
     },
     {
       "index": 2,
       "text": "effortとthinkingは同じ設定ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "daea8c704891c4dfb920e34c4e44cc51111da7923451363d3d344c6768d4dc1e",
-      "durationSeconds": 3.099,
-      "audioSha256": "41bbff381a58d85021f84c19d7c6222d2c5af21d9235432c00a95b01008fcfb1"
+      "audioHash": "e7215ab5a3d37acbd9b0cfb2b27230caa92281acae20d71d8af5e5f8ad26370e",
+      "durationSeconds": 3.161,
+      "audioSha256": "23f313de0bacad3a03de955bc31fb73a7bd42c439429bf879f3e0e5babbfdf22"
     },
     {
       "index": 3,
       "text": "一工程95%なら、20工程も95%で成功しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "3d9802de750b37ce3730dcf35470bd3fa6f6dcfa2df7d475f6a5e85d1b6fe959",
-      "durationSeconds": 6.095,
-      "audioSha256": "80cf804bfd0ef70583b5659497e51f79a0204b43f021287a3c6ed25393275208"
+      "audioHash": "4a698e2884a22620c0eb32d16bf575441dd3380f3b8c1071fb49f93311d5553f",
+      "durationSeconds": 6.06,
+      "audioSha256": "66a2c8ed4c84fef8f40f42751ac6da5cad84ab84b4c29f600c2aef54c2245e46"
     }
   ]
 }

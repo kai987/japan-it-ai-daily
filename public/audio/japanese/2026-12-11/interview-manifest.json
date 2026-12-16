@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generatedAt": "2026-12-14T10:16:06.514Z",
+  "generatedAt": "2026-12-16T04:19:50.161Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AI Gatewayに自動でモデルを選ばせる場合、設定どおりの振り分けかどうかは、何を見て確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "10934b8e8bd661ad93ac01ff9fff09c10bfe87934cc407960013e718f7a42152",
-      "audioSha256": "9f9928a9f1df6434f99ccd52dc1f7b5a0a9fc481b58c3811b8677bdc1b6a7ec6",
-      "durationSeconds": 7.682
+      "audioHash": "63afe7d081b1d3cf5118c6d848b2d075383d9e825e8aa50c6ff921268429729d",
+      "audioSha256": "389ec2390564d6c07552276ef8509f6c5a935d37cc4f89153ff6639a7ca72584",
+      "durationSeconds": 7.497
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まずModel firstとPriorities firstで、候補の範囲を分けて見ます。前者は全グループ、後者は最上位のグループです。実際の応答はx-ms-served-modelで確かめます。記事の試験では、易しい問いでも難しい問いでも同じモデルでした。プレビューなので、設定の表示と選ばれたモデル名を別々に記録します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "144cfdbe10cb8f95110121be58fa3e0e48457f15d0c263749b8aa88ce9fe784f",
-      "audioSha256": "629ca3f638939e6ffca26730486d2e5f9a8acbfa4402a869059c191d82478045",
-      "durationSeconds": 24.403,
+      "audioHash": "78131a7c31637d12fdd0fecfbd33605c874e41b0eb97f49f32088ac4b0de81d5",
+      "audioSha256": "33b02d9f78af360324fe1974858fc1044f5ea5bfbaa34cc29455ef0151dab638",
+      "durationSeconds": 24.398,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "チームのプレビュー環境で、同じ入口から複数のコンテナへ安全に振り分けたいときは、どう組み立てますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "610c6b1a2e69ee0d0abbd3221d70d7717b0e0ee03a77c76f1a77287b1e8da8d4",
-      "audioSha256": "42f8b58d5100ff3e8d1e3f2bddfdf2ff7dfea1652f8e6cf97e55943388aae0e9",
-      "durationSeconds": 7.894
+      "audioHash": "54c0a2c4b4e15cd9f7522bee3e3842ff8c207bf9bda1b939afaf010975bca5f2",
+      "audioSha256": "e33ee99390d6e26346d1db5474348c35375f0cead12341e34477e21df1a41a1b",
+      "durationSeconds": 7.837
     },
     {
       "index": 2,
       "type": "answer",
       "text": "CloudFrontでTLSを終え、VPC OriginsでEC2に渡します。TraefikはexposedByDefaultをfalseにして、公開するコンテナだけにHost条件を付けます。記事は二つのhttp-echoをブラウザーで確かめた例です。本番で共用するなら、同時にアクセスしたときの容量と、誰に見せるかを追加で確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "0e3d41069ad2290313f09f8e510cbbc8a9fbfa2d330d86f23e1c258ec480a641",
-      "audioSha256": "ac18cb103dbbec361f99c27107f0e761c853a47cad5c0a63b6158247a56bd579",
-      "durationSeconds": 24.807,
+      "audioHash": "24ffc1a46ea7a3e30dcb9c417776680f59e3c4dc622bd31bd7e1072cb0a02295",
+      "audioSha256": "c808dd4a2d5f07a0d732b14705bb034bfcfb85ad32a1e6cb40d366e0eb96eb4c",
+      "durationSeconds": 24.634,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "生成した日報に大事な仕事が載らないとき、原因をどう切り分けますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "a16fe486da12a76d104e50ed881d64a28b55a011c33e289c1fad1e5d1f70f18f",
-      "audioSha256": "66eb0caffc226f156e11cf59bbdf7f888f4171408914e40b73cc7a84c209db9d",
-      "durationSeconds": 5.752
+      "audioHash": "129df10fb10b225ec6b0f75742465ac971d4745a165e36f9ca49d4406215fa02",
+      "audioSha256": "6e42e6d9589f686a28e8261a5da2998163a2268caab5d68608e90dc5c049fecc",
+      "durationSeconds": 5.825
     },
     {
       "index": 3,
       "type": "answer",
       "text": "EnterpriseRAG-Benchの試験では、文書の全文と本人の役割を渡すと、疑似正解の九十四から九十七パーセントを候補に抜き出せました。載らなかった項目の多くはその先で落ちています。候補と完成した日報を別々に見ます。ただし、採点も疑似正解もモデルによるので、人が選ぶ仕事とは改めて比べます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "aab063f8d52636c62f951ee1253e489bbd51400ebcdeac3767ec380573210ba2",
-      "audioSha256": "50e0d168213a3b01af5e3ca8b6d70faa94ac87c8c390564f587348eb95730aac",
-      "durationSeconds": 24.862,
+      "audioHash": "968b3e7f424d1cc8cbbc1c5f9a2aa3b68b9dfe6720975acbce3aabf62ff732a3",
+      "audioSha256": "7bf09e5a12aa95e47eb7e4953d5a35943dc8eefa631602a67454343943783a28",
+      "durationSeconds": 24.999,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "投稿写真から撮影場所を取り除きながら、元と同じ表示を保つにはどう検証しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "d3d5b38c3bee8bbdf2704ac9cfee42703d426a30ab01a99aebf7023186d0ee6a",
-      "audioSha256": "d788cf212734483136c0b0fc32bec6b09fff76144dd3a8daf4264037b3d9c36f",
-      "durationSeconds": 6.905
+      "audioHash": "fb2631aa4267b08b0a75961009f6aef3c49d1b70491e07313b571057caee2c9b",
+      "audioSha256": "ce5707eb92676b397f8643ee6f5c372efadc41f46799db997ecd5b7ead34fe80",
+      "durationSeconds": 6.922
     },
     {
       "index": 4,
       "type": "answer",
       "text": "画素はそのままにして、APP1やEOIの後ろのデータを外します。Orientationだけ付け直すと、表示の向きも保てます。記事ではPillowの模擬画像で画素を比べました。ただし、APP13とCOMは試料になく、導入前に別の画像で確認が必要です。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "4d99fb1a804ec3be040e26606fe165767d61f26d8555bcfdff43230fd10368f5",
-      "audioSha256": "cf688cf7dc6435dc038466239bd992591a16a21f2b016daa50d4b183a30018d0",
-      "durationSeconds": 19.504,
+      "audioHash": "b7a7e3f2298a32d1a1f1be26a17725de7fb393c7fa3e303ffddebfdbdea44140",
+      "audioSha256": "267c46ce7ff6ec0ef26333268fc4bb6549e5314fbb59ef7b87d358e2d32dccc7",
+      "durationSeconds": 19.644,
       "durationStatus": "warn"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "GPUIを社内ツールに使うとき、設計上の狙いと採用前に測ることをどう説明しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "253b921158b1d4f35de4cd0b9729c030d07baf460ee2c84b6d9b28dea778b8e7",
-      "audioSha256": "41702a96d5137be7d67f1be2dd187d9989e4b06544e4842d5df50384f3816f07",
-      "durationSeconds": 7.685
+      "audioHash": "343db82684d3b0ba1f0ee2827a8ff98e9a21bb7664ea07e4eeed56f0ccbc62de",
+      "audioSha256": "ecf8746fd6bf8a63a6c31a7cb7b871a5179620347176ebbc0e93fe394b32fc61",
+      "durationSeconds": 7.68
     },
     {
       "index": 5,
       "type": "answer",
       "text": "GPUIはシェーダーへ描画データを送り、Zedではキー操作を一フレームで反映することを目指しました。Deltaは同じRustの描画コードをWebAssemblyにして、ブラウザーでも動かします。ただし、記事に採用先での実測はないので、キー入力への応答とスクロール時の描画を手元の端末で確かめます。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "fba7adcab7fffdcea442489d1bf9712607762c7def148606cff1a6591d88a015",
-      "audioSha256": "2149c7aa22b487c1fb55846cb0a2db346c71cc7843b72f81b1e587d45671ea40",
-      "durationSeconds": 22.302,
+      "audioHash": "aaae717b414b47727b6a0965b0402f8f0774ca79364472b4353ab23386ee8cc6",
+      "audioSha256": "4cbb2f322e96657087064f2f96cfe699b67d60aae05b2df45435bc796202a84d",
+      "durationSeconds": 22.465,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "モデルの優先度を変えたテストで、候補の絞り方と実際の応答をどう分けて確認しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "cbc3bc3d6fb9f2a98effeb4e5f49223dc14bea6cefd1341157c215b368b33812",
-      "audioSha256": "c6d27b3cbb2238787fd1d6ae7432a82195dcce33575e8b8eeea368c630049169",
-      "durationSeconds": 7.23
+      "audioHash": "8fee9063b4349d5dbaa32d02c1515cce925e9c6b9f60d5213011f2633a8d87e4",
+      "audioSha256": "799524195be685dc837d4556693af56eaacce124efa428888725ffdae5e1f488",
+      "durationSeconds": 7.314
     },
     {
       "index": 2,
       "text": "完成した日報の再現率だけでは、どこのミスを区別できませんか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "97666e68f0b12c540d3e928ecc1b5517895eae1b0749fde0f4e17d4ff85bd895",
-      "audioSha256": "4f726e72416292397d87547d543a244b066fe5cb98a894b6a67a9d32fcdab5a5",
-      "durationSeconds": 5.456
+      "audioHash": "5161be71a2e78102ceb286c7f6599311a9e3e19c36fb73682f7d0ae46feca4a5",
+      "audioSha256": "f23f0cc7f3364de79408639738e3dc1fa63afec3f466fc662acce7428af96d12",
+      "durationSeconds": 5.355
     },
     {
       "index": 3,
       "text": "画像の差分がない場合でも、配信用のJPEGで何を調べますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "96ac691fca7189a4bfe85528edac1d5cc497cb5a87e649a9dc3272887a3b941f",
-      "audioSha256": "c80bbe61e79a98867c9576ebd2e0b78798f2fc3d2c306648325d01a3bcb361bc",
-      "durationSeconds": 5.038
+      "audioHash": "11aeaf05c26369ae6eb7f08a621aac8b240fb6e668161d7132293e9c955d8a5b",
+      "audioSha256": "61a6f6222f8193b52cdb31a845c1072b288a73d0a18d5a8dd2d01b0750a9ead7",
+      "durationSeconds": 5.12
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:34.626Z"
+  "durationMeasuredAt": "2026-12-16T04:20:39.947Z"
 }

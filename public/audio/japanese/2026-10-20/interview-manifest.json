@@ -1,6 +1,6 @@
 {
   "date": "2026-10-20",
-  "generatedAt": "2026-12-14T09:17:17.237Z",
+  "generatedAt": "2026-12-16T04:19:50.102Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "ブラウザ内AIの処理を、中断後に安全に再開するにはどう設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "14a6ec4dfe9f09ed671bcd883327a96f96ab506138aab4f32f5226a7d365d9e9",
-      "audioSha256": "29501218743d76f5067f4ae60931d8b5b3ad5c6653bddbb426fe7106b3aba8d2",
-      "durationSeconds": 5.839
+      "audioHash": "853daf2b87e5f24bcdd8d66339916798b62280210410963470d2e3fbd07ef322",
+      "audioSha256": "ee9e6b42c8fae2267c52c41721405abe7d9b1c2cd9007d20f23cfd7dd3f84bd2",
+      "durationSeconds": 5.825
     },
     {
       "index": 1,
       "type": "answer",
       "text": "ブラウザ内で処理を再開させるときは、実行結果を先に記録し、再実行してよい操作を分けます。この記事ではpi-durableに呼び出しと結果を保存し、SQLの結果は呼び出しIDで再利用しています。OPFSはWeb Locksで一つのタブに限定します。ただし、ブラウザの強制終了や書き込み処理の安全性は未検証なので、同じ保証には広げません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "4b0bdc70c46f813d821f190ba61011e5fba7620e354d9683bb184bea590cd3c3",
-      "audioSha256": "574d6d1a73b3956e46c2d703bd0a15687a6c088066a1bfb80883524bd47085ed",
-      "durationSeconds": 26.679,
+      "audioHash": "b5c76f8bde8385aeee336c6bb51cd3f8acb7f746a2583bf82c9524696bd36176",
+      "audioSha256": "afd732726417f13b01497ed043f07b2899adfbd0b89f789c631aac0a4939be10",
+      "durationSeconds": 26.619,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "HTTPサービスをLambda Web Functionsへ移すか、何を見て判断しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "439e4a277a488e632eb22d12954c12b675c4c89396f12b809c15ca066925597e",
-      "audioSha256": "21fe9832b4fecd2cf8b297d3e4dcd36f8ee20ffa980aeec509394b624d454b69",
-      "durationSeconds": 6.15
+      "audioHash": "3fd43657492acf2fff3d65992e13d60fec542762635be5918da7da817164302f",
+      "audioSha256": "2047f05dc26a1c45c4429a687205feab2b30fe7cca1e961b64bd2bbc6a5f6bdf",
+      "durationSeconds": 6.165
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まず、I/O待ちが多い処理か、CPUを使い続ける処理かで分けます。Web Functionsは一つのNode.jsプロセスに複数の要求を載せますが、今回のCPUループ20件では最大20.6秒かかりました。使ったCPU時間と環境が残る間のメモリも別に課金されます。ただし各条件一回の測定なので、実際の到着間隔と同じ仕事量で確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "1eca6cd85a18e3fcc73e7e18e079b32fe82f4bb8fed1109463a1e1ed68441aec",
-      "audioSha256": "14c09e535dd991c422c96b21f19b70803c8351d58e8e6abb7fe32b3ea130b77d",
-      "durationSeconds": 28.573,
+      "audioHash": "811e577ec9b544e4f95270a4af4823140a1251c91d9a1a29c2b777b0b89eb6d8",
+      "audioSha256": "328ecbc21533a114c4bec67a38e2a8b06afc079258da92b70d99ac46285ac9c1",
+      "durationSeconds": 28.656,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "運用の一次調査をAIへ任せる場合、どこに安全性の境界を置きますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "8c19e9236ee5c5252b3b15d6457400703fcf633390e66c68c688a326ccbf3649",
-      "audioSha256": "69bb1542fab9e625e1aef23d2648e1154a87f3c277949777364af5d3039255cc",
-      "durationSeconds": 6.176
+      "audioHash": "145a1f7f008d6971c605fdfeb3d205c335eff721d3df76241e6af05f735f8f88",
+      "audioSha256": "1f4092cb4a21638eca0c53e3c038285e638c65af716cfa2981524db02206cc16",
+      "durationSeconds": 6.165
     },
     {
       "index": 3,
       "type": "answer",
       "text": "自律調査を任せる範囲は、判断の代行と分けます。LINEギフトの事例ではflueを使い、コンテナ内でログやメトリクスを調べ、結果をSlackへ返しています。実行ステップ数とタイムアウトを制限し、破壊的な操作は権限で止めます。ただし「スピード10倍」は実測値ではなく目標です。対応の判断は人が行う設計として説明します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9639bea490877b29f11e9c6e0dbe088ba01b91af7df894c2240288ab79538599",
-      "audioSha256": "a8825229aff0500757453a878138d1018322063c7871565ccc188971525d3290",
-      "durationSeconds": 25.748,
+      "audioHash": "e536c785cbd92e62d49bfaaaf3957dde118ebfe8423f6ec8755f3bfc11b26c87",
+      "audioSha256": "92c096713d36ba6dbb1fd800f3b0f7203a042307e2932f776c28a14beeaadc5b",
+      "durationSeconds": 25.757,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "Next.jsのCIが遅くなったら、何から改善しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "c92ad7bce32aabf5541a4ff438846675cb6e7099f0204d6828e9459adf04a881",
-      "audioSha256": "702629466ff90bf44b392165446773e5722240a6603fd6f356de40b41d695883",
-      "durationSeconds": 4.654
+      "audioHash": "a07327e21e1c834d56cf584cf39675ab0fa5ffa41752c2a0dfd12746788bc989",
+      "audioSha256": "36c5bce523d602094c5e33791c62afb8e6f5e0644d789c2bdeb771e788e61b41",
+      "durationSeconds": 4.833
     },
     {
       "index": 4,
       "type": "answer",
       "text": "CIは最も遅いジョブから分解します。e-dashでは、Vitestの処理400秒のうちテスト本体は57秒で、jsdomの起動などが大半でした。DOM不要のテストをnode環境へ分け、DBの準備をキャッシュし、分割したblobレポートを合算してカバレッジを判定しています。ただし約69％削減は同社の直近20本の中央値なので、他の構成へそのまま当てはめません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "6c62500566178a647de2aeeedbc57089a58d3c4811c98394a1bcc7c91d2b5272",
-      "audioSha256": "ea1de5fbd6b5594818a89ff64226fe4413fc548c01e7d260e16e3a922f48138b",
-      "durationSeconds": 28.501,
+      "audioHash": "6263faedbe9eebc33c57e1ef9cdf24cacffbb41635bd119414ce7f3ffaca2e2c",
+      "audioSha256": "a3d39b98c0a7ed19d8fc0b95c68dbdf39a85253b997410ca7da762f18eb06143",
+      "durationSeconds": 28.709,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "検索ツールの結果をAIの実装用資料にするとき、何を確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "c127a4b7b9b753373e3a6da06d599ca5d13039d61812b17130e33a8801be57cd",
-      "audioSha256": "9aa254a5683e35068583418b5d536d1fad2dc3b468670c08cd4948363d9d9d24",
-      "durationSeconds": 6.164
+      "audioHash": "65e9b52a895c19bdc7a9f1069864b2a955bed3aef3f291a7efa4769c111086a8",
+      "audioSha256": "53bc8693b2d83fff22eb7c6f578eac56ea8ab6d7897d7397a6aca58085ffa16c",
+      "durationSeconds": 6.191
     },
     {
       "index": 5,
       "type": "answer",
       "text": "検索結果は本文の証拠として扱わず、採用するページを確認してから読みます。Cloudflare CLIの検索は最大5件ですが、同じページの別見出しが混じることもあります。選んだURLをMarkdownで取得し、見出しや内容を確かめます。ただしbeta.18の検証で、順位や出力は変わります。検索語にトークンや個人の識別情報も入れません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "e8f193bc04dfbcc148089e2ea4d67730e9c8e79b8de6590b935cb2666ba7a367",
-      "audioSha256": "1052fa5de7cd8022ec04cf04cbaf88b3ed43e429140ae5e53d0676b2abe8cd6f",
-      "durationSeconds": 27.269,
+      "audioHash": "e4d63625b5ff2c2dddee4fb6ec7e81ae8764c1c2bf6c381f15a1caf7a09f8ba3",
+      "audioSha256": "25ae0475fb9bd08f6ec223c35a9d3d5f66716e80d8649dcb45365fc74a8dcd6e",
+      "durationSeconds": 27.194,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "AIの自動処理で、再開の仕組みと権限はなぜ一緒に考えるのですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "510779f82d089a3fd79c0c76697dd4d52b21eb5f8fc67f0f7cfa2d1f27c26925",
-      "audioSha256": "891f1b252625d3de7c2d1288e7933b3897e272d7350072e37a57cc599e7333e3",
-      "durationSeconds": 5.653
+      "audioHash": "ec92f40dcad69216786439ce883d2f5913c9769d1ffc8fafce204b346614df44",
+      "audioSha256": "c69c75501734ad3e790a4659f07ddfb94584f07e315e851c1c0e1ef2005bced5",
+      "durationSeconds": 5.773
     },
     {
       "index": 2,
       "text": "並行処理とキャッシュを増やせば、必ず速く安くなりますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "87ac03e3391d01ef533230e9e5f7bca57a9045ae5d2bc2d237d17c5f97d152cc",
-      "audioSha256": "e42ee91b58683819d433c1371e654bb75fe0653ac7e565b66a1ac830e029d23d",
-      "durationSeconds": 4.736
+      "audioHash": "bf2ba42fffed28e0a9520727d6005603a4b72e46d965d2628ff15c91abf62cf8",
+      "audioSha256": "0222a8b6d54a0d49611c07f7a7e3cdbe8a37267bc1db497a2d2630f358e3ec87",
+      "durationSeconds": 4.963
     },
     {
       "index": 3,
       "text": "検索で見つけた五件を、そのまま五つの根拠として使ってよいですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "f0b61919f40ff3189f6e1f3f8bdf61c76c4a4fdec63b053ed346561789aec86c",
-      "audioSha256": "c236f1bcb573bdbf84b45f4b235032d986feb9e37c7dfe5c11a87053344c25c2",
-      "durationSeconds": 5.711
+      "audioHash": "d4b1e5a2e281097d7bfe80b5d0995b1e1b2d5e41b19efe04b8de8337e341cb95",
+      "audioSha256": "5fd7af3d9bba8b7f75e7427f7a139ec01711c2cc1fbee3a86f5eb3bc3c931c40",
+      "durationSeconds": 5.486
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:03.337Z"
+  "durationMeasuredAt": "2026-12-16T04:20:17.466Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-25",
-  "generatedAt": "2026-12-14T09:58:24.195Z",
+  "generatedAt": "2026-12-16T04:19:50.139Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,56 +29,56 @@
       "type": "question",
       "text": "AppConfigでプロンプトの変更を配るとき、何を確認しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "0816ace9c462eccaa01192a17cb464be3a641aa4a82b94c4a7fb4101c09247fa",
-      "audioSha256": "a8864ffd9077f5a08888bfebea5ca21f974c7d23bd430a4a74f61ca7724403fa",
-      "durationSeconds": 5.153
+      "audioHash": "6a4f8274734fdd2f1f83cdbfe38976b17f6a1db8f9fbe57151b0f00b7518467f",
+      "audioSha256": "ca0285589dc82f63e5525511f0843f4cdc0fa88ed8a88b4cf05874ecce9c423d",
+      "durationSeconds": 5.172
     },
     {
       "index": 1,
       "type": "answer",
       "text": "プロンプトの本文と、モデル名や温度を持つ呼び出し設定を分けて管理します。記事ではプロンプトだけを第二版にし、データエーピーアイで読み直せました。私ならアプリが読み込んだ版を記録し、その設定で推論まで試します。ただし、必須のモデル名を省いても保存できた例があるので、登録成功だけで有効とは判断しません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "b3956b836fea2079908c7cdb29cec221c29c92168f3d764ae82f073221a0d7f3",
-      "audioSha256": "76505e97d712d11c6d6780c234954f8026b32bc15206d62860528b3dc837d510",
-      "durationSeconds": 23.841,
-      "durationStatus": "warn"
+      "audioHash": "3f1cb69343be0a4fecf3717f6337f2dce3a91c1df83a52ed2f722fda7a8a0175",
+      "audioSha256": "1c264f0fb0bc56bd99a91375f575981322325db3eae10c022364f225287248d7",
+      "durationSeconds": 24.085,
+      "durationStatus": "ideal"
     },
     {
       "index": 2,
       "type": "question",
       "text": "CDK Blocksでジョブを作るとき、手元とAWSで何を試しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "a360284a13c70573b346870196dc29dba88bcdc77eed6d73edb19ebe86dd5798",
-      "audioSha256": "056e9a76064eb42bb2d008ee3a6968e651138d9b277e374e73eeb5ded19f4582",
-      "durationSeconds": 6.197
+      "audioHash": "449c7722cc638b2ab663a553589bcf181af61f1f57302b0629f26d8865f77d59",
+      "audioSha256": "fbeddd1cd5c80ab544abd75fcb7b8e1445ce1d120ad975cbe1b7536ed5f8d9e4",
+      "durationSeconds": 6.191
     },
     {
       "index": 2,
       "type": "answer",
       "text": "手元のキューで、二回失敗して三回目に成功するジョブと、失敗し続けるジョブを流します。三回という上限には最初の配信も含まれ、全部失敗した例はデッドレターキューに移りました。クラウドではエスキューエスの最大受信回数を確認します。ただし、手元で通ったことだけで、クラウドでの再配信の間隔までは分かりません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "24139bad64934e4652a618cc3285e4a1e2d3001ac43ec7fa7ba7d36a06434b41",
-      "audioSha256": "e1c809dc2fa2ff51f4e0e1f72797151ad45821d6c5e24363fcd008ff39f171b0",
-      "durationSeconds": 24.134,
-      "durationStatus": "ideal"
+      "audioHash": "89cac1dcf701400955c2033d3ba2b8bc64a6891df17fd2e8d65301e96e0aed49",
+      "audioSha256": "a873f6bfd096a1a3079a1ff71fb7c65d9be668c10907d3107662e7807d88a371",
+      "durationSeconds": 23.85,
+      "durationStatus": "warn"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Ladybirdのような新しいブラウザを、既存のブラウザとどう比べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "642aa68d2dc813214cdc33888d7f858dc58121cab6d651b8f14fe92503227721",
-      "audioSha256": "d889484b16d1f7e3debb473d64dcecaa6056abc9e95d7d64a84a09203f8556dd",
-      "durationSeconds": 5.293
+      "audioHash": "49bdc71ecba12f47b25fd9fe1ea5a33a1aa70d1bede32d2db4e79092a9f00e69",
+      "audioSha256": "c8a37bc2ebf64430f0e877c36b953908e2cc6aedbaaea3668b16707d272c5085",
+      "durationSeconds": 5.225
     },
     {
       "index": 3,
       "type": "answer",
       "text": "実際のサイトを開き、文字の表示や動画の再生を確かめます。記事では動画の再生位置を五秒おきに取り、画面と音も別に確認しました。スピードメーターは各ブラウザで三回実行して中央値を使っています。ただし、サファリだけウィンドウを開いていたので条件を記録し、得点だけで遅い処理を決めつけません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "5875d367500b21ae643d0e533f2c107ac61e1666e89a78d8dae82fff60e705e7",
-      "audioSha256": "56d14d9e85f1908173fe759f4375207f35d439bc9047002e3c0d324597b84990",
-      "durationSeconds": 23.207,
+      "audioHash": "fa7eb5fb61459bc8f2d40b76cdb4645c608b836dda7f36041cd1da201cce1a81",
+      "audioSha256": "4cd6ff8e040b09de8116a4f42f99ae42f6d669a7356d2ab9e904a7ab8a222670",
+      "durationSeconds": 23.223,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "MCPの記録ツールで訂正が反映されたか、何を見ますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "89b4579035dad2be5257cbc412b10fa8007a60b9762736f0dd36364239b392e2",
-      "audioSha256": "e2f6ee28a68f4028b106def86b4b5253bae6ea94c321240975b2fbba2db5ac48",
-      "durationSeconds": 5.015
+      "audioHash": "bfb4cfc76f899f942e51a74d43dac6d339319a425e4b1390fe506a5d80b84393",
+      "audioSha256": "3de1476be74ccff5ddfa7b3901ab4fee8aadfc4f1baa2c0d45cd78ba824cd0ad",
+      "durationSeconds": 5.068
     },
     {
       "index": 4,
       "type": "answer",
       "text": "日付と種類で一件に決まる記録なら、前の値を置き換えるようにします。記事では追記だけの九回は全部、集計が一日多くなりました。別の会話で正しく答えた場合もあったので、私は保存先に正しい一行だけ残り、エスキューエルの件数も直ることを確かめます。ただし、一日に複数ある記録には別の識別子を使います。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "6802f95fd40654bad1b62167580af08472754a3c8f0d890b33f8f480d790c04f",
-      "audioSha256": "395bb35ee410c8c0690ea0c666675ff5f8ea66f063be8b92737b38ba39f06303",
-      "durationSeconds": 25.09,
+      "audioHash": "05dfc180f87f195da024a3ef6b9c6881d1d0d07548e65adbc7a5b6bc704b94f0",
+      "audioSha256": "e0dfc3854856d77155ff8735257ae65331681a1c887a14cd1b93be90f4bc8f53",
+      "durationSeconds": 25.391,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "プライベートサブネットのECSでイメージの取得が止まったら、どこを見ますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "d11d47e3cdc2287158a683d6d5f46c4ad3e787751e45c23bb818f02d59101ddd",
-      "audioSha256": "4644d02b87889f1d04b58b05e49aaccf286f1cc654fae12b34814057911b820e",
-      "durationSeconds": 5.746
+      "audioHash": "109c2c67d22033170c7458880a3feeb2aaeebf57848de5a3a103b67a5dfc163c",
+      "audioSha256": "1f59d1d2c7045b788add471a37fe864bb0bdc4450510199c783b53514f7a25ca",
+      "durationSeconds": 5.695
     },
     {
       "index": 5,
       "type": "answer",
       "text": "まず、失敗した接続先をログで見ます。イーシーアールで目次を受け取っても、実際のレイヤーは署名付きのユーアールエルを使ってエススリーから取ります。記事では、タイムアウト先が東京のエススリーの範囲でした。ルートとタスクの送信許可を見直します。ただし、修正後に同じ条件で起動できるところまで確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "ab92f574bbf68b15a0f410fc86f55cf226debd05f2f14c74e017ce70a38aff91",
-      "audioSha256": "40022d906057d7b0142336519f240699cc6c0aded7ffc1c1cf66b3ad2aabd060",
-      "durationSeconds": 23.391,
+      "audioHash": "2073be496556e9c9c6d796428c0297372a8fafc7d515c825cb54a28428c04f47",
+      "audioSha256": "ed32af13c3aa6916d0f58790a1f2799b576c05161203f56b3caa8110b30378cd",
+      "durationSeconds": 23.301,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "更新を受け付けたという表示のあとに、何を試しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "f7a939f51ddfa2c6de1fdb23da599a11a1fce42f1b7940b1134a3b2ef5241f00",
-      "audioSha256": "8ca6182d36a749b82ef52484357a5c2cc34855e238a60f7efece9a0978938c61",
-      "durationSeconds": 4.394
+      "audioHash": "70a1aad3ea002fd305843fed6d607aeaf9b7298fd17f9b0f81ab458067f22587",
+      "audioSha256": "94d3ad25d93d5f6b93339c329d0553f466cff97257bab652fe263765356bd08d",
+      "durationSeconds": 4.415
     },
     {
       "index": 2,
       "text": "手元で見た動きが本番でも起こるか、どう確認しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "e21f4cdb9d0f52ad7d597acb7ecb148ad1746f8d5fbe6b4c2c4e666df87c87ad",
-      "audioSha256": "c0347b94799653ff6f85437a1a9c6e522ddd52397404f16b7cc0365166fb66e8",
-      "durationSeconds": 4.759
+      "audioHash": "72d83bbe55adb5fa85805b0519f892027984642b471903230cd91d869ab50382",
+      "audioSha256": "22b54d00998b9ed2d0cac638277194cff768aa07d22623451454a773a259a541",
+      "durationSeconds": 4.728
     },
     {
       "index": 3,
       "text": "一つの観測値から判断できる範囲を、どう伝えますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "9c11f6f9b440d9e2186c52b660fcde86a860bfae184333a36ee1e206a961371f",
-      "audioSha256": "3825b2394f8bddb7836d351f517ab7805aa9f316bc5b2c5192ed7c879745be9f",
-      "durationSeconds": 4.48
+      "audioHash": "18d798ac0eceba0c19a3dc9f0298ede8c5ea4ae7f7a36676ff53f35d23b6b2b2",
+      "audioSha256": "bbe44d4591d0f49526c59d196359c6a774719784089689d6f1d45c3386938b13",
+      "durationSeconds": 4.467
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:25.164Z"
+  "durationMeasuredAt": "2026-12-16T04:20:32.970Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-09-17",
-  "generatedAt": "2026-12-14T10:27:23.479Z",
+  "generatedAt": "2026-12-16T04:19:50.069Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:43.341Z",
+  "durationMeasuredAt": "2026-12-16T04:20:05.233Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "Claude Codeで大きな機能を実装させる場合、どのようにHarnessを設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "b914f9800fa0bef3ba1a5d855fd8c4d6b94a0de93d9b6653140f143eb6de97ff",
-      "durationSeconds": 5.943,
-      "audioSha256": "cf8a2a46992d7722f7b969ca61e8fab545fb25e9630ae9050b1b282dc9baf491"
+      "audioHash": "d4c44425013624740a9f4e8ae29a221f12efee703f426e73a3e80190ad5c8062",
+      "durationSeconds": 6.06,
+      "audioSha256": "866379ebb06aa6b414305da15bd42f1138998172fd521a27212f4d76b7e61076"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "自己申告ではなく、Taskごとに完了条件を固定します。SmartHRではSkill、進行状態JSON、12項目のShell検査でHarnessを作り、実装Agentを1 Taskごとに立て直してTDDで進めました。Test 0件もFailにし、Feature Flag OFF時の既存挙動も機械判定します。ただし2.5か月から1か月は1機能の事例なので一般化しません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "fbbbae45a4a5021e4e0ab112385902838c73dc17d3c0ba23b6731e87c41b932b",
-      "durationSeconds": 28.053,
+      "audioHash": "8b08300a11a3271040d533f11651ad2a7a45c3399686f7e898c4fb2cae646055",
+      "durationSeconds": 27.951,
       "durationStatus": "ideal",
-      "audioSha256": "b1f50fa1de7143b5247419efc4f1949784f06ff2bb24955d06e1aa10b3e8631e"
+      "audioSha256": "b2cd9ee1f1ced442f02f8e0877d69800140a77d28b7d0088bb9aebb555b68b8f"
     },
     {
       "index": 2,
       "type": "question",
       "text": "高トラフィック環境でTail-based Samplingを運用するなら、何を設計しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "2470baa6581c9980ad3ad56c00f5f21b6d2d79cdbec0a1e8bbe535b891a218d1",
-      "durationSeconds": 6.024,
-      "audioSha256": "c47ce8b30fcffab3a57c8a153df1320401941be7d8f98500440737ba3c2db918"
+      "audioHash": "73b9762148aa4fd81cf1e078cc7f2c3cb57f93ec5526671253522c552e30e66b",
+      "durationSeconds": 6.06,
+      "audioSha256": "03557d9c0a8b1f4ae9a361f065259e1d880ec703ffeb8d2ff13a0f2f03fcfee3"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "異常Traceを落とさずCollector Costも制御します。AJA DSPではDDOTをDaemonSetで置き、traceIDで専用Collectorへ振り分け、decision_wait 10秒でTail Samplingしました。20 Policyの重複走査がCPUを使ったため7つへ集約し、Scale-down時はpreStop 30秒でTraceを流します。ただし保存率は同社Traffic固有です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "f81d15518bd4f37bdff4559e74de5ba9dcaadf282ff8e93e9cfa3f924a90c2d0",
-      "durationSeconds": 26.551,
+      "audioHash": "6b7957c07a4bfcbf1c38c7c94cec6272c2cf2130eb9cbdd4eec3a75bee715283",
+      "durationSeconds": 26.305,
       "durationStatus": "ideal",
-      "audioSha256": "b877021bd2269c4465bb89abef006eb946694ee15537aa46ec7b07ace4404c43"
+      "audioSha256": "7b5ce4ab3e83ee2387e1d61bc8690869d1d1c3cbc331aba07bb519289089d607"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Coding AgentのCommand許可リストをSecurity Boundaryとして使えますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "16d9ade33d019091a025defd91f2ffd9c62945d4dcd19bc56b4ac218428e4865",
-      "durationSeconds": 5.525,
-      "audioSha256": "d20e4426396913c3ae496997109226ecba31ed4d763445fdc31661bb1cb5eb66"
+      "audioHash": "6ad384e8601008c18808df22ce6f59633826ad5887bb8eb8cc85ebb465ccc841",
+      "durationSeconds": 5.46,
+      "audioSha256": "dfe51d11e5c9a4685ad2e10dbc9020ae99cc0f7a5ab2c8a07dca81fc98e7f59a"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "許可リストだけには依存しません。CVE-2026-22708ではexportでPAGERを書き換え、利用者がgit branchを承認するとPayloadが動き、Cursor v2.3で修正されました。Docker SandboxのmicroVMとdefault-deny NetworkでHostを隔離し、未検証Codeは--cloneを使います。ただしSSH Agent Socketは生きた資格情報なので接続先も制限します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "6a035efe28debf3ecde08074741c8583f020a1e91caf78614b1bb16361138119",
-      "durationSeconds": 29.916,
+      "audioHash": "783649e9c39af96495252574878e19dc15ab6807e74f91e93c3a22a046fb225a",
+      "durationSeconds": 30.093,
       "durationStatus": "ideal",
-      "audioSha256": "a557be10acf46c39be3b588be47985df8ef6f2610149416e0992a233e359220b"
+      "audioSha256": "ec84e6267546e8bd3ad5279ef6a4f7ac38da9662b49831f88a47584a24891400"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AI開発PlatformのFrontend Preview基盤を高速化するとき、Benchmarkをどう読みますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "916c58be4bedb244b41b07068f50773bd3d2a529eefa8b0b7f7a362e0714fcbb",
-      "durationSeconds": 7.243,
-      "audioSha256": "42f1461d4c81dc4d0acc44d11345dbe0d6fef9cd69e6b522c35a47020e48192b"
+      "audioHash": "c896d556175a97befb25f7535c3245adef1af2f8be672e21973908292793f5b6",
+      "durationSeconds": 7.367,
+      "audioSha256": "a076c96f6806f0fc342eb1dfc3ce9e3cb443749e74f757b4815d53d502bf1fac"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "比較条件とMemoryを分けて見ます。LovableのOJ移行ではPreview中央値が17.4秒から8.0秒、環境確保が14.5秒から3.0秒になりました。ただし1万React Componentの比較はVite側だけvite-plugin-checkerが動きます。Bundled Modeは1.315対1.528秒なので、Plugin互換性と115MB対1751MBのMemory差を別に評価します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "1b30f8ce7e297a570a73733e4f1a01a5756927e1b4027793c52cfaeb9b8aa710",
-      "durationSeconds": 31.282,
+      "audioHash": "27d2e5e282c62aa0c54a3be428a42cd446bfd18680d245dbe074f6d924170000",
+      "durationSeconds": 31.53,
       "durationStatus": "ideal",
-      "audioSha256": "e3606b66f584dba79437e0b0103988f65edb1ec1489037e530b38b376f565459"
+      "audioSha256": "af8a04b0625e2157b64930815e0b34528704931401c731890fd1415e5294f5cf"
     },
     {
       "index": 5,
       "type": "question",
       "text": "Realtime Voice AgentでToolを非同期実行する場合、何を設計しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "74fac49ec913ae382671aaec4c4fa7d5fe2e96d5d029eef2ef2e24926ba16121",
-      "durationSeconds": 5.908,
-      "audioSha256": "26572ec4bd7bd2e970ba51e9e89a2afd88ad96e986432acfe8b3be18328ec2b2"
+      "audioHash": "9364425736aa982894bdb9e1c3dbf6a60d3c8faa13e253d439da91c1c2e978eb",
+      "durationSeconds": 6.008,
+      "audioSha256": "aa44521a3bc68841ed5a01fae98fff2d98cfc98135c97e6298d909c544f3da61"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "会話継続とTask完了を別Stateにします。Gemini 3.8 Liveは会話中も裏でToolを実行でき、Extended Thinkingは複雑な多段階処理向けです。ただし82.6という音声評価はGoogle公表Benchmarkで、EnterpriseはPrivate Previewです。本番ではToolの副作用、Timeout、割り込み、最終Commitを別Gateで確認します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "8bf6fc240cb6a74a6bca4c63bce424db05c9664688964b0ab0e86da5d851393a",
-      "durationSeconds": 26.783,
+      "audioHash": "0a2d3cef3b04fb276a7ad545f030d5e59f8fc264e2cbe94c729a2a4314077e94",
+      "durationSeconds": 26.802,
       "durationStatus": "ideal",
-      "audioSha256": "c3340912883ef28feed16f660c8de640cdc7aa0bac03db5c48e941c6375d7081"
+      "audioSha256": "da2354ff97c92332d488b8048c66841f67aa1518aa2f710232f62ec7013f8a91"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AI Coding Agentの「完了」をModelの自己申告に任せないため、どのようなGateを置きますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "8f6aadbb1b3a2f15c3dbd48e5d3dbf3fb9d775d93b8a9796fb8905382f85049d",
-      "durationSeconds": 6.895,
-      "audioSha256": "ac4d68c27bcf2da38e8a9da28c0be5cd8febe86ef7c6c9b61df3561e7a75275f"
+      "audioHash": "91d35f5619b6dcd4b795e2321c02b191d390397ef30e7a6eadf7b08d9c3cd47e",
+      "durationSeconds": 7.079,
+      "audioSha256": "142780e7d1025b2f2c8723f24e40916e888dbe2aed38847314d84f1dece766e5"
     },
     {
       "index": 2,
       "text": "Tail-based Samplingを大規模環境へ入れるとき、保存率以外に何を見ますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "86090acc96aba2ec73d87cac0cb29dd66d11c8a11aef53baa98fb510eb5cc624",
-      "durationSeconds": 6.268,
-      "audioSha256": "be908b09a72b527dc2aa09cd658e234d5fd34cea642c6067360a3fc79954277a"
+      "audioHash": "ead89d9cc9dbd145d1d439093246c5fa2f973125a1a57debf982eea26f858acd",
+      "durationSeconds": 6.217,
+      "audioSha256": "c12e0c060dd334a2f204ecfd89fa58c1d6f64ebe1d5ae7c621197c315a6f3cc6"
     },
     {
       "index": 3,
       "text": "Coding AgentのHuman ApprovalがあってもSandboxが必要な理由は何ですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "cd75fe7322f4881c810813871541ad1235977f9844e5f7f7387e10a0b8ba4449",
-      "durationSeconds": 5.792,
-      "audioSha256": "aeec545042ba5d1e8c8d8ab44251f656d93d53d078aac7511ccb0e8cefbddae4"
+      "audioHash": "547fb4f4a42ad7132dc60fa5c18a0502717915b2fdf8936f7c9c102ad4da3641",
+      "durationSeconds": 5.878,
+      "audioSha256": "8738cec27733711ca34f962cd2b3fceed1a167a9a0fbb09088a9b97f446d6b3d"
     }
   ]
 }

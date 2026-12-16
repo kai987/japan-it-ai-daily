@@ -1,6 +1,6 @@
 {
   "date": "2026-09-04",
-  "generatedAt": "2026-12-14T10:24:01.937Z",
+  "generatedAt": "2026-12-16T04:19:50.057Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:35.968Z",
+  "durationMeasuredAt": "2026-12-16T04:20:00.272Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AIエージェントの所在を把握した後、何を管理しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "168652bb4175472da05ccb730c2a41d2d4ac4651fe41408daae0ef6a18558eb4",
-      "durationSeconds": 4.759,
-      "audioSha256": "8999783ed12d822cef8e4bd2824e7fbce1a76c9a439bb950036cce9bdd793000"
+      "audioHash": "7ef2ab0e4540e8ae6da76e898823ff96658f9bc7178476e474cc13afc24a73b8",
+      "durationSeconds": 4.545,
+      "audioSha256": "8742f26208015ea12d1685d99e625bbc74b1829de2e88ef65b38596542b756d8"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "接続先と、実行できる操作を管理します。Oktaの調査では、所在が見えても約八割が過剰権限を心配しています。SSOやMFAは入口の保護で、下流のツール操作まで認めるものではありません。Agentごとに責任者と利用範囲を決め、不要な権限を外します。ただし棚卸しだけで終えず、不正な操作を見つけたときに、誰がいつアクセスを止められるか確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "a7503d716d42f177fdce47e725d2851865b9cf381f2b4dd9e094b24680f74c1a",
-      "durationSeconds": 29.012,
+      "audioHash": "96203769b4e850b858115d163f7a9ff6388d23d31a2f177c2442cbd6ec1d2c4b",
+      "durationSeconds": 29.074,
       "durationStatus": "ideal",
-      "audioSha256": "98679ff4ef8c2c1a2b7af310ddfe315f9a82015fcb04b3613ecc85b379d54619"
+      "audioSha256": "d590e0e717dfc0de64ed4c88f3f56f8505ee614b83c9c65980c6eae380d05f5c"
     },
     {
       "index": 2,
       "type": "question",
       "text": "複数利用者のAIメモリを、どう分離しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "7f1a3deb576dab09c4b19461b562213685cf9b17fdae14e6bb38d157bd402cc7",
-      "durationSeconds": 3.703,
-      "audioSha256": "4665aa98d8c732d112b506cbf2176484bc3b0e785fac9f8590d4b6352b56e23f"
+      "audioHash": "086b2d2ef260711d0dde1d5372a150be1e926185d03f34ee6adca81ea0c458f9",
+      "durationSeconds": 3.788,
+      "audioSha256": "1e44a395744ec01e75a683381be8f8b4920affdbbbca8ee2d52243b485e039c3"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "認証した利用者と、読める記憶を結び付けます。AgentCore Memoryでは、JWTの情報からnamespaceを決め、Cedarで操作を制限できます。アプリが毎回検索条件を付ける方法より、共通の境界で確認しやすくなります。ただしGatewayを通らない経路も確認が必要です。別の利用者の記憶や、許可していない操作を要求して、正しく拒否されることを確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "a37deef3c0fb5cfa761fecf02b35fc3722dd70527a625299554f8910ffe79bed",
-      "durationSeconds": 28.295,
+      "audioHash": "bb9967c1e4006e06942d8f087b6c4de872e722c9bc42fd11888e4232a1bf6b53",
+      "durationSeconds": 28.265,
       "durationStatus": "ideal",
-      "audioSha256": "3057a5086fe3c984017900499d8daeb31755ae4d7bae927ea4a8ad204b61cd04"
+      "audioSha256": "ae00311c236de9aa8861c1dbae134a17b1f57224012c82ebf24364d861751ac5"
     },
     {
       "index": 3,
       "type": "question",
       "text": "開発チームごとに、AIの既定モデルを変えるならどう管理しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "9f73008d794b4f55e5dace648e08d78058943f858ae96e512312995df6a51fd1",
-      "durationSeconds": 5.212,
-      "audioSha256": "a6b609efdd24d50ac9579af1b75ff73a755e2f9c0f133a1178e77ffed86d1e15"
+      "audioHash": "a55c0f9381c1029ba220ca8a85cbc8ee70c41a7516bf5283ed12e31d86d9f203",
+      "durationSeconds": 5.172,
+      "audioSha256": "9b66674e84e90fc7cc16e4c8f7597a15f8b52beaa9067d3d1d0d9f56324f2912"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "全社の標準と、チームの例外を分けます。Copilotではmodelを上書き可能にし、team-mappings.jsonで所属に応じた設定を渡せます。対象外の利用者は全社の既定値を継承します。ただしこれは新しい会話の初期値で、他モデルの禁止とは別です。チームを移った場合も含め、アプリ、CLI、VS Codeで期待したモデルが選ばれるかを確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "f5b685f284c6736c6f0c5e2fccc5522668a1bb1fab6ffe1941b5c6ea7a202fd4",
-      "durationSeconds": 27.367,
+      "audioHash": "c7fd72e0e2283c6c2e293b3b20258c04ce9512f68647628be8a3d6258aa9e0e6",
+      "durationSeconds": 27.533,
       "durationStatus": "ideal",
-      "audioSha256": "0bf738dc8e6c3153b46877238f8cb377aa745477448ecc8111a2b05023d71499"
+      "audioSha256": "6424d3b0e61ec08ed2241d4490fe9f88cf5e694edc912d9b9bfe0c0039a35846"
     },
     {
       "index": 4,
       "type": "question",
       "text": "AIが分析するデータ基盤で、DBの速度以外に何を整えますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "b8f0a60bb8acc374cfa78294cd76ac0bfe97acb1a217eaba2c947741edcfe3cb",
-      "durationSeconds": 5.549,
-      "audioSha256": "83c9fca5d96c66add3bfaa334a8876ff11fd68ab029e456b27e1fa13a059f9a7"
+      "audioHash": "385bf228d6b0471c15e3cfe8c94811f32cdedb1e03257efdf0823a01df7147b7",
+      "durationSeconds": 5.538,
+      "audioSha256": "7938669927eba634e4774d7220e0dbe29df10af3bf779c7a0fa7a217b0db3a5b"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "データの意味と、利用範囲を整えます。ClickHouseの事例では、dbtの表や列の説明を辞書にし、結合関係をSkillへまとめています。Langfuseで実行を観測し、不足情報を基盤へ戻す流れです。ただし高速なSQLでも、集計の粒度が違えば答えは誤ります。生成したSQLを既知の値と比べ、MCP経由でも利用者の権限内で読んでいるかを確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "8ceae1b8fa0c6fca1e3a1f60e26795da995d06ea6e0a7523b74745785e8fe4b2",
-      "durationSeconds": 28.705,
+      "audioHash": "659e1ba1c26778d3b4c002dbc1650bb05d1b23354d59856e46f4be9d6c956ed5",
+      "durationSeconds": 28.787,
       "durationStatus": "ideal",
-      "audioSha256": "1f7d3390dfbfe5a80339e3a95c79d5f8c7cb4dd57ad03f5c9733f6a440ae6818"
+      "audioSha256": "1e665b4229f4bb7f4adee561daa9049f1e057a2caf363f66bbf4f1f135fb8413"
     },
     {
       "index": 5,
       "type": "question",
       "text": "同じAIを複数の窓口へ公開するとき、何を共通化しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "4eabd403ee4efd5360218fecc86009bf8a0484b5abbed75331a897bf0d6c96b1",
-      "durationSeconds": 5.583,
-      "audioSha256": "dfee7e203ab35cc8d0df76bbde06a76acc581e884f2cff7944509c031aec0a80"
+      "audioHash": "951872e281fbcef76eb6aa9db747b73d1c1168437de60abe4f1f860abe0763cc",
+      "durationSeconds": 5.616,
+      "audioSha256": "918d4f84b4ca954bbefafaca1b9e3cfd3b0d8f47a0022bc78977b3501bc30dc5"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "Agent本体を共通にし、入口の変換を分けます。Agent Frameworkのchannelsは、ResponsesやTelegram、MCPへの入出力を変換します。ただし認証とsessionの対応付けはアプリ側です。同じ利用者なら会話を続けられますが、別の人の履歴を結び付けてはいけません。利用者の確認、同時更新、保存先を決め、窓口を変えても正しい履歴が見えるか試します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "1e08cf625ae338ef47270ea576f4e944a02e71520e761eba29c3b3e74752a6c3",
-      "durationSeconds": 29.558,
+      "audioHash": "850edce87f2bb2eba9e63515fa61d23a8e9e860517565d467e51bcce3e87e53a",
+      "durationSeconds": 29.675,
       "durationStatus": "ideal",
-      "audioSha256": "e5b89933909c9c7680d6dc3f2ec90d36292f6b50b1b7fba479286d4871b109f4"
+      "audioSha256": "d00be5c1d8876bdbbd65137af4cc58e305e88bd47f252bb91f79d99a1b564f3b"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "可視性と、認証と、認可はどう違いますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "60a939cd5385d7daa39b4f7cc4a02ebd4832d663083bbee6fd15c03c4295ce6a",
-      "durationSeconds": 4.109,
-      "audioSha256": "396abea4f54d848ad4bea5bb06a7b56e48c533cbf4f968eef0740354e54b61d7"
+      "audioHash": "45cedc02c904e8756107a573c7d0b4c0bd1effb883a555403521f1fc7a45ed41",
+      "durationSeconds": 4.049,
+      "audioSha256": "789fb55613d4710b2b486212e457db86c8f8d425624d772d1423858233877a3e"
     },
     {
       "index": 2,
       "text": "既定モデルの設定で、何が自動的には決まりませんか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "0d7cda782c493a8c1bb812774e4e76619273729ab09569c38e3d9e5ea2024718",
-      "durationSeconds": 4.655,
-      "audioSha256": "b75fab60bc3939d27fb5003564c5df4c4db5fe8578baf77ad521002ffe07c5e0"
+      "audioHash": "3c26871c9429f8b94aef384e2edfdb7a3bdbd7f6645b8d54aa6be2188ef386b9",
+      "durationSeconds": 4.624,
+      "audioSha256": "24579df138bbeab5256a8feb91ee4949ed6b2ef839415305e039d5ed5ab7b2e6"
     },
     {
       "index": 3,
       "text": "データ基盤やchannelを共有するとき、何を分離しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "feeed78d1133ef2a7993290de9bacf096c0691b194005449fa86c1d2a025378f",
-      "durationSeconds": 4.745,
-      "audioSha256": "a490b8cc51288d4ec07c3878302deacd858d708e4f3d7ddf63528c4b25b81ba8"
+      "audioHash": "5150482d94732336ce4c843ff18481a288881ffd66947b09131be0c156919842",
+      "durationSeconds": 4.807,
+      "audioSha256": "d9d3f36edefdf9f1876b7af79d71c17c479e901ca30eb9e90795b3b0b981bacc"
     }
   ]
 }

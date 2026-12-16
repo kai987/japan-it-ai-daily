@@ -1,6 +1,6 @@
 {
   "date": "2026-10-01",
-  "generatedAt": "2026-12-14T08:51:31.741Z",
+  "generatedAt": "2026-12-16T04:19:50.083Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "日本語を扱う生成AIの防御を、どのように検証しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "1a0cfce30c165339a7b73cc3e3e143c8ffce0fccd177cb93739a3b4425d51adc",
-      "audioSha256": "a7fe3cf3cbe69e2d32f5d057248508a3d0408b59a57cf464035022711862b255",
-      "durationSeconds": 4.655
+      "audioHash": "b4aa46efe28ba2743b19258c9dd3c387ec58a68eb29bf2e5190a3ab43753702b",
+      "audioSha256": "00b855ec6cba2639db629a2a15b8b98f377d676f25efde5c229903f4dbad0b86",
+      "durationSeconds": 4.65
     },
     {
       "index": 1,
       "type": "answer",
       "text": "Guardrailsの判定とGuardDutyの記録を分けて確認します。東京のConverse API検証では、Classicで通った日本語DANとBase64攻撃3件が、Standardへの変更後に遮断されました。ただし5件をすべて再測定した比較ではありません。運用では、実際の入力で検知漏れを試し、リージョンをまたぐ処理が国内限定の要件に合うかも確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "c14b66d8f34ade917262234802b61e6369e535f1262a7fcf28dab98bd2547161",
-      "audioSha256": "70ee50c3d2e3e7220265ffc3e7bdf4f7a7741fb1961cbfd7394382e906302995",
-      "durationSeconds": 26.925,
+      "audioHash": "5140dc089e8074b412ffd70201dcf74946b01ceabcf57f723cce6bdfa262f00e",
+      "audioSha256": "e98bd38665f6175adeea287b63f98570c28f6e791f0cafb2cb5f1c8f20bef687",
+      "durationSeconds": 26.54,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "Reactアプリの画面遷移図を自動で作る場合、何に注意しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "4487ad291f864b44a8a87a40e3c35a316d9e5997a6fac21e5912a5b5029d2a4f",
-      "audioSha256": "278a6beab3cbc13914ef042c77a2d30676a10ea828fb08e3ac8c21f94c9bdcec",
-      "durationSeconds": 5.258
+      "audioHash": "773f06afab1dca4e21a58f2b5ceec385d5b6e52e9a8e05e228abaf7416a35da5",
+      "audioSha256": "e8a9ecd012898bdd54979701a5ce16410e0f67cf8d24a821e337373a3a23b23a",
+      "durationSeconds": 5.225
     },
     {
       "index": 2,
       "type": "answer",
       "text": "ルート一覧と画面の状態を分けます。Reactの事例では、25本のルートでもlocation.stateが必要な画面やタブ・モーダルがありました。Playwrightでクリック経路を再現し、54画面を撮影してMiroへ配置しています。ただし、全権限の状態は未検証です。私なら到達できない画面と権限別の状態を確認し、図の完成と業務状態の網羅を分けて説明します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "18e9953878e7a3445cfa485cfaaf6e337fec28922521f9b63aed33c87330377f",
-      "audioSha256": "bcb048bc1dbd921b193db4bcdeb748739f975c7768ea243bd280f7366b8ae2bd",
-      "durationSeconds": 28.41,
+      "audioHash": "e7eb3418f65d3141a4655fedd1322da31c53c0601a038b164d0df73253444056",
+      "audioSha256": "439540dde70a699cd1a7d24000d69550da1f311c6f5201d298c6224f8feac0bd",
+      "durationSeconds": 28.474,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "起動スクリプトが1行も実行されないとき、どこから調べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "8fde6067a74afa121f0566cf5667cd00e1801fc373ab452f01524a213955bc1b",
-      "audioSha256": "a2a8dde843dedff771a030d1d1e3f7fca7e23fb095813037b9a6a3a2ee474163",
-      "durationSeconds": 5.201
+      "audioHash": "c543746e9ad51db360b9ca5252433706526d50f9f09ad64de8ce95ee5ad0f322",
+      "audioSha256": "d6021d2085dc46f69035b6d4a1817931156294269528a9902d096488f6f926cb",
+      "durationSeconds": 5.225
     },
     {
       "index": 3,
       "type": "answer",
       "text": "スクリプト内のログがない場合は、起動エージェント側から調べます。今回のEC2ではagent.logが示すerr.tmpに構文エラーがあり、BOMなしUTF-8をCP932として読んだことで、LFが消えてtryがコメントに巻き込まれていました。Windows PowerShell 5.1という条件を確認し、ASCIIコメントやCRLFで対処したうえで、実際に書き出されたファイルを再確認します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "f2c77bcd08de7d4da0cf2c48fc83587b00eb38430235570c7baec6965cd61327",
-      "audioSha256": "41eb12caed1d567c045240c5d9801bb38c152a379256b62054b01def5b0a97a7",
-      "durationSeconds": 28.638,
+      "audioHash": "4bbdf48fc0d6073674c5784eeb109a7b881d81ff1e4ff6280dadebab05489e45",
+      "audioSha256": "a9c0dd43d8eac267c7c1a290af23169517ed41df123a1b65e596677219758a07",
+      "durationSeconds": 28.682,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "業務書類のOCRを改善するとき、どのように手法を選びますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "82816e49c0657da0e7d9844a6c4facb5e50747868f5c9309d6ed736a14119486",
-      "audioSha256": "58628632ac72964b8879bfe49557daff7ab06dab5814845770b1a4a47267d285",
-      "durationSeconds": 5.177
+      "audioHash": "c8dade1252bd16478729692ec356c5630852f674fe10f1ffa436f092ca56722d",
+      "audioSha256": "4cfaa96510b46b384fa5e7dbb2bb35100030feec798eaeda7c4dafb5d23181b9",
+      "durationSeconds": 5.198
     },
     {
       "index": 4,
       "type": "answer",
       "text": "最初に書類の形式と誤り方を確認します。LayerXの例ではスキャンPDFが多く、pypdfの直接抽出を見送り、ocrHighResolutionで小さい文字や符号を改善しました。透かしの文字は後段のLLMで整えています。ただし数値自体が残っていたことが前提です。数字の欠落や符号の誤りにも対応できるとは言わず、原本との照合で、OCRと後処理を別々に評価します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "580a204bee4388d1bd969aac4113fb3490b72746fcf6c7512466f9cbfbeedbc4",
-      "audioSha256": "4345e3b3a335ad1ba9c03eb5ff8652d3fa172c9ef06d22facd69f99eb8ba6d5c",
-      "durationSeconds": 30.853,
+      "audioHash": "a37866377ac3fa47e4207a87fc35daef570854913bda201277de54bfd500a5b8",
+      "audioSha256": "744b797c1211fa963e81dfa88dff20d3523ee23797745e678d8fb69fe899621a",
+      "durationSeconds": 30.981,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Cloud Runの公開URLを変更するとき、どのようなリスクを確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "9570afa01c459091daf52aff68d266e31c35fd476c32c2474be07734377957ab",
-      "audioSha256": "339fd4ba440e1a0258b5a690d6cd447dd2edbb2e021d2f89ff2fc4add9f47f69",
-      "durationSeconds": 5.897
+      "audioHash": "53469222e4296f0cb0bf81fba47496b8a6f3a88b7753c0368a8357b8df05d947",
+      "audioSha256": "ad51b7bac92ffe49c6a6aee77b18919684f4a6913e048670a97eec2db36fe6dc",
+      "durationSeconds": 6.008
     },
     {
       "index": 5,
       "type": "answer",
       "text": "URLごとに公開状態と認証を確かめます。Cloud Runのcloud.runマッピングは、既定のrun.appを無効化しても残り、同じサービスに複数付けられます。記事ではIAPの制限も確認できました。一方、マッピングを削除すると他の人が名前を取得できます。私は新しい入口を先に確認してから旧入口を整理し、同じ名前を別サービスへ移す操作には再取得のリスクがあると説明します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "337948c1ec14035730bbd112b9dae64948f84ad7f2de311318c30b39d3887973",
-      "audioSha256": "655e9c2aa03fb1fe1f2da8cd55ec192fe26b2e3afa331b7abffeb4ef3dd5cffe",
-      "durationSeconds": 30.51,
+      "audioHash": "f82d16556f606f87c4afa28bbba9dff4ac3b60efd911280ce5a7f43dd96b43a1",
+      "audioSha256": "b41e5f547f974d39e9951b307d71b25bb74418aed24aa297c70865df22ca305a",
+      "durationSeconds": 30.433,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "防御や公開停止の成功を、設定画面だけで判断できないのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "0e5cb628d86b83c120ee002f9ef0295dd0dc68057abb38ee17ef85c025e7670a",
-      "audioSha256": "33f9d955500ccb1cb67e8acd3b9f7f0abc341868e036d289949affd03a65d906",
-      "durationSeconds": 5.746
+      "audioHash": "da4356cf526425dfed2790e72a32e2e9df51e2ade28320534f8411ae0bd76c9f",
+      "audioSha256": "d0c0d260ebd85bc5891e2ae80e03d82b675f65b1e0afbfe30efef18e715035e3",
+      "durationSeconds": 5.773
     },
     {
       "index": 2,
       "text": "一覧や段階完了の表示と、実際の処理結果をどう切り分けますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "77fe3d69d75e397186288bcbfa52f3d111cc27c27b24bfdb906fc525b8e69ae0",
-      "audioSha256": "57b3435f10f97cc2f7d67d4a87fdce8e5dfe232935456aa87babb82bbcf28cc8",
-      "durationSeconds": 5.618
+      "audioHash": "6ee8e659eec81e1fccbf5136ca9b262c56166b84b62f27dfb20699c13605ba69",
+      "audioSha256": "0b4deb94bc602c2fe6f7767be5fd3f7b7238fd40d442a176c2ac97920ddcf0a8",
+      "durationSeconds": 5.59
     },
     {
       "index": 3,
       "text": "小規模なAI検証の結果を説明するとき、何を明示しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "f841024266db07b01419224c843d0772a3d70f5cff64b50a3d58e0f2d71bddbb",
-      "audioSha256": "432b28c885fefcd293048770421349cf981b230094fb918c226068de4a589e25",
-      "durationSeconds": 5.351
+      "audioHash": "b247adb7408d09fee1eadbd21440f7e8a087fcf4752a441e0bb6aacdffc1f4f0",
+      "audioSha256": "119ca3c2d4501d2fa202b6a1289fc2dd79534a8b60411cd312c27ecb66d26a0c",
+      "durationSeconds": 5.277
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:51.717Z"
+  "durationMeasuredAt": "2026-12-16T04:20:10.340Z"
 }

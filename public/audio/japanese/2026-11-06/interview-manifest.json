@@ -1,6 +1,6 @@
 {
   "date": "2026-11-06",
-  "generatedAt": "2026-12-14T09:37:57.530Z",
+  "generatedAt": "2026-12-16T04:19:50.119Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "日本語の検索が0件になる場合、トークナイザの変更をどう確かめますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "9d51859559fb1a50cf16d8b294ba9c1a13063b9a238dfb03a00788cb9efbe758",
-      "audioSha256": "25c61eb95255255a7ef072936f83de8fdabe24bb7a25e3c2ead2ca59a3ef1049",
-      "durationSeconds": 5.741
+      "audioHash": "62bb359c6ebf53adf8090981c71fedf45f2e6310def95c809bd0dc79982268e8",
+      "audioSha256": "4291496062e167b0fa47a74db5a1981b2bf91e000e8d19668b5f3c1da22b6a86",
+      "durationSeconds": 5.825
     },
     {
       "index": 1,
       "type": "answer",
       "text": "私はキーワード検索だけで比べます。記事では作成時にトライグラムを選ぶと日本語の質問がヒットし、ポーターはゼロ件でした。ただし二文字の語は拾えず、既存設定を変えた後も約九分は挙動が変わりませんでした。設定やジョブの成功だけで終えず、代表的な質問で結果を確かめ、反映の遅れか不具合かは別に調べます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "dcf9398e64366f923d42df8e64947d8c38646af243db7a3a4b671af3d70e2be0",
-      "audioSha256": "3341cedb6250244ba7daa630dec58bbd11522d0e6e61f066b017e8c954ed353b",
-      "durationSeconds": 24.693,
+      "audioHash": "3be210036e537392d8f277c917922d6ecab762ed1f620e02e6e28dbe107b45ae",
+      "audioSha256": "12cec6b9e0d82e0b3a18e6de20ffd3e9c0acd8f928b0b71e846f60bd673d7aed",
+      "durationSeconds": 25.025,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "エージェントのスキル更新と、その評価をどのように管理しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "b8eb580038a554ce878fadc9a6aec3d79ecff036173e38bd2e15331ab9e15a97",
-      "audioSha256": "654be25c9e070924ad4d76baf534b465d65ea7253ba3f539f85c9711017d1da3",
-      "durationSeconds": 4.973
+      "audioHash": "57ac833ddde078bfb8ac8675a5726d4407cc302e2578231bb706628983014d25",
+      "audioSha256": "487275254655accd3a7b90eb5d539040ee289d4942f4d44407435250c10084af",
+      "durationSeconds": 4.989
     },
     {
       "index": 2,
       "type": "answer",
       "text": "私は配る指示の版と、評価に使う入力をそろえます。記事ではスキルレジストリに本文と補助資料を登録し、草稿を確認してから有効化と別名の設定をしました。また比較APIで同じ十二件の結果を対応させ、正解率と誤差を見ています。ただしダミー関数の実験なので、実際のモデル改善は業務の評価集合で確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "68bead02eec923926045993974a19f5a62da095b5b868ac85c8e2328902cd400",
-      "audioSha256": "4e6194bfc86408f4bcd7f29518a9c48363be770a01db791779848eafe2b4f447",
-      "durationSeconds": 26.874,
+      "audioHash": "7a5e776d95ec6955a03c3086e198ee74e0fd25605f8868b25646be7703a6601d",
+      "audioSha256": "9b54aae3f2da03d02adf146d443546d7d64877cfbd07afac49aa37349d34b094",
+      "durationSeconds": 26.671,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "非同期操作の更新消失を防ぐとき、最新の値だけを読めばよいのでしょうか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "fb0dc8a041429423c737c37550287aad5d15cd727c9421044beb6d229bde9690",
-      "audioSha256": "4397ab0bc4c1872e939a01cbcdb05d51253d13aa4ca50a46066fc4cc6c6d9449",
-      "durationSeconds": 6.129
+      "audioHash": "1ae5de2d02c21c0ee1294979d4848aaf4c28e1f76f708cfbb18069e582f3e164",
+      "audioSha256": "74b93e214fe80bb1a123b607330d9fc0a34d02aa22efa21039441ad5c6a983bd",
+      "durationSeconds": 6.217
     },
     {
       "index": 3,
       "type": "answer",
       "text": "私は値ごとに確定する時点を分けます。記事ではウェブワーカーへ送る操作をプロミスのキューで直列化し、状態は実行時のレフから読みました。一方、操作者はクリック時に確保し、待機中に人が変わっても帰属を保ちます。リセットも同じ順序に入れます。ただし複数の利用者による競合には、サーバー側の対策も必要です。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "4d0b0828d082c379690771f6684fa52edb7d7c319da392b935f8b461c963c421",
-      "audioSha256": "7cb2d3b0a1d3317780b83b7b0b8e67793437b784a38d17aee4750cf29f2a8344",
-      "durationSeconds": 25.448,
+      "audioHash": "d5bbb407f24f076d54c08a34ae628d997bfe083b79805eb03f8844a2438bbef2",
+      "audioSha256": "382ce761847a690b53b34fc7dc51842bbd9b10715559a5eabb2e1b7bbf1833ae",
+      "durationSeconds": 25.469,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "Database Insightsの標準モードで、ロックを持つ接続をどう調べますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "58ffb8c630d30bb5214a00af7161077935e884764ff222ff347d9e7be9ba8456",
-      "audioSha256": "a10b49f456300be6acd833da72e965dfcb19eab60c0432600c45fc803bca3bd8",
-      "durationSeconds": 5.421
+      "audioHash": "3664dc5ec080c935f06a9b3706573a62ef05d9017a523bf192412d980658fa8f",
+      "audioSha256": "125f0343eef106c61c468e7808e8f56d74e91fcbf4f2f3f3ee64e4645aaab1c7",
+      "durationSeconds": 5.486
     },
     {
       "index": 4,
       "type": "answer",
       "text": "私は負荷の図と接続の状態を照合します。記事では四つの更新が待っていても、原因の接続はアイドルのトランザクションなので負荷に出ませんでした。待機イベントを見た後、ブロック元を返す関数で関係をたどり、原因側の未完了トランザクションを確かめます。ただし標準モードで高度なロック分析が使えるわけではありません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "f8b507a501bc8246afda667de99da355263677dfedce74baba9b0e0612ae4cba",
-      "audioSha256": "8843672a0d640e23cea2c5bbf3d49ab744c0899c767bdd762724bec084a6e553",
-      "durationSeconds": 24.578,
+      "audioHash": "0ea5a4f8ba07051d1e2a71239a56bb5c93b05791f52cad7d32034ed9a9f17ff0",
+      "audioSha256": "b0aa094ad5b8693d4b6cb4be0402cb8585f63ac4907c5cdcaca801ce1b449205",
+      "durationSeconds": 24.607,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "TypeScriptの実行ツールを移行した後、何をもって完了と判断しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "32ff06348a52725d019a31ae064c31e7050450ac442c44145d8f3f4002bad632",
-      "audioSha256": "ef67a5c15a69658911b75bc1c4478e729bcc34d008dd03614ede0c7f6675bccc",
-      "durationSeconds": 5.908
+      "audioHash": "fde9ea70f84fea5fb0f9d2ce59374687fc7e1884e588c380d6f98dca21b70cce",
+      "audioSha256": "4c2fb42321e958aaf5635b121abe56a67b8d6e464f62c6fb8ce5674450f825e6",
+      "durationSeconds": 5.904
     },
     {
       "index": 5,
       "type": "answer",
       "text": "私は正常な出力と、型の誤りで止まることを両方見ます。記事ではブイピーマイグレートが型検査をしない処理を移しましたが、型検査ありの処理は残しました。価格を文字列にしても実行結果が同じだったため、ブイピーチェックを先に置いて停止を確かめています。ただしコモンジェイエスの相互運用は別に検証します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "6c030992b087f20bf0dabb0d56ddc257292c75cc55a1c102cc44d67a2108570b",
-      "audioSha256": "bbdcb24eb4f612ca8463b1d5ea0341dd2eec96b825fd203d922a6e322fc5e3cc",
-      "durationSeconds": 23.161,
+      "audioHash": "4081a7e09d01e4cf1f541b60383fba764233f4c77af89c40c21691bffd1f7179",
+      "audioSha256": "c0d72e336fc121184f1c4c5e1aff405fa85ef6e38b46c31e7dd44f604bcc6ac4",
+      "durationSeconds": 23.223,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "設定変更のジョブが成功しても、検索結果の確認が必要なのはなぜですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "5af84cd33ef055c503488efe01170c10e413d8f8c429f8b247d9c27f32cb16a6",
-      "audioSha256": "2bdcddc25b73c3ca9a262768e791300a537c5dec81ba767adeecda9cbbdc71d4",
-      "durationSeconds": 6.176
+      "audioHash": "4944c0ef829ad01cf09b231e0b7a378299a159b1b58561f6ea1e46151fa1afbd",
+      "audioSha256": "d0347e8816c463dd3444dc024765a3b906e51b11fe17c058e425a7292337e271",
+      "durationSeconds": 6.113
     },
     {
       "index": 2,
       "text": "状態と操作者を、異なる時点で確定する理由を説明してください。",
       "audio": "review-question-02.mp3",
-      "audioHash": "7e56e7b3aafe8e3d4008d2d6d0f03f8daca5ffbe60a2389ad469441cebe5d72f",
-      "audioSha256": "5834f42d828c7bf787e4fb220cb760de66c1c0c54f2d7a7ad88a398d0cf4aa6b",
-      "durationSeconds": 5.339
+      "audioHash": "1d5daae770e853f10e49bfe9c4acfbb4d90bb02609f67ae08dcacaaeec52c905",
+      "audioSha256": "1c0afefc19242070119b15360a16920688de1fd87b7bd8fe663b9096a7e4eb2f",
+      "durationSeconds": 5.381
     },
     {
       "index": 3,
       "text": "正常な出力や負荷グラフだけでは、何を見落とす可能性がありますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "c234467542eff671e395479c98ee73c116d71904a18a32767d8662ec0a998577",
-      "audioSha256": "bd236687666d8717f2db945ef2750bd29a732a63085af0746e7d56093f1830de",
-      "durationSeconds": 5.514
+      "audioHash": "d7ac63031791e3f06fbe962368fd9afff86eb3734bc6477adb21702b2e9ff65b",
+      "audioSha256": "6bce1bc5d001219e8639da9edaa47fe7fc4faf91e905cb6d2d599e5341fe5391",
+      "durationSeconds": 5.46
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:13.519Z"
+  "durationMeasuredAt": "2026-12-16T04:20:23.918Z"
 }

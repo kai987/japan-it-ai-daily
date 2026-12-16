@@ -1,6 +1,6 @@
 {
   "date": "2026-10-13",
-  "generatedAt": "2026-12-14T09:08:08.862Z",
+  "generatedAt": "2026-12-16T04:19:50.095Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "AIにパラメータ調整を任せるとき、どの処理を確実なルールとして残しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "7de3c6e545175785c18ae183bf983bf917ee3d80c65641a6523c3d8fbc9379f9",
-      "audioSha256": "926b7ef723c0d2fa27c88f777b1f02f187c8f2eec7c1e2ccb5ecf95e9dc612f5",
-      "durationSeconds": 6.454
+      "audioHash": "8ddf2d7f0456d26a15d213719e25842f979d02cf738d841f3c4eb6272ed2cf71",
+      "audioSha256": "30189580f9c6e4f31d352ac104369f0748ec5c32ef7cffb07bd4d3f04c981f6a",
+      "durationSeconds": 6.243
     },
     {
       "index": 1,
       "type": "answer",
       "text": "候補の有効性、試行の記録、停止条件は、決めたルールで処理します。記事では、エージェントが仮説を立て、エンジンが許容範囲と履歴を管理し、アダプターがdescribe、run、evaluateの三操作を担当します。比較はソースの初期値ではなく、デプロイ済みのベースラインから始めます。ただし設計提案なので、改善率が実証されたとは言えません。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "cc1de9c00a8b661d843277c9981aa3f1240eba05fcec63d61f15e902133d6693",
-      "audioSha256": "f457e0fa3ff4702352477f3a559327924cb53d90bb849791f0b7d5859a2c38db",
-      "durationSeconds": 25.796,
+      "audioHash": "02661afc86e1da051fe9a2e3698573ed5b5a3d3d7ed3575ed12cb3a8f7aaae5e",
+      "audioSha256": "794006e89c9e2c8ece65f7b126ca2360b1dc87a6f75b34ca1740bf9f7a723716",
+      "durationSeconds": 25.731,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "多言語の画面で、言語の選択と翻訳漏れをどう管理しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "48d720539e5dc623b55605eea944b319ba165dfd19a136dd4ab1055ab02deac0",
-      "audioSha256": "602e0291a210da30ad3f01d5f6c48cd29232cfbfd7cc1eed31b3bf6573b638f9",
-      "durationSeconds": 5.293
+      "audioHash": "703ef0be6a388f63a4c912116366732d25b1f3b50c457143c392ba441bfff5c0",
+      "audioSha256": "8d203f4abba997b206b05be04c6f10b53c9b43004c6e2127de0b3ce3efaaf25c",
+      "durationSeconds": 5.329
     },
     {
       "index": 2,
       "type": "answer",
       "text": "言語を決める場所と、翻訳の確認を分けます。記事のPages RouterではlocaleDetectionをfalseにし、URLの言語を使います。辞書はtypeof templateでキーをそろえ、cloneInstanceは言語が変わるときだけ作ります。既存の言語なしURLも日本語で使えます。ただし型で分かるのはキーの漏れで、訳の自然さや表示崩れは別に確認が必要です。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "8f295356926f56334872b52016576cbd53773e37a74cc9d76565f34ff86e574c",
-      "audioSha256": "4e95d5fcb33cab15f6577e3af3e7518e962227131825c155184e630cd6e531b2",
-      "durationSeconds": 27.259,
+      "audioHash": "d525be8429da5c7fdae6118bfb802471334dcb82bc8a42838ba4e59f59db53f7",
+      "audioSha256": "66f79a917dee12f1d74b055499f02cacf96b492ce2b280d55e15f24565167ab9",
+      "durationSeconds": 27.533,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "新しい暗号機能を検証するとき、成功したと言える範囲をどう判断しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "95c6e2918cf7d3c16a90dfadcc32f835263dc0f6ab196b0d9f7cb482d29a8235",
-      "audioSha256": "8f97755e3f5a353e230e61319bd94b3537573df718c3190e637e5a2224774ba7",
-      "durationSeconds": 5.92
+      "audioHash": "4f45d80667c00aeaf1ee6ac8702687aabfa1567fd27e5ec3008e31ba4315abd8",
+      "audioSha256": "4723853ae5dec138970c9afb24937fa609862e314ed9dac71cf013b1d4c05f2f",
+      "durationSeconds": 5.956
     },
     {
       "index": 3,
       "type": "answer",
       "text": "何を確認したかを、通信全体の安全性と分けて説明します。記事ではML-KEM-768をローカルのWorkersで動かし、32バイトの共有秘密が生成側と復元側で一致しました。webcrypto_modern_algorithmsの指定を外すと、同じ設定でもエラーになりました。これは鍵を共有する処理の確認で、通信内容の暗号化や本番の動作まで検証した結果ではありません。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "9010888e5a114b1fbf56150ab591d74828d0cfb69f5efb3f8bbf8960057c51b9",
-      "audioSha256": "764d7fa8f87275f48ddee35f5581c97a916b5b11ad021267346e5e78de073278",
-      "durationSeconds": 29.21,
+      "audioHash": "c37f548294a538f97cba31a36f8c26c399934f794fda9fafd5b70bd5a092c991",
+      "audioSha256": "939b553d789d37cb4ea74c43cb03733098da40b6d39f70e0cb46b63512a7832e",
+      "durationSeconds": 28.97,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "開発ツールを一つにまとめれば、ビルド環境の問題も解決できますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "a18fcdf29ff8bd21031c54c8291c7e277031595beb18a9df478fdf6197c34c8a",
-      "audioSha256": "1622186a21888b90c72817f794d71d0ec8bcb08a9dbb44d8fae982444ff69f90",
-      "durationSeconds": 5.723
+      "audioHash": "fdc5b3b1a413794ac1918e169e348854f94df9163a2d9ff9175448a66ac58ba5",
+      "audioSha256": "2fc61f9cd0849e44af32bbedd01d26310628415876fa0ca27168996901d58e23",
+      "durationSeconds": 5.721
     },
     {
       "index": 4,
       "type": "answer",
       "text": "バージョンの管理と、ビルドに必要な環境は分けて考えます。記事ではpnpmがrust-toolchain.tomlを読み、Rustを用意しました。ただしネイティブのビルドはccがなく失敗し、wasm32-wasip1ではオフラインのビルドが通りました。依存はCargo.lockに残ります。この小さなLinuxの例を、そのまま別のOSやすべてのRustプロジェクトへ広げることはできません。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "17e377646515f507b9d8cc0863495e349044a174a7d90fa5dd778105eda033a5",
-      "audioSha256": "a67fabd41294158067099324465e8cc061e1410551b40dc602ae7fb79c5e5250",
-      "durationSeconds": 27.574,
+      "audioHash": "5321cedd87e8ad8f85088b16ffb31a83ddcd8f39aac2ac08cc2fc58235b65333",
+      "audioSha256": "861ea49b1dd290cc76e8a9603b76bbeac115eb9df8888208ace24c24696b12fb",
+      "durationSeconds": 27.429,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "電話番号から顧客を自動で見つける機能は、どこまで確認すれば使えますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "2a5179feb22f34dd5a5e7e471947c4c729a93ac324294dcc951960fd3ac448ca",
-      "audioSha256": "9e5e9bc513062c5c468060f7fe1cb85fdb556b49d9f22ff74cac933588d31c5e",
-      "durationSeconds": 6.071
+      "audioHash": "406bf85e9f2fb11325af1f6fa381bf63d0dd4aca92355741006be55877e98084",
+      "audioSha256": "044f49e4caf3e6d434ff2f5188bda22cde7bc8034cdf844c72e583dc46d17bfc",
+      "durationSeconds": 6.06
     },
     {
       "index": 5,
       "type": "answer",
       "text": "関連付けの成功だけでなく、権限と反映されるタイミングも確認します。記事ではcustomer_data_viewerを追加し、通話終了後のInteractionにConsumerが結び付きました。ただし着信中は番号だけで、顧客のポップアップは確認できませんでした。同じ番号が二件あると先に作った方へ結び付いたため、重複時の扱いを決める必要があり、本人確認の代わりにもなりません。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "f3082d897d560f99f66612004ccec54494f7582b445f3d2137802c8080f7a677",
-      "audioSha256": "387944b9ee7c9179f83408499b847dd915c34bdb81cdae164c521a351e57f910",
-      "durationSeconds": 27.992,
+      "audioHash": "aaf9d8c890d551f650f43f42629d04409371359f320b5a7db9cac5b7a1b44129",
+      "audioSha256": "813e8a2e5eceaee58c49402cad9c9e16b2157bdafb7958235b4468bd168197c7",
+      "durationSeconds": 27.951,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "設定の基準を、どの情報から決めますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "36c1a18b87a9e0df31bb96df47e811423ae695664af0c358b069751608905a18",
-      "audioSha256": "aa7e52425c27c628b9299c7424208a1083d3510efa64d28198c0c257b3fc8523",
-      "durationSeconds": 3.587
+      "audioHash": "83c5615ad8c374aac08f41d2de1096f6f4dffdb25d65371b549a2c803bf91431",
+      "audioSha256": "6e9c3db76b4619e98408d0dd51774f0dbf830b7fd616ed19b7916740082201c4",
+      "durationSeconds": 3.605
     },
     {
       "index": 2,
       "text": "小さな実験が通ったとき、どんな条件と失敗を一緒に記録しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "ea92d82782bf2e425b6ee7a8dcedef5acf1e74e92f1fd40fe0059af0ca2fb5ad",
-      "audioSha256": "d642f9807fdc046697a6c4a4a35296e8ed7e2fad60b026b9ef5d91527023a6e7",
-      "durationSeconds": 5.769
+      "audioHash": "a6b09a896b23be3e2baa142d1bf46aa83a5b464c0876b0791c9a972d7a9625e4",
+      "audioSha256": "8c9380b9b4788b47df50c24a8445b295c7e463db259de300c05d32c4e942dca8",
+      "durationSeconds": 5.851
     },
     {
       "index": 3,
       "text": "顧客の自動照合で、記録の完成と本人確認をどう分けますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "31b2f75d2d91578ea6b1f249f3af105793f75cd0a73db1bc728538509d56feea",
-      "audioSha256": "f0e811d373b9124202ba28bbf9af30882b5fb6ab2447ff3cf5483eb792786d22",
-      "durationSeconds": 5.502
+      "audioHash": "a4bdb6504497b46777a25afda42ec19a7c03b4b1b6774a65a5d765b9d46c2168",
+      "audioSha256": "7dbfc26ede24fa329c534798f48130f831be2db18ab5ba3e9a1d39cd92451461",
+      "durationSeconds": 5.486
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:59.122Z"
+  "durationMeasuredAt": "2026-12-16T04:20:14.945Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-10-25",
-  "generatedAt": "2026-12-14T09:23:40.577Z",
+  "generatedAt": "2026-12-16T04:19:50.107Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,25 +36,25 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:06.282Z",
+  "durationMeasuredAt": "2026-12-16T04:20:19.421Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "生成AIの応答先を自動で切り替える場合、どこまで継続できるかをどう考えますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "6a05d70eb583a53adee61968c003d2ecb3b0699433f16da309201814f8799278",
-      "durationSeconds": 6.675,
-      "audioSha256": "929fb2dc4fd2291aa2d4f0ac74ee1285966f75b80a12e67f98489bd67bdb949e"
+      "audioHash": "aec66ebef9f7f281a1df4d2f27667ee1ff94239fad6fadd3457f55ee3762d40e",
+      "durationSeconds": 6.687,
+      "audioSha256": "56fc03f2260981dfce75e70fea1f9dadf2fff17e71c33cb08b910245618be794"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "障害の種類と切り替えられる時点を分けます。AgentCore Gatewayでは503や応答待ちで別モデルへ送れます。切り替え先は同じ要求形式にそろえ、実際の応答先をログで確かめます。ただし、ストリーミング開始後の中断は引き継げません。サーキットブレーカーの結果も20回の試験なので、追加費用と途中で切れた画面の扱いを確認します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "9a14e0a6a411d85e149827e8c9845b82bfd18d0cc506afc5a8c3cabfd88240f0",
-      "audioSha256": "2560bf94f28cb49d6a8c3c69a1f7cf57fb7fefbf551fd4acbd932b8adb21a8d7",
-      "durationSeconds": 26.194,
+      "audioHash": "acf26d46ffb756749e9b298dcc87925ea9516e8546b16375557f8248eef0a19c",
+      "audioSha256": "ad76fa2659cc83c5b587f77c5dcca689a87b8d8d8db2f968f262fd8dd7c01339",
+      "durationSeconds": 25.731,
       "durationStatus": "ideal"
     },
     {
@@ -62,37 +62,37 @@
       "type": "question",
       "text": "日本語を扱うAIサービスの費用を、どう見積もりますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "f69958a0106c8159fe4c8c7de456967d961aaa079a507f1ceb1d8be44046d134",
-      "durationSeconds": 4.295,
-      "audioSha256": "2f7c9ca6f6a9b44f5b2c24d39100399ae7d31f5329cf08635f3bff629ff9caec"
+      "audioHash": "ef2b40a7038ee4fa07e268305b14adf9ed53ba3e18ed78472d3dc4485f8bd48f",
+      "durationSeconds": 4.336,
+      "audioSha256": "9f14e029e51f9c332a074ad0e7b51bacf189bcddd3a5a75fd96bb52d52f6cb6d"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "文字数と料金を分け、実際の入力使用量に単価を掛けます。今回、Qwen3.8-Flashは165トークンでしたが、243トークンの別モデルの方が安い結果でした。ただし段落は一つです。自社文書でもテンプレート分を分け、推論を含む出力使用量と回答品質を別々に確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "73944d82a6b7a736a437a42355f1c73fd3835e8e698f5d6c3093143d17d9136a",
-      "durationSeconds": 23.788,
+      "audioHash": "8260456d3796eb0245e5a5b2da02156a352ac0ad1a66afd79f20b3a176457794",
+      "durationSeconds": 23.824,
       "durationStatus": "warn",
-      "audioSha256": "a76390c4fcec99840275bf1590ea6678a61034d879db79917098134c84e77680"
+      "audioSha256": "66fef9a450fabab1880b44ef2559327e92e5f0fe941f03d7ed111b11a7eb2bbf"
     },
     {
       "index": 3,
       "type": "question",
       "text": "複数のタブで学習記録を編集するとき、古いデータの上書きをどう防ぎますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "be88dea3a1e605498bba3faf6843da6d36daeb95e8b4ed014c7fd5261c4a246a",
-      "durationSeconds": 6.257,
-      "audioSha256": "cdbc87143e11977072b16eabbc55a6b7fabdd750d1b2b402a70c9b21b1fbe77f"
+      "audioHash": "7896b9d8a8ba21c73a8f508a435d97805a9ae485e7a0dd973b20d4ec42a57963",
+      "durationSeconds": 6.296,
+      "audioSha256": "ee4d7994dbed9d3a1792988995f8476d64467c7322137360a0615242febafa44"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "版番号を増やすだけでは防げません。Web Locksの同じ排他ロックの中で保存値を読み直し、読み込んだ時のJSONと違えば止めます。storageイベントは通知用です。競合時は回答と自動保存を止め、未保存の記録を診断用JSONへ退避します。非対応ブラウザには原子的な保証がないため、記録の退避と最新状態の再読込を用意します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "78f39cddfec01f36aecd7eef2e41261502c4921cda0b8dd92103ba34427b0c46",
-      "audioSha256": "8e01147ba90a7ae9b11b202a20cd5698b99d155c64cd3e820defe73e94c8338c",
-      "durationSeconds": 25.806,
+      "audioHash": "33d233219d2179936ec85664794e6e1ed989d3fe1e9f2438253997ee5cfcd86b",
+      "audioSha256": "d0457b9f26dd2e32ef207bc9dd5856ac8231c85e78eea25fa44ced4c1f025778",
+      "durationSeconds": 25.914,
       "durationStatus": "ideal"
     },
     {
@@ -100,37 +100,37 @@
       "type": "question",
       "text": "DB更新後の通知を失わないために、どのような設計を選びますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "1fb09c2ad53c0ee98b5cf8c9db1a545a911154c673e5068444e27262d811656a",
-      "durationSeconds": 5.409,
-      "audioSha256": "96e85de442323d226a5aa08fabd4e3aa7c5403b26022d94deb2233a31c36bbba"
+      "audioHash": "a3ff206d4d2e537344042afaabf11e8b6c18d71ad7c8d1fd9182c1844f025f27",
+      "durationSeconds": 5.407,
+      "audioSha256": "0649360e566e568e636eac5f27c594c918b98ea7815dd3088929b1a0c480a6ed"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "業務データと未送信イベントを同じトランザクションで残し、別のリレーが送ります。ただしOutboxでも、送信後の完了記録に失敗すると重複します。受信側はイベントIDで二重処理を防ぎます。原文はSQLiteと模擬キューの実験なので、実環境の永続性や並列実行は別に確かめます。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "748e4638b685f66a3967c3248ae4de0a041930906926fa34441c10bbab35e117",
-      "durationSeconds": 23.335,
+      "audioHash": "dfa1c442989cac239f2e280514882c2960ceed69a3822302c596459f785ee167",
+      "durationSeconds": 23.51,
       "durationStatus": "warn",
-      "audioSha256": "408410f37443a72faaa2685120945cfa6369699458a068d3546bb3029f582fae"
+      "audioSha256": "a46ab6ca2ef38c95527091a773376dd6efe90986bbe2d8da06d8f5120c8e4335"
     },
     {
       "index": 5,
       "type": "question",
       "text": "日本語の合成音声で、読み間違いをどう確認して修正しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "c94298a0dc223b16bb83ed6ab0557834a77df01a7608c9ec33d37d97231cbac4",
-      "durationSeconds": 5.165,
-      "audioSha256": "5a0e8b8a4e82f783ca57530599e27c99ab73e9a20ad60a2cdc15fceb2c6fdfc9"
+      "audioHash": "86e8f51b484cef4f7abed9b5b9db51f1f4a1bd53525a459dddeb358fcba0f048",
+      "durationSeconds": 5.225,
+      "audioSha256": "a5ed76a884ac24bfe6e8775dc2e43bb99b664ef70f80cdc9a7e427c1340a05b1"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "台本の読みと、kana-whisperが音声から認識した読みを比べ、人が聴いて判断します。台本を認識へ渡さないのは、期待した答えに引っ張られないためです。ただし一致しても正読の証明にはなりません。認識が一致していても、耳で気になった箇所は手動で指摘できます。文ごとに版を残し、修正した一文だけを再点検してから採用します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "f75143c6f9ae94c675bff62a774a919b9f121ca90aff7f928e7230dee60e1ecc",
-      "audioSha256": "e0fc8024e135922c7e5bef5fdcf11b775069e9509505d6544dc953ef7512e8ab",
-      "durationSeconds": 25.334,
+      "audioHash": "33d008381b1d42a2a790eb793dc6d8569b91c33fbf6c3564bf174430f4c1f0db",
+      "audioSha256": "4169daa5d121947349ad7fbdc1228a4c1e449e6c512c3e4c57b1d46b67cd0ee5",
+      "durationSeconds": 25.6,
       "durationStatus": "ideal"
     }
   ],
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "フォールバックが成功しても、何を別に確認する必要がありますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "cbdb4116f0fba45f52a7b074e6da3e1b9aa2fe1258fd78be7a20cc9885d6472b",
-      "durationSeconds": 5.142,
-      "audioSha256": "3d017e252d995e6271ad32823ba502ecb5f8a465a3197d7e5e472daf16fde4a2"
+      "audioHash": "a73ba29b1d4029c3bfd6c5d5e56d1366e99380782d8e171a9c5e6387c9decfb3",
+      "durationSeconds": 5.172,
+      "audioSha256": "5d4554f39b178a1b1c15c657a97173fe30e349be16a8a87a978241635c078171"
     },
     {
       "index": 2,
       "text": "ブラウザの排他ロックとOutboxは、それぞれ何を守りますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "9b7565ab784d2797b6eb070768cbfc874ae820e4c3cf522af9188102a7330525",
-      "durationSeconds": 4.921,
-      "audioSha256": "9a5c972453bfc5c3e2587c877e1f4ea2a827614c894d5cd7251eb3da33a3161b"
+      "audioHash": "fe4c23e61ace2ad8a2fb5824ac80d37b3409a521fa42aee16efb9a5b674f47e8",
+      "durationSeconds": 4.963,
+      "audioSha256": "976e621645ccc7c26f83aedae9f3d7e7247c269c15577aded68568b3ae821b89"
     },
     {
       "index": 3,
       "text": "少ないトークン数や音声認識の一致だけで、品質を判断できますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "26241bfea520a8734aea39afc1cf956022fa6ec1bf98bcbb3b770c83e6479227",
-      "durationSeconds": 5.686,
-      "audioSha256": "50521c5109ccd72612f316307e5bee570d68a592492b353350296473fbca5289"
+      "audioHash": "8f2c7f2027e309cf0be6dbac4de4287f05f4b8a8a49543e0a2ac64a1f3d78680",
+      "durationSeconds": 5.721,
+      "audioSha256": "5d09b17b44c5da305211026c31a434b07f59e40aff52efd9c54d81a7ff9a100a"
     }
   ]
 }

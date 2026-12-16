@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "generatedAt": "2026-12-14T10:02:54.143Z",
+  "generatedAt": "2026-12-16T04:19:50.147Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,37 +29,37 @@
       "type": "question",
       "text": "生成エージェントに触らせたくないファイルがあるとき、何をテストしますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "0a560bb39f608f2a965d5eb80071fb3933e8096bf1b5f31a3c0fe39ca25a7b3b",
-      "audioSha256": "b8b6ecbf19cc646e9df13a04e435525e308d6526a6f07b337845a822daf925e0",
-      "durationSeconds": 5.198
+      "audioHash": "eb8d0d4a4618489e16a60f147e60ae8657055453caa7c67e525534f16dadd2a6",
+      "audioSha256": "7ec0485dc05144cfb2f54c401900ad9bed72b60dafb3e4387e81c6cf2f707ef1",
+      "durationSeconds": 5.225
     },
     {
       "index": 1,
       "type": "answer",
       "text": "記事ではClaude CodeがマイグレーションのSQLを直接変更し、指示書の参照先も切れていました。私は編集の入口にHookを置いて、模擬JSONで禁止したパスが拒否されるか、通常の編集は通るかを試します。ただし記事は個人の例です。判断が必要な例外や、別の入口からの変更も見落とさないようにします。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "76110296645d6b14e222bcd227724a3c290c4d8c9515ace6a0ab1607b90e2707",
-      "audioSha256": "9b8f38b847048af51bb7b255471cec8fa797b4d5f73df73a1e2a53040deff5b5",
-      "durationSeconds": 23.927,
-      "durationStatus": "warn"
+      "audioHash": "6748bd42144f435428a65e15d6eae2b2ac2f3cc4405dfe75abe0161f77f83d03",
+      "audioSha256": "0266d727d8dcc0928e48f99629386346d75a0735a465796afedf72e4b6585de3",
+      "durationSeconds": 24.216,
+      "durationStatus": "ideal"
     },
     {
       "index": 2,
       "type": "question",
       "text": "Kinesisのキューで、受信と処理の完了をどう区別しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "a81fd7ef55851f79acf86107452acac53568e5a2e5f15485c4a94e2da0dc6d02",
-      "audioSha256": "49b541c31d00cb451248550ba1fe7ecdf7d3e8cb9211d939a5a7df8edb98c84a",
-      "durationSeconds": 4.62
+      "audioHash": "335d98c08b2b32dbd1921f74aaa261b59dec54779e3140563a55502bb8c46789",
+      "audioSha256": "736cbbf44c4564718a152bdcda96f05e33ce07ac2ff1d30cfb3496f1341b0990",
+      "durationSeconds": 4.65
     },
     {
       "index": 2,
       "type": "answer",
       "text": "記事ではオンデマンドのストリームに、開始位置をLATESTにしたキューをつなぎました。受信したJSONを処理してからReceiptHandleで応答します。可視性タイムアウトの三十秒を待っても、その一件は戻りませんでした。ただし成功時の試行なので、私は途中で落ちた場合の再配信や重複処理も別に試します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "4167f6129606a7306a9eb8b9892b9d465fc2b9a9e819ecbf7bf96d44cbe887ca",
-      "audioSha256": "96e077f839e492142c76aefe10a1570b8215dac282259b0e9d4be941d5653856",
-      "durationSeconds": 22.127,
+      "audioHash": "b7c407d61fade7298a37e639bde03048dbd551ff42c927c8f6cccb1d461cda2e",
+      "audioSha256": "762a04e75193b99a38f1d29f6afb688cf38fde16af824ce78d050d4e5d1407b9",
+      "durationSeconds": 22.152,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "間欠的に使うグラフ検索で、Graph Sessionsを選ぶ前に何を測りますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "b7fa9a2504cc1dc2de27d00e73aed0992864ae35798a1115f9baf9de160b4cdf",
-      "audioSha256": "24a4233eba6fcd6f2284d6eb1beba73fab8358fa6f9350dfdf8a5719eff155bf",
-      "durationSeconds": 6.222
+      "audioHash": "8f65f5bbcaa93543f0d7c0e5940429278a660305bc86bec2045ea8b1e66a39e7",
+      "audioSha256": "4746f2a568fe9b4f44e769c6feacc895b2dc44dd54e2ec427e5e4b13463985ba",
+      "durationSeconds": 6.217
     },
     {
       "index": 3,
       "type": "answer",
       "text": "Graph Sessionsは十五分間使わないと計算を止め、データは残します。記事では千ノードのグラフで、停止後の最初のopenCypherクエリを二回測ると、十一秒弱と七秒弱でした。ただし本番の遅延分布を示す数字ではありません。私は通常の応答と再開後の初回を分け、月の稼働時間や保存量も記録します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "e73bd9e22d059b8911b28a31957e24dba3dd5a1d30a3ed56fd52da428f7b043b",
-      "audioSha256": "13b6788ff823a57983854583ac310edbaeb0d1ceef8c00d120a24304e25d4062",
-      "durationSeconds": 24.856,
+      "audioHash": "c06b156677a4884b1324374d1d2e43d46dc3850c28e98f554afa540382fdb806",
+      "audioSha256": "e23bfb10ec87f483c54d1ce896935c2eb18c52bf8bc1cff46abe05ece7b4583d",
+      "durationSeconds": 24.738,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "Route 53のアフィニティルーティングで、代替先への切り替えをどう調べますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "e04411f8449ae14e163aa85451d186479291492e26020b78c885ce4ba612e2c9",
-      "audioSha256": "c43485d11babfaeca20b9256828c8c28da0e84571d0baaaf734b9ad8a959b136",
-      "durationSeconds": 5.909
+      "audioHash": "da159ccbb65b7ba3709eb7a455489e64f891afe09086ca49e87728cef1ab5a61",
+      "audioSha256": "546b6cfb7b413485ce25caa3b43997db1306da1c377d0019bac33bcec644077b",
+      "durationSeconds": 5.982
     },
     {
       "index": 4,
       "type": "answer",
       "text": "記事ではAZ IDごとにレコードを用意し、東京の三つのAZからVPC Resolverに問い合わせています。一つのAZの値を外すと、Zone Group、Region、Globalの順に候補を確認できました。ただしこれはDNSの結果です。私は更新後にTTLを待って、同じ端末から実際の接続先と応答時間も記録します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "36bd3d5aeada3f9ae182edd6c34c18cd8c997fa2284e9b546f0eed900684096c",
-      "audioSha256": "6afd1cd031e28a45941c27eba0683ce12de3cea511c3a3d65af3cbc6a2eda1d6",
-      "durationSeconds": 25.949,
+      "audioHash": "606028e2128b93df49b4cf764cf0ad94ee785613e9f4b453318dde8b04dd4d59",
+      "audioSha256": "18f6049832524c6d91c215e1ece499ee6d3c63f70d30a911375649c13c38df20",
+      "durationSeconds": 26.201,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "Notebookを定期ジョブにしたとき、成功画面のほかに何を確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "92e3a97cc93aa3c19ae2bab3a43a7cd6bb88b7de309dfc304a19f9a8ab5e7c36",
-      "audioSha256": "e0d1f17eb4cdf66877a87d28a351d127b384ce0041b16c88d42636e95122bc41",
-      "durationSeconds": 5.978
+      "audioHash": "582a8e9f7e5d5b6a1a884b07c0a47f4e87aaf7b2d84183ae29d1d903b3cb565d",
+      "audioSha256": "8ed09a4fbc5c0557ec64ddd3ec5045583b13905089d6fae75ebd6e0c262293a8",
+      "durationSeconds": 6.06
     },
     {
       "index": 5,
       "type": "answer",
       "text": "Oracle AIDPの記事では、手で止めたクラスタがWorkflowから起動できず、最初のRun nowが失敗しました。起動後の成功は、Delta表のDESCRIBE HISTORYで版が増えたことまで確認しています。ただし手動実行の結果です。私は時刻の基準をそろえ、定期実行の履歴と表の版を次の実行でも照合します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "f694afec3d81b656545f0072776a82a056eab4d451f9b7fcabdfc8b8758d55e3",
-      "audioSha256": "17e215d721c237fe1366055e4f7b590724ce656b4b3411cd11a9471b587e9ed5",
-      "durationSeconds": 23.472,
+      "audioHash": "8816f76c400bfe96ecd1cb5737c15a93b4804103de06ee39b47f2a0b4392d435",
+      "audioSha256": "986a9edac1929ed7ac86dc88a34b87872f231e51a5e1e3f2ba8e12551237fa75",
+      "durationSeconds": 23.876,
       "durationStatus": "warn"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "設定があることと、実際に機能したことをどう区別しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "70390251503b00aa71f4482936641722cfc0a655b24f08063626280b2dd35fe9",
-      "audioSha256": "c229d7a6f1385779a0c5481bafc4a83bbd242c2c80a44198362a8d2ea4e53d77",
-      "durationSeconds": 4.956
+      "audioHash": "9276a4537c1dc624ad3cfb1824e6e957e65f099a66833f269af98c1bf6268480",
+      "audioSha256": "d868b5b29841c825d0f9ae76f704c53bab00e14143852cdc49474c00051cc341",
+      "durationSeconds": 4.963
     },
     {
       "index": 2,
       "text": "一度の試行と、普段の運用条件をそれぞれどう記録しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "87db472c116fd02daa8eee99f22d8d0bc1bd00bb621e845afa3d7cbb257ef5ca",
-      "audioSha256": "46759bcbdba5787da650102369a05f370be689cb3ed548e95c96670016b42b2a",
-      "durationSeconds": 5.247
+      "audioHash": "73b8eebcc377cf6c414c5f6b8fccd6fafbca252d9d016f20bc31e8840391d5a7",
+      "audioSha256": "299d464f416ca66af59ef180ab4ded70731cb92cdcc4e238c4160bf66e643619",
+      "durationSeconds": 5.303
     },
     {
       "index": 3,
       "text": "キャッシュや古い表示が残るとき、どんな証拠を探しますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "af995757b1d1d47e848c644604cc44eed79f5fadb7d2bb7332f1e74a50468d20",
-      "audioSha256": "c593f65ce1e24b7157b33c58aed93fd977bb702941a1a2e6d8a8b8dcbc835f48",
-      "durationSeconds": 4.516
+      "audioHash": "68181b986ef5d93a6a81657abd3a2edc7f623392df707a82f494a10453f4f1b7",
+      "audioSha256": "c73476016b3147ba285ea8d78fc3d9dac4d135261355dcd9cf2e5cce3374d8bc",
+      "durationSeconds": 4.624
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:27.519Z"
+  "durationMeasuredAt": "2026-12-16T04:20:34.753Z"
 }

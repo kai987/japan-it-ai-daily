@@ -1,6 +1,6 @@
 {
   "date": "2026-09-07",
-  "generatedAt": "2026-12-14T10:25:33.528Z",
+  "generatedAt": "2026-12-16T04:19:50.059Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,102 +36,102 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:28:37.631Z",
+  "durationMeasuredAt": "2026-12-16T04:20:01.503Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "AI攻撃時代に、Asset Managementをどのように見直しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "e920b2b7a4cc479bf87ad8f109264ac2dc0f1d52f5952dbeeb842423fd1a8b05",
-      "durationSeconds": 5.049,
-      "audioSha256": "11b07d3dfd5c164ae1533a70babfff4b1db5cfd8fff31d0b36695e5fac3c906b"
+      "audioHash": "10fd0e3f8d969af005965e3bd019f7fbdc9f08470b19b9bc125d5bb9e47c0c6b",
+      "durationSeconds": 5.094,
+      "audioSha256": "bf1d63ccfbd447e46acf3842f92711e468d1e934465b661675fa4d3da0262698"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "重要Assetだけを守るのではなく、Asset Inventoryを継続更新し、古いIDやThird-partyまでDependencyを可視化します。EY調査では36％がVulnerability Zoneにあり、AIは見落とされた入口を高速探索できます。ただし36％は調査値なので自社にそのまま当てはめず、OwnerとSecurity Coverageを棚卸しして死角を減らします。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "cb8aaf03dcc726844e4a3f8e8740904380cfec94a2a18582574baaa329f96b35",
-      "durationSeconds": 27.152,
+      "audioHash": "bc1034ea27761241240691fb28764d356543d2ad34d0c80d13137eeae4f25e1b",
+      "durationSeconds": 27.533,
       "durationStatus": "ideal",
-      "audioSha256": "38beae0e1e027aab833d67b1a65f549f3202955ce60c78f44be214193fb3d490"
+      "audioSha256": "79bbaf4023528be9ceb5cf54dfc008f4440921dce2f36e21e1177de86f1f126a"
     },
     {
       "index": 2,
       "type": "question",
       "text": "新しいFrontier Modelを企業導入するとき、性能より先に何を確認しますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "49ff455c7b428d55d83509e3ad8fc9d0d820905c6f79e0a07a5252fe642fe5a7",
-      "durationSeconds": 6.419,
-      "audioSha256": "b3abc3961bcf871aa47f6bf4fcfee4dfd7b34bcc6b6a0d1c265781f61602c6ac"
+      "audioHash": "9a3d75a89622e77486bb4093314632455610cad3e7e57f6189b29aa5b1f3950c",
+      "durationSeconds": 6.478,
+      "audioSha256": "f62941b563936b73b4a171963c84335648d37a2bcfb1720975200023eabdcb81"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "まずData Retentionと利用条件です。Fable 5.1の記事では、Retention設定前はBedrockでModelを利用できず、EFSはCustomer-managed Encryptionなどを組み合わせています。単発実測ではLatencyが約22.6％低下しましたが一般化せず、Complianceを通した後に複数回の中央値でQualityとCostを比較します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "aada27722f468b782b16b7dc6ac2e10e074a3c0f6cc57fdbc31acb7cf930e7f4",
-      "durationSeconds": 25.65,
+      "audioHash": "da40dfe8f1098eb26cd4fe21ab25750aebdde6f0af0d9556ac0ca47e0c6467cb",
+      "durationSeconds": 25.496,
       "durationStatus": "ideal",
-      "audioSha256": "879388e488b4338589448c592a6e6c9c2a4cb2dc0d3937d0af89fff1b9ec7175"
+      "audioSha256": "e76a172c8937d719872c6bd61c300513e16552085c7dc873075a99ab096b14bc"
     },
     {
       "index": 3,
       "type": "question",
       "text": "Serverless Databaseの選定で、料金表以外に何を見ますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "bf276bb0f0c2a418ddd7b7c7c36bd3ba2a8a857f5bd5228ecb197b171932471b",
-      "durationSeconds": 4.864,
-      "audioSha256": "398d33e85a34a3f651789469df107571b47b9374aba3c45e0bf7f5bd2b25ed96"
+      "audioHash": "e619c05e3d2ef6534c921eaa0276f563ca2ee404709917bdbba88c325a075029",
+      "durationSeconds": 4.937,
+      "audioSha256": "7cdf66a9a087cd7e129115b408d0aebe3cf0dcd332ab611c8d4a7511fb927150"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "料金表より先に負荷の形を見ます。JDDでは夜間に約1800 ECS Taskが並列で、日中はRead中心でした。Aurora Serverlessを最小0.5 ACUで維持するより、Idle時にほぼゼロまで縮むAurora DSQLが適合し、特定条件でCostを約87％削減しています。同一Recordの高頻度更新が少ない点も採用条件です。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "bfb49335b8e203f92badc1f074fa38dacc071cb885cd11c0566f4f523afc8792",
-      "durationSeconds": 26.771,
+      "audioHash": "819f69b1b8b10699842d70fc866a292f27db78460bcbe7903921dae90e8a2546",
+      "durationSeconds": 26.749,
       "durationStatus": "ideal",
-      "audioSha256": "8651707c2b81aa03e0308082478dd83ac93f49b076835169f0f6568a802fa6c6"
+      "audioSha256": "a210070d3af9d9da32e98ed3b803aef013a40b8869378d0d6b01e42cf9c52d58"
     },
     {
       "index": 4,
       "type": "question",
       "text": "OpenTelemetryを採用するArchitecture上の価値は何ですか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "962dde02c97889e0f27ecb9cdb6ee70df7af51cdff7b5421302c28881f5580ef",
-      "durationSeconds": 4.826,
-      "audioSha256": "4642302f50eb2dcdd57fa845e16bd0f1dd1e046a742add9e466892962355d00b"
+      "audioHash": "eaa5556c78d9ca75f805a776d82124f3c0185d5ea3d58faf20cf56a86ea5dae6",
+      "durationSeconds": 4.833,
+      "audioSha256": "4ebed093e683f13ba800da06013614ac5b18110a0a64dfe08cff3439409ccb02"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "InstrumentationとBackendを分離できる点です。Grafana LabsはMetricsのMimir、LogsのLoki、TraceのTempoを持ちながら、Prometheus互換性とOpenTelemetryを重視しています。ApplicationをVendor固有SDKに固定せず、Metrics・Logs・Tracesを共通方式で収集すれば、Backendの併用や移行Costを抑えられます。ただし運用設計は別途必要です。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "5150332925a099795cf0ce487c40606b6fc5fd2534a243e5fc1081d58eeaf0e2",
-      "durationSeconds": 27.944,
+      "audioHash": "777484b544cd7ed634f727f895af5cd6ddc9f0b8b3fd60dc45ae875f3b7de01f",
+      "durationSeconds": 28.238,
       "durationStatus": "ideal",
-      "audioSha256": "a0f7318df00cb1cdb86da05dae52388750ee6cb4d2880f1018adad5864e64fa8"
+      "audioSha256": "b94df6afefc6945c230f0907d5f38a2617f1f0e21ca756e1d46586d8c8a57510"
     },
     {
       "index": 5,
       "type": "question",
       "text": "JavaScriptをAOTでNativeやWASM化する技術を本番採用するとき、何を確認しますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "2ce91053462a311180ab5024f8d1c454d997fe77ab58e197ccd4e798a560516c",
-      "durationSeconds": 7.662,
-      "audioSha256": "a064b61b51659b3a5b8274b08c59a62e44dc6a7d56ca516ac39e301c9e35f9b7"
+      "audioHash": "ce970cce312c4742f0c77833d44bccf7ec29125ee4bce6538b00543d31cd09f4",
+      "durationSeconds": 7.602,
+      "audioSha256": "86cdd0758278b09bc9aae9cfd534318112b5f6412067c54e525391c93560b449"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "Binary SizeやCold Startだけで決めません。PorfforはJavaScript / TypeScriptをAOTしてC経由でNativeやWASMを生成し、Project側は最大約1/50のBinary SizeやSub-1msのCold Startを示しています。ただしAlpha段階でNode Compatibilityが課題なので、実ApplicationのDependency、Debugging、Build Pipelineまで検証します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "2915e525f28d93cd76665de1b7e055da1411277910199458569e6b04fd7aa859",
-      "durationSeconds": 27.701,
+      "audioHash": "ace6a0f6217acdb2673e6a1b365bf7be161b22cbfc414e4720288e683558cde0",
+      "durationSeconds": 27.638,
       "durationStatus": "ideal",
-      "audioSha256": "34840dd59880a57076940ed32a9f61fe34404f906803c5073ddff44054be8ae3"
+      "audioSha256": "3948df1f82cbdbde10fbdabfeb5231f1e85f8044fd2cd261ccc8fd29664e63d6"
     }
   ],
   "review": [
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "AI攻撃時代にAsset Inventoryが重要になる理由は何ですか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "4b09d81dc5743b3d7dabfc1b2faa0541fefe156aeea64cd2a7a9bc7208724fe3",
-      "durationSeconds": 5.316,
-      "audioSha256": "9abdaffe6cf4a1e2b0b69e12027c04f4986a9cc9625be8aeb8f3d3eddbc11e85"
+      "audioHash": "05335623b5d0ed8f775e3cc532bf8c53ce6db1b99a1844d645388a69317b6fcd",
+      "durationSeconds": 5.381,
+      "audioSha256": "79a33eed8d24cba8eb5495697984db85f1b8ce0e5b8c69b42d2a3fb23dab34cd"
     },
     {
       "index": 2,
       "text": "Enterprise LLMの採用で、Benchmarkより前に確認すべきことは何ですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "c48c893d44f93aea5f27fcb4b08ef75e2e991c5a73a130fa65ebf19895d66fd6",
-      "durationSeconds": 6.245,
-      "audioSha256": "0f0e1092640042396b56be0cec041098dd76a4e018b3aa63b950ad5228bd3dc3"
+      "audioHash": "d193d5757769eb013fdeddddbc14a2f053652bc1b4a96f1d838a84e822e2cf0c",
+      "durationSeconds": 6.165,
+      "audioSha256": "cd336cb799eaf1e0ca117e916a941f4b07b3d7a42b5f51cc945490bd01127da4"
     },
     {
       "index": 3,
       "text": "「Serverless」という名前だけでDatabase Costを判断できないのはなぜですか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "fcc04dc827c98985e8e55ec42b925097408d835bed49fdc343205a2072dfeb19",
-      "durationSeconds": 5.421,
-      "audioSha256": "7d14bd0f3951b24bc14a738ced24c08d523519fd70cb129faf7b534ccf93a402"
+      "audioHash": "85e2e2ac2bf0134406d070137b9a7a63d203fbbbcc1a87d265d5bc077b911104",
+      "durationSeconds": 5.486,
+      "audioSha256": "1ade04143e1898ee7404cf8d532feb9885761a8de2453f066ffbd365d98d97f8"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-14T10:13:45.159Z",
+  "generatedAt": "2026-12-16T04:19:50.159Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "VS Codeの二つの設定で、改善された箇所をどう切り分けますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "3c2fcd95e510537bf73d8f69913e7b02b50b6fec74f7f89a7b7f6fd272462ff6",
-      "audioSha256": "6a4772adff016bf0923cdfc4d58863c349ce6f3232761d867440ca63f42405a9",
-      "durationSeconds": 5.281
+      "audioHash": "b38b25e5fe7d62215ba075cddecf5a1378c7186bf898aedc022cbcb8768a1c41",
+      "audioSha256": "d438d2fb0f1ef6feb6d294972028d0f87de9b2209dd33e47116c62a37c9191cf",
+      "durationSeconds": 5.303
     },
     {
       "index": 1,
       "type": "answer",
       "text": "まず、テキストメイトの色付けと、画面を描く処理を分けます。ウェブアセンブリ版の色付けはウィンドウを開き直して、ファイル全体の処理が終わるまでを測ります。GPU描画は長い行や細かい表示を重ねた画面のスクロールを比べます。ただし、記事の数値は公式の環境のものなので、自分の機種でも測り直します。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "5051d88466f734d819b5965773f4c75a48c6c16d32775f82410967f84edf71c2",
-      "audioSha256": "8c7b53e91ea8459ffa7dd4877f546fe158d421213de410d209ae483092abe3d4",
-      "durationSeconds": 23.464,
+      "audioHash": "cd93b1fdbffba2955674b7ed31387dac4b526d6179f5f7bb6166bc2b23bfdd5c",
+      "audioSha256": "c5ee697d5fe145cbc8bec115d003e2a442e82f73f27fa83be29c7c5db773481e",
+      "durationSeconds": 23.562,
       "durationStatus": "warn"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "ポストグレスのプロキシで、読み取りをレプリカに回すときは何を確かめますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "eb5c2da4dcd7c16c80903dfbfefe8063aed4a35733c7828783a47781ab654d85",
-      "audioSha256": "61fdf328a7dc579a57249e92981cf8eba62a9b7676d8e162c27a154c5fa97668",
-      "durationSeconds": 6.129
+      "audioHash": "177d93972aefa3705c6ff2531972635223ab88d5f7f2542e52b6f5faed6b99e5",
+      "audioSha256": "f154e82d796cd4feb156fa22d3f1af2c77ba927a03816e3313906a2c305d33d6",
+      "durationSeconds": 6.217
     },
     {
       "index": 2,
       "type": "answer",
       "text": "接続プールの上限と、どのトランザクションがレプリカへ行くかを見ます。記事のPGプロキシでは、動的ルーティングを接続ごとに有効にし、レプリカの接続を取れないときはプライマリへ戻します。ただし、更新した内容をすぐ読みたい場合は、レプリカの反映が遅れることがあるので、その接続では読み取りを振り分けません。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "8828b1a277b0274a900da07cb3a9d965b2046600865c08dd9e0d6d97290419e1",
-      "audioSha256": "dd05740d45500cdd0ae3a4515b95316e8aaab08b32d2c485362d465c1ea013b8",
-      "durationSeconds": 23.219,
+      "audioHash": "8a7d91f65df30bc6e89ceff29289771dbb7ea8c8e62e2b1954860e4d005bf2d7",
+      "audioSha256": "f74f323c7c083691e9e2bb0bcddfee4de64fb108725058d611cb159d1b2a65a5",
+      "durationSeconds": 23.406,
       "durationStatus": "warn"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "日次と月次のバックアップが同じ時刻に走ると、復旧ポイントはどうなりますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "e395d1b9ebb376863835041ca271888f537b533291f4a446add89d8e4db9fa0d",
-      "audioSha256": "b3b20dc003eb39c4630e89f4b7c09c5ed1abecff892da836d7dc8b730d2dca8f",
-      "durationSeconds": 6.278
+      "audioHash": "201d1e548ab1650d66187a54a9873418fe982c076d794bdc3e92bb0a23d6585d",
+      "audioSha256": "738b4f8c685926d3a20c2be421020296a5c725fc237e9307474e8f3ce14ddc72",
+      "durationSeconds": 6.322
     },
     {
       "index": 3,
       "type": "answer",
       "text": "記事では、東京のイービーエスを同じ保存先にバックアップし、保持期間を一日と二日に分けています。一つのプランで時刻が重なると、長く残すほうだけが作られました。別のプランでは二つとも成功しました。ただし、コピーを使わない例なので、別の保存先へ送る運用では同じ条件で検証します。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "eed4fc9dbdd0f53c063a53f2f1267e6261c816990ecb8e0907d43a1f879d3eaa",
-      "audioSha256": "a6eb8e1b17700cec8330655284f64b876556c3a25a0ab6747b40e8d39b459e69",
-      "durationSeconds": 22.695,
+      "audioHash": "f1fe0f5a3e69425d68b141271d5648af7464001462f2ffbdf36140787122b1e5",
+      "audioSha256": "acfd8d99da799828c653ba2bb4c41f75d4f3b92806628818bd055c225bdaa3d2",
+      "durationSeconds": 22.857,
       "durationStatus": "warn"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "AIに社内の申請を見てもらう前に、どんな入力確認を入れますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "dc77478d044f975f55756f3777d9e43b2bc7ce0cc8ce5b1dd49118cc0741e138",
-      "audioSha256": "895531a72957b29985b0421e810ee6e72ddb9d2de74a469a19d5c4f0102177c5",
-      "durationSeconds": 5.363
+      "audioHash": "dfde626b2641b0fff51b5fa614c9db3c6a558290ee2d71ac9c2b43ea708ee62e",
+      "audioSha256": "0a0b8e25523abb2f7ad575836fb8670231a976f656000dd7dc7fb8c6c2b66fef",
+      "durationSeconds": 5.434
     },
     {
       "index": 4,
       "type": "answer",
       "text": "まず、申請が重複していないか、資料を読む権限があるかを確認します。この記事のフローでは、原本の更新時刻と同期の完了時刻を比べ、参照用の資料が古ければそこで止めます。読めない資料も、存在しない資料とは分けます。ただし、デビンの出力は下書きなので、返却する文面は担当者が根拠を確認して確定します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "3b95d8ecc71b2b5306c2aae4198c67d5ac2eaa67583d792ea2eabd0b4c747f01",
-      "audioSha256": "9b686525be29ec7845dfebc5b876c7edfaef6fd3a1effc9745d05ab86704c534",
-      "durationSeconds": 25.576,
+      "audioHash": "6ebea5ed1a5df7c27b36f86ff01dbb550f1393684a71cc7bf8b3949fc05a92b0",
+      "audioSha256": "6dd5377ea329f70f41f2934cd48df2b1d1602b9d034635a135f2f834abdde9f1",
+      "durationSeconds": 25.417,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "会話の後に条件付きで通知する処理は、どのようにテストしますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "7c933c500472c6e7a28db60582eaffd91b1c4c04c600da082218eb1552964cc7",
-      "audioSha256": "96e98fdbf90e8de09ad7cae36c4b1adbcefd31b713e6f8aa2a00c17640b8e06c",
-      "durationSeconds": 5.061
+      "audioHash": "5793a3a65b22a35d43dd4dc52489249793b8b1575b699eda3d63cd57a94d7741",
+      "audioSha256": "cedd06e18ced6578efb911337f1e3c2dc72f377b0ec178079302a7a9b64a5414",
+      "durationSeconds": 5.198
     },
     {
       "index": 5,
       "type": "answer",
       "text": "会話が終わったら、折り返しが必要かを先に判定します。会話の識別子や時間帯は変数に入れて、後ろのステップへ渡します。テストでは判定を実際に動かしても、外部へのリクエストはモックにして、希望がないときに進まないことも確かめます。ただし、記事は短いチャットの事例なので、通話の処理時間は別に測ります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "deb7c908d9cdfe1efb27c3ddced29b39fa114b1ccdf1680068b0f143a6048813",
-      "audioSha256": "fa09f85cfb9534f272495666d42821f1057b2f489934f63dd59b8e0e893c5ed3",
-      "durationSeconds": 24.24,
+      "audioHash": "4259105755f1d472bdd7262603e1da0ee4086d43b5b09af2c8d83a55291234ac",
+      "audioSha256": "3cc96cf2bc646031229a1258707d9bbaf75b34cfd9e96a94e021a5abc7a748af",
+      "durationSeconds": 24.425,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "画面が重い原因を探すとき、どんな二つの指標を分けますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "ef0c2879dc38077a53162178eeb0fac4e990f0b1b2a528c0e4ceedae0107ef7a",
-      "audioSha256": "cd47b621d1291ecd89c505f1035ad10f5a1fec4f5e4eb004f960ff520a44d74a",
-      "durationSeconds": 4.887
+      "audioHash": "b1689e8d06b51fd93b0a688e4010f9eded756a48dc0f8bba540a5c1e9270bb6a",
+      "audioSha256": "5881038ee9b884ece44e4099b5c6b86008fcd7dacf6646e9a80cf3cf5927a230",
+      "durationSeconds": 4.78
     },
     {
       "index": 2,
       "text": "同じ対象の処理をまとめたとき、何を数え直しますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "ca1419e275ecff9234419e7662dd6ea02e911d9eee75b09535608ff6c76c4126",
-      "audioSha256": "dcbaadc48a9ae46ead1075826bc7e1c7c833b547354d076cbee03930533c2b15",
-      "durationSeconds": 4.678
+      "audioHash": "cfd5250f865124ca9ac198c12216b2f9bc35935afab0b4db890edcb03e193d60",
+      "audioSha256": "00407a50c238bfce05d7124d7c712ad16e975b20a33d41e77abf9f500198aed8",
+      "durationSeconds": 4.807
     },
     {
       "index": 3,
       "text": "AIの処理を公開する前後で、何を確かめますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "1a5d3290bb6eebe0ae9e7015bb601791d3e3e6058b69fd71a36b96d7656d687f",
-      "audioSha256": "5bc69fc395232ee2d79ebce8359ec5c0e40fa504482df89774047a6f85765b7c",
-      "durationSeconds": 4.422
+      "audioHash": "5c1285617410031205c57e0d615e9815b8ddd78b4c89784e2064104c15641438",
+      "audioSha256": "a49253297b084074267a9a2f32480dda4087ddda380b712b22d680354846daae",
+      "durationSeconds": 4.415
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:33.425Z"
+  "durationMeasuredAt": "2026-12-16T04:20:39.132Z"
 }

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "generatedAt": "2026-12-14T10:05:10.334Z",
+  "generatedAt": "2026-12-16T04:19:50.150Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -29,18 +29,18 @@
       "type": "question",
       "text": "GoのCIを速くするなら、テストを分割する前にどこを見ますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "0c791e00becb7cba27d247243a6f2aa1c3dbdfcf97db3ae54ffc9569599620ee",
-      "audioSha256": "de6ee59b4c741c6ca9ec7020a80b1a9dfe76aeb5ee1c43c381aa043635aace26",
-      "durationSeconds": 5.154
+      "audioHash": "bf8a5a6260f34ea3cc4ea56352abb7cf92222576d94fdc33db85c1d4cfe39903",
+      "audioSha256": "f5b290ec7d44869f7be159401702d5ee123788f0b38c6bf44ece4367fb0568b8",
+      "durationSeconds": 5.225
     },
     {
       "index": 1,
       "type": "answer",
       "text": "実行の前に何をしているかを測ります。記事ではgotesplitの候補収集が各ジョブでコンパイルをしていたので、ASTで集める方式を試しています。さらに、DBを複数用意して、-pでパッケージを並列にしました。ただし、flextimeの時刻を共有する同じパッケージ内では並列化が失敗しました。テストの件数を保ち、時間と費用も比べます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "8aeb657e45e6ff54f507e3f871ea1723cf2eea3606cfb91622197fed8ee685d5",
-      "audioSha256": "75e550b1c0ffa4643fe4814184ddee57726f9effc757a10e8d51e8813697c93d",
-      "durationSeconds": 26.667,
+      "audioHash": "c9eda8e76e062978f95f7ab177220abc8a88a13b22cbf7d29821598a9240de2a",
+      "audioSha256": "36fc6bb892b355b404e970b1cbccd4409f3d69b865e863553e7737397249b233",
+      "durationSeconds": 26.593,
       "durationStatus": "ideal"
     },
     {
@@ -48,18 +48,18 @@
       "type": "question",
       "text": "ユーザーの変更と定期ジョブの書き込みが重なるとき、どんな設計にしますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "d090533548447137e42adc77e23a65ba27290f4439c2b9e58ecd00263884c62a",
-      "audioSha256": "947f17a14881b1584225d2221cb158289d8bec099f5a626bfd947684424b3d81",
-      "durationSeconds": 6.106
+      "audioHash": "3abbeffdcd3bc3cca0bcd02626153ff2447ca37225e486ff5acdd82104e51cdb",
+      "audioSha256": "397726db8e251ea77ca242ea5196882aa86428905138c9cdd82a57fe1bf760e3",
+      "durationSeconds": 6.06
     },
     {
       "index": 2,
       "type": "answer",
       "text": "CronJobは期限切れを見つけた時点のversionを覚えて、KVStoreの書き込み条件にします。ユーザーが先に変更していたら書き換えずに、次の実行で見直します。成功した更新だけをRealtimeで通知します。ただし、記事ではCDK Blocksのローカル実行にAWSと同じリトライはありません。競合と再試行は実際のsandboxでも確かめます。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "b8906840e57e15858c7c92da235bdb09c6cc8a68eb257c7f20efa454294dca61",
-      "audioSha256": "0b6719309bd19ae31016aec658f73f23a774ecadb8220d3bb455a1f3c65769ff",
-      "durationSeconds": 26.521,
+      "audioHash": "ac91847179049bbdeccbc3027901461744cdb74e54247b9786c489c54b38c71d",
+      "audioSha256": "3235b3f3222a8106e2a14a630ab354c2149374898e809f50a88fbecad435d680",
+      "durationSeconds": 26.201,
       "durationStatus": "ideal"
     },
     {
@@ -67,18 +67,18 @@
       "type": "question",
       "text": "ストレージの副リージョンから読み取れたら、復旧できると判断しますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "a5ecfdb8f4d1df5bf5b95a6ecf24c733b706014ab7aab90f9589cf415f20d5ac",
-      "audioSha256": "9c5986e04282799b1e4b9e841877bcacd56e2dccc25ea20a31c15ea14c73b732",
-      "durationSeconds": 5.073
+      "audioHash": "5b4f0f9f8b139b5fcd41bc6c07bcbc7ef12bced52d845239beb2a9ab65fe7bc4",
+      "audioSha256": "056e69ad34218e6494c3b6ff4397990923459b64d0dbc0215f71d0cd46d6ffde",
+      "durationSeconds": 5.146
     },
     {
       "index": 3,
       "type": "answer",
       "text": "読み取れたら、次にアプリが副エンドポイントを使えるかを確認します。記事のRA-GRSでは書き込みの12秒後に読めましたが、セカンダリへの書き込みは403でした。LastSyncTimeも確認して、どこまでのデータが確実にあるかを見ます。ただし、この記事はフェールオーバーを試していません。業務のRTOとRPOに合うかは切り替えを練習して測ります。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "c375bf27f0a8559905bb929efb741383bca5d52a7ec07d8f82b248c7ce6885e2",
-      "audioSha256": "a6987c5fe8ed1ca3d9320b347469855357c9c46051ba32ace74dcebbbd5a97a9",
-      "durationSeconds": 26.126,
+      "audioHash": "b144966b6602c7d41665969651bd659cd149aa997a4e962db46757cee6b36773",
+      "audioSha256": "8f9bba60bb041c68d8483c2920435bf1313ad124fd81c91b770bf680e1ac1b08",
+      "durationSeconds": 26.41,
       "durationStatus": "ideal"
     },
     {
@@ -86,18 +86,18 @@
       "type": "question",
       "text": "閲覧者と管理者のグループに同時に入る利用者の権限を、どう確認しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "8998954640ffdbd33ca6bdad69b092e915bf6cbe97c0b16232a203f123760421",
-      "audioSha256": "b3450b60d7fa3ca97a073930cb38d11131bcfd147e1125b096a4c3d63c56150f",
-      "durationSeconds": 5.976
+      "audioHash": "8d943e21be4451b1d47abc04e92e2594bf13b7bd76d490aa24a05a6589639339",
+      "audioSha256": "c8973f667fc570284e2e2687c513558cfe8cb969a8758d58fc1bbddd00d79a2d",
+      "durationSeconds": 5.904
     },
     {
       "index": 4,
       "type": "answer",
       "text": "IAM Identity Centerで両方に属する検証用ユーザーを作り、優先順位を入れ替えます。記事のDevOps Agentでは上にある有効なロール一つが使われ、viewerが上だとUpdateAssetは拒否されました。SearchAssetsの403も画面だけでは見えないことがあります。ただし、この設定が効くのはIdentity Centerでのログインです。別の入口は分けて試します。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "b350aa84886eea1152b881319fd99ee8ec8c2ba469b493d5030e8d04f5a3eb2f",
-      "audioSha256": "4d47c4bae7b7e9faf211a01af78f36a43d30c9eba48176b7423ae120a96c85b7",
-      "durationSeconds": 26.98,
+      "audioHash": "b1c201622831e60b5459349c21d7bf4fc4d87f022b8a6e9f173b5b00d571a8df",
+      "audioSha256": "f06f678a57151ace2f18cce945cc162b23f50d0f3af46b089c80326951230469",
+      "durationSeconds": 26.802,
       "durationStatus": "ideal"
     },
     {
@@ -105,18 +105,18 @@
       "type": "question",
       "text": "iOS用の確認が必要なPRで、クラウドの仮想端末と実機をどう使い分けますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "9d41dd415b9dec4fce769e7dd217d316db3946b43a8268dad3f618c419b2f0eb",
-      "audioSha256": "7998ea41d92bdaaec8ccb1e0513c56ff60dff298a3c3944b70ab1e79d2ea38b1",
-      "durationSeconds": 7.325
+      "audioHash": "70dbe01fbfacb9ca7ba2bfc62f58055061f848e57d4b7d828a798f1fb3d0eaee",
+      "audioSha256": "3d6d711a28f4ff682b83c01bf4526cd1f01dff7b7118367526f131147a10c765",
+      "durationSeconds": 7.367
     },
     {
       "index": 5,
       "type": "answer",
       "text": "画面を早く確認したいPRでは、Device FarmのiPhone 16シミュレーターを使う案があります。アプリのビルドはXcodeで別に行い、Appiumならmacos_tahoeとheadlessの指定を確認します。ただし、記事の約30秒と約80秒はOSの違う端末で測った手動操作の値です。自動テストの所要時間と、機種固有の動作は自分の条件で測ります。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "c50d65fb8118445d9e8ba0f5682f84c81b9099f5c8dbbe59b42e493b621f1d18",
-      "audioSha256": "13bd6bc164d14cbd89a4f8b595e2b77f171406a62663e56933aa73e92f83ab18",
-      "durationSeconds": 27.891,
+      "audioHash": "eaecb78d2dceff9b6e91c757cd1469b42644dac779567062a98b3ee6d8db66a3",
+      "audioSha256": "6e9a32d53c46635e191c54e43c9a1a5de6cfc6d70ea4c95d40bbc89fa4e60852",
+      "durationSeconds": 27.82,
       "durationStatus": "ideal"
     }
   ],
@@ -125,25 +125,25 @@
       "index": 1,
       "text": "GoのCIとモバイルの試験では、準備時間と実行時間をどう区別しますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "f378e046bec9fc2325d944c1d02f92ea64029e442a27ab86dd20d0845a12de69",
-      "audioSha256": "ec51caf5b323f951cc457d23df9226fe75b4e9fe36dcd7cef0d2582145e8c852",
-      "durationSeconds": 5.99
+      "audioHash": "97168d8a57e39a2dd6b26db76c963335651074f325e58248f1d1f7e65989b8e5",
+      "audioSha256": "c7d555070d3319db98528f72f5fbce0bb76623f0bcf533f2646d38b251418abf",
+      "durationSeconds": 5.93
     },
     {
       "index": 2,
       "text": "画面が変わったとき、バックエンドではどんな証拠を取りますか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "bfc8f44f4fc8df0299bffe28f0d98ee361ace4246f761f56c2eac6cdbe3b8927",
-      "audioSha256": "a951af7edc870691ac15b840949eae942312f6270e76d002e67a4fcf6c8db064",
-      "durationSeconds": 4.573
+      "audioHash": "01c3daf46c742d8660990e2d4bda6ff38843c95e24218b13d114cdd566e7e4f4",
+      "audioSha256": "431a8996ec233c451bfa7b7ab69816d506bc61bf2ee3e10472aa8fcbfdeac3af",
+      "durationSeconds": 4.598
     },
     {
       "index": 3,
       "text": "役割変更後に検索結果が空になったら、まず何を見ますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "5cd05ef9787077d052767eb4623a2f10434f9b6083efb422d66f67524d7b5c59",
-      "audioSha256": "f9723fd2d86ff3cc3db5deb642d6b34d751c08ebbaef1c5f12b4e08f9f3dea30",
-      "durationSeconds": 5.326
+      "audioHash": "88003b230813ecfd7bc46c2ef53a6621a112e6073114466519257d23a37fcc5b",
+      "audioSha256": "19bb6b71582f0e8f0eba4afbfa832d8e93c9c0a5e688c01dd85b8639bf0fcf36",
+      "durationSeconds": 5.225
     }
   ],
   "durationPolicy": {
@@ -159,5 +159,5 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:28.844Z"
+  "durationMeasuredAt": "2026-12-16T04:20:35.589Z"
 }

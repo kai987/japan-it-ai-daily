@@ -1,6 +1,6 @@
 {
   "date": "2026-10-23",
-  "generatedAt": "2026-12-14T09:21:19.359Z",
+  "generatedAt": "2026-12-16T04:19:50.105Z",
   "audioCache": {
     "version": 1,
     "algorithm": "sha256"
@@ -36,44 +36,44 @@
     ],
     "maxStoredDriftSeconds": 0.08
   },
-  "durationMeasuredAt": "2026-12-14T10:29:05.079Z",
+  "durationMeasuredAt": "2026-12-16T04:20:18.676Z",
   "interview": [
     {
       "index": 1,
       "type": "question",
       "text": "大きなリポジトリでAIエージェントの並列開発を支えるには、何を設計しますか。",
       "audio": "interview-question-01.mp3",
-      "audioHash": "5e135469bd26d7220e3b62452b8c23c441fd0be39a2512575f59365aabf95fde",
-      "durationSeconds": 6.686,
-      "audioSha256": "a5184e0fd1af923624df87bd6f171ef3f522241824e460c07365b65edcf26b16"
+      "audioHash": "29e94a8f2c522aa3b9d7deadae0cbd5fb8bd34d626635dd7f1c143a1370c7a29",
+      "durationSeconds": 6.792,
+      "audioSha256": "b7fb2babf527e73a89cd2edc68a40ecdd1b91eca63fa2c0eacadb5ba723d48b1"
     },
     {
       "index": 1,
       "type": "answer",
       "text": "大きなコードベースでは、並列開発を支える実行環境も設計します。haroはTemporalで処理の流れを管理し、EKS上の環境を専用コントローラーで運用しています。社内MCPは利用者のアカウントで接続します。ただしPR作成割合は普及の指標であり、品質向上の証明とは分けて考えます。",
       "audio": "interview-answer-01.mp3",
-      "audioHash": "3f3a612af4d0d4769e19f8a8dcb1b031ef7581a0188329518bb02bc96c981a9c",
-      "durationSeconds": 23.161,
+      "audioHash": "fd9a00ab57572fca88bdc796b584e62e77398ac58eaf84651e12276a7444c15f",
+      "durationSeconds": 23.354,
       "durationStatus": "warn",
-      "audioSha256": "1f2084b0fb2567eb6a036f892f2300450a199014c38c602180c5e2ed40730ab9"
+      "audioSha256": "3bb976697bf1aa7e19d5c925bc304e4cb6dcc9e819a6b1785eac1f5e891fc963"
     },
     {
       "index": 2,
       "type": "question",
       "text": "日本語のRAG回答に評価機構を導入するとき、何を確かめますか。",
       "audio": "interview-question-02.mp3",
-      "audioHash": "186e1ba0f592e1669b21b782404794abc5dab762a9c3155e05b2a8f1198dafd1",
-      "durationSeconds": 5.49,
-      "audioSha256": "bcd6ea0e7c33646d7622fd67a4a0987985a44e529c11508e572bbd9ed213c7c8"
+      "audioHash": "732bca74b1d5726281cdb7aaaaf4f881a7bf8eee690bf98f26c6d750f20933a8",
+      "durationSeconds": 5.355,
+      "audioSha256": "26ce9bfec7ba9b976c922e4bfcf9513f977502d42d642a3b551a59255fa439f1"
     },
     {
       "index": 2,
       "type": "answer",
       "text": "回答の根拠と質問への関連性を別々に確かめます。記事では両方のしきい値を0.7にそろえ、ClassicとStandardを同じ四つの回答で比較しました。ただし少数例の結果なので、日本語対応だけで正確さを保証せず、誤った金額や答えていない回答も評価します。更新後もStandardの設定が残っているか確認します。",
       "audio": "interview-answer-02.mp3",
-      "audioHash": "2d09c435f2bbf3b56f68e5eaf7036f4bb5eb6b2fe31a740d79e58c7c9d05b9cb",
-      "audioSha256": "116bec34a1707b768d4028658ad2caa194ad08109c4b033e1c7f6c639436894a",
-      "durationSeconds": 25.645,
+      "audioHash": "1367571e5340ec81cf4705bece6a6041f5965660096127001ca9acffc3c53b1c",
+      "audioSha256": "cfa2ce6382204fdb7a000e49bd7a538577a85c9386623323e119c2c9672b2af9",
+      "durationSeconds": 25.705,
       "durationStatus": "ideal"
     },
     {
@@ -81,18 +81,18 @@
       "type": "question",
       "text": "Reactの変更がビルド結果へ反映されない場合、どう調べますか。",
       "audio": "interview-question-03.mp3",
-      "audioHash": "febdc617c06b2d557dda2eb8bf8525ee51a7eaef9189d2543efc2b411fecd953",
-      "durationSeconds": 5.038,
-      "audioSha256": "17bbcb4044de87c6a0b927761bbc0d43152ef6bd6aff9c09482f256246618286"
+      "audioHash": "dd8e36fa84f029b44789776b1c012d90e7a48b06656f2c9f327cc9c9cfdfc17f",
+      "durationSeconds": 5.12,
+      "audioSha256": "baaaacf7113fe9847db2957e62cb6103d965e74128a7db1b576552869dcb7dee"
     },
     {
       "index": 3,
       "type": "answer",
       "text": "まず、変更したファイルが実際に読み込まれているかを調べます。記事ではtscの出力した古いJavaScriptが、ViteでTSXより先に選ばれていました。noEmitの指定と同名ファイルを確認し、不要な生成物だけを片付けます。ビルド成功だけでは反映された保証になりません。最後に、期待した文字列が成果物に入ったことまで確かめます。",
       "audio": "interview-answer-03.mp3",
-      "audioHash": "bc10dec904403c8c96fb898bff2c77744a0553b330e2838f293b7024908a0d95",
-      "audioSha256": "f22d3e3770745bec61197fef88b5dea415ce4b15c3db16c6e2737e52c3c5cd40",
-      "durationSeconds": 26.351,
+      "audioHash": "daf9c2b52c0a44e5336d1ccbbca63351fc738537ead3baa9f7e656495f3bb1e9",
+      "audioSha256": "c4f9153e6c3f7e19484021924e751c977bc6aa31ac94adea53cebc8db1d52059",
+      "durationSeconds": 26.253,
       "durationStatus": "ideal"
     },
     {
@@ -100,37 +100,37 @@
       "type": "question",
       "text": "アニメーションに外部データを結び付けるとき、どこを検証しますか。",
       "audio": "interview-question-04.mp3",
-      "audioHash": "c4e7e71a0acd5c94deff338dcc939331c20b079ba777b1352a16563bf69c5760",
-      "durationSeconds": 5.003,
-      "audioSha256": "99ce30220aafd15c51eecbab18ea80c882cfc0328026510fa72ba8b966687f74"
+      "audioHash": "88c406f6b7bd4272544cdd7dadd376ccb03bb342d8ab86acbb8a9861db55bc64",
+      "durationSeconds": 5.068,
+      "audioSha256": "7533a1ba9c1c2c0a1c1ebe536b0c4d8e4b3bddaeb34c082e65cc827b2e37b148"
     },
     {
       "index": 4,
       "type": "answer",
       "text": "値の型だけでなく、変換と描画結果も確認します。RiveではViewModelを定義し、rangeMapperでHPの0から100を拡大率の0から1へ変換しています。ただしファイルが作れても、別の値で正しく描けるとは限りません。文字の差し替えには、フォントへ残す文字の確認も必要です。",
       "audio": "interview-answer-04.mp3",
-      "audioHash": "9bfa8104febfb6981c79cf049255d1ec73a60538260825fd840e847c4292b6a7",
-      "durationSeconds": 22.783,
+      "audioHash": "91dc1d03b8ecd7cd02c953aefd4d19367be16771bb711c28bbcdc96bfdb4cc5e",
+      "durationSeconds": 22.648,
       "durationStatus": "warn",
-      "audioSha256": "49dfb6ac3c3207cfef460ef461f8ea9f9c7dc99bba5fc006900b272fafd78d86"
+      "audioSha256": "1478da59113bef0fcd3db06d31ef3693f909af407cf54ebfcf04cd24bee569e2"
     },
     {
       "index": 5,
       "type": "question",
       "text": "AIが書いたテストが通った後、検出力をどう確かめますか。",
       "audio": "interview-question-05.mp3",
-      "audioHash": "39cd90912e629e2557b5124bb4149d6f1692b0d3c19f507f56507240ce81f0bf",
-      "durationSeconds": 4.979,
-      "audioSha256": "be200914e3b787c61fed116fce15e4ba452ad659f3c1180beaeb2ae94f08ae81"
+      "audioHash": "f81c525802257106ec982e70902f4c840004c21d08c1a8520ae0bb62abc88ef9",
+      "durationSeconds": 5.042,
+      "audioSha256": "204d525d9cf5bcae2cc6f003d5ccf4d5145877f3e40c0e1fb39d255c2da93458"
     },
     {
       "index": 5,
       "type": "answer",
       "text": "意図的に小さな変更を入れ、テストが気付くかを見ます。MutantKitではselectCoveringTestsを有効にし、実行したのに検出しなかった結果と、実行していないnoCoverageを分けます。ただし等価な変更はテストを増やしても検出できません。仕様に必要な振る舞いから追加を判断します。実行上限50件の結果を、全体の品質保証とは区別します。",
       "audio": "interview-answer-05.mp3",
-      "audioHash": "bbcf5cd32faf2ba2a499675afd38fed1b6e30a294b18b8df456dd44e791264f2",
-      "audioSha256": "f28120b16e4db1382d2fbe51966eefa2de4eb0ee2b28d104393b741c1df81199",
-      "durationSeconds": 26.712,
+      "audioHash": "e81ef72f91dc121e8c61aad5d88120ef979b410307068772e8ef423febd5713b",
+      "audioSha256": "35a33286035f3479f4214fe603d5d4019d223b6a51280b67b372b82cbe6275c8",
+      "durationSeconds": 27.115,
       "durationStatus": "ideal"
     }
   ],
@@ -139,25 +139,25 @@
       "index": 1,
       "text": "PR作成割合やgreenなテストだけで品質向上を判断できますか。",
       "audio": "review-question-01.mp3",
-      "audioHash": "e9c5ff96f17f73a7ad9dc3bfc6e9aed525dac9c4f90e86f5e51360ee34a005fc",
-      "durationSeconds": 5.595,
-      "audioSha256": "1b8930405d053b43574f91b80a47d862a12d530dee79a8eb8e20a73a7928cb0b"
+      "audioHash": "edf2f19f31ab2bd7081b917aca416f4f21601344b7195cbb274d2ce773ef5c73",
+      "durationSeconds": 5.642,
+      "audioSha256": "7d1d323b5e59789b2bb87a93f85e8b885a0d32b299c65730c60b1d3b818505f0"
     },
     {
       "index": 2,
       "text": "複数ターンの回答評価で、過去の会話をそのまま根拠にしてよいですか。",
       "audio": "review-question-02.mp3",
-      "audioHash": "9009e809e9be0faec7e71d593499fabfcba13b047de0d7e1f5591b1502e3d28f",
-      "durationSeconds": 5.502,
-      "audioSha256": "21ed3d6d49f00cbb4b8da68621bd3cf180df127833fa22b6b5ec19e0b5cc6f55"
+      "audioHash": "2d199fbaf7c9ac9e0b63f19151bbae6ef0ede22e43d02afc628a3c17b371dc9a",
+      "durationSeconds": 5.564,
+      "audioSha256": "b17179117be0b7664972155da5f6a1b81a7968c8477c062396ccaf8cf2916398"
     },
     {
       "index": 3,
       "text": "作成した成果物に意図した変更が入ったことを、どう確かめますか。",
       "audio": "review-question-03.mp3",
-      "audioHash": "bc07c9469dfa3b925b791b5a7a3b0cdf5f2f179abaf9be9e68dd5eea7b4a707f",
-      "durationSeconds": 5.456,
-      "audioSha256": "67357bbc6100ccb5cff62af88d0a0692ec89ca8abb9885881c51d624a0cbf129"
+      "audioHash": "0cfdb670ba4a649373161953f7833943840b2eff49e464798fa07e3ee1b80019",
+      "durationSeconds": 5.486,
+      "audioSha256": "9422355aefda500c73f203334f52533f51259c4bff8aa7fb686a9bec800ae4f7"
     }
   ]
 }
