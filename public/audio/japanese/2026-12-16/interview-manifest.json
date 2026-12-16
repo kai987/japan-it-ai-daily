@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T01:07:08.911Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "腕に付けるセンサーの認識精度が高かったら、そのまま別の利用者にも展開できますか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "e95c351349898de1746f5225b4ed735e7a6c431fdb12f452b6161675082a8518",
+      "audioSha256": "f77670a21cacd4237b7541065e6772a55eb06e1fcec1222be8ee650d54376fba",
+      "durationSeconds": 6.687
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、誰のデータで精度を測ったかを確認します。記事では M5StickS3 を使い、7 種目のお手本 20 本から毎回 1 本を抜いて判定し、19 本が正解でした。ただし、お手本は著者本人の動きだけです。装着の向きでも誤判定が起きているので、別の利用者に展開する前に、向きを固定した上で本人のお手本を集め、精度を測り直します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "60a8593cba5978256d3830297cbc31fd11ad07ff1737908082b04e0e13dd3ad3",
+      "audioSha256": "cf81355fabe0765361694e5329de10cf546698e5dd0b06b7a419c3d1682d759f",
+      "durationSeconds": 26.201,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "Crashlytics の監視を自動化するなら、異常の判定から修正まで全部 AI に任せますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "714d3b6b4ace50f628d43edfa347399612ff438d7345ce7661de15cd565e1a6c",
+      "audioSha256": "1d77ee7f68e0ab7970d2643d94185016e0bfc23fb9ad17f482247855a625e0c0",
+      "durationSeconds": 7.262
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "異常の判定と修正の判断は分けます。カウシェでは BigQuery と shell で判定し、半年間に Velocity Alert が通知した 10 件をすべて検知しています。ただし、自前のチェックには誤検知もあります。Claude Code のスキルは人が起動し、修正を頼んだときだけ 修正用のドラフト PR を作ります。マージするかどうかも人が判断します。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "3c1abaf20c6bcf3004e03447d79e1a602e8eb396ae6b0a60a1cd0ded8c49b7dd",
+      "audioSha256": "18c25f5487928a2fa0cf7995c1fd78bccab179537c89beb243c45adafab3dc07",
+      "durationSeconds": 24.32,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "CloudFormation のデプロイが成功したのに、削除したはずのバケットが残っていたら、何を調べますか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "3a71fe1b48791e2e164f74b806885798a31613342b65550b11b56d1cbb49962f",
+      "audioSha256": "78d63ff652aeb55011e061e96de16823b697095eb48d10eee0af213b2627e0fe",
+      "durationSeconds": 7.549
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "まず StackStatusReason とスタックイベントを見ます。記事では、空でない S3 バケットの削除が3回失敗しても、更新は UPDATE_COMPLETE で、終了コードは0でした。ただし、残ったバケットはもう管理対象外なので、同じテンプレートを再デプロイしても削除は再試行されません。削除する場合は、S3 のコンソールか API で直接行います。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "a6ec49db1ec58db0bb23a008a981960cc31a23c074ce5a2cec4d2c0398a71fd7",
+      "audioSha256": "95c5066f66a1861f1b72a196aa1a42119fcbc328e3ac7020d447f5b287698a04",
+      "durationSeconds": 26.175,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "データコントラクトを変更したとき、CI が通れば分析用テーブルに反映しても大丈夫ですか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "8826c2b9febaa2754850442db94f0b75bfee57737c0b294e09030e372004f39e",
+      "audioSha256": "67c73e1daf694ac0322fca6cefdec2e849fc05116bf0b888838a240b3cebd538",
+      "durationSeconds": 7.158
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "CI が通っただけでは判断できません。記事の CI は Snowflake に接続せず、変更が実際に動くのはマージ後の定期 dbt build です。GATE の検査がエラーなら STAGING は前回のままですが、警告だけなら違反行も反映されます。ただし、新しい PII タグを使う場合は、マージ前に Snowflake にそのタグがあることを確認します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "25f7b0dba7e58ae274ce12cdd460c3135ffce507277fd4181ea0d16f6c932710",
+      "audioSha256": "4f44f9814b6048dda832a83704dfd871b634a65519aba5e4efd1322fec6cca22",
+      "durationSeconds": 25.339,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Docker ビルドが速いという結果を見たら、CodeBuild をすぐ MicroVM に切り替えますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "e611d641738099d477bdd5c13f6a612309b103503100939bcc80e8267e485a58",
+      "audioSha256": "3a654ee23586e4e14d89570d92da095102d8bd873feb074e07950f3db127c87e",
+      "durationSeconds": 6.269
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "今回の Dockerfile では、docker build は MicroVM が 29.1〜30.2 秒で、EC2 より短い結果でした。ただし、これはコマンドだけの時間です。Next.js のビルド全体では MicroVM が 36〜42 秒で、EC2 の測定範囲と重なっています。切り替える前に、privilegedMode を有効にできるか確認し、自社の処理全体を測ります。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "58f1f79d2ed51a727433e0d63709462bb87d29582eda2e6a69b5657371adb110",
+      "audioSha256": "4301e7e057a510f79bfb7241f695a2cbb7bab934410e37310cad3d96b448294d",
+      "durationSeconds": 27.298,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "運動認識で 20 本中 19 本が正解だったことから、別の利用者でも同じ精度になると言えないのはなぜですか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "8b2aed09955f2e3dbb02477f7abbecfcd713cf6cdccbfe4ec4eccc0abbbb7e9d",
+      "audioSha256": "66960af9afa92f0263f66ed506f52be3c8ee0861386ec362adcde66ebcec1819",
+      "durationSeconds": 8.464
+    },
+    {
+      "index": 2,
+      "text": "DELETE_FAILED が 3 回出ても更新が成功した理由と、同じ v2.yml で削除をやり直せない理由を説明してください。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "12bc9426a3fa76453ef72504509bbdcf067d599144edb633ce328950e05fe771",
+      "audioSha256": "bfbd6a53f5b4e9754039faffe13c24515a827aeb5fc028be30d0a11d5034ab3b",
+      "durationSeconds": 8.568
+    },
+    {
+      "index": 3,
+      "text": "MicroVM と EC2 の速度を比較するとき、Next.js の結果と Docker の結果を分けて考えるのはなぜですか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "e19a8eb5739ee4bb3f4dd59c6f4dd56626cda04d0ab31db8d7d39c90bda34244",
+      "audioSha256": "771f39c2edfcae11fe7d3558e7fe5e6a16d8d68eae027fb943622c738e356b0d",
+      "durationSeconds": 8.803
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-16T01:07:11.095Z"
+}
