@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-16",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-16T00:54:59.614710+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-16-top-1",
+      "url": "https://dev.classmethod.jp/articles/hasuto-muscle-compiler-plc/",
+      "source": "DevelopersIO",
+      "topic": "筋トレ動作をPLCコードに変換",
+      "capturedAt": "2026-12-16T09:37:49.744046+09:00",
+      "snapshotSha256": "92db68997275cc1a292ec4147fdca6199d9ecdedb8aa478166c7eadf1a00d364",
+      "accessNote": "装着方向が異なるときの誤判定を確認し、方向を固定してお手本を再登録した。1 本ずつ除外する種目判定を行い、生成した ST は OpenPLC Editor でビルドして ESP32 に書き込み、ボタンに対する LED の反応を確認した。",
+      "originalTitle": "筋トレを PLC にコンパイルしてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "腕に装着した M5StickS3 は加速度とジャイロを毎秒 50 回測り、1 回分 17 バイトを BLE で送った。",
+          "quote": "1 秒に 50 回測り",
+          "locator": "L507 · 付け方とデータの送り方",
+          "conditions": "19/20 は装着方向をそろえて取り直した著者本人のデータでの種目判定であり、回数カウントや他者での精度を示す数字ではない。誤判定の 1 本は約 17 秒のサイドレイズで、ひねりと判定された。",
+          "usedIn": {
+            "zh": "作者将 M5StickS3 固定在手腕上，每秒测量50次加速度和陀螺仪数据，每次通过 BLE 发送17字节。",
+            "ja": "著者は腕に付けた M5StickS3 で加速度とジャイロを毎秒 50 回測り、1 回分の 17 バイトを BLE でブラウザに送りました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "7 種目のお手本 20 本について、毎回 1 本を除外して残りで判定し、19 本が正解した。",
+          "quote": "1 本ずつ抜いて残りで当てる検証",
+          "locator": "L535 · 精度",
+          "conditions": "19/20 は装着方向をそろえて取り直した著者本人のデータでの種目判定であり、回数カウントや他者での精度を示す数字ではない。誤判定の 1 本は約 17 秒のサイドレイズで、ひねりと判定された。",
+          "usedIn": {
+            "zh": "作者收集了7种动作的20段示范数据，每次留出1段、用其余数据进行识别，最终正确识别19段。",
+            "ja": "著者が 7 種目のお手本 20 本から毎回 1 本を抜き、残りで判定したところ、19 本が正解でした。",
+            "interview": "まず、誰のデータで精度を測ったかを確認します。記事では M5StickS3 を使い、7 種目のお手本 20 本から毎回 1 本を抜いて判定し、19 本が正解でした。ただし、お手本は著者本人の動きだけです。装着の向きでも誤判定が起きているので、別の利用者に展開する前に、向きを固定した上で本人のお手本を集め、精度を測り直します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "お手本は著者本人の動きだけで、他者ではほぼ当たらないという記述は著者の見立てである。",
+          "quote": "ほかの人が付けるとほぼ当たらないはずです",
+          "locator": "L537 · 人が変わると取り直しが必要な理由",
+          "conditions": "19/20 は装着方向をそろえて取り直した著者本人のデータでの種目判定であり、回数カウントや他者での精度を示す数字ではない。誤判定の 1 本は約 17 秒のサイドレイズで、ひねりと判定された。",
+          "usedIn": {
+            "zh": "示范数据全部来自作者本人，换人佩戴后可能几乎无法正确识别，是作者的推测，并非跨用户实验结果。",
+            "ja": "お手本は著者本人の動きだけで、ほかの人ではほぼ当たらないというのは著者の見立てです。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "通过一个用身体动作编写程序的实验，理解传感器数据如何经过动作识别、语法分析和代码生成，最终成为 PLC 可以执行的程序。",
+            "ja": "センサーを使うシステムで、認識精度を評価するときに装着方法や利用者の違いを考慮するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-16-top-2",
+      "url": "https://zenn.dev/kauche/articles/abd42586d7eff0",
+      "source": "Zenn",
+      "topic": "Crashlyticsの監視自動化",
+      "capturedAt": "2026-12-16T09:37:53.869255+09:00",
+      "snapshotSha256": "1db0b69d713b4b43c2542dfb366e468c1473378802e55fdee1ebeb611f94d6c8",
+      "accessNote": "半年間の Velocity Alert と自前検知を issue_id で突き合わせ、起票開始後の 53 件の状態を集計した。うち 17 件は修正のマージで終了し、11 件は 7 日間 0 件で自動クローズ、12 件はクローズされていなかった。",
+      "originalTitle": "半年前からCrashlyticsをほぼ開かなくなった話",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "異常判定には BigQuery と shell だけを使い、LLM は推定原因の一行と修正に限って使う。",
+          "quote": "判定はBigQueryとshellだけで行い",
+          "locator": "L18 · 全体像",
+          "conditions": "Velocity Alert の比較対象は半年間の Fatal 通知 10 件に限られ、検知漏れ全般がないとは言えない。10 月の起票開始以降、自前だけで起票した 19 件は主に Non-Fatal・ANR だったが、別 ID として数え直されただけの例もあった。検知は公式が 1 時間以内、自前は同日〜翌々朝だった。",
+          "usedIn": {
+            "zh": "团队只用 BigQuery 和 shell 判断异常，LLM 仅用于生成一行推测原因和辅助修复。",
+            "ja": "カウシェでは異常の判定に BigQuery と shell だけを使い、LLM の利用は推定原因の 1 行と修正に限っています。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "半年間に Velocity Alert が通知した 10 件は、自前のチェックでも 10 件すべて検知した。",
+          "quote": "その10件をすべて異常として検知",
+          "locator": "L142 · 公式のVelocity Alertと比べて",
+          "conditions": "Velocity Alert の比較対象は半年間の Fatal 通知 10 件に限られ、検知漏れ全般がないとは言えない。10 月の起票開始以降、自前だけで起票した 19 件は主に Non-Fatal・ANR だったが、別 ID として数え直されただけの例もあった。検知は公式が 1 時間以内、自前は同日〜翌々朝だった。",
+          "usedIn": {
+            "zh": "团队按 issue_id 核对了半年的结果。",
+            "ja": "半年間に、Fatal のみを対象とする Velocity Alert が通知した 10 件は、自前のチェックでも 10 件すべて拾えていて、両者を issue_id で照合しています。",
+            "interview": "異常の判定と修正の判断は分けます。カウシェでは BigQuery と shell で判定し、半年間に Velocity Alert が通知した 10 件をすべて検知しています。ただし、自前のチェックには誤検知もあります。Claude Code のスキルは人が起動し、修正を頼んだときだけ 修正用のドラフト PR を作ります。マージするかどうかも人が判断します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "現状は人がスキルを起動し、修正を依頼した場合だけ draft の修正 PR を作る。マージの判断も人が行う。",
+          "quote": "「直して」と頼んだときだけfix PRまで作ります",
+          "locator": "L118 · 修正",
+          "conditions": "Velocity Alert の比較対象は半年間の Fatal 通知 10 件に限られ、検知漏れ全般がないとは言えない。10 月の起票開始以降、自前だけで起票した 19 件は主に Non-Fatal・ANR だったが、別 ID として数え直されただけの例もあった。検知は公式が 1 時間以内、自前は同日〜翌々朝だった。",
+          "usedIn": {
+            "zh": "目前由人工启动修复技能，只有明确要求修复时才创建草稿 PR，是否合并也由人决定。",
+            "ja": "現状は人が Claude Code のスキルを起動し、修正を依頼した場合だけ draft の fix PR を作り、マージも人が判断します。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "学习如何将依赖资深工程师经验的崩溃监控工作转化为可审查的规则，同时明确大语言模型与人工审批各自承担的责任。",
+            "ja": "クラッシュ監視を自動化するときに、ルールで判定する処理と、人が承認する処理を分けるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-16-top-3",
+      "url": "https://dev.classmethod.jp/articles/cloudformation-delete-failed-update-complete/",
+      "source": "DevelopersIO",
+      "topic": "CloudFormationの削除失敗時の挙動",
+      "capturedAt": "2026-12-16T09:38:11.753509+09:00",
+      "snapshotSha256": "a06f06863ade87fec417e67c872e4e3f21e3a35a6b5a74c75e07f6bca42d845f",
+      "accessNote": "非空バケットを外した更新で、CLI の表示と終了コード、3 回の DELETE_FAILED、最終状態の StackStatusReason、スタックの管理対象、残存オブジェクト、同一テンプレートの再デプロイ結果を確認した。",
+      "originalTitle": "CloudFormation でテンプレートから外したリソースの削除に失敗しても、スタックが UPDATE_COMPLETE で終わるのか試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "非空の S3 バケットで削除失敗を起こすため、バケットと SSM パラメータを作り、バケットにオブジェクトを 1 個入れた。",
+          "quote": "オブジェクトが残っていると削除できない",
+          "locator": "L17 · 前提",
+          "conditions": "東京リージョンで AWS CLI を使い、非空の S3 バケットをテンプレートから外した更新後のクリーンアップを確認した例である。スタック自体の削除や、更新本体が失敗した場合の挙動は検証していない。",
+          "usedIn": {
+            "zh": "为复现非空 S3 存储桶删除失败的情况，作者创建了一个存储桶和一个 SSM 参数，并向桶中放入1个对象。",
+            "ja": "著者は削除に失敗する状況を作るため、S3 バケットと SSM パラメータを作成し、バケットにオブジェクトを 1 個入れました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "バケットだけをテンプレートから外すと、約 3 分間隔で計 3 回の DELETE_FAILED が記録された。更新は約 6 分で UPDATE_COMPLETE となり、deploy の終了コードは 0 だった。",
+          "quote": "約 3 分おきに削除を試していて",
+          "locator": "L125 · スタックイベントを見る",
+          "conditions": "東京リージョンで AWS CLI を使い、非空の S3 バケットをテンプレートから外した更新後のクリーンアップを確認した例である。スタック自体の削除や、更新本体が失敗した場合の挙動は検証していない。",
+          "usedIn": {
+            "zh": "作者仅从模板中移除存储桶后，观察到约每隔3分钟出现一次 DELETE_FAILED，共3次，约6分钟后堆栈以 UPDATE_COMPLETE 结束，deploy 退出码为0。",
+            "ja": "バケットだけをテンプレートから外すと、約 3 分間隔で計 3 回の DELETE_FAILED が記録されました。",
+            "interview": "まず StackStatusReason とスタックイベントを見ます。記事では、空でない S3 バケットの削除が3回失敗しても、更新は UPDATE_COMPLETE で、終了コードは0でした。ただし、残ったバケットはもう管理対象外なので、同じテンプレートを再デプロイしても削除は再試行されません。削除する場合は、S3 のコンソールか API で直接行います。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "バケットとオブジェクトは残ったが、バケットはスタック管理から外れ、同じ v2.yml の再デプロイでも削除は再試行されなかった。",
+          "quote": "v2.yml でもう一度デプロイしても削除はやり直されません",
+          "locator": "L154 · 更新後のリソースを見る",
+          "conditions": "東京リージョンで AWS CLI を使い、非空の S3 バケットをテンプレートから外した更新後のクリーンアップを確認した例である。スタック自体の削除や、更新本体が失敗した場合の挙動は検証していない。",
+          "usedIn": {
+            "zh": "存储桶及其对象仍然存在，但存储桶已不受堆栈管理，重新部署相同的 v2.yml 也没有再次尝试删除。",
+            "ja": "バケットとオブジェクトは残りましたが、バケットはスタックの管理から外れているため、同じ v2.yml を再デプロイしても削除は再試行されませんでした。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "避免在基础设施部署流水线中把命令成功误认为资源已全部清理，及时发现脱离 CloudFormation 管理的残留资源。",
+            "ja": "CI でデプロイが成功しても、不要になった AWS リソースが残っていないか確認できるようにするためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-16-top-4",
+      "url": "https://zenn.dev/dataheroes/articles/8499a9eb0b1179",
+      "source": "Zenn",
+      "topic": "Snowflakeとdbtのデータコントラクト",
+      "capturedAt": "2026-12-16T09:37:59.996889+09:00",
+      "snapshotSha256": "8705a19e74044857a2524259b0f03e5674794681a5493b7e65b36cff4b69433b",
+      "accessNote": "dbt 内外の配置案とコントラクト形式を比較し、採用した ODCS からの生成、lint、PII タグの監査の実装を示した。運用では PR 上の生成差分を確認し、PII の分類や maskMode の変更はセキュリティ担当がレビューする。",
+      "originalTitle": "Snowflakeデータ分析基盤にdbtでデータコントラクトを実装する#1",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "dbt 以外でも使えるように、コントラクトは dbt の外に置く設計を選んだ。",
+          "quote": "コントラクトは dbt の外に置く方針",
+          "locator": "L76 · コントラクトをどこに置くか",
+          "conditions": "記事は設計と生成実装の説明であり、ゲートからの復旧や再取り込みの詳細は次回扱う。raw は検査せず全件を残し、ゲートで error なら STAGING を更新せず、warn なら違反行も反映する。CI で実データを検証したわけではない。",
+          "usedIn": {
+            "zh": "项目将数据契约放在 dbt 之外，以便未来也能用于 SDK 类型定义、接收端验证或数据目录。",
+            "ja": "著者のプロジェクトでは、dbt 以外でも利用できるよう、コントラクトを dbt の外に置く設計を選びました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "ODCS v3.2.0 のコントラクト 1 本から、GATE と STAGING それぞれの SQL と YAML を 1 ファイルずつ、さらに値を補った ODCS の JSON を 1 ファイル、計 5 ファイル生成する。",
+          "quote": "次の 5 つのファイルを作ります",
+          "locator": "L657 · ジェネレーター：生成物",
+          "conditions": "記事は設計と生成実装の説明であり、ゲートからの復旧や再取り込みの詳細は次回扱う。raw は検査せず全件を残し、ゲートで error なら STAGING を更新せず、warn なら違反行も反映する。CI で実データを検証したわけではない。",
+          "usedIn": {
+            "zh": "每份 ODCS v3.2.0 契约生成5个文件：GATE 和 STAGING 各自的 SQL、YAML，以及补全属性后的 ODCS JSON。",
+            "ja": "ODCS v3.2.0 のコントラクト 1 本から、GATE と STAGING それぞれの SQL と YAML を 1 ファイルずつ、さらに値を補った ODCS の JSON を 1 ファイル、計 5 ファイル生成します。",
+            "interview": "CI が通っただけでは判断できません。記事の CI は Snowflake に接続せず、変更が実際に動くのはマージ後の定期 dbt build です。GATE の検査がエラーなら STAGING は前回のままですが、警告だけなら違反行も反映されます。ただし、新しい PII タグを使う場合は、マージ前に Snowflake にそのタグがあることを確認します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "CI は Snowflake に接続せず、コントラクト変更が Snowflake 上で初めて動くのはマージ後の定期 dbt build である。ただし、新しく使う PII タグの存在はマージ前に確認する。",
+          "quote": "Snowflake で初めて動くのはマージ後",
+          "locator": "L263 · 変更をどこで確かめるか",
+          "conditions": "記事は設計と生成実装の説明であり、ゲートからの復旧や再取り込みの詳細は次回扱う。raw は検査せず全件を残し、ゲートで error なら STAGING を更新せず、warn なら違反行も反映する。CI で実データを検証したわけではない。",
+          "usedIn": {
+            "zh": "CI 不连接 Snowflake，契约变更首次在 Snowflake 上运行是在合并后的定期 dbt build 中，但新使用的个人信息标签必须在合并前确认已存在。",
+            "ja": "CI は Snowflake に接続せず、変更が Snowflake 上で初めて動くのはマージ後の定期 dbt build です。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "理解如何让数据生产方与分析平台共享一份可执行的数据约定，减少事件格式变化、质量规则遗漏和个人信息保护配置不一致的问题。",
+            "ja": "データの形式や個人情報の扱いが変わったときに、分析用テーブルと検査ルールの変更漏れを防ぐためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-16-top-5",
+      "url": "https://dev.classmethod.jp/articles/aws-codebuild-lambda-microvm-compute/",
+      "source": "DevelopersIO",
+      "topic": "CodeBuildのLambda MicroVM検証",
+      "capturedAt": "2026-12-16T09:38:03.642152+09:00",
+      "snapshotSha256": "cc6188b069e0dc0df920a6917f259b2af5703acaf5ff64de0e65e807fb874057",
+      "accessNote": "AWS CLI 2.44.0 を使い、同じ buildspec.yml で 3 種類の Next.js ビルドを比較した。Docker は MicroVM と EC2 で比較し、docker build の前後の時刻差を測った。",
+      "originalTitle": "AWS CodeBuild がサポートした Lambda MicroVM コンピュートを試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "東京リージョンの ARM 環境で、S3 上の ZIP をソースとし、Next.js 15.5.9 のビルドを比較した。",
+          "quote": "リージョン：東京（ap-northeast-1）",
+          "locator": "L16 · 検証環境",
+          "conditions": "比較は東京の ARM 環境と記事のワークロードに限られ、ビルド回数は明記されていない。Docker の値はコマンド単体で、Next.js の合計時間とは測定範囲が異なる。料金表はベースラインのまま 60 秒使う試算で、実測請求額ではない。",
+          "usedIn": {
+            "zh": "作者在东京区域的 ARM 环境中，以 S3 上的 ZIP 文件为源代码，对比了 Next.js 15.5.9 的构建表现。",
+            "ja": "著者は東京リージョンの ARM 環境で、S3 上の ZIP をソースに Next.js 15.5.9 のビルドを比較しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "同じ buildspec.yml でのビルド全体の所要時間は、MicroVM が 36〜42 秒、EC2 が 32〜46 秒、Lambda が 30〜33 秒だった。いずれも複数回の最小〜最大である。",
+          "quote": "各値は、複数のビルドの最小〜最大です",
+          "locator": "L85 · Next.js のビルド",
+          "conditions": "比較は東京の ARM 環境と記事のワークロードに限られ、ビルド回数は明記されていない。Docker の値はコマンド単体で、Next.js の合計時間とは測定範囲が異なる。料金表はベースラインのまま 60 秒使う試算で、実測請求額ではない。",
+          "usedIn": {
+            "zh": "使用相同的 buildspec.yml 多次构建后，作者测得总耗时范围为 MicroVM 36～42秒、EC2 32～46秒、Lambda 30～33秒，均为最小值至最大值。",
+            "ja": "同じ buildspec.yml を使ったビルド全体の時間は、MicroVM が 36〜42 秒、EC2 が 32〜46 秒、Lambda が 30〜33 秒でした。",
+            "interview": "今回の Dockerfile では、docker build は MicroVM が 29.1〜30.2 秒で、EC2 より短い結果でした。ただし、これはコマンドだけの時間です。Next.js のビルド全体では MicroVM が 36〜42 秒で、EC2 の測定範囲と重なっています。切り替える前に、privilegedMode を有効にできるか確認し、自社の処理全体を測ります。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "MicroVM は privilegedMode を true にして Docker ビルドを実行した。この Dockerfile では docker build コマンドが MicroVM で 29.1〜30.2 秒、EC2 で 31.8〜34.1 秒だった。",
+          "quote": "プロジェクトの privilegedMode を",
+          "locator": "L107 · Docker ビルド",
+          "conditions": "比較は東京の ARM 環境と記事のワークロードに限られ、ビルド回数は明記されていない。Docker の値はコマンド単体で、Next.js の合計時間とは測定範囲が異なる。料金表はベースラインのまま 60 秒使う試算で、実測請求額ではない。",
+          "usedIn": {
+            "zh": "作者将 MicroVM 项目的 privilegedMode 设为 true 后运行 Docker 构建，使用同一份 Dockerfile 时，docker build 在 MicroVM 上耗时29.1～30.2秒，在 EC2 上耗时31.8～34.1秒。",
+            "ja": "従来の Lambda コンピュートではできなかった Docker ビルドを、著者は MicroVM の privilegedMode を true にして実行しました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "学习如何比较不同云端构建环境，在选择 CodeBuild 计算类型时同时考虑构建耗时、Docker 支持、架构限制和计费方式。",
+            "ja": "ビルド環境を選ぶときに、処理全体の時間と個別コマンドの時間を混同せず比較するためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
