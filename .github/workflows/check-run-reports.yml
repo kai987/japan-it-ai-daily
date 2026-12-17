@@ -1,0 +1,119 @@
+name: Daily pipeline health
+run-name: Daily pipeline · ${{ inputs.checkpoint || github.event.schedule }} · JST
+
+on:
+  schedule:
+    - cron: '40 0 * * *' # 09:40 JST, the 09:30 run should have started
+    - cron: '0 2 * * *'  # 11:00 JST, playback and reconciliation should be complete
+  workflow_dispatch:
+    inputs:
+      checkpoint:
+        description: Check today's Tokyo report without starting the pipeline
+        type: choice
+        options:
+          - completion
+          - start
+        default: completion
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    if: github.repository == 'kai987/japan-it-ai-daily' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check the dated report and acceptance result
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKPOINT: ${{ inputs.checkpoint || github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import subprocess
+          import time
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          tz = ZoneInfo("Asia/Tokyo")
+          day = dt.datetime.now(tz).date()
+          check = os.environ["CHECKPOINT"]
+          start = check in ("start", "40 0 * * *")
+          deadline = dt.datetime.combine(day, dt.time(9, 40) if start else dt.time(11), tz)
+          repo = "kai987/japan-it-ai-daily"
+          target = f"runs/{day}.json"
+          link = f"https://github.com/{repo}/blob/automation/run-reports/runs/{day}.md"
+
+          def finish(message, ok=False):
+              label = "通过" if ok else "需要检查"
+              summary = f"## {day} · {deadline:%H:%M} JST · {label}\n\n{message}\n\n[当日报告]({link}) · [报告目录](https://github.com/{repo}/tree/automation/run-reports/runs)\n"
+              with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as out:
+                  out.write(summary)
+              if not ok:
+                  print(f"::error title=日报与 N1 · {deadline:%H:%M} JST::{message}")
+              else:
+                  print(message)
+              raise SystemExit(0 if ok else 1)
+
+          def stamp(value):
+              value = dt.datetime.fromisoformat(value)
+              if value.tzinfo is None:
+                  raise ValueError()
+              return value.astimezone(tz)
+
+          def validate(doc):
+              if (doc["schemaVersion"] != 1 or doc["date"] != str(day)
+                      or doc["status"] not in ("running", "blocked", "completed")):
+                  raise ValueError()
+              began = stamp(doc["startedAt"])
+              updated = stamp(doc["updatedAt"])
+              if began.date() != day or updated < began or updated > dt.datetime.now(tz) + dt.timedelta(minutes=2):
+                  raise ValueError()
+              if doc["status"] == "blocked":
+                  finish("流程已中断。请查看当日报告的异常记录、待对账金额和恢复建议。")
+              if start:
+                  if began > deadline:
+                      finish("当天流程晚于 09:40 启动。请检查启动和联网记录。")
+                  finish("收到当日报告，已在 09:40 前启动。", True)
+              if doc["status"] != "completed":
+                  finish("11:00 仍未确认全流程完成。请核对最后更新时间及当前阶段。")
+              playback = doc["playback"]
+              if (doc["completionVerified"] is not True or doc["daily"]["verified"] is not True
+                      or playback["verified"] is not True
+                      or any(type(playback[k]) is not int or playback[k] < 0 for k in ("passed","total","unfinished"))
+                      or playback["unfinished"] != 0 or playback["passed"] != playback["total"]):
+                  finish("验收证据不完整，请核对网页实播与回写。")
+              ended = stamp(doc["finishedAt"])
+              if not began <= ended <= updated:
+                  raise ValueError()
+              if ended > deadline:
+                  finish("当天流程已完成，完成时间超过 11:00。请核对各阶段耗时。")
+              finish("11:00 前已完成日报、录音、网页验收与回写。", True)
+
+          if check not in ("start","completion","40 0 * * *","0 2 * * *"):
+              finish("检查时点无效。")
+          for attempt in range(3):
+              try:
+                  result = subprocess.run(["gh","api","-H","Accept: application/vnd.github.raw+json",
+                      f"repos/{repo}/contents/{target}?ref=automation%2Frun-reports"],
+                      capture_output=True, timeout=30)
+              except subprocess.TimeoutExpired:
+                  result = None
+              if result and result.returncode == 0:
+                  try:
+                      validate(json.loads(result.stdout))
+                  except (KeyError, TypeError, ValueError, OverflowError, RecursionError):
+                      finish("当日报告缺失必要字段或日期不匹配，请核对本机记录。")
+              if result and (b"HTTP 403" in result.stderr or b"HTTP 401" in result.stderr):
+                  finish("读取报告的权限不足。请核对仓库权限。")
+              if attempt < 2:
+                  time.sleep(5 * (attempt+1))
+          if result and b"HTTP 404" in result.stderr:
+              finish("未找到当日报告。可能未启动、设备离线或报告尚未同步。")
+          finish("GitHub 暂时无法读取报告，当前运行状态未知。")
+          PY
