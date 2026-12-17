@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-17",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-17T00:52:00.254157+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-17-top-1",
+      "url": "https://dev.classmethod.jp/articles/cloudformation-security-group-egress-empty-list/",
+      "source": "DevelopersIO",
+      "topic": "CloudFormationの送信ルールの落とし穴",
+      "capturedAt": "2026-12-17T09:38:35.533386+09:00",
+      "snapshotSha256": "fbb93cdcf20ff5cf7d477fd76cb414b88520dabee65c59c6e7f8e23a1ba2344f",
+      "accessNote": "著者はSGを4つ新規作成して比較し、うち1つを空リストに更新した。実機のルール、SG ID、CloudTrailの追加・削除記録、ドリフト検出の期待値と実測値を確認した。",
+      "originalTitle": "CloudFormation で SecurityGroupEgress: [] と書いても、アウトバウンドの全許可ルールは消えません | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "SecurityGroupEgress: [] でSGを新規作成すると、既定のアウトバウンド全許可が残る。",
+          "quote": "全許可のアウトバウンドルールが残ります",
+          "locator": "L30 · 結論",
+          "conditions": "東京リージョンのIPv6 CIDRなしのVPCでの検証。デュアルスタックとSGの置き換え自体は未検証。空リストのドリフト判定に関する説明は観測からの推定であり、複数SGの許可は和集合で評価される。",
+          "usedIn": {
+            "zh": "使用 SecurityGroupEgress: [] 新建安全组时，默认的出站全部允许规则仍会保留。",
+            "ja": "CloudFormationでSecurityGroupEgress: []を指定してSGを新規作成すると、既定のアウトバウンド全許可ルールが残ります。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "IPv6 CIDRのないVPCでは、空リスト指定とプロパティ省略のどちらも0.0.0.0/0への全許可が1件残った。別リソースで1件指定したSGと、127.0.0.1/32を明示したSGには、指定したルールだけが残った。",
+          "quote": "A と B は同じ結果で、全許可ルールが残りました。",
+          "locator": "L411 · 検証してみた／デプロイとルールの確認",
+          "conditions": "東京リージョンのIPv6 CIDRなしのVPCでの検証。デュアルスタックとSGの置き換え自体は未検証。空リストのドリフト判定に関する説明は観測からの推定であり、複数SGの許可は和集合で評価される。",
+          "usedIn": {
+            "zh": "作者在东京区域没有配置 IPv6 CIDR 的 VPC 中验证了四种新建方式。",
+            "ja": "筆者が東京リージョンのIPv6 CIDRがないVPCで調べると、空リストとプロパティ省略のどちらでも、0.0.0.0/0への全許可が1件残りました。",
+            "interview": "いいえ、空リストで新規作成すると、全許可が残ってもドリフト検出は正常でした。実際のルールを確認します。外部への通信をこのSGで許可しないなら、ループバック宛ての1件だけを指定します。ただし、厳密に0件にするには、その1件を作成後に削除する必要があります。空リストのまま再作成すると、全許可に戻ると考えられます。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "127.0.0.1/32の1件を空リストへ更新すると、SG IDは変わらず0件になった。ドリフト検出ではこのSGがMODIFIED、新規作成時から全許可が残った空リストのSGがIN_SYNCだった。",
+          "quote": "全許可ルールは付け直されませんでした",
+          "locator": "L429 · 検証してみた／デプロイとルールの確認",
+          "conditions": "東京リージョンのIPv6 CIDRなしのVPCでの検証。デュアルスタックとSGの置き換え自体は未検証。空リストのドリフト判定に関する説明は観測からの推定であり、複数SGの許可は和集合で評価される。",
+          "usedIn": {
+            "zh": "作者将仅允许 127.0.0.1/32 的安全组更新为空列表后，安全组 ID 不变，出站规则变为 0 条。",
+            "ja": "127.0.0.1/32の1件を空リストに更新すると、SG IDは変わらず、ルールは0件になりました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "避免公共安全组意外放行全部出站流量，使其他安全组精心设置的限制失去实际效果。",
+            "ja": "複数のサーバに共通のSGを付けるとき、意図しない全許可によって、ほかのSGの通信制限が実質的に無効になるのを防ぐためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-17-top-2",
+      "url": "https://zenn.dev/dmmdata/articles/d5992a0ac55087",
+      "source": "Zenn",
+      "topic": "Two-Towerによる検索順位の個人化",
+      "capturedAt": "2026-12-17T09:38:18.206665+09:00",
+      "snapshotSha256": "9a83aa82d243b203aee763c19078da8308645d50a1f46abdee1aa1f94d362f9d",
+      "accessNote": "著者らは検索利用者を対象に、ジャンル一律ブーストとベクトルによるリスコアをA/Bテストし、検索経由の指標とサービス内購買全体の事業KPIを比較した。",
+      "originalTitle": "Two-TowerモデルとElasticsearchで実現する検索結果のパーソナライズ",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "従来方式では、ユーザーの好みのジャンルなどに合う作品を一律にブーストしていた。",
+          "quote": "ジャンル単位などの大まかな制御にとどまっていました",
+          "locator": "L28 · 検索パーソナライズの改善／従来の方式",
+          "conditions": "A/Bテストの対象は検索利用者で、対照はパーソナライズなしではなくジャンル一律ブースト。記事本文には群別人数、テスト期間、改善幅の記載がない。window_sizeの100と指数の3は説明用の値で、更新中はバージョン不一致の作品に補正を適用しない。",
+          "usedIn": {
+            "zh": "DMM 原有的搜索个性化方式会统一提高符合用户偏好类别的作品得分。",
+            "ja": "DMMの従来方式では、ユーザーが好むジャンルなどに合う作品のスコアを一律に引き上げていました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "説明用クエリでは、window_sizeを100とし、全文検索スコアに(1＋コサイン類似度)の3乗を掛ける。作品ベクトルやバージョンが欠ける場合、またはバージョン不一致の場合は係数を1.0にし、作品を候補から除外しない。",
+          "quote": "で累乗してパーソナライズの強度を調整します",
+          "locator": "L127 · 工夫①　指数でパーソナライズの強さを調整する",
+          "conditions": "A/Bテストの対象は検索利用者で、対照はパーソナライズなしではなくジャンル一律ブースト。記事本文には群別人数、テスト期間、改善幅の記載がない。window_sizeの100と指数の3は説明用の値で、更新中はバージョン不一致の作品に補正を適用しない。",
+          "usedIn": {
+            "zh": "团队使用 Elasticsearch 的 rescore，仅对全文搜索结果中排名靠前的作品重新评分。",
+            "ja": "Elasticsearchのrescoreで、全文検索の上位作品だけを対象にスコアを補正します。",
+            "interview": "その商品を検索結果から外すのではなく、補正の係数を1.0にして、元の全文検索スコアを使います。記事の説明用クエリでは、window_sizeを100にして、通常はコサイン類似度に1を足した値の3乗を掛けています。ただし、バージョンが違うときや作品ベクトルがないときは、その商品にパーソナライズを適用できません。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "検索を利用したユーザーを対象に、ジャンル一律ブースト群とベクトルによるリスコア群を比較した。後者では検索経由の主要指標が改善し、サービス内の購買全体を対象とする主要な事業KPIでも統計的に有意な改善が確認された。",
+          "quote": "統計的に有意な改善を確認しました",
+          "locator": "L175 · A/Bテストの結果",
+          "conditions": "A/Bテストの対象は検索利用者で、対照はパーソナライズなしではなくジャンル一律ブースト。記事本文には群別人数、テスト期間、改善幅の記載がない。window_sizeの100と指数の3は説明用の値で、更新中はバージョン不一致の作品に補正を適用しない。",
+          "usedIn": {
+            "zh": "团队以使用过搜索功能的用户为对象，对比统一提高类别得分与向量重评分两种方式。",
+            "ja": "DMMは検索を利用したユーザーを対象に、ジャンルごとに一律にスコアを上げる方式と、ベクトルでリスコアする方式をA/Bテストで比較しました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "了解如何在保留关键词匹配能力的同时，根据用户偏好调整同一类别中不同作品的排名。",
+            "ja": "検索キーワードとの一致を重視しながら、同じジャンルの作品にもユーザーごとの順位差を付ける方法を学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-17-top-3",
+      "url": "https://dev.classmethod.jp/articles/claude-code-sandbox-pem-allowread/",
+      "source": "DevelopersIO",
+      "topic": "Claude Codeの秘密鍵保護と証明書設定",
+      "capturedAt": "2026-12-17T09:38:45.908643+09:00",
+      "snapshotSha256": "d6561bbca110a27a60e4f086857b650fb81ec8af19ef0559b9386fd555b23934",
+      "accessNote": "著者はサンドボックス外の実行を禁止し、検証スクリプトだけを許可して4設定を比較した。curl、git、Python、markitdown、AWS CLIでHTTPSを試し、AWS CLIでは認証情報を使わず公開S3バケットを確認した。",
+      "originalTitle": "Claude Codeで .pem を拒否するならサンドボックスの allowRead で証明書を許可しよう | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "macOSではRead(//**/*.pem)の拒否がBashサンドボックスにも反映され、秘密鍵だけでなくHTTPS検証用のCA証明書バンドルも読めなくなった。",
+          "quote": "サンドボックスの読み取りの拒否にも入ります",
+          "locator": "L12 · 冒頭",
+          "conditions": "Apple siliconのmacOS 26.6.2とClaude Code 2.1.347での検証。Intel Mac、Linux、WSL2、ディレクトリ単位の例外は未検証。管理設定のallowManagedReadPathsOnlyが有効なら、利用者側のallowReadではなく管理設定への追加が必要。",
+          "usedIn": {
+            "zh": "在 macOS 上拒绝 Read(//**/*.pem) 后，Claude Code 的 Bash 沙箱也无法读取 HTTPS 验证所需的 CA 证书集合。",
+            "ja": "macOSでは、Claude CodeのRead(//**/*.pem)の拒否がBashのサンドボックスにも反映され、秘密鍵だけでなく、HTTPSの検証に使うルート証明書の一覧も読めなくなりました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "拒否を残してallowReadに6パスを追加すると、検証したHTTPSツール5種がすべて通った。macOS標準の2パスだけでは、curlとgitは通ったが、Python、markitdown、AWS CLIは通らなかった。",
+          "quote": "証明書のファイルのパスを6つ足すと、すべて通るようになりました",
+          "locator": "L19 · 冒頭",
+          "conditions": "Apple siliconのmacOS 26.6.2とClaude Code 2.1.347での検証。Intel Mac、Linux、WSL2、ディレクトリ単位の例外は未検証。管理設定のallowManagedReadPathsOnlyが有効なら、利用者側のallowReadではなく管理設定への追加が必要。",
+          "usedIn": {
+            "zh": "保留拒绝规则并向 allowRead 添加 6 个证书路径后，作者测试的 5 种 HTTPS 工具全部恢复正常。",
+            "ja": "拒否を残してallowReadに証明書のパスを6つ追加すると、筆者が試した5種類のツールですべてHTTPS通信が通りました。",
+            "interview": "まず、各ツールがどの証明書を読んでいるか調べます。記事では、macOS標準の2パスだけを許可すると、curlとgitは通りましたが、Pythonなどは止まったままでした。allowReadを6パスにすると5種類すべてが通りました。ただし、許可はサンドボックス内のコマンドに限られ、Readツールの拒否は解除されません。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "6パスの追加後も、サンドボックス内からdummy-key.pemは読めず、ClaudeのReadツールからの/etc/ssl/cert.pemの読み取りも拒否された。",
+          "quote": "サンドボックスの中のコマンドから読めないままでした",
+          "locator": "L196 · 秘密鍵の .pem と Read ツールは止まったまま",
+          "conditions": "Apple siliconのmacOS 26.6.2とClaude Code 2.1.347での検証。Intel Mac、Linux、WSL2、ディレクトリ単位の例外は未検証。管理設定のallowManagedReadPathsOnlyが有効なら、利用者側のallowReadではなく管理設定への追加が必要。",
+          "usedIn": {
+            "zh": "添加 6 个例外路径后，沙箱内的命令仍无法读取 dummy-key.pem，Claude 的 Read 工具也仍被禁止读取 /etc/ssl/cert.pem。",
+            "ja": "6パスを追加した後も、サンドボックス内からdummy-key.pemは読めず、ClaudeのReadツールでも/etc/ssl/cert.pemの読み取りは拒否されました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "在阻止 AI 编程工具读取私钥的同时，避免误伤依赖公开 CA 证书进行 HTTPS 验证的开发命令。",
+            "ja": "秘密鍵の保護を維持しながら、開発ツールがHTTPSの証明書を検証できるようにするためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-17-top-4",
+      "url": "https://dev.classmethod.jp/articles/credsd-https-proxy-launchagent/",
+      "source": "DevelopersIO",
+      "topic": "AWS認証デーモンのプロキシ設定",
+      "capturedAt": "2026-12-17T09:38:43.284229+09:00",
+      "snapshotSha256": "25953b9eb0b9fdf92e42b7466533075a12519441b3fa83af409b5a67af9f0451",
+      "accessNote": "著者はcurlで出口IPを確認し、ブラウザで認可を完了したうえで、東京リージョンのCloudTrailで、LaunchAgentにプロキシを設定する前は認可とトークン交換の送信元を見比べ、設定後はトークン交換の送信元を確認した。",
+      "originalTitle": "AWS Credential DaemonでHTTPS_PROXYが効かない原因とLaunchAgentでの対処法を検証してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "credsにだけHTTPS_PROXYを渡しても、認可コードを交換する常駐プロセスcredsdには引き継がれない。",
+          "quote": "常駐デーモン）が別プロセスに分かれているため",
+          "locator": "L42 · なぜ creds に HTTPS_PROXY を付けても効かないのか",
+          "conditions": "credsd／creds 0.3.0をユーザー単位のmacOS LaunchAgentとして動かし、aws-loginプロバイダーを使用した事例。ブラウザでのサインインと認可は別工程で、掲載されたトークン交換イベントは設定前後ともsuccessがtrue。デーモン単位の設定は対象ロール以外の通信にも及び得る。",
+          "usedIn": {
+            "zh": "只向 creds 传入 HTTPS_PROXY，不会把该环境变量传给负责交换授权码的常驻进程 credsd。",
+            "ja": "credsにだけHTTPS_PROXYを渡しても、認可コードを交換する常駐デーモンのcredsdには引き継がれません。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "クライアント側だけに設定した検証では、ブラウザのAuthorizeOAuth2Accessは198.51.100.10、デーモンのCreateOAuth2Tokenは203.0.113.20だった。いずれも記事では文書用IPに置き換えている。",
+          "quote": "プロキシ非経由の IP",
+          "locator": "L225 · 検証 1：creds 側に HTTPS_PROXY を付けて CloudTrail を確認する",
+          "conditions": "credsd／creds 0.3.0をユーザー単位のmacOS LaunchAgentとして動かし、aws-loginプロバイダーを使用した事例。ブラウザでのサインインと認可は別工程で、掲載されたトークン交換イベントは設定前後ともsuccessがtrue。デーモン単位の設定は対象ロール以外の通信にも及び得る。",
+          "usedIn": {
+            "zh": "仅给客户端设置代理时，浏览器的 AuthorizeOAuth2Access 来源为 198.51.100.10，守护进程的 CreateOAuth2Token 来源为 203.0.113.20。",
+            "ja": "クライアント側だけに設定した検証では、CloudTrailのAuthorizeOAuth2Accessは198.51.100.10、CreateOAuth2Tokenは203.0.113.20からの通信でした。",
+            "interview": "CloudTrailでブラウザの認可とトークン交換の送信元IPを比較します。クライアントのプロキシ設定は、別プロセスの常駐デーモンには伝わりません。記事ではLaunchAgentに設定して再読み込みすると、交換時の送信元が変わりました。ただし、掲載例では設定前後とも交換に成功しており、拒否が解消したかは分かりません。ほかの認証にも設定が及ぶ点に注意します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "LaunchAgentにHTTP_PROXYとHTTPS_PROXYを設定し、NO_PROXYにlocalhost,127.0.0.1を追加して再読み込みすると、CreateOAuth2Tokenの送信元がプロキシ側の198.51.100.10に変わった。",
+          "quote": "プロキシの IP（",
+          "locator": "L383 · 検証 2：LaunchAgent側にプロキシ設定を入れてみる／3. 再度 creds login を実行して CloudTrail を確認する",
+          "conditions": "credsd／creds 0.3.0をユーザー単位のmacOS LaunchAgentとして動かし、aws-loginプロバイダーを使用した事例。ブラウザでのサインインと認可は別工程で、掲載されたトークン交換イベントは設定前後ともsuccessがtrue。デーモン単位の設定は対象ロール以外の通信にも及び得る。",
+          "usedIn": {
+            "zh": "作者在 LaunchAgent 中设置 HTTP_PROXY 和 HTTPS_PROXY，将 NO_PROXY 设为 localhost,127.0.0.1，重新加载后，令牌交换的来源变为代理地址 198.51.100.10。",
+            "ja": "LaunchAgentにHTTP_PROXYとHTTPS_PROXYを設定し、NO_PROXYにlocalhost,127.0.0.1を指定して再読み込みすると、トークン交換の送信元は198.51.100.10に変わりました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "排查浏览器登录正常、令牌交换却因来源 IP 限制而失败的问题，避免反复修改无效的终端环境变量。",
+            "ja": "ブラウザでAWSへのサインインに成功しても、送信元IP制限のある認証処理が失敗する場合に、通信経路を切り分けるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-17-top-5",
+      "url": "https://dev.classmethod.jp/articles/site-to-site-vpn-strongswan-minimal/",
+      "source": "DevelopersIO",
+      "topic": "strongSwanによるAWS VPNの最小構成",
+      "capturedAt": "2026-12-17T09:38:40.385686+09:00",
+      "snapshotSha256": "60502d92ccc113210455e540131845516e9062228e3a8f2845c44b17aa7cf094",
+      "accessNote": "著者はコンソールとstrongswan statusallでトンネル状態を確認し、双方向のpingを試した。再デプロイ前後のIKE proposalを比較し、ユーザーデータのset -xで事前共有キーがログとコンソール出力に出る点も確認した。",
+      "originalTitle": "strongSwan を入れた EC2 をカスタマーゲートウェイにして、Site-to-Site VPN を最小構成で疎通させてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "strongSwanを入れたEC2をカスタマーゲートウェイとし、静的ルーティングと事前共有キーに絞って2つのVPCを接続した。",
+          "quote": "静的ルーティングと事前共有キーによる認証",
+          "locator": "L16 · やりたいこと",
+          "conditions": "東京リージョンのAmazon Linux 2023での静的ルーティング・事前共有キー構成。BGP、証明書認証、トンネル切り替えは検証対象外。SPALパッケージはAWSサポートプランの対象外で、テスト用EC2はパブリックサブネットに置いたがSSHは許可していない。",
+          "usedIn": {
+            "zh": "作者使用安装 strongSwan 的 EC2 作为客户网关设备，仅通过静态路由和预共享密钥认证连接两个 VPC。",
+            "ja": "筆者はstrongSwanを入れたEC2をカスタマーゲートウェイとして使い、静的ルーティングと事前共有キーによる認証に絞った構成で2つのVPCを接続しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "初回はIKEv1、AES128、SHA-1、DHグループ2で合意した。両端の許可候補を絞った再デプロイではIKEv2、AES256、SHA2-256、DHグループ14で合意した。",
+          "quote": "両方が、弱い組み合わせも受け入れる設定",
+          "locator": "L131 · ハマったところ／既定のトンネルオプションでは、弱い暗号方式で接続された",
+          "conditions": "東京リージョンのAmazon Linux 2023での静的ルーティング・事前共有キー構成。BGP、証明書認証、トンネル切り替えは検証対象外。SPALパッケージはAWSサポートプランの対象外で、テスト用EC2はパブリックサブネットに置いたがSSHは許可していない。",
+          "usedIn": {
+            "zh": "首次部署协商出的组合为 IKEv1、AES128、SHA-1 和 DH 组 2。",
+            "ja": "初回は両端が弱い候補も許可していたため、IKEv1、AES128、SHA-1、DHグループ2で合意しました。",
+            "interview": "疎通に加えて、実際に合意した暗号方式も確認したいです。記事では初回にIKEv1とSHA-1が選ばれ、両端の候補を限定した後はIKEv2とSHA2-256になりました。トンネルは2本とも確立し、掲載された片方向の測定ではパケット損失が0%でした。ただし、トンネルの切り替えは検証していないので、障害時の試験は別に必要です。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "トンネル2本が確立し、テスト用EC2間で双方向のpingが通った。掲載された片方向の測定は4送信・4受信、パケット損失0%だった。",
+          "quote": "両方向に ping が通ることを確認できました",
+          "locator": "L85 · ping で疎通を確認する",
+          "conditions": "東京リージョンのAmazon Linux 2023での静的ルーティング・事前共有キー構成。BGP、証明書認証、トンネル切り替えは検証対象外。SPALパッケージはAWSサポートプランの対象外で、テスト用EC2はパブリックサブネットに置いたがSSHは許可していない。",
+          "usedIn": {
+            "zh": "模拟本地侧将发往 AWS 侧 10.10.0.0/16 的流量路由到运行 strongSwan 的 EC2，并禁用该实例的源/目标检查；AWS 侧通过虚拟私有网关的路由传播自动添加了到 192.168.0.0/16 的回程路由。",
+            "ja": "模擬オンプレミス側では、AWS側の10.10.0.0/16宛てのルートをstrongSwanのEC2に向け、そのEC2の送信元/送信先チェックを無効にしました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "不购买物理路由器也能学习 AWS 站点到站点 VPN，并理解隧道连通与加密配置符合要求是两项不同的检查。",
+            "ja": "VPNの疎通だけで作業を終えず、実際に選ばれた暗号方式と、運用時に注意すべき点を確認するためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
