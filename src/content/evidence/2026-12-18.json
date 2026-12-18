@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-18T03:16:43.839375+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-18-top-1",
+      "url": "https://tech.layerx.co.jp/entry/agentcore-mcp-platform",
+      "source": "LayerX Engineering Blog",
+      "topic": "全社AIエージェント基盤の認証設計",
+      "capturedAt": "2026-12-18T12:08:35.305239+09:00",
+      "snapshotSha256": "05a6cded8818eb6a4bb888cda47a4badef43dd891b99dd9d3cb5a6e6d14d6e2d",
+      "accessNote": "著者はCloudFront経由のOAuth接続、GatewayでのEntra ID JWT検証、専用ヘッダで引き継いだJWTのRuntime側での再検証、バクラクの本人権限による下書き作成という実装を報告した。定量比較は示していない。",
+      "originalTitle": "AIエージェントを全社で活用するために- Amazon Bedrock AgentCore による共通基盤の整備 - LayerX エンジニアブログ",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "MDMは、既製プラグインがない社内システムにもChatGPTから接続できるよう、独自のMCP Serverを使う共通基盤を整えた。",
+          "quote": "自前の MCP Server を介して",
+          "locator": "L13 · 冒頭",
+          "conditions": "導入構成の報告であり、全ツールに共通する条件付き認可や監査ログの整備が完了したわけではない。バクラクは初回に利用者本人のOAuth 3LO同意が必要で、連携後にツールを再実行する。下書きのみで実申請は対象外。",
+          "usedIn": {
+            "zh": "三井物产数字资产管理公司（MDM）搭建了共用平台，让ChatGPT通过自建MCP服务器访问没有现成插件的内部系统。",
+            "ja": "MDMは、既製のプラグインがない社内システムにもChatGPTから接続できるよう、独自のMCP Serverを使う共通基盤を整えました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "バクラク連携では、Entra IDによる利用者認証、IAM SigV4によるシステム間認証・認可、OAuth 3LOによる利用者ごとの委任、公開ツールによる操作制限を4層に分けた。",
+          "quote": "4 つのレイヤーに分けて整理しました",
+          "locator": "L85 · AI エージェントに「誰から委任された権限で、どこまで」操作させるか",
+          "conditions": "導入構成の報告であり、全ツールに共通する条件付き認可や監査ログの整備が完了したわけではない。バクラクは初回に利用者本人のOAuth 3LO同意が必要で、連携後にツールを再実行する。下書きのみで実申請は対象外。",
+          "usedIn": {
+            "zh": "在连接バクラク时，团队把身份验证和操作权限分为四层。",
+            "ja": "バクラク連携では、認証と操作権限を4層に分けました。",
+            "interview": "ログインだけでは、AIにどこまで操作を任せるかは決まりません。MDMの事例では、Entra IDで利用者を確認し、バクラクではOAuth 3LOで本人の同意を得ています。さらに、公開ツールとscopeを下書き作成に絞り、実申請は送信できません。ただし、ツールごとの認可を共通ポリシーで判断する仕組みは、まだ検討段階です。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "公開ツールとOAuthスコープは下書き作成に必要な範囲に限定され、エージェントから実申請は送信できない。",
+          "quote": "実申請の送信は公開していません",
+          "locator": "L92 · AI エージェントに「誰から委任された権限で、どこまで」操作させるか",
+          "conditions": "導入構成の報告であり、全ツールに共通する条件付き認可や監査ログの整備が完了したわけではない。バクラクは初回に利用者本人のOAuth 3LO同意が必要で、連携後にツールを再実行する。下書きのみで実申請は対象外。",
+          "usedIn": {
+            "zh": "目前公开的工具和OAuth授权范围都仅限于创建申请草稿，智能体不能提交正式申请。",
+            "ja": "バクラクの公開ツールとOAuthのscopeは、申請の下書き作成に必要な範囲に絞っています。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "为企业接入AI智能体时，需要区分员工身份、系统调用权限和实际业务操作权限，避免把登录成功误当成获得了全部操作许可。",
+            "ja": "社内AIから業務システムを操作するとき、利用者の本人確認と、実際に許可する操作を分けて設計するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-18-top-2",
+      "url": "https://techblog.lycorp.co.jp/ja/20261217b",
+      "source": "LINE Yahoo Tech Blog",
+      "topic": "LINE iOSのビルド高速化",
+      "capturedAt": "2026-12-18T12:08:35.334803+09:00",
+      "snapshotSha256": "221a44db4d32d86423993d48fe72b1d62bb02dfde470d5970d38f0040bd4ace8",
+      "accessNote": "著者らはXcodeのモジュールレポートとビルドログからコンパイル条件の差を調べ、不要なバリアントの整理後に数と所要時間を確認した。別の比較では全件キャッシュヒットのウォームビルドを両機能無効時と比べた。",
+      "originalTitle": "LINE iOSにおけるExplicitly Built ModulesとCompilation Cacheの活用（第1回）",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "Xcode 27ではSwiftとC／Objective-Cの明示的モジュールビルドは既定で有効だが、Compilation Cacheは手動で有効にする。",
+          "quote": "現時点（Xcode 27）でも手動で有効",
+          "locator": "L78 · 1.4 Explicitly Built ModulesとCompilation Cacheの有効化",
+          "conditions": "約60%と10%近くはLINE iOSでの設定整理の結果。約35%はキャッシュヒット率100%のウォームビルドと両機能無効時の比較で、日常のヒット率や短縮幅は第1回では示されていない。",
+          "usedIn": {
+            "zh": "在Xcode 27中，Swift和C／Objective-C的显式模块构建默认开启，但Compilation Cache仍需手动启用。",
+            "ja": "Xcode 27では、SwiftとC／Objective-CのExplicitly Built Modulesは既定で有効ですが、Compilation Cacheは手動で有効にします。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "LINE iOSではモジュールバリアントを約60%削減し、ビルド全体の所要時間を10%近く短縮した。",
+          "quote": "バリアント数を約60%削減し",
+          "locator": "L100 · 2. モジュールバリアントを減らす",
+          "conditions": "約60%と10%近くはLINE iOSでの設定整理の結果。約35%はキャッシュヒット率100%のウォームビルドと両機能無効時の比較で、日常のヒット率や短縮幅は第1回では示されていない。",
+          "usedIn": {
+            "zh": "LINE iOS团队将模块变体数量减少了约60%，整体构建时间缩短了接近10%。",
+            "ja": "LINE iOSの開発チームは、モジュールバリアントを約60%削減し、ビルド全体の所要時間を10%近く短縮しました。",
+            "interview": "毎日のビルドが35%短くなるとは言えません。LINE iOSの実験では、キャッシュが100%ヒットしたウォームビルドを、明示的なモジュールビルドとコンパイルキャッシュの両方を無効にした場合と比べています。ただし、再利用には依存モジュールなどの入力も一致する必要があり、日常の短縮幅は第1回では示されていません。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "キャッシュヒット率100%のウォームビルドでは、両機能を無効にした比較条件よりビルド全体の所要時間が約35%短かった。",
+          "quote": "キャッシュが100%ヒットしたウォームビルド",
+          "locator": "L299 · 3. おわりに",
+          "conditions": "約60%と10%近くはLINE iOSでの設定整理の結果。約35%はキャッシュヒット率100%のウォームビルドと両機能無効時の比較で、日常のヒット率や短縮幅は第1回では示されていない。",
+          "usedIn": {
+            "zh": "在缓存命中率为100%的热构建实验中，LINE团队测得整体构建时间比同时关闭两项功能时缩短约35%。",
+            "ja": "同チームの比較実験では、キャッシュが100%ヒットしたウォームビルドの所要時間は、両機能を無効にした場合より約35%短くなりました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "大型iOS项目即使启用了编译缓存，也可能因各目标的编译条件不同而重复构建模块，值得先用报告定位差异。",
+            "ja": "Xcodeの設定を変更する前に、重複したコンパイルの削減とキャッシュの効果を別々に評価するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-18-top-3",
+      "url": "https://dev.classmethod.jp/articles/unitree-go2-multi-floor-exploration-sim/",
+      "source": "DevelopersIO",
+      "topic": "四足ロボットの複数階自律探索",
+      "capturedAt": "2026-12-18T12:08:42.768182+09:00",
+      "snapshotSha256": "d2e3ac5dbe9fbb8a4977e1e53bf42b1f84bac3f2c1a4cca9d6dc14e73d00ce34",
+      "accessNote": "著者は2階建ての仮想環境をシード違いで3回探索させ、実機をリモコンで一周させた149.25秒の録画をMacで3回処理した。歩行は別に試験用スクリプトで4回試した。",
+      "originalTitle": "Unitree Go2向けに複数階対応の自律探索の仕組みをつくってみた（シミュレーター編） | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "脚の物理を再現しない自作シミュレーターで、2階建ての建物の探索と地図作成を検証した。",
+          "quote": "物理演算を含まない簡易シミュレーター",
+          "locator": "L8 · はじめに",
+          "conditions": "衝突0回は物理演算なしのシミュレーション3回での結果で、機体中心から壁マスの縁までが0.39m未満に入った回数で数えた。階段は自律ではなく、実機の地図には始終点の水平誤差0.79〜1.17mと二重に見える壁が残った。実機歩行試験では前方点群による停止機能を動かしていない。",
+          "usedIn": {
+            "zh": "作者用不模拟腿部物理运动的自制模拟器，验证了Unitree Go2在两层建筑中的探索和制图。",
+            "ja": "Unitree Go2向けに、脚の物理を再現しない自作シミュレーターで2階建ての建物の探索と地図作成を検証しました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "シードを変えた3回すべてで、各部屋の床マスの99.6%以上が空きまたは占有として地図に記録され、自動終了した。衝突は各回0回で、階段はスクリプトで上らせた。",
+          "quote": "すべての部屋で床の99.6%以上",
+          "locator": "L10 · はじめに",
+          "conditions": "衝突0回は物理演算なしのシミュレーション3回での結果で、機体中心から壁マスの縁までが0.39m未満に入った回数で数えた。階段は自律ではなく、実機の地図には始終点の水平誤差0.79〜1.17mと二重に見える壁が残った。実機歩行試験では前方点群による停止機能を動かしていない。",
+          "usedIn": {
+            "zh": "更换随机种子进行的三次仿真均自动结束，每个房间至少99.6%的地面栅格被记录为空闲或占用，每次碰撞均为0次。",
+            "ja": "シードを変えた3回すべてで、各部屋の床マスの99.6%以上が空きまたは占有として地図に記録され、探索は自動で終了しました。",
+            "interview": "まず、どこまで自律で動いたかを確認します。Go2の仮想環境では、3回とも各部屋の床マスの99.6%以上が地図に入り、衝突は0回でした。ただし、階段はスクリプトで上らせています。実機の録画ではPoint-LIOの位置に0.79〜1.17mのずれがあり、地図作成と歩行をつないだ自律探索はまだ試していません。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "実機では録画からの地図作成と速度指令による歩行を別々に試しており、全処理をつないだ自律探索は未実施だった。",
+          "quote": "実機で全部をつないだ自律探索は、まだしていません",
+          "locator": "L13 · はじめに",
+          "conditions": "衝突0回は物理演算なしのシミュレーション3回での結果で、機体中心から壁マスの縁までが0.39m未満に入った回数で数えた。階段は自律ではなく、実機の地図には始終点の水平誤差0.79〜1.17mと二重に見える壁が残った。実機歩行試験では前方点群による停止機能を動かしていない。",
+          "usedIn": {
+            "zh": "实机只分别测试了录像制图和速度指令驱动步行，尚未完成全部环节连通的自主探索。",
+            "ja": "実機では、録画からの地図作成と速度指令による歩行を別々に試し、全処理をつないだ自律探索はまだ行っていません。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "开发自主移动机器人时，可以先验证地图和路径决策，再单独检查传感器与步行控制，避免把仿真成功直接等同于实机可用。",
+            "ja": "ロボットのシミュレーションで得た成果と、実機で追加検証が必要な部分を区別するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-18-top-4",
+      "url": "https://dev.classmethod.jp/articles/202612-mitsuguchi-codepipeline-kensho/",
+      "source": "DevelopersIO",
+      "topic": "CodePipelineの実行モード比較",
+      "capturedAt": "2026-12-18T12:08:38.671153+09:00",
+      "snapshotSha256": "91f46af530db973320fb97107a5cfd601d41764ce48375d1685bcf044e9136ad",
+      "accessNote": "著者は同じパイプラインでモードだけを切り替え、起動ごとのRUN_IDとlist-action-executionsの時刻で各実行を照合し、コンソール表示も確認した。SUPERSEDEDは遅れが出たため再実行した。",
+      "originalTitle": "CodePipelineの実行モード（SUPERSEDED / QUEUED / PARALLEL）の違いを、3回続けて起動して確かめてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "同じCodePipeline V2をモードごとに3回、3秒おきに手動起動した。2つのCodeBuildステージはどちらもsleep 60を実行し、手動承認は挟まなかった。",
+          "quote": "3秒おきに3回起動",
+          "locator": "L31 · こだわりポイント",
+          "conditions": "3秒おきの3回起動、各アクション約93秒、手動承認なしの1条件に限る。SUPERSEDEDでは初回に約63秒の原因不明の遅れがあり、再実行では出なかった。QUEUEDとPARALLELの同時実行数上限50、PARALLELでステージのロールバックが使えないことやS3ソースが常に最新になることは文書記載で、未検証。",
+          "usedIn": {
+            "zh": "作者对同一条CodePipeline V2流水线的三种模式分别进行了三次手动启动，每次间隔设置为3秒。",
+            "ja": "検証者は、同じCodePipeline V2を各モードで3秒おきに3回ずつ手動起動しました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "SUPERSEDEDの再実行では、2回目はSourceだけを通り、StageAの手前で3回目に追い越されて5秒でSupersededになった。1回目と3回目は成功した。",
+          "quote": "2回目の実行は、Source だけ実行して",
+          "locator": "L919 · 2. SUPERSEDED（既定）",
+          "conditions": "3秒おきの3回起動、各アクション約93秒、手動承認なしの1条件に限る。SUPERSEDEDでは初回に約63秒の原因不明の遅れがあり、再実行では出なかった。QUEUEDとPARALLELの同時実行数上限50、PARALLELでステージのロールバックが使えないことやS3ソースが常に最新になることは文書記載で、未検証。",
+          "usedIn": {
+            "zh": "在SUPERSEDED模式的复测中，第二次执行只通过Source，在StageA前被第三次取代，约5秒后状态变为Superseded。",
+            "ja": "SUPERSEDEDの再検証では、2回目はSourceだけを通り、StageAの手前で3回目に追い越され、5秒でSupersededになりました。",
+            "interview": "3件とも順番に処理したいなら、QUEUEDが候補です。記事の検証では各ステージを順番に通り、3回目は6分10秒かかりました。SUPERSEDEDでは、2回目がStageAの手前で追い越され、5秒で終了しています。ただし、これは3秒おきに起動し、手動承認を挟まなかった条件での結果です。異なるステージでは並行して動きます。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "PARALLELでは3回すべてが同時に進み、所要時間は起動順に3分9秒、3分8秒、3分9秒だった。QUEUEDでは3回すべてが順番に各ステージを通り、3分9秒、4分40秒、6分10秒だった。",
+          "quote": "3つとも単独の実行と同じでした",
+          "locator": "L1083 · 4. PARALLEL",
+          "conditions": "3秒おきの3回起動、各アクション約93秒、手動承認なしの1条件に限る。SUPERSEDEDでは初回に約63秒の原因不明の遅れがあり、再実行では出なかった。QUEUEDとPARALLELの同時実行数上限50、PARALLELでステージのロールバックが使えないことやS3ソースが常に最新になることは文書記載で、未検証。",
+          "usedIn": {
+            "zh": "PARALLEL模式下三次执行同时推进，按启动顺序分别耗时3分9秒、3分8秒和3分9秒。",
+            "ja": "PARALLELでは3回が同時に進み、所要時間は起動順に3分9秒、3分8秒、3分9秒でした。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "为CI/CD选择执行模式时，需要弄清哪些任务会被替代、哪些必须排队，以及并行执行是否符合部署顺序要求。",
+            "ja": "短い間隔で変更が届くCI/CD環境で、待機中の実行を残す必要があるか判断するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-18-top-5",
+      "url": "https://zenn.dev/sumasate_tec/articles/learn-rdb-storage-management",
+      "source": "Zenn",
+      "topic": "Rustで学ぶRDBのストレージ管理",
+      "capturedAt": "2026-12-18T12:08:36.206548+09:00",
+      "snapshotSha256": "1d6e3ffd86fdc971a6b5a592987e72cf1404c717fb0a59fdb0b926d959c29513",
+      "accessNote": "著者はRustでSimpleDBのFile Managerを実装し、読み込み・書き戻し・末尾追加の処理を確認した。さらにPostgreSQL 16.0のmdread()とMySQL 8.0.36のInnoDBのI/O経路を読んだ。",
+      "originalTitle": "自作RDBで学ぶストレージ管理",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "SimpleDBはファイルを固定長に区切り、デバイス上のブロックとは別に、DBMSが読み書きする論理ブロックを定めている。",
+          "quote": "DBMSがデータを読み書きする単位です",
+          "locator": "L20 · 1. はじめに",
+          "conditions": "100バイトのレコードと4,096バイトのブロックはヘッダーを省いた説明例。PostgreSQL 16.0とMySQL 8.0.36についてはファイルと読み込み位置を決めるコードを追ったもので、物理I/Oや性能は測定していない。",
+          "usedIn": {
+            "zh": "SimpleDB把文件划分为固定长度的逻辑块，作为数据库管理系统的读写单位，这与设备上的存储块不同。",
+            "ja": "SimpleDBはファイルを固定長に区切り、デバイス上のブロックとは別に、DBMSが読み書きする論理ブロックを定めています。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "ヘッダーを考慮しない例では、4,096バイトのブロックに100バイトのレコードが40件収まる。41件目をブロック1の先頭に置き、ファイル先頭から4,096バイトの位置で1ブロックを読む。",
+          "quote": "の先頭から4,096バイト進んだ位置",
+          "locator": "L65 · 4. ファイルをディスクに見立てる",
+          "conditions": "100バイトのレコードと4,096バイトのブロックはヘッダーを省いた説明例。PostgreSQL 16.0とMySQL 8.0.36についてはファイルと読み込み位置を決めるコードを追ったもので、物理I/Oや性能は測定していない。",
+          "usedIn": {
+            "zh": "在不考虑记录头的示例中，一个4096字节的块可以容纳40条每条100字节的记录。",
+            "ja": "ヘッダーを考えない例では、4,096バイトのブロックに100バイトのレコードが40件収まります。",
+            "interview": "論理ブロックを読む回数と、デバイスへのI/O回数は分けて考えます。SimpleDBの例では、4,096バイトに100バイトのレコードを40件入れ、残り96バイトを使わずに、41件目を次のブロックに置きます。これなら読むのは1ブロックです。ただし、実際の配置はファイルシステムが管理するので、位置の計算だけではI/O回数は分かりません。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "ファイル内で連続する論理ブロックも、デバイス上で連続するとは限らず、ファイル内位置の計算だけでは実際のI/O回数も分からない。",
+          "quote": "デバイス上でも隣り合っているとは限りません",
+          "locator": "L69 · 4. ファイルをディスクに見立てる",
+          "conditions": "100バイトのレコードと4,096バイトのブロックはヘッダーを省いた説明例。PostgreSQL 16.0とMySQL 8.0.36についてはファイルと読み込み位置を決めるコードを追ったもので、物理I/Oや性能は測定していない。",
+          "usedIn": {
+            "zh": "文件中连续的逻辑块在设备上不一定相邻，仅凭文件偏移也无法确定实际I/O次数。",
+            "ja": "ただし、ファイル内で連続する論理ブロックがデバイス上でも連続するとは限らず、位置の計算だけでは実際のI/O回数も分かりません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "理解数据库如何把逻辑页映射到文件位置，有助于阅读存储引擎源码，并避免将页面读取次数直接解释为磁盘访问次数。",
+            "ja": "データベースの読み書きで、論理的なデータの位置と実際のストレージへのアクセスを混同しないためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
