@@ -4,7 +4,7 @@
 
 日本时间　开始 09:30:04　结束 —　记录用时 02:59:38
 
-阶段更新 12:29:42　最近同步采样 12:31:25
+阶段更新 12:29:42　最近同步采样 12:34:48
 
 流程阶段自动重试 0 次。断点续跑和终审修订单独记录，不计入自动重试。
 
@@ -17,7 +17,7 @@
 | N1 原稿 | 09:30:04 | 09:31:58 | 00:01:55 | 失败 · 费用待核对 |
 | N1 原稿 | 12:02:05 | 12:07:44 | 00:05:38 | 通过 |
 | IT 日报 | 12:07:44 | 12:11:36 | 00:03:52 | 失败 · 步骤未完成 |
-| IT 日报 | 12:13:07 | — | 00:18:18 | 执行中 |
+| IT 日报 | 12:13:07 | — | 00:21:41 | 执行中 |
 
 ## API 用量
 
@@ -40,4 +40,4 @@
 
 日报上传按 R2 与公开字节均通过的新增 MP3 文件统计，复用按引用数减新合成数统计。N1 上传只计本次确认的新增上传。空缺表示数据尚未确认或当天不适用。
 
-[全部日期](https://github.com/kai987/japan-it-ai-daily/tree/automation/run-reports/runs) · [当日 JSON](https://github.com/kai987/japan-it-ai-daily/blob/automation/run-reports/runs/2026-12-18.json) · [云端监测](https://github.com/kai987/japan-it-ai-daily/actions/workflows/check-run-reports.yml)
+[日报 Pages](https://github.com/kai987/japan-it-ai-daily/actions/runs/50217799739) · [日报 R2](https://github.com/kai987/japan-it-ai-daily/actions/runs/50217799829) · [全部日期](https://github.com/kai987/japan-it-ai-daily/tree/automation/run-reports/runs) · [当日 JSON](https://github.com/kai987/japan-it-ai-daily/blob/automation/run-reports/runs/2026-12-18.json) · [云端监测](https://github.com/kai987/japan-it-ai-daily/actions/workflows/check-run-reports.yml)
