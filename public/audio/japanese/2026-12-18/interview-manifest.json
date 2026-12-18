@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T03:31:03.771Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "社内の申請業務をAIに任せたいのですが、社員本人のログインだけで十分でしょうか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "3ba855fc0fbb4f9299c726328f4c7c3db88d622921d4f0bc80261d6692eda0eb",
+      "audioSha256": "c470343ae1c1cea14234180a686762dd678f7a425d09ac9127d2ec44bd8bf7ea",
+      "durationSeconds": 6.635
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "ログインだけでは、AIにどこまで操作を任せるかは決まりません。MDMの事例では、Entra IDで利用者を確認し、バクラクではOAuth 3LOで本人の同意を得ています。さらに、公開ツールとscopeを下書き作成に絞り、実申請は送信できません。ただし、ツールごとの認可を共通ポリシーで判断する仕組みは、まだ検討段階です。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "7d7841b4627de95fc84580bbe8ad2b880a443512060e2d382262bf6f393f68c9",
+      "audioSha256": "af405012a05cd96fb650827375b16bbafc38bfdb4d4ebb8bc031522192f425a1",
+      "durationSeconds": 25.548,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "チームから、Xcodeのキャッシュを使えば毎日のビルドが35%速くなるか聞かれました。どう答えますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "a77d3c515b4a90399489a6225940c1edbedf54bc3b6529e27bdc347435da59fe",
+      "audioSha256": "55b859f616a8614d3be3129201ced3ed3b1986617db9e1634d0f2425246001d1",
+      "durationSeconds": 8.594
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "毎日のビルドが35%短くなるとは言えません。LINE iOSの実験では、キャッシュが100%ヒットしたウォームビルドを、明示的なモジュールビルドとコンパイルキャッシュの両方を無効にした場合と比べています。ただし、再利用には依存モジュールなどの入力も一致する必要があり、日常の短縮幅は第1回では示されていません。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "ce9a7b302cd2b71278c4804cac915cf854cec414ea423cceccfda3d974db1a52",
+      "audioSha256": "63a615f1ec85508c56db1198776c3c017e321c89b092d6cd88994719b072d924",
+      "durationSeconds": 24.085,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "シミュレーターで建物のほぼ全体を探索できたら、すぐ実機に任せてもいいですか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "0f53305a6987e49144a5174527c92b3da5a0286af0747f670b1cefe4d0c15845",
+      "audioSha256": "b51603a42a67b8e69f61f9ed1c8c9215c6bfc9b9523b3585d178cbd980b7f7dc",
+      "durationSeconds": 6.217
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "まず、どこまで自律で動いたかを確認します。Go2の仮想環境では、3回とも各部屋の床マスの99.6%以上が地図に入り、衝突は0回でした。ただし、階段はスクリプトで上らせています。実機の録画ではPoint-LIOの位置に0.79〜1.17mのずれがあり、地図作成と歩行をつないだ自律探索はまだ試していません。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "c95e831b34223827a1fb14bc82e8ac84c9f7d5cdc7facf025fca2d41e6425992",
+      "audioSha256": "6d38947c855a0c57978050d61b19474431ba98536917ea608da0dd4e055bf217",
+      "durationSeconds": 27.402,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "変更を3件続けてデプロイしたい場合、QUEUEDとSUPERSEDEDでは何が違いますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "1ab10c8cb6629641682dea4ac5026187339e3a50895255f2fc226beb48afc577",
+      "audioSha256": "aee0c849be7312742e32f6128a85da29b205aa4f7d7bf33dd1321ef0bd3d47f5",
+      "durationSeconds": 6.296
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "3件とも順番に処理したいなら、QUEUEDが候補です。記事の検証では各ステージを順番に通り、3回目は6分10秒かかりました。SUPERSEDEDでは、2回目がStageAの手前で追い越され、5秒で終了しています。ただし、これは3秒おきに起動し、手動承認を挟まなかった条件での結果です。異なるステージでは並行して動きます。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "2c358a32e4f56761282ff6339714f3c28c8afe79885557b8f24b0f6d51f4a901",
+      "audioSha256": "3c974aa15615374dd8def898ab81f80974fc6d85ad401dda86d5896b5c005d3f",
+      "durationSeconds": 24.477,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "データベースで1ブロックだけ読めば、ストレージへのアクセスも必ず1回で済みますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "9e837f0621abcc8ee6098ea48e074c160546d82f4a1d9e5af00196fed81e60a1",
+      "audioSha256": "0d5525218ed9c08be0cbdcdb8c6d26c8abfc1a7c97595037680ee02d65898a3a",
+      "durationSeconds": 6.296
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "論理ブロックを読む回数と、デバイスへのI/O回数は分けて考えます。SimpleDBの例では、4,096バイトに100バイトのレコードを40件入れ、残り96バイトを使わずに、41件目を次のブロックに置きます。これなら読むのは1ブロックです。ただし、実際の配置はファイルシステムが管理するので、位置の計算だけではI/O回数は分かりません。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "47c24e9f77e709920898f86c05d3a16bbbb5f5c86ca244a33dd748e7bb3714c9",
+      "audioSha256": "bcfca3c749425164580a8ed86d7c143db92a945123b18ca83236e41c29351d45",
+      "durationSeconds": 26.828,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "バクラク連携では、社員本人の権限を使いながら、実申請の送信をどう防いでいますか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "a1be95282cd2d13de4e435f63b736587664e9cad5e3f130aa02afcb5f41b38b2",
+      "audioSha256": "7d37f541b049ce1ab31d57e204333611c5970588fa39da1f554bbcd69fb7f5a1",
+      "durationSeconds": 6.922
+    },
+    {
+      "index": 2,
+      "text": "LINE iOSで報告された10%近くの短縮と約35%の短縮は、何が違いますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "0c4c554d94e79ccb723b4d7ae3953fbb43974742cf3bb03013bc07460330591d",
+      "audioSha256": "89244aa0170a3618699cc2ad4633f501d1f2ea79f12c2cbcf2ca87999c2d73ea",
+      "durationSeconds": 8.385
+    },
+    {
+      "index": 3,
+      "text": "Go2の探索結果にある99.6%以上という割合の分母は何ですか。また、実機でも同じ結果が確認されていますか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "9d7ea2816fde88c911928b9366bf60ece1c703f18618709f83bc56708d073fd7",
+      "audioSha256": "726c1b9fd3eb00f790a8abd44da35815fb94ee0f193f8106e6fcc3989d80ef8b",
+      "durationSeconds": 10.188
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-18T03:31:06.087Z"
+}
