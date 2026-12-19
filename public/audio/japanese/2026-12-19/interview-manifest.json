@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T04:25:43.128Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "日本語向けのLLMを選んでいます。Noetra-226Bは生成が速く、総合スコアも高いそうですが、そのまま採用してよいでしょうか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "26a211a8e3c4b4175bce90fdcef7f386502ce50c55190ecae33dcccb1b50b311",
+      "audioSha256": "97ce4a9581f07f29de08321a9d20cbfbdda26f299647d60f31fa9e646acf70d2",
+      "durationSeconds": 10.841
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、実際の入力長と同時リクエスト数に合わせて比較します。開発部の測定では、DFlash2は本体単体に比べ、入力長1k・同時32件で最大2.15倍でしたが、16kでは最大1.94倍でした。ただし、GPQA Diamondでは同サイズ帯の2モデルを下回っています。専門的な質問が多いサービスなら、その分野の正答率も別に確認したいです。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "c47fc31c293fd97a561620b9e38c67fe5f241b59e0422ce4a0b14e28ebe8ca5c",
+      "audioSha256": "6b9ced94029c03e74834f3ed1afa00fa30406d96868e190d9999c0838f138b02",
+      "durationSeconds": 29.362,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "DGX Sparkで長い社内文書を読ませたいのですが、利用者がその場で回答を待てる速度でしょうか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "40473849c7733b1cdf1ed09585d16f0890bda3226ef2d477f89abe4e47a4031c",
+      "audioSha256": "6cf42fdc3169d5e66abd17b9f76ce7a53c4e5cf67eee3d79919376122d72a193",
+      "durationSeconds": 7.549
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "生成の速さと、回答が始まるまでの待ち時間を分けて考えます。記事では、全層をGPUに載せた測定で、tg128の平均は36.14 tok/sでした。一方で、入力253,026トークンでは、合言葉が3/3正解でもTTFTは329.339秒です。長文はバッチ処理を候補にします。この長さの測定は1回で、公称の1Mも未測定です。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "81ae2db7b1c60599fa9a9bd718ba5f5911914d334c85b72691ad038d5740ec3b",
+      "audioSha256": "18f09f78744b57fc38a3a9576f65e054bbf369a5f0e82eb40b4e814bbc300e59",
+      "durationSeconds": 31.399,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "踏み台をFargateに移したら、DBへの操作も含めてCloudWatch Logsだけで監査できますか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "8db9f3fb985e4d5e9e7b8e3182116d3b29c28195f7698df5bc58ad721ac19bfe",
+      "audioSha256": "33e07e98fb905fb09bbbb6452501cb579112ca5112744cee863e728ceefd6afa",
+      "durationSeconds": 7.236
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "接続方法によって記録先が違います。記事の構成では、ECS Execの入出力は、OVERRIDEを指定し、Task Roleに書き込み権限を付けて記録します。本番の保持期間は365日です。ただし、SSMポートフォワードでは手元のクライアントがクエリを送るので、ECS Execには残りません。DB側の監査ログも確認できるようにします。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "951b4585878fc8e36bc79757b7cc21e83812aa552f8e4e9773dc12b802560419",
+      "audioSha256": "8da545afd10bc31a41d715eb733581937f0bdb68ba78ff8e7133a73025ad976a",
+      "durationSeconds": 26.906,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "EKSのPodからSTSでトークンを取得できたのに、BigQueryのクライアントを初期化できません。何を確認しますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "c070e048d38371917875119ed6da98530709c238d8281fcb6171a1614fafa710",
+      "audioSha256": "552092aa61db1d125ae395bafb2d47ac1920aea20e762e7da41fe9d23d2a964d",
+      "durationSeconds": 9.012
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "プロジェクトの指定を確認します。記事では、KSAトークンをSTSで交換できても、プロジェクトを指定しないと初期化に失敗しました。GOOGLE_CLOUD_PROJECTかproject引数で明示すると、テストデータ3行を取得できています。ただし、クエリの実行には、データセットの閲覧権限とは別に、プロジェクト側のジョブ実行権限も必要です。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "594824e12954d3b9c7c7b40a51a231f73c1f8cf864455a82b5c58953932f055c",
+      "audioSha256": "783d4c4adc897a8a6d72f068db13cb14e65e9d00b7a177d2428b5dece4b460c8",
+      "durationSeconds": 24.607,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "本番のWindows EC2をAMIから複製して、同じドメインで更新テストをしたいです。どんな順番で進めますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "9ed6da27a01b82b702a6b5576125c66faa4ea09554cf341890e4086cc6b34526",
+      "audioSha256": "902937892a188de76eae342e16388bdc8c5c90689026b71e8a6a982511a4cb54",
+      "durationSeconds": 8.516
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "最初に作業用の複製を隔離します。記事では、隔離用SGのアウトバウンドルールをすべて削除し、DCのTCP 389に接続できないことを確認しています。ドメインを外してSysprepを実行し、停止後に作ったAMIから別名で参加させます。ただし、新しいサーバーの確認だけでは不十分です。APP-PRODの信頼関係も正常か確認します。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "afaad33d78fd7c3ecc2f47afbcfed4fa2f86c1fe553c9c5919008b3fcb924915",
+      "audioSha256": "4704a6991c7ca8538cb47ed0066852f525702083f1788e0c166fa35a56ce24ba",
+      "durationSeconds": 26.514,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "DFlash2の最大2.15倍という数字を説明するとき、比較対象と測定条件をどう伝えますか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "3f69215a67c17c5ac137d488a3fb56a27da84fe01161143581294776b74c7a46",
+      "audioSha256": "7278fd20e2b4863a649b2f949360e9db4870d6aa17d7c294068195283e1ad201",
+      "durationSeconds": 8.411
+    },
+    {
+      "index": 2,
+      "text": "文脈長262,144のテストから、長文処理について何が分かり、何がまだ分かりませんか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "cf889392180100270be4c7d653279772caf445440c9560377b923162ba680ceb",
+      "audioSha256": "549152427ae948a024ededece3551170f3a6c655080155278a495175f1b03dcd",
+      "durationSeconds": 8.385
+    },
+    {
+      "index": 3,
+      "text": "Workload Identity連携の検証では、audienceの誤りとプロジェクトの未指定は、それぞれどの段階に影響しましたか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "05f19c212be84471d9bd4367fb5584d8cbb2f5f67bceaf5408260be76bd33f57",
+      "audioSha256": "54ae70455b3594430ad6816575a328b6e5775065ba7e02d220d29b779ae8389d",
+      "durationSeconds": 9.143
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-19T04:25:45.957Z"
+}
