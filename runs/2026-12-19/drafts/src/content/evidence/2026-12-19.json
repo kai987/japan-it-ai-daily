@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-19T00:38:45.049075+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-19-top-1",
+      "url": "https://zenn.dev/noetra_techblog/articles/090c0938ed32b7",
+      "source": "Zenn",
+      "topic": "国産MoEモデルの事後学習と推論高速化",
+      "capturedAt": "2026-12-19T09:32:01.824856+09:00",
+      "snapshotSha256": "32f0847e0d4e1bed81165f23ec4f68a6563a85808107379e6e8f83d595188d42",
+      "accessNote": "開発チームは完全非同期RLを事前検証で1,000ステップ超動かし、リリース用RLはB200 192枚で88.8時間実施した。能力は8ベンチマーク、速度は本体単体とEAGLE-3・DFlash2・DSparkで比較し、投機トークン数Kを1、3、5、7と変えた。",
+      "originalTitle": "大規模言語モデル(Noetra-226B-A20)の開発：事後学習と生成の高速化",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "Noetra-226Bのベースは既存の重みを流用せずに事前学習したMoEで、アクティブパラメータは19.94B、コンテキスト長は32,768トークン。",
+          "quote": "既存のモデルの重みを使わずに",
+          "locator": "L18 · 文書1・モデルの概要",
+          "conditions": "リリース候補版を2026年10月30日に測定。総合点は比較モデル・設定内でmin-max正規化した8指標の平均。速度はvLLM v0.33.0、B200 8枚、TP=8、greedy、最大4,096出力トークンで、条件ごとに最速のKを採用した対ベースライン比。各条件1,536件、同時1件のみ256件で、4枚構成の速度ではない。",
+          "usedIn": {
+            "zh": "Noetra-226B 的基础模型采用 MoE 架构，未沿用已有模型的权重，激活参数为 19.94B，上下文长度为 32,768 个 token。",
+            "ja": "Noetra-226Bのベースは、既存のモデルの重みを使わずに事前学習したMoEで、アクティブパラメータ数は19.94B、コンテキスト長は32,768トークンです。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "SPEED-Benchで、本体単体に対するDFlash2の出力スループットは入力長1k・同時32件で最大2.15倍、入力長16kでは最大1.94倍だった。",
+          "quote": "スループットが最大2.15倍",
+          "locator": "L72 · 文書1・生成の高速化",
+          "conditions": "リリース候補版を2026年10月30日に測定。総合点は比較モデル・設定内でmin-max正規化した8指標の平均。速度はvLLM v0.33.0、B200 8枚、TP=8、greedy、最大4,096出力トークンで、条件ごとに最速のKを採用した対ベースライン比。各条件1,536件、同時1件のみ256件で、4枚構成の速度ではない。",
+          "usedIn": {
+            "zh": "在 SPEED-Bench 中，相对仅运行主模型的基线，DFlash2 在输入长度 1k、并发 32 个请求时，输出吞吐量最高达到 2.15 倍，16k 输入时最高为 1.94 倍。",
+            "ja": "Noetra開発部のSPEED-Benchでは、DFlash2の出力スループットは本体単体に比べ、入力長1k・同時32件で最大2.15倍、16kで最大1.94倍でした。",
+            "interview": "まず、実際の入力長と同時リクエスト数に合わせて比較します。開発部の測定では、DFlash2は本体単体に比べ、入力長1k・同時32件で最大2.15倍でしたが、16kでは最大1.94倍でした。ただし、GPQA Diamondでは同サイズ帯の2モデルを下回っています。専門的な質問が多いサービスなら、その分野の正答率も別に確認したいです。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "GPQA Diamondでは同サイズ帯のgpt-oss-120bとQwen3-235B-A22B-Thinking-2507を下回った。",
+          "quote": "同サイズ帯のgpt-oss-120b",
+          "locator": "L57 · 文書1・ベンチマーク結果（GPQA Diamondの段落）",
+          "conditions": "リリース候補版を2026年10月30日に測定。総合点は比較モデル・設定内でmin-max正規化した8指標の平均。速度はvLLM v0.33.0、B200 8枚、TP=8、greedy、最大4,096出力トークンで、条件ごとに最速のKを採用した対ベースライン比。各条件1,536件、同時1件のみ256件で、4枚構成の速度ではない。",
+          "usedIn": {
+            "zh": "但在 GPQA Diamond 上，Noetra-226B 的得分低于同规模组的 gpt-oss-120b 和 Qwen3-235B-A22B-Thinking-2507。",
+            "ja": "ただし、GPQA Diamondでは、同サイズ帯のgpt-oss-120bとQwen3-235B-A22B-Thinking-2507を下回りました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "评估大模型方案时，区分总参数量、实际参与计算的参数量和特定条件下的加速倍率，避免仅凭一个数字判断部署价值。",
+            "ja": "日本語向けLLMを選ぶとき、モデルの規模、生成速度、専門分野の正確さを分けて評価するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-19-top-2",
+      "url": "https://dev.classmethod.jp/articles/dgx-spark-mistral-5-nano-first-touch/",
+      "source": "DevelopersIO",
+      "topic": "DGX Sparkでの95B MoE推論の実測",
+      "capturedAt": "2026-12-19T09:31:59.711128+09:00",
+      "snapshotSha256": "0188e11416bdc83b62255890c3296e517317584b3b7d5441ea36211f5240a4e8",
+      "accessNote": "著者は起動時間、常駐メモリ、prefillとdecode、同時1本・2本、合言葉の回収を測定し、日本語・コード・ツール呼び出しも採点した。防御の小課題ではコード所見3/3、認証ログの優先順位0/3で、後者もIP別集計自体は3回とも正しかった。優先基準の曖昧さは著者の解釈。",
+      "originalTitle": "95B の MoE 「Mistral 5 Nano Preview」 を NVIDIA DGX Spark で試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "公式vLLM forkの対応表にDGX SparkのGB10（SM121）がなく、検証にはコミュニティのGGUFとllama.cppの専用forkを使った。",
+          "quote": "公式の推論経路は Mistral",
+          "locator": "L13 · 文書2・はじめに",
+          "conditions": "単一DGX Sparkのテキスト用GGUFでの測定。画像、MTP、公式vLLM経路、1M文脈、同時4本以上は未検証または未測定。長文の合言葉テストは各長さ1回。思考強度の比較は各段階15課題×3回で、highは45/45、lowは42/45、maxは43/45。maxの2件は32,768トークンで打ち切られ、seed未固定の再試行は元の試行の再現ではない。",
+          "usedIn": {
+            "zh": "官方 vLLM 分支的支持列表未列出 DGX Spark 的 GB10（SM121），因此作者改用社区 GGUF 和 llama.cpp 专用分支。",
+            "ja": "Mistralの公式vLLM forkの対応表にDGX SparkのGB10（SM121）がないため、記事の筆者はコミュニティのGGUFとllama.cppの専用forkを使いました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "全層をGPUに載せたllama-benchで、3回測定した平均decodeはtg128で36.14 tok/s、tg512で36.13 tok/sだった。",
+          "quote": "3 回の標準偏差は 0.01 です",
+          "locator": "L228 · 文書2・速度",
+          "conditions": "単一DGX Sparkのテキスト用GGUFでの測定。画像、MTP、公式vLLM経路、1M文脈、同時4本以上は未検証または未測定。長文の合言葉テストは各長さ1回。思考強度の比較は各段階15課題×3回で、highは45/45、lowは42/45、maxは43/45。maxの2件は32,768トークンで打ち切られ、seed未固定の再試行は元の試行の再現ではない。",
+          "usedIn": {
+            "zh": "作者将全部模型层放到 GPU 上，用 llama-bench 各测三次，tg128 和 tg512 的平均生成速度分别为 36.14 和 36.13 tok/s。",
+            "ja": "全層をGPUに載せたllama-benchで、筆者が3回ずつ測ったdecodeの平均は、tg128が36.14 tok/s、tg512が36.13 tok/sでした。",
+            "interview": "生成の速さと、回答が始まるまでの待ち時間を分けて考えます。記事では、全層をGPUに載せた測定で、tg128の平均は36.14 tok/sでした。一方で、入力253,026トークンでは、合言葉が3/3正解でもTTFTは329.339秒です。長文はバッチ処理を候補にします。この長さの測定は1回で、公称の1Mも未測定です。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "文脈枠262,144で入力253,026トークンの1試行は合言葉3/3、TTFTは329.339秒だったが、公称1Mは未測定。",
+          "quote": "公称の 1M は今回は追っていません",
+          "locator": "L303 · 文書2・262K トークンまで通った文脈長",
+          "conditions": "単一DGX Sparkのテキスト用GGUFでの測定。画像、MTP、公式vLLM経路、1M文脈、同時4本以上は未検証または未測定。長文の合言葉テストは各長さ1回。思考強度の比較は各段階15課題×3回で、highは45/45、lowは42/45、maxは43/45。maxの2件は32,768トークンで打ち切られ、seed未固定の再試行は元の試行の再現ではない。",
+          "usedIn": {
+            "zh": "上下文窗口设为 262,144 时，作者输入 253,026 个 token，单次测试找回全部三个暗号，首个 token 等待时间为 329.339 秒，但未测标称的 1M 窗口。",
+            "ja": "文脈長262,144、入力253,026トークンの1試行で、合言葉は3/3正解し、最初の応答までの時間（TTFT）は329.339秒でした。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "准备在本地统一内存设备上运行大型 MoE 模型时，可据此判断非官方推理路径、长文本等待时间和推理强度带来的实际代价。",
+            "ja": "手元のGPUで大規模モデルを使う前に、対応ソフトウェア、生成速度、長文を読ませる待ち時間を見積もるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-19-top-3",
+      "url": "https://zenn.dev/levtech/articles/99358abbdbb87f",
+      "source": "Zenn",
+      "topic": "EC2踏み台からECS Fargateへの移行",
+      "capturedAt": "2026-12-19T09:31:58.665036+09:00",
+      "snapshotSha256": "416d416fd86cf68b9dc69880b8df7e27f3312c88eff2c6ca1884c85d5370d5c3",
+      "accessNote": "著者は利用者全員に接続先、保存ファイル、ツール、cron、SSM移行への懸念を確認した。STGでは実際の接続先を確認し、本番は新旧を並行稼働させてから切り替えた。専用監査ログはOVERRIDEで指定し、書き込み権限はExecution RoleではなくTask Roleに付与した。",
+      "originalTitle": "ECS Fargate の踏み台に移行した話",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "AL2のサポート終了を機に、SSH鍵や22番ポートの管理を要したEC2踏み台を見直した。",
+          "quote": "SSH 鍵の配布・回収と、22番ポートの開放が必要",
+          "locator": "L28 · 文書3・発端：AL2 のサポート終了と、環境ごとに増えた踏み台",
+          "conditions": "移行は未完了で、EC2に残った踏み台がある。dev／stgは夜間停止、prdは常時稼働。デプロイで既存セッションは切れる。CloudTrailの接続記録は操作内容の記録とは別で、直接開始したSSMセッションをポート転送専用に制限したかは本文から確認できない。",
+          "usedIn": {
+            "zh": "Amazon Linux 2 即将结束支持，促使团队重新审视需要管理 SSH 密钥和开放 22 端口的 EC2 跳板机。",
+            "ja": "レバテック開発部はAL2のサポート終了を機に、SSH鍵の配布・回収や22番ポートの開放が必要だったEC2の踏み台を見直しました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "踏み台とAnsibleを別々のFargateサービスにし、それぞれdesired_count=1を基本設定とした。インバウンドを開けず、IAMで認可するECS ExecとSSM Session Managerを使う。",
+          "quote": "インバウンドはゼロです",
+          "locator": "L93 · 文書3・新しい構成",
+          "conditions": "移行は未完了で、EC2に残った踏み台がある。dev／stgは夜間停止、prdは常時稼働。デプロイで既存セッションは切れる。CloudTrailの接続記録は操作内容の記録とは別で、直接開始したSSMセッションをポート転送専用に制限したかは本文から確認できない。",
+          "usedIn": {
+            "zh": "团队将跳板机和 Ansible 分成两个 Fargate 服务，均以 desired_count=1 为基本配置，不开放入站端口，通过 IAM 授权的 ECS Exec 和 SSM Session Manager 访问。",
+            "ja": "踏み台とAnsibleを別々のECS Fargateサービスにし、各サービスはdesired_count=1を基本に、インバウンドを開けず、IAMで認可するECS ExecとSSM Session Managerを使う構成にしました。",
+            "interview": "接続方法によって記録先が違います。記事の構成では、ECS Execの入出力は、OVERRIDEを指定し、Task Roleに書き込み権限を付けて記録します。本番の保持期間は365日です。ただし、SSMポートフォワードでは手元のクライアントがクエリを送るので、ECS Execには残りません。DB側の監査ログも確認できるようにします。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "本番のECS Exec監査ログは365日保持するが、SSMポート転送経由のクエリは対象外で、DB側で監査する。",
+          "quote": "クエリは ECS Exec の監査ログには残りません",
+          "locator": "L261 · 文書3・ログ設計：タスクが入れ替わっても「誰が何をしたか」は残す",
+          "conditions": "移行は未完了で、EC2に残った踏み台がある。dev／stgは夜間停止、prdは常時稼働。デプロイで既存セッションは切れる。CloudTrailの接続記録は操作内容の記録とは別で、直接開始したSSMセッションをポート転送専用に制限したかは本文から確認できない。",
+          "usedIn": {
+            "zh": "生产环境的 ECS Exec 审计日志保留 365 天，但通过 SSM 端口转发执行的查询不在其中，需要由数据库审计。",
+            "ja": "本番のECS Execの監査ログは365日保持しますが、SSMポートフォワード経由のクエリは残らず、DB側で監査します。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "需要淘汰传统 SSH 跳板机时，可借此梳理哪些工作适合迁到临时容器，以及哪些操作必须由数据库另行审计。",
+            "ja": "EC2の踏み台をコンテナに移す際に、利用者の作業を止めず、監査記録の抜けも防ぐためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-19-top-4",
+      "url": "https://dev.classmethod.jp/articles/eks-workload-identity-federation-bigquery-direct-access/",
+      "source": "DevelopersIO",
+      "topic": "EKSからBigQueryへのID連携",
+      "capturedAt": "2026-12-19T09:32:14.048405+09:00",
+      "snapshotSha256": "decafcaef37491d195a7e443392ec047989a880adcee8d02d31c8d64f756c499",
+      "accessNote": "著者はKSAトークンのaudをプロバイダのhttps://形式と//形式で試し、両方をSTSが受理することを確認した。負の対照のsts.amazonaws.comはinvalid_grant。データセットIAMではprincipal://単独が失敗し、iamMember:を前置すると成功した。監査ログではprincipalEmailではなくprincipalSubjectでKSAを識別した。",
+      "originalTitle": "Amazon EKS の Pod から Workload Identity 連携で BigQuery に直接アクセスしてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "BigQueryはWorkload Identity連携で直接アクセスできるGA対象で、記事ではEKSのPodから接続した。",
+          "quote": "BigQuery は、",
+          "locator": "L12 · 文書4・BigQuery の対応状況",
+          "conditions": "AWSとGoogle Cloudを単一Terraform stateで扱い、プールとBigQueryを同じGoogle Cloudプロジェクトに置いた検証環境での結果。データセットIAMの接頭辞はgoogleプロバイダv8.12.0で確認しており、BigQuery以外のサービスへの直接アクセスや書き込み権限までは検証していない。",
+          "usedIn": {
+            "zh": "BigQuery 已正式支持通过 Workload Identity 联邦直接访问，作者在 Amazon EKS 的 Pod 中验证了这条路径。",
+            "ja": "BigQueryはWorkload Identity連携による直接アクセスがGAのサービスで、記事の筆者はAmazon EKSのPodから接続しました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "PodにマウントしたKSAトークンをSTSで交換し、権限借用なしでBigQueryを呼び出した。受理された直接交換の応答例ではexpires_inは598だった。",
+          "quote": "STS が federated access token を返し",
+          "locator": "L21 · 文書4・構成",
+          "conditions": "AWSとGoogle Cloudを単一Terraform stateで扱い、プールとBigQueryを同じGoogle Cloudプロジェクトに置いた検証環境での結果。データセットIAMの接頭辞はgoogleプロバイダv8.12.0で確認しており、BigQuery以外のサービスへの直接アクセスや書き込み権限までは検証していない。",
+          "usedIn": {
+            "zh": "作者把 KSA 令牌挂载到 Pod，由 STS 换取联邦访问令牌，直接调用 BigQuery，不借用 Google Cloud 服务账号权限。",
+            "ja": "PodにマウントしたKSAトークンをSTSで交換し、サービスアカウントの権限借用なしでBigQueryを呼び出しました。",
+            "interview": "プロジェクトの指定を確認します。記事では、KSAトークンをSTSで交換できても、プロジェクトを指定しないと初期化に失敗しました。GOOGLE_CLOUD_PROJECTかproject引数で明示すると、テストデータ3行を取得できています。ただし、クエリの実行には、データセットの閲覧権限とは別に、プロジェクト側のジョブ実行権限も必要です。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "検証ではプロジェクトを未指定にするとクライアントの初期化に失敗し、環境変数またはproject引数で明示するとテストデータ3行を取得できた。",
+          "quote": "プロジェクトの自動検出を確認するため",
+          "locator": "L495 · 文書4・Kubernetes のリソースを作る（Podマニフェスト）",
+          "conditions": "AWSとGoogle Cloudを単一Terraform stateで扱い、プールとBigQueryを同じGoogle Cloudプロジェクトに置いた検証環境での結果。データセットIAMの接頭辞はgoogleプロバイダv8.12.0で確認しており、BigQuery以外のサービスへの直接アクセスや書き込み権限までは検証していない。",
+          "usedIn": {
+            "zh": "验证时未指定项目会导致 BigQuery 客户端初始化失败，作者通过环境变量或 project 参数明确指定后，均读取到三行测试数据。",
+            "ja": "検証ではプロジェクトを未指定にするとクライアントの初期化に失敗し、GOOGLE_CLOUD_PROJECTかproject引数で明示すると3行を取得できました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "在 AWS 上运行的应用需要读取 BigQuery 时，可学习如何不分发 Google Cloud 服务账号私钥，并排查身份验证成功后仍无法创建客户端的问题。",
+            "ja": "AWS上のアプリからBigQueryを使うとき、Google Cloudのサービスアカウント鍵を配布せずに認証する方法を理解するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-19-top-5",
+      "url": "https://dev.classmethod.jp/articles/ec2-windows-domain-joined-ami-clone-sysprep/",
+      "source": "DevelopersIO",
+      "topic": "ドメイン参加済みWindows EC2の安全な複製",
+      "capturedAt": "2026-12-19T09:31:48.464412+09:00",
+      "snapshotSha256": "4d98be5f764dc5ae902f6626df0b41bf22759b00b92c166b3ba0285b9fd17e33",
+      "accessNote": "著者は作業用複製にローカル管理者で接続し、TCP 389の疎通失敗を記録した。EC2Launchで管理者パスワードをRandomにし、Shutdown with Sysprepを選択してYesで確認し、停止後にAMIを作る。別名でのドメイン参加後は、ドメインユーザーのRDP、元サーバーのセキュアチャネル、ADの登録、共有、DC診断を確認項目とした。",
+      "originalTitle": "ドメイン参加済みの EC2 Windows インスタンスから AMI を作成し、別のインスタンスとしてドメインに参加させる方法 | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "ドメイン参加済みのWindows EC2を未一般化のまま複製し、DCと通信させると、元のサーバーとAD上で競合するおそれがある。",
+          "quote": "AD）上で衝突が起き",
+          "locator": "L18 · 文書5・前提知識",
+          "conditions": "Windows Server 2025のセルフマネージドADでの事例。隔離の実測は対象DCのTCP 389への疎通失敗であり、全経路の検査ではない。複数DCでのレプリケーション確認は該当環境向けの手順で、この構成での実測結果ではない。",
+          "usedIn": {
+            "zh": "已加入域的 Windows EC2 若未经通用化便复制，副本一旦与域控制器通信，就可能与原服务器在 AD 中发生身份冲突。",
+            "ja": "ドメイン参加済みのWindows EC2をSysprepで一般化せずに複製し、ドメインコントローラー（DC）と通信させると、元のサーバーとAD上で競合するおそれがあります。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "作業用複製のSGからアウトバウンドルールをすべて削除し、DCのTCP 389への接続失敗を確認してからドメインを外し、Sysprepを実行した。",
+          "quote": "アウトバウンドルール：すべて削除",
+          "locator": "L102 · 文書5・2. 隔離用 SG を作成する",
+          "conditions": "Windows Server 2025のセルフマネージドADでの事例。隔離の実測は対象DCのTCP 389への疎通失敗であり、全経路の検査ではない。複数DCでのレプリケーション確認は該当環境向けの手順で、この構成での実測結果ではない。",
+          "usedIn": {
+            "zh": "作者删除了工作副本安全组的全部出站规则，确认连接域控制器 TCP 389 端口失败后，才退出域并执行 Sysprep。",
+            "ja": "作業用の隔離用SGではアウトバウンドルールをすべて削除し、DCのTCP 389への接続失敗を確認してから、ドメインを外してSysprepを実行しました。",
+            "interview": "最初に作業用の複製を隔離します。記事では、隔離用SGのアウトバウンドルールをすべて削除し、DCのTCP 389に接続できないことを確認しています。ドメインを外してSysprepを実行し、停止後に作ったAMIから別名で参加させます。ただし、新しいサーバーの確認だけでは不十分です。APP-PRODの信頼関係も正常か確認します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "別名で参加させた後は、APP-PRODとAPP-TESTが別々に登録されて両方とも有効か、元サーバーの信頼関係が正常かを確認する。",
+          "quote": "別々のコンピューターアカウントとして登録され",
+          "locator": "L172 · 文書5・9. 本番サーバーとドメインコントローラーに影響がないことを確認する",
+          "conditions": "Windows Server 2025のセルフマネージドADでの事例。隔離の実測は対象DCのTCP 389への疎通失敗であり、全経路の検査ではない。複数DCでのレプリケーション確認は該当環境向けの手順で、この構成での実測結果ではない。",
+          "usedIn": {
+            "zh": "以新名称加入域后，需要确认 APP-PROD 和 APP-TEST 分别注册为有效的计算机账号，并检查原服务器的域信任关系。",
+            "ja": "別名でドメインに参加させた後は、APP-PRODとAPP-TESTが別々の有効なアカウントとして登録され、元のサーバーの信頼関係も正常かを確認します。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "需要用生产服务器的副本测试 Windows 升级时，可借此避免副本沿用原有域身份，影响生产服务器的 Active Directory 认证。",
+            "ja": "ドメイン参加済みの本番Windowsサーバーを複製して更新テストを行う際に、元のサーバーの認証を守るためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
