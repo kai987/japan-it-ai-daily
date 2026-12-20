@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-20",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-20T00:38:39.924148+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-20-top-1",
+      "url": "https://dev.classmethod.jp/articles/dgx-spark-muse-glimmer-1-5-first-touch/",
+      "source": "DevelopersIO",
+      "topic": "DGX SparkでのLLM性能比較",
+      "capturedAt": "2026-12-20T09:31:53.569257+09:00",
+      "snapshotSha256": "336e8b46738417bef013994e9857bb66b52703fd5b99f6f8b5940c805cf29c84",
+      "accessNote": "同じDGX Sparkで生成速度、日本語、コード、ツール呼び出し、画像を比較し、1.5では長文と動画も試した。エージェント適性は6種類のプローブで調べ、ハーネス本体は起動していない。",
+      "originalTitle": "Meta の Muse Glimmer 1.5 を NVIDIA DGX Spark で動かして 1.0 と比べてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "DGX Spark 1台で1.0も測り直し、両版のNVFP4構成でvLLMの版とGPUメモリの割り当て0.4をそろえた。1.5のBF16構成は、本体の重みと専用ドラフターが合わせて0.4に収まらず、0.7で測った。",
+          "quote": "同じ版、同じ条件で測り直して",
+          "locator": "L14 · はじめに",
+          "conditions": "公称ベンチは1.0がhigh、1.5がxhighで、手元の比較とは別。日本語の機械判定は自由記述を除く9問で、1.5のlowは8/9、掲載された他のMuse Glimmer構成は9/9、比較対象のQwen3.8-27Bは8/9だった。長文は4長さ×2種類のKVで各1回の合言葉試験であり、長文要約の精度は未確認。vLLMでは画像・動画を有効にすると起動時にメモリが尽きた。",
+          "usedIn": {
+            "zh": "作者在一台 NVIDIA DGX Spark 上重新测试 Muse Glimmer 1.0，与1.5使用相同版本的 vLLM；两代的 NVFP4 配置均使用0.4的 GPU 内存分配比例。",
+            "ja": "森茂さんはDGX Spark 1台でMuse Glimmer 1.0も測り直して、1.5とvLLMの版やGPUメモリの割り当てを揃えました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "温度0、出力256トークン固定、単発3回の中央値で、1.5はDFlash-2を使うと14.59から32.57 tok/sになった。投機ありの1.0は24.68 tok/sだった。",
+          "quote": "単発は 14.59 から 32.57 tok/s へ",
+          "locator": "L385 · DFlash-2 で単発 2.2 倍になった速度",
+          "conditions": "公称ベンチは1.0がhigh、1.5がxhighで、手元の比較とは別。日本語の機械判定は自由記述を除く9問で、1.5のlowは8/9、掲載された他のMuse Glimmer構成は9/9、比較対象のQwen3.8-27Bは8/9だった。長文は4長さ×2種類のKVで各1回の合言葉試験であり、長文要約の精度は未確認。vLLMでは画像・動画を有効にすると起動時にメモリが尽きた。",
+          "usedIn": {
+            "zh": "温度设为0、输出固定为256个词元时，作者测得1.5启用 DFlash-2 后，单请求生成速度从14.59提升至32.57 tok/s。",
+            "ja": "1.5の単発の生成速度は、DFlash-2を使うと14.59 tok/sから32.57 tok/sに上がりました。",
+            "interview": "生成速度と、資料を読み終えるまでの時間を分けて判断します。記事ではDFlash-2を使うと、単発の生成速度が14.59 tok/sから32.57 tok/sに上がりました。ただし、1,044,198トークンの入力では、合言葉を3件とも取り出せても、TTFTは30分以上です。長文の要約精度も未確認なので、実際の資料で追加評価したいです。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "1,044,198トークンの入力で、両KV方式とも合言葉3件中3件を回収した。TTFTはBF16で2,037.29秒、nvfp4_swa_fp8で1,938.00秒だった。",
+          "quote": "3 つの合言葉をすべて答えました",
+          "locator": "L438 · 1M トークンまで通った文脈と KV キャッシュ",
+          "conditions": "公称ベンチは1.0がhigh、1.5がxhighで、手元の比較とは別。日本語の機械判定は自由記述を除く9問で、1.5のlowは8/9、掲載された他のMuse Glimmer構成は9/9、比較対象のQwen3.8-27Bは8/9だった。長文は4長さ×2種類のKVで各1回の合言葉試験であり、長文要約の精度は未確認。vLLMでは画像・動画を有効にすると起動時にメモリが尽きた。",
+          "usedIn": {
+            "zh": "输入1,044,198个词元时，两种 KV 缓存配置都找回了全部3个暗号。",
+            "ja": "1,044,198トークンの入力では、2種類のKVキャッシュのどちらでも合言葉を3件中3件取り出せました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "为本地 AI 助手选择推理配置时，需要分别估算生成速度、长文档读取时间和显存占用，不能只看模型支持的最大上下文长度。",
+            "ja": "社内でローカルLLMを運用するとき、回答の生成速度と長い資料を読み込む時間を分けて見積もるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-20-top-2",
+      "url": "https://dev.classmethod.jp/articles/aurora-postgresql-s3-tables-replication-snowflake/",
+      "source": "DevelopersIO",
+      "topic": "Iceberg複製テーブルの互換性",
+      "capturedAt": "2026-12-20T09:31:59.598071+09:00",
+      "snapshotSha256": "f1048bd18cb5ddb8b336f6ce68409d6bfc38d8ac4a6e6059c9ffd5695be37404",
+      "accessNote": "初期同期、INSERT後、UPDATE・DELETE後の結果をAthenaとSnowflakeで照合し、リフレッシュ状態とスナップショットも調べた。CTAS後はSnowflakeで4種類の書き込みを試し、Athenaから結果を確認した。",
+      "originalTitle": "[新機能]Aurora PostgreSQL から Amazon S3 Tables へレプリケーションしたApache Iceberg テーブルを Snowflake から読めるか試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "初期同期直後のSnowflakeでは、updated_atを含むSELECTは型不一致で失敗し、その列を除くと5行を取得できた。",
+          "quote": "このクエリはエラーになりました",
+          "locator": "L490 · 初期同期の直後に読む",
+          "conditions": "東京でのPreview検証。初期同期直後、最初の変更が反映される前に取り込んだ場合は、型が一致しないupdated_atを除いたSELECTが成功しても古い結果を返すことがあり、行数一致だけでは鮮度を判定できない。equality deleteがある状態での新規取り込みではSELECTが失敗した。compactionによる復旧は未確認で、CTASは一度限りのコピーだった。",
+          "usedIn": {
+            "zh": "初始同步完成后，作者在 Snowflake 查询包含 updated_at 的数据时遇到类型不匹配，排除该列后成功读取5行。",
+            "ja": "かわばたさんの検証では、初期同期直後のSnowflakeでupdated_atを含むSELECTが型の不一致で失敗し、列を外すと5行を取得できました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "UPDATEもDELETEも行わずAuroraで1行INSERTすると、equality deleteが1件追加された。Athenaでは6行を読めたが、Snowflakeの自動リフレッシュは止まり、初期スナップショットを取り込み済みの状態で、型が一致しないupdated_atを除いてSELECTすると、8分待っても初期同期時の5行が返った。",
+          "quote": "equality delete が 1 件追加",
+          "locator": "L600 · Aurora で INSERT した後に読む",
+          "conditions": "東京でのPreview検証。初期同期直後、最初の変更が反映される前に取り込んだ場合は、型が一致しないupdated_atを除いたSELECTが成功しても古い結果を返すことがあり、行数一致だけでは鮮度を判定できない。equality deleteがある状態での新規取り込みではSELECTが失敗した。compactionによる復旧は未確認で、CTASは一度限りのコピーだった。",
+          "usedIn": {
+            "zh": "作者仅向 Aurora 插入1行，尚未执行更新或删除，Iceberg 快照中就增加了1条 equality delete。",
+            "ja": "Auroraで1行をINSERTしただけで、Icebergのスナップショットにequality deleteが1件追加されました。",
+            "interview": "まず自動リフレッシュの状態を調べ、Athenaの結果と照合します。記事では、Auroraに1行追加しただけでequality deleteが生じ、更新が止まりました。初期同期済みのSnowflakeでは、型の合わないupdated_atを除くと、8分後も古い5行が返りました。AthenaのCTASで別のテーブルに書き直せます。ただし、継続的な同期には別の処理が必要です。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "AthenaのCTASで別のtable bucketに書き直すと、Snowflakeでupdated_atも読め、INSERT・UPDATE・DELETE・MERGEの4操作すべてが成功した。",
+          "quote": "4 つとも成功しました",
+          "locator": "L870 · 書き直したテーブルを Snowflake から読み書きする",
+          "conditions": "東京でのPreview検証。初期同期直後、最初の変更が反映される前に取り込んだ場合は、型が一致しないupdated_atを除いたSELECTが成功しても古い結果を返すことがあり、行数一致だけでは鮮度を判定できない。equality deleteがある状態での新規取り込みではSELECTが失敗した。compactionによる復旧は未確認で、CTASは一度限りのコピーだった。",
+          "usedIn": {
+            "zh": "作者用 Athena 的 CTAS 将数据写入另一个表存储桶后，Snowflake 能读取 updated_at，且 INSERT、UPDATE、DELETE、MERGE 四项操作全部成功。",
+            "ja": "AthenaのCTASで別のtable bucketに書き直したテーブルでは、Snowflakeでupdated_atも読め、INSERT・UPDATE・DELETE・MERGEがすべて成功しました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "数据分析报表即使查询成功，也可能一直显示旧数据。了解 Iceberg 删除机制与查询引擎的兼容性，有助于设计可靠的数据新鲜度监控。",
+            "ja": "分析用のSQLが正常に終了しても、更新前のデータを使って経営指標を計算してしまう危険があるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-20-top-3",
+      "url": "https://dev.classmethod.jp/articles/ssm-connect-ec2-without-internet/",
+      "source": "DevelopersIO",
+      "topic": "閉域EC2へのSession Manager接続",
+      "capturedAt": "2026-12-20T09:31:47.290074+09:00",
+      "snapshotSha256": "72a047bcfa83fb6aab667e76b3cdb3b250b55bf3febcd28326f51c509863f7cd",
+      "accessNote": "エンドポイントなし、ssmとssmmessagesのみ、ec2messages追加後の順で接続を試し、成功時はdate -Is、whoami、rpm -q amazon-ssm-agentを実行した。",
+      "originalTitle": "VPC エンドポイント 2 つで、プライベートサブネットの EC2 インスタンスに Session Manager で接続してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "インターネット経路もパブリックIPv4もないEC2は、VPCエンドポイントなしではSession Managerのシェルを開けなかった。",
+          "quote": "と表示され、シェルを開けませんでした",
+          "locator": "L111 · VPC エンドポイントなしでは接続できなかった",
+          "conditions": "Amazon Linux 2023とSSM Agent 3.3.5828.0でのシェル接続に限る。S3・CloudWatch Logsへのセッションログ送信とKMSによるセッションデータの追加暗号化は無効で、Systems Managerの全機能を確認したわけではない。",
+          "usedIn": {
+            "zh": "在没有互联网路由、公共 IPv4 地址和 VPC 端点的情况下，作者无法通过 Session Manager 打开 EC2 的命令行。",
+            "ja": "村上さんの検証では、インターネットへの経路がなく、パブリックIPv4アドレスも割り当てないEC2で、VPCエンドポイントなしではSession Managerのシェルを開けませんでした。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "東京リージョンでプライベートDNSを有効にしたssmとssmmessagesの2つを作ると、既存のローカルルートで接続でき、SSM Agent 3.3.5828.0の環境でssm-userとしてコマンドを実行できた。",
+          "quote": "の 2 つの VPC エンドポイントで接続し",
+          "locator": "L156 · VPC エンドポイントが 2 つの状態で接続を確認する",
+          "conditions": "Amazon Linux 2023とSSM Agent 3.3.5828.0でのシェル接続に限る。S3・CloudWatch Logsへのセッションログ送信とKMSによるセッションデータの追加暗号化は無効で、Systems Managerの全機能を確認したわけではない。",
+          "usedIn": {
+            "zh": "作者在东京区域创建启用私有 DNS 的 ssm 和 ssmmessages 两个接口端点后，通过已有的本地路由成功连接，并以 ssm-user 身份执行命令。",
+            "ja": "東京リージョンでssmとssmmessagesの2つのVPCエンドポイントを作ると、既存のローカルルートで接続できました。",
+            "interview": "今回の記事の環境なら、まずssmとssmmessagesの2つで接続を確認できます。プライベートDNSを有効にし、エンドポイント側でEC2からのTCP 443を許可する構成です。ただし、SSM Agent 3.3.5828.0でのシェル接続の結果です。CloudWatch Logsにセッションログを送る場合は、別のエンドポイントも必要です。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "ec2messagesの追加後も同じコマンドを実行できたが、追加したエンドポイントが使われたかは確認していない。",
+          "quote": "実際に使われたかどうかは確認していません",
+          "locator": "L181 · 補足：ec2messages の VPC エンドポイントの追加後もコマンドを実行できた",
+          "conditions": "Amazon Linux 2023とSSM Agent 3.3.5828.0でのシェル接続に限る。S3・CloudWatch Logsへのセッションログ送信とKMSによるセッションデータの追加暗号化は無効で、Systems Managerの全機能を確認したわけではない。",
+          "usedIn": {
+            "zh": "添加 ec2messages 端点后，作者仍能执行相同命令，但没有通过日志确认是否实际使用了新增端点。",
+            "ja": "ec2messagesを追加した後も、同じコマンドを実行できました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "在没有互联网出口的环境中维护 EC2 时，可以通过对照实验确认哪些端点组合足以建立当前的 Shell 会话，但不能据此认定组合中的每个端点都不可缺少。",
+            "ja": "インターネットへの経路を設けずに、運用担当者がEC2インスタンスを管理できる構成を選ぶためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-20-top-4",
+      "url": "https://zenn.dev/romgameclient/articles/f5058db7c280d6",
+      "source": "Zenn",
+      "topic": "Unityでのニューラルシェーディング",
+      "capturedAt": "2026-12-20T09:31:56.050449+09:00",
+      "snapshotSha256": "f967855d42dd96ecf9e69442fed816453999f129077197b1e328341cf89553f4",
+      "accessNote": "同じ画像からUVのみ、Fourier Features、学習した特徴量格子の3方式を学習し、Unityでの復元結果と描画用データの理論容量を比較した。",
+      "originalTitle": "Unityでニューラルシェーディングを実装してみた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "Unity 6000.7.0f1で、公式NTCパッケージを使わず、通常のHLSLでUVからRGBを復元した。",
+          "quote": "公式NTCパッケージは使いません",
+          "locator": "L14 · はじめに",
+          "conditions": "M4 Max・Metal・Linear環境で1枚の128×128画像を復元した事例。容量比較はミップマップを除く理論値で、JSONサイズやUnity全体の実メモリ消費は示していない。",
+          "usedIn": {
+            "zh": "作者在 Unity 6000.7.0f1 中使用普通 HLSL 从 UV 坐标恢复 RGB 颜色，没有使用官方 NTC 软件包。",
+            "ja": "記事の筆者はUnity 6000.7.0f1で公式NTCパッケージを使わず、通常のHLSLで画像上の位置（UV）から色（RGB）を復元しました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "16×16の格子の各点に8特徴量を学習し、シェーダーで2枚のテクスチャから4個ずつ取得した。Fourier Features方式より背景の縞が減ったが、ゆがみは残った。",
+          "quote": "各地点の8個の数値（特徴量）を",
+          "locator": "L2359 · 特徴量テクスチャから復元する",
+          "conditions": "M4 Max・Metal・Linear環境で1枚の128×128画像を復元した事例。容量比較はミップマップを除く理論値で、JSONサイズやUnity全体の実メモリ消費は示していない。",
+          "usedIn": {
+            "zh": "作者在16×16的网格上为每个位置学习8个特征值，着色器分别从两张纹理中读取4个值。",
+            "ja": "特徴量テクスチャの方式では、16×16の格子の各地点で8個の特徴量を学習し、Shaderが2枚のテクスチャから4個ずつ読み取りました。",
+            "interview": "容量だけで比べると、今回の画像では既存の圧縮形式のほうが小さいです。128×128の画像で、特徴量方式は9.82 KiB、ASTC 6×6は7.56 KiBでした。RGB24の48.00 KiBからは大きく減っています。ただし、ミップマップを除いた理論値で、復元画像にはゆがみも残っています。実際の画質とメモリ使用量も確認したいです。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "128×128画像の描画用データの理論値は、ミップマップ抜きでRGB24が48.00 KiB、特徴量方式が9.82 KiB、ASTC 6×6が7.56 KiBだった。",
+          "quote": "ミップマップを除く描画用データの理論値",
+          "locator": "L2375 · どのくらいデータ量を削減できたのか",
+          "conditions": "M4 Max・Metal・Linear環境で1枚の128×128画像を復元した事例。容量比較はミップマップを除く理論値で、JSONサイズやUnity全体の実メモリ消費は示していない。",
+          "usedIn": {
+            "zh": "对于128×128像素的图像，作者计算出的绘制数据理论容量分别为 RGB24 的48.00 KiB、特征纹理方式的9.82 KiB，以及 ASTC 6×6 的7.56 KiB。",
+            "ja": "128×128の画像で、描画用データの理論値はRGB24が48.00 KiB、特徴量方式が9.82 KiB、ASTC 6×6が7.56 KiBでした。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "开发实时渲染功能时，理解神经网络如何从坐标恢复颜色，有助于判断自定义纹理表示是否值得承担额外的计算与实现成本。",
+            "ja": "ゲームの画像データを小さくする方法を選ぶとき、復元画質と既存のテクスチャ圧縮形式の両方を比較するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-20-top-5",
+      "url": "https://dev.classmethod.jp/articles/20261219-cc-updates-v2-1-353/",
+      "source": "DevelopersIO",
+      "topic": "Claude Codeのブロックルール検証",
+      "capturedAt": "2026-12-20T09:31:56.556582+09:00",
+      "snapshotSha256": "a76c308e0542e7833c754704a9bbd9b5ff4cb594f19e738449ee42ee9f49a56b",
+      "accessNote": "ツールを無効にして同じ設定とプロンプトをauto modeとManualに渡し、独自の3ルールを原文のまま答えられるかを確かめた。",
+      "originalTitle": "Claude Code v2.1.353 の主要アップデート - MCP サーバーのスキルの GA と auto mode で Claude にブロックルールを伝える変更 | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "Claude Code v2.1.353で、ツールを無効にし、ユーザー設定を読み込ませず、同じ設定と質問でauto modeとManualを比べた。",
+          "quote": "でツールを使えない状態にして",
+          "locator": "L501 · auto mode のブロックルールを試してみた",
+          "conditions": "auto modeとManualの実機比較は、ツールなし、最大1ターンでのルール列挙に限る。指定外のルールも148行出たが、この試験では実際のブロックやプロバイダー別の挙動を検証していない。MCPサインイン後の確認は別の変更で、既定の選択はNo。",
+          "usedIn": {
+            "zh": "作者在 Claude Code v2.1.353 中禁用工具、排除用户设置，并用相同配置和问题比较 auto mode 与 Manual。",
+            "ja": "石川さんはClaude Code v2.1.353でツールを無効にし、ユーザー設定を除いて、同じ設定と質問でauto modeとManualを比較しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "auto modeではモデルがpermissions.deny、autoMode.soft_deny、autoMode.hard_denyの独自ルール計3件を原文どおり列挙した。",
+          "quote": "渡した 3 件のルールを、Claude が原文のまま列挙",
+          "locator": "L584 · auto mode のブロックルールを試してみた",
+          "conditions": "auto modeとManualの実機比較は、ツールなし、最大1ターンでのルール列挙に限る。指定外のルールも148行出たが、この試験では実際のブロックやプロバイダー別の挙動を検証していない。MCPサインイン後の確認は別の変更で、既定の選択はNo。",
+          "usedIn": {
+            "zh": "在 auto mode 下，模型逐字列出了 permissions.deny、autoMode.soft_deny 和 autoMode.hard_deny 中自定义的3条规则。",
+            "ja": "auto modeでは、Claudeが独自に設定された3件のルールを原文どおり列挙しました。",
+            "interview": "設定ファイルを直接読めないようにツールを無効にし、ユーザー設定を読み込まないようにします。そのうえで、同じ検証用設定と質問でauto modeとManualを比べます。記事ではauto modeで独自ルール3件が原文どおりに返り、Manualでは「なし」という回答でした。ただし、これはモデルがルールを説明できるかの確認です。実際に禁止操作を拒否するかどうかは、別の試験で確かめる必要があります。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "Manualでは同じ条件で「なし」と答えた。比較したのはモデルの回答で、拒否操作の実行結果ではない。",
+          "quote": "同じ設定の Manual では、Claude は「なし」",
+          "locator": "L596 · auto mode のブロックルールを試してみた",
+          "conditions": "auto modeとManualの実機比較は、ツールなし、最大1ターンでのルール列挙に限る。指定外のルールも148行出たが、この試験では実際のブロックやプロバイダー別の挙動を検証していない。MCPサインイン後の確認は別の変更で、既定の選択はNo。",
+          "usedIn": {
+            "zh": "在相同测试条件下，Manual 模式中的模型回答没有看到规则。",
+            "ja": "Manualでは、同じ条件でClaudeが「なし」と答えました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "为 AI 编程助手制定团队权限策略时，需要确认模型是否知道限制，还要区分规则告知、用户审批和实际阻止操作这三个环节。",
+            "ja": "AIに作業を任せる際、禁止ルールがモデルに伝わることと、実際に操作を拒否できることを別々に確認するためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
