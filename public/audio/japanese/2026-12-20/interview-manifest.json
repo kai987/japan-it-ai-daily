@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T04:37:37.418Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "社内の長い資料を読むAIにMuse Glimmer 1.5を採用するなら、生成速度だけで判断してもよいですか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "002b3c07f10720dddbbde30dc8177613b21a220b9b3fea9143c917af63ddcdc8",
+      "audioSha256": "d9c53ff3ab714e5fb729ef52a2ee555e613a37bbe48b629adf1410ffae3ab1bd",
+      "durationSeconds": 8.098
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "生成速度と、資料を読み終えるまでの時間を分けて判断します。記事ではDFlash-2を使うと、単発の生成速度が14.59 tok/sから32.57 tok/sに上がりました。ただし、1,044,198トークンの入力では、合言葉を3件とも取り出せても、TTFTは30分以上です。長文の要約精度も未確認なので、実際の資料で追加評価したいです。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "452a07f958a31d93227ef8064ba061d33b6979711467ac658042aeda5204db7e",
+      "audioSha256": "e483920cb8c7efa65b65378d74b0999ab5cfbd481fcb5cdad66475ebbbca79da",
+      "durationSeconds": 28.682,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "Snowflakeの注文データが更新されないのに、SELECTは成功しています。どこを確認しますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "dcbacfbf7a64b4ff016401340d51a9fa07a26d27a18a1c75d5455d56c834fdc7",
+      "audioSha256": "fcca16cad52c5d0339bb059dc8bde9426cd7a97d7ac82cb6beaf2b8b2ee842c8",
+      "durationSeconds": 7.419
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "まず自動リフレッシュの状態を調べ、Athenaの結果と照合します。記事では、Auroraに1行追加しただけでequality deleteが生じ、更新が止まりました。初期同期済みのSnowflakeでは、型の合わないupdated_atを除くと、8分後も古い5行が返りました。AthenaのCTASで別のテーブルに書き直せます。ただし、継続的な同期には別の処理が必要です。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "12331607374f326917f308e6f0c0ed68dd6d4a23d975114d7502ad5a7426988e",
+      "audioSha256": "17aa64ec83a6dec164949b3f2a83ea718ccfc02df412acbbdbe3db5906374086",
+      "durationSeconds": 27.115,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "外部への通信経路がないEC2を管理する場合、最初から3つのVPCエンドポイントが必要ですか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "e804d798e122210da30fa10d0389462a472f5f185e3ad6d18659e1a33fe0183a",
+      "audioSha256": "09437a913536f68fdec830b881f208ae28bbdc2fa0bf0f5cb0c5f3a68b3824a9",
+      "durationSeconds": 7.706
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "今回の記事の環境なら、まずssmとssmmessagesの2つで接続を確認できます。プライベートDNSを有効にし、エンドポイント側でEC2からのTCP 443を許可する構成です。ただし、SSM Agent 3.3.5828.0でのシェル接続の結果です。CloudWatch Logsにセッションログを送る場合は、別のエンドポイントも必要です。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "377ed15aaa321a4ced0f4a11931be0cb57c6cbf30c8a654886262b33795411ac",
+      "audioSha256": "d8160191f0c9eb33a091e41d886cf1b784edce3fc80595e686fafab1928725b3",
+      "durationSeconds": 27.298,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "Unityの画像データを減らしたい場合、特徴量テクスチャを使う方式は既存の圧縮形式より有利ですか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "a0298d2a077f06d456d7388a69e185dadc24b5cbabdc8f80c6fb4940b82ee30a",
+      "audioSha256": "d316214b16adb41cf36a1ab930219f6affb9ced564cc3bcf7ad29e6fe57e01a5",
+      "durationSeconds": 7.994
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "容量だけで比べると、今回の画像では既存の圧縮形式のほうが小さいです。128×128の画像で、特徴量方式は9.82 KiB、ASTC 6×6は7.56 KiBでした。RGB24の48.00 KiBからは大きく減っています。ただし、ミップマップを除いた理論値で、復元画像にはゆがみも残っています。実際の画質とメモリ使用量も確認したいです。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "7cf16e57f581ea4bf53c6eb3cfef64f61f3c3397d68f3863065679bd4bd0978d",
+      "audioSha256": "0ad12e6a4e6a47392d13b792f7836bbc60054f3ee8a739268d0b356fca4c801a",
+      "durationSeconds": 31.713,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Claude Codeにチーム独自の禁止ルールを設定しました。モデルに伝わっているか、どう確認しますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "48a1c332dfb0a43b5da8b7a3375fcda321b38c4941abc716891d96dfb0081510",
+      "audioSha256": "9e45e3d574d03c9d325d0877a3df6dde95d3982dbb785ae43044c9946ade5fd7",
+      "durationSeconds": 7.576
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "設定ファイルを直接読めないようにツールを無効にし、ユーザー設定を読み込まないようにします。そのうえで、同じ検証用設定と質問でauto modeとManualを比べます。記事ではauto modeで独自ルール3件が原文どおりに返り、Manualでは「なし」という回答でした。ただし、これはモデルがルールを説明できるかの確認です。実際に禁止操作を拒否するかどうかは、別の試験で確かめる必要があります。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "3e9c7ee5c0017fa8947762ae808eb89abe3badeefdd5e8964ec303670f6a41d5",
+      "audioSha256": "fd335a7c467b719c039ddfa835fd65bc4e03cee1c994f738a73c674990d5ce56",
+      "durationSeconds": 29.649,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "DFlash-2による速度向上を説明するとき、投機デコードなしの1.5と、投機デコードありの1.0をどう区別しますか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "409750f4dbf3942a7b286eec66ab87efa3d8c9941e0c7aa8bb39adde8f5750ff",
+      "audioSha256": "ce613817f1bc80179740bb74c78a41b48b6e60757b5c0fbe2826e4dd9c61eaf7",
+      "durationSeconds": 9.639
+    },
+    {
+      "index": 2,
+      "text": "Snowflakeでupdated_atを除いても、Auroraの最新データを継続して読めなかったのはなぜですか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "ac1edf8debe131c867c85793a5023086982c492327a89a754e0cdf41053a7ebe",
+      "audioSha256": "1b4dfdaa3cc9e070ac1da3f91d89059d88de65f26afdefc5867a5a0c1742ca65",
+      "durationSeconds": 7.393
+    },
+    {
+      "index": 3,
+      "text": "ec2messagesの追加前後に接続できた結果から、何が分かり、何がまだ分かりませんか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "72dff94be1916752abccb27a571e11c4eaa89cdf6c67ea42a736d8929bc9c483",
+      "audioSha256": "352920c459761c8e804864572803712c70bd0a1131e5c459c732c5751e6fba4c",
+      "durationSeconds": 7.314
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-20T04:37:39.676Z"
+}
