@@ -1,0 +1,343 @@
+{
+  "targetDate": "2026-12-20",
+  "issueNumber": 131,
+  "totalDays": 131,
+  "newVocabulary": [
+    {
+      "term": "適性",
+      "reading": "てきせい",
+      "level": "N1",
+      "partOfSpeech": "名詞",
+      "collocations": [
+        "用途への適性を見極める",
+        "運用への適性を評価する"
+      ],
+      "exampleJa": "定型処理への適性を小規模な試験で見極める。",
+      "meaning": "ある用途や役割にどれだけ向いているかを表す。",
+      "note": "記事ではツール選択など6種類のプローブでエージェントとしての適性を見た。",
+      "exampleMeaning": "小規模な試験で、定型処理を任せるのに向いているかを判断する。",
+      "nuance": "「性能」は速さや正答率などの測定値を指せるが、「適性」は用途との相性に焦点を置く。",
+      "studyKind": "new",
+      "identity": "適性",
+      "firstIntroducedDate": "2026-12-20",
+      "priorAppearanceDays": 1,
+      "lexicalIdentity": "適性",
+      "lexicalFirstIntroducedDate": "2026-12-20",
+      "reportFrequency": {
+        "appearedDays": 2,
+        "totalDays": 131,
+        "percent": 1.5,
+        "appearedDates": [
+          "2026-11-02",
+          "2026-12-20"
+        ],
+        "appearanceForms": {
+          "2026-11-02": "適性",
+          "2026-12-20": "適性"
+        }
+      }
+    },
+    {
+      "term": "蒸留",
+      "reading": "じょうりゅう",
+      "level": "N1",
+      "partOfSpeech": "名詞・サ変動詞",
+      "collocations": [
+        "蒸留を行う",
+        "量子化を考慮して蒸留する"
+      ],
+      "exampleJa": "蒸留後のモデルを同じ評価セットで測る。",
+      "meaning": "機械学習では、元のモデルの振る舞いを手本に別のモデルを学習させること。",
+      "note": "記事では、公式のNVFP4とINT4の重みがBF16モデルから量子化を考慮した蒸留で作られたと説明する。",
+      "exampleMeaning": "例文では、蒸留を終えたモデルを同じ評価用データで測る。",
+      "nuance": "「量子化」は数値の表現精度を下げることを指し、「蒸留」は元のモデルを手本に学習することを指す。",
+      "studyKind": "new",
+      "identity": "蒸留",
+      "firstIntroducedDate": "2026-12-20",
+      "priorAppearanceDays": 2,
+      "lexicalIdentity": "蒸留",
+      "lexicalFirstIntroducedDate": "2026-12-20",
+      "reportFrequency": {
+        "appearedDays": 3,
+        "totalDays": 131,
+        "percent": 2.3,
+        "appearedDates": [
+          "2026-08-17",
+          "2026-08-23",
+          "2026-12-20"
+        ],
+        "appearanceForms": {
+          "2026-08-17": "蒸留",
+          "2026-08-23": "蒸留",
+          "2026-12-20": "蒸留"
+        }
+      }
+    },
+    {
+      "term": "作法",
+      "reading": "さほう",
+      "level": "N3",
+      "partOfSpeech": "名詞",
+      "collocations": [
+        "ツール呼び出しの作法",
+        "運用の作法をそろえる"
+      ],
+      "exampleJa": "例外時のログの残し方をチームの作法としてそろえる。",
+      "meaning": "ある場面でのやり方や扱い方を表す。",
+      "note": "記事のまとめでは、思考の強さの指定やツール呼び出しの挙動を「作法」と表現している。",
+      "exampleMeaning": "例文では、例外が起きたときにログを残す方法をチーム内で統一する。",
+      "nuance": "「手順」は操作の順番を指すことが多く、「作法」は順番以外の慣例や扱い方も含められる。",
+      "studyKind": "new",
+      "identity": "作法",
+      "firstIntroducedDate": "2026-12-20",
+      "priorAppearanceDays": 1,
+      "lexicalIdentity": "作法",
+      "lexicalFirstIntroducedDate": "2026-12-20",
+      "reportFrequency": {
+        "appearedDays": 2,
+        "totalDays": 131,
+        "percent": 1.5,
+        "appearedDates": [
+          "2026-10-30",
+          "2026-12-20"
+        ],
+        "appearanceForms": {
+          "2026-10-30": "作法",
+          "2026-12-20": "作法"
+        }
+      }
+    }
+  ],
+  "newGrammar": [],
+  "reviewVocabulary": [
+    {
+      "term": "無害",
+      "firstIntroducedDate": "2026-08-22",
+      "reviewEvidence": {
+        "form": "無害",
+        "excerpt": "関連プロジェクト例: 仮想課題:開発チームの検証用プロジェクトで、独自ルールがモデルに伝わるかを確認する試験と、無害なテスト操作で拒否の動作を確認する試験を別々に設計してください。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "見極める",
+      "firstIntroducedDate": "2026-09-13",
+      "reviewEvidence": {
+        "form": "見極める",
+        "excerpt": "定型処理への適性を小規模な試験で見極める。",
+        "sourceKind": "learning-example"
+      }
+    },
+    {
+      "term": "有利",
+      "firstIntroducedDate": "2026-09-22",
+      "reviewEvidence": {
+        "form": "有利",
+        "excerpt": "> Unityの画像データを減らしたい場合、特徴量テクスチャを使う方式は既存の圧縮形式より有利ですか?",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "揃える",
+      "firstIntroducedDate": "2026-09-22",
+      "reviewEvidence": {
+        "form": "揃える",
+        "excerpt": "学習時と描画時でUVの範囲と数値の並び順を揃える必要があります。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "共存",
+      "firstIntroducedDate": "2026-12-15",
+      "reviewEvidence": {
+        "form": "共存",
+        "excerpt": "NVFP4では割り当てを0.4に設定し、ほかの常駐コンテナと共存させています。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "常駐",
+      "firstIntroducedDate": "2026-09-10",
+      "reviewEvidence": {
+        "form": "常駐",
+        "excerpt": "NVFP4では割り当てを0.4に設定し、ほかの常駐コンテナと共存させています。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "鮮度",
+      "firstIntroducedDate": "2026-09-18",
+      "reviewEvidence": {
+        "form": "鮮度",
+        "excerpt": "| クラウド基盤 | Snowflakeでのデータの鮮度と、Session Managerでの閉域接続の条件を確認する。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "切り分ける",
+      "firstIntroducedDate": "2026-08-31",
+      "reviewEvidence": {
+        "form": "切り分ける",
+        "excerpt": "1. 列を絞って型の不一致を切り分ける。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "記す",
+      "firstIntroducedDate": "2026-08-28",
+      "reviewEvidence": {
+        "form": "記す",
+        "excerpt": "2. 投機デコードの有無と比較対象を明記する。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "解除",
+      "firstIntroducedDate": "2026-10-06",
+      "reviewEvidence": {
+        "form": "解除",
+        "excerpt": "回答では、特定の依頼などで例外になるルールと、ユーザーが承認しても設定変更なしには解除できないルールが区別されました。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "暗号",
+      "firstIntroducedDate": "2026-08-19",
+      "reviewEvidence": {
+        "form": "暗号",
+        "excerpt": "今回はセッションログの送信とKMSによる追加暗号化を無効にしており、CloudWatch Logsへの送信には別のエンドポイントが必要です。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "列挙",
+      "firstIntroducedDate": "2026-10-12",
+      "reviewEvidence": {
+        "form": "列挙",
+        "excerpt": "auto modeでは、Claudeが独自に設定された3件のルールを原文どおり列挙しました。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "圧縮",
+      "firstIntroducedDate": "2026-12-13",
+      "reviewEvidence": {
+        "form": "圧縮",
+        "excerpt": "特徴量方式は非圧縮画像より約80%小さくなりました。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "継続的",
+      "firstIntroducedDate": "2026-08-12",
+      "reviewEvidence": {
+        "form": "継続的",
+        "excerpt": "ただし、継続的な同期には別の処理が必要です。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "一括",
+      "firstIntroducedDate": "2026-09-27",
+      "reviewEvidence": {
+        "form": "一括",
+        "excerpt": "対話用と一括処理用では、重視する測定値が異なります。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "保守",
+      "firstIntroducedDate": "2026-11-29",
+      "reviewEvidence": {
+        "form": "保守",
+        "excerpt": "関連プロジェクト例: 仮想課題:プライベートサブネットの保守環境を想定し、エンドポイントなし、2つ、3つの各構成で接続結果と通信先を記録する検証計画を作ってください。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "term": "予測する",
+      "firstIntroducedDate": "2026-08-25",
+      "reviewEvidence": {
+        "form": "予測する",
+        "excerpt": "先のトークンを予測する投機デコードを使った1.0は24.68 tok/sで、1.5はその1.32倍でした。",
+        "sourceKind": "report-body"
+      }
+    }
+  ],
+  "reviewGrammar": [
+    {
+      "pattern": "～によれば",
+      "firstIntroducedDate": "2026-08-25",
+      "reviewEvidence": {
+        "form": "によると",
+        "excerpt": "permissions.deny、autoMode.soft_deny、autoMode.hard_denyをモデルに伝える変更は、記事によるとAnthropicへの直接接続やクラウド経由を含む全プロバイダーが対象です。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "pattern": "～一方で",
+      "firstIntroducedDate": "2026-08-12",
+      "reviewEvidence": {
+        "form": "一方で",
+        "excerpt": "一方で、ミップマップを除いた計算であり、JSONの容量やUnity全体のメモリ使用量ではありません。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "pattern": "～に加えて",
+      "firstIntroducedDate": "2026-09-12",
+      "reviewEvidence": {
+        "form": "に加え",
+        "excerpt": "データ連携の試験では、SQLの終了結果や行数に加え、変更した行の内容と自動リフレッシュの状態を確認することが重要です。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "pattern": "～とは限らない",
+      "firstIntroducedDate": "2026-08-12",
+      "reviewEvidence": {
+        "form": "とは限りません",
+        "excerpt": "例えば、ローカルLLMの生成速度が上がっても、長い資料を読み込む時間まで短くなるとは限りません。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "pattern": "～てしまう",
+      "firstIntroducedDate": "2026-12-11",
+      "reviewEvidence": {
+        "form": "てしまう",
+        "excerpt": "読む価値: 分析用のSQLが正常に終了しても、更新前のデータを使って経営指標を計算してしまう危険があるためです。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "pattern": "～に合わせて",
+      "firstIntroducedDate": "2026-09-26",
+      "reviewEvidence": {
+        "form": "に合わせて",
+        "excerpt": "調べたい対象に合わせて、通信ログや操作結果を別に確認する必要があります。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "pattern": "～によって",
+      "firstIntroducedDate": "2026-10-09",
+      "reviewEvidence": {
+        "form": "によって",
+        "excerpt": "比較対象の選び方によっても評価は変わります。",
+        "sourceKind": "report-body"
+      }
+    },
+    {
+      "pattern": "～べきだ",
+      "firstIntroducedDate": "2026-09-10",
+      "reviewEvidence": {
+        "form": "べき",
+        "excerpt": "そのうえで、理論値と実測値、確認できた効果と未検証の範囲を分けて記録すると、次の実験で何を確かめるべきかが明確になります。",
+        "sourceKind": "report-body"
+      }
+    }
+  ],
+  "vocabularyNote": null,
+  "grammarNote": null
+}
