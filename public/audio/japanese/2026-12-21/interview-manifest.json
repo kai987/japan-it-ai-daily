@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T02:29:38.260Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "社内の会話サービスで、同じメモリにもっと多くの会話を残したい場合、どう考えますか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "8e3aad7d21db28fcc875f01f6c2012a8fb599a2e47004288f9789b547c7c5e5b",
+      "audioSha256": "a045d65fa38c49784b052d31f9e75473ae257c001d0aee6cd47dca383634561e",
+      "durationSeconds": 6.896
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、KV キャッシュの容量と、会話ごとのトークン数を確認します。記事の4GiBの検証では、BF16からFP8に変えると、高いヒット率を最後まで保てる目安が3セッションから6セッションに増えました。ただし、これは会話を順番に送った結果です。同時リクエストでの動きや、出力の品質への影響は別に確かめる必要があります。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "ed7fd0bd760ae2c33d2dabe91cd152d50910275af04bb3e42ecf3b070627313d",
+      "audioSha256": "a8ce8ee144680f41e709907250e97ed70357a090a0fdd17f19306a5e4d293fbc",
+      "durationSeconds": 26.044,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "Chromeの描画処理が公式の図と違って見えたら、どう調査しますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "b49c562638fda952fec14a9f172d8952361d1e3f3e302d72dcc5d1ff65b6e058",
+      "audioSha256": "68b3c45eb1e27cb66ec816cd5bb6922c77c6874be41578f0711ccb4135a8b38f",
+      "durationSeconds": 5.381
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "DevToolsの表示だけで判断せず、トレースのスレッド名とイベントの順番を確認します。記事ではLayerizeがCrRendererMainにあり、Commitより前に出ていました。BlinkNGの解説には、図が当時の実装より先の姿だったとあります。ただし、今回の対象は静止ページなので、動きのあるページでも同じかは別に調べます。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "047dbef730736e9d6d251729cfbcd12a580629a4429eba5a23e94d80e44e17f1",
+      "audioSha256": "b16578976c48d62b2fbdb64c5645f42145bb00fc4661de8aa7ef3c5e754cb9df",
+      "durationSeconds": 24.163,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "書類の位置検出で、確信度が高い結果は人が確認しなくてもいいでしょうか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "0fc4699955d7be564f0254cbe428b4eb6c5fef9d952a96e9429d81293f21914c",
+      "audioSha256": "c0ecddde86d6c51d85d09da2a1144ffb734206039b7fab7f9554c3bb0ab802fd",
+      "durationSeconds": 6.322
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "今回の結果を見ると、confidenceだけで確認を省くのは難しいです。Jevのver1.16では、予測枠の中心が正解枠に入った問題は44問中34問でした。一方で、外れた10問のうち8問にも0.8以上の値が付いています。ただし、今回は英語の書類を使った44問に限られ、公式ドキュメントでは画像入力もboxも本番向けではありません。表の単価を外した例もあるので、試作の段階で実際に扱う書類の項目ごとの誤りを調べてから、確認方法を決めます。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "06b9741ef83aa9f02296fbbf706a6919075cfef4c9280ad3b155a479441529cc",
+      "audioSha256": "798e356ec7e8c2c43377c75f2ff7071d8e47c434d447b7a9ed3c00f66baf4594",
+      "durationSeconds": 37.93,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "ゲームのダメージ計算を、実行前にもっと確実にチェックするにはどうしますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "4b81438f76be6f33b8688bb5058e2bfca55fe0faa3854a0f02cf433d079dc275",
+      "audioSha256": "1684a7dc425d61b07de6cb72e35826bd2ac0a53382f34a6737549804a1b5fa46",
+      "durationSeconds": 5.904
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "符号なし整数のu32を使うなら、引き算の前に攻撃力と防御力を比べます。記事では素のRattleが、減算結果が非負になることを証明できず、ビルドに失敗しました。修正後は約4秒でビルドでき、ダメージも1になりました。ただし、弱い契約でも証明は通るので、必要な条件が十分に書かれているかは人が確認します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "54a358d334c80bb2a035f10785084fa46d40401f2beea86f6566c2eeb737c671",
+      "audioSha256": "9a15ef6b14334bfe37295b7247bd1ae95c94e4db7a320e3ec0e2282f30de7596",
+      "durationSeconds": 25.783,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "研究用のMacでOllamaとOpenCodeのバージョンを固定するには、何を設定しますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "b37be21b4b030c2bb63a46cc9aa40c209bcc7b0c9bbaf9ceaec38f57c03ce4b9",
+      "audioSha256": "114cdac05d43c4e5553c276fe74bfe33306549e1717a0749b2579d9983409a04",
+      "durationSeconds": 6.844
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "Ollamaの自動ダウンロードと、OpenCodeデスクトップ版の設定画面にある更新の自動確認をオフにします。記事では、OpenCodeは設定ファイルだけではダウンロードが止まりませんでした。さらに、Homebrewで両方のcaskを固定します。ただし、手動で更新すれば版は変わるので、実際のバージョンはInfo.plistでも確認します。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "98096130d8a1393fffa113d922c7e917bef94974549ee88ae90595e8ec0b3796",
+      "audioSha256": "10abbe3985aeaf7f69f235ace90bdfb4197c2c7d084bdb5c20a1bfcee03b08ba",
+      "durationSeconds": 23.615,
+      "durationStatus": "warn"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "4GiBのKV キャッシュで、計算したトークン数と起動ログの値に少し差が出たのはなぜですか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "d73d283ada17f84007f2350169692cbf2f138571a50dce3cf00ae229146e4797",
+      "audioSha256": "2b71679488f8dc5532d897611c0a65be35dbff713c75efa689be32178a0b8f38",
+      "durationSeconds": 7.654
+    },
+    {
+      "index": 2,
+      "text": "Jevのver1.16で位置検出が改善しても、confidenceだけで人の確認対象を選びにくいのはなぜですか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "2fe4c2e57bfb51317ccbe43ca407d5bfc2e8b87d9d3b5384e45deff0b87f09b7",
+      "audioSha256": "0f3d5bd08cdaee6091941558b45e20ef2da87b45dfffba118c85a9aeda958bff",
+      "durationSeconds": 8.594
+    },
+    {
+      "index": 3,
+      "text": "同じ減算の不具合を、Rustのリリース相当と素のRattleでは、それぞれどの段階で確認できましたか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "7a71c6519c0e34de8dc84a19443d2ff823ee81917ab6192f259da502ac936395",
+      "audioSha256": "a76c7f03dc5c93dda454df5fd25352ba65f01c9621b5952bc9e757833b77e813",
+      "durationSeconds": 8.176
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-21T02:29:41.946Z"
+}
