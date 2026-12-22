@@ -1,0 +1,472 @@
+{
+  "targetDate": "2026-12-22",
+  "sourceWindow": {
+    "from": "2026-12-21T09:30:00+09:00",
+    "to": "2026-12-22T09:30:00+09:00"
+  },
+  "previousTop5": [
+    {
+      "title": "NVIDIA DGX Spark で KV キャッシュに何トークン入るかを見積もってから vLLM で確かめてみた | DevelopersIO",
+      "source": "DevelopersIO",
+      "topic": "vLLMのKVキャッシュ容量",
+      "url": "https://dev.classmethod.jp/articles/reona-dgx-spark-kv-cache-estimate/",
+      "articleId": "2026-12-21-top-1",
+      "originalTitle": "NVIDIA DGX Spark で KV キャッシュに何トークン入るかを見積もってから vLLM で確かめてみた | DevelopersIO",
+      "why": "ローカルLLMの導入前に、複数の会話を高速に処理するためのメモリ容量を見積もるためです。"
+    },
+    {
+      "title": "ブラウザはHTMLをどうやって画面に出すのか、Chromeの静止ページでレンダリングの流れとスレッドを覗いてみた | DevelopersIO",
+      "source": "DevelopersIO",
+      "topic": "Chromeの描画パイプライン",
+      "url": "https://dev.classmethod.jp/articles/hasuto-chrome-static-page-rendering-pipeline/",
+      "articleId": "2026-12-21-top-2",
+      "originalTitle": "ブラウザはHTMLをどうやって画面に出すのか、Chromeの静止ページでレンダリングの流れとスレッドを覗いてみた | DevelopersIO",
+      "why": "Webページの表示が遅いときに、どのスレッドの処理を調べるべきか判断するためです。"
+    },
+    {
+      "title": "Jev 1.16 のバウンディングボックス（box）は 1.14 からどれだけ良くなったのか調べてみた | DevelopersIO",
+      "source": "DevelopersIO",
+      "topic": "Jevの位置検出精度",
+      "url": "https://dev.classmethod.jp/articles/jev-1-16-box/",
+      "articleId": "2026-12-21-top-3",
+      "originalTitle": "Jev 1.16 のバウンディングボックス（box）は 1.14 からどれだけ良くなったのか調べてみた | DevelopersIO",
+      "why": "書類から金額や日付の位置を検出するときに、人による確認を省けるか判断するためです。"
+    },
+    {
+      "title": "Rust のリリースビルドではオーバーフローするダメージ計算を Rattle ではビルドエラーで検出できた | DevelopersIO",
+      "source": "DevelopersIO",
+      "topic": "Rattleのビルド時検証",
+      "url": "https://dev.classmethod.jp/articles/rattle-vs-rust-dungeon-damage-overflow/",
+      "articleId": "2026-12-21-top-4",
+      "originalTitle": "Rust のリリースビルドではオーバーフローするダメージ計算を Rattle ではビルドエラーで検出できた | DevelopersIO",
+      "why": "AIエージェントが書いた計算処理について、テストで選ばなかった入力の不具合もビルド時に検出する方法を学ぶためです。"
+    },
+    {
+      "title": "Homebrew の cask で入れた Ollama と OpenCode のバージョンを固定できるか試してみた | DevelopersIO",
+      "source": "DevelopersIO",
+      "topic": "ローカルLLM環境のバージョン固定",
+      "url": "https://dev.classmethod.jp/articles/ollama-opencode-cask-version-pin/",
+      "articleId": "2026-12-21-top-5",
+      "originalTitle": "Homebrew の cask で入れた Ollama と OpenCode のバージョンを固定できるか試してみた | DevelopersIO",
+      "why": "研究や性能比較の途中でアプリが更新され、実験条件が変わるのを防ぐためです。"
+    }
+  ],
+  "articles": [
+    {
+      "url": "https://dev.classmethod.jp/articles/stepfunctions-cfn-preview-cleanup/",
+      "source": "DevelopersIO",
+      "title": "試作画面をバージョンごとに公開して期限で消す構成を Step Functions と CloudFormation で実装・検証した | DevelopersIO",
+      "publishedAt": "2026-12-22T09:29:28.174000+09:00",
+      "bodySha256": "0e47491fa4938a0321b16260ba95a7cbc5b0b29ca20cd0be341fa193ac83e093",
+      "htmlSha256": "6f4f8d7399588944ea31d2a84029b52f69bed275368bd8750ea53e6bc1626afd",
+      "capturedAt": "2026-12-22T09:38:18.877914+09:00",
+      "captureFile": "candidate-006.txt",
+      "articleId": "2026-12-22-top-1",
+      "topic": "試作環境の期限付き公開",
+      "access": "full",
+      "accessNote": "Step FunctionsとCloudFormationでバージョン別の公開・削除を実装し、手動削除・公開失敗・期限切れの3経路でスタックが残らないことをAWS上で検証している。"
+    },
+    {
+      "url": "https://dev.classmethod.jp/articles/helmet-detection-vlm-muse-glimmer-qwen3-vl-bedrock/",
+      "source": "DevelopersIO",
+      "title": "ヘルメット着用判定タスクで VLM を比較してみた ( Muse Glimmer 1.5、Qwen3-VL、Amazon Bedrock ) | DevelopersIO",
+      "publishedAt": "2026-12-21T19:21:17.612000+09:00",
+      "bodySha256": "c388c9c1abf67e23446f7586d4aa240fd91db348727bf50a0f5c4c56d4d96da6",
+      "htmlSha256": "dc4f0db43ce11dadfa59950a63409b8355e2be4cba483dcfb3ddc2f5cee99ef6",
+      "capturedAt": "2026-12-22T09:38:44.830637+09:00",
+      "captureFile": "candidate-175.txt",
+      "articleId": "2026-12-22-top-2",
+      "topic": "ヘルメット着用判定のVLM比較",
+      "access": "full",
+      "accessNote": "同じ画像を使ってローカル4種とクラウド2種のモデルを比較し、精度・速度・コストという導入判断に直結する指標を示している。"
+    },
+    {
+      "url": "https://dev.classmethod.jp/articles/claude-code-bash-permission-rule-compound-command/",
+      "source": "DevelopersIO",
+      "title": "Claude Code の Bash の権限ルールは公式ドキュメントと違う仕組みで照合されている | DevelopersIO",
+      "publishedAt": "2026-12-21T23:07:37.907000+09:00",
+      "bodySha256": "637adeed100afcd84367d8f1833666035263d6971b19a0ac076d37bfb8965a48",
+      "htmlSha256": "71b84a12855ba1a9d3316348dbe8d02521487e004d7a3a7794d22cb5ec3d959b",
+      "capturedAt": "2026-12-22T09:38:37.169375+09:00",
+      "captureFile": "candidate-125.txt",
+      "articleId": "2026-12-22-top-3",
+      "topic": "Claude CodeのBash権限照合",
+      "access": "full",
+      "accessNote": "複合コマンドを分割する前の行全体も権限ルールの照合対象になることを検証し、意図しない確認や拒否が生じる理由を説明している。"
+    },
+    {
+      "url": "https://tech.smarthr.jp/entry/2026/12/21/155836",
+      "source": "SmartHR Tech Blog",
+      "title": "SpinelはRustぐらい速い？ —— Rubyは可能性にあふれている - SmartHR Tech Blog",
+      "publishedAt": "2026-12-21T15:58:36+09:00",
+      "bodySha256": "dcb26d2b776d51fa04a6219868bf21e5a76296fe6714018a685cb1dd34b42f8a",
+      "htmlSha256": "0f134e6d4df0b3299011fac440496264aa8f5c44f432da54723a69f8d610e904",
+      "capturedAt": "2026-12-22T09:38:23.121496+09:00",
+      "captureFile": "candidate-032.txt",
+      "articleId": "2026-12-22-top-4",
+      "topic": "Ruby製Wasmランタイムの高速化",
+      "access": "full",
+      "accessNote": "Pure Ruby製のWarditeをAOTコンパイラのSpinelでビルドし、WAMRやWasmtimeとの性能差を出発点に高速化を進めた実践記録。"
+    },
+    {
+      "url": "https://developers.cyberagent.co.jp/blog/archives/68491/",
+      "source": "CyberAgent Developers Blog",
+      "title": "AI による動作検証のための Semantics(identifier: ) 導入のすゝめ | CyberAgent Developers Blog",
+      "publishedAt": "2026-12-22T08:00:54+09:00",
+      "bodySha256": "131688c464ad280e8ad43954e221b2eb68635a37bd0c1f3302a21ed6915abe0e",
+      "htmlSha256": "c48add2d8f04c43c837f70c6262343756c6a8af571e55467ecd17f0f56ad91f9",
+      "capturedAt": "2026-12-22T09:38:23.431014+09:00",
+      "captureFile": "candidate-029.txt",
+      "articleId": "2026-12-22-top-5",
+      "topic": "FlutterのUI識別子と動作検証",
+      "access": "full",
+      "accessNote": "FlutterのSemantics(identifier:)を使い、iOSとAndroidの両方でAIによるUI動作検証を進めるための具体的な実装を紹介している。"
+    }
+  ],
+  "discovery": [
+    {
+      "name": "Qiita",
+      "requestedUrl": "https://qiita.com/",
+      "observedAt": "2026-12-22T09:38:14.248702+09:00",
+      "results": [
+        {
+          "url": "https://qiita.com/",
+          "sha256": "df97ea1c62abcab87439816d612cc6132b95918189f571bfc1326398885ee143",
+          "status": 200
+        },
+        {
+          "url": "https://qiita.com/popular-items/feed",
+          "sha256": "9b64ff27dec5ac5d62e043cfb5800bf667083ad1272b9049e7929bda2d4926da",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Zenn",
+      "requestedUrl": "https://zenn.dev/",
+      "observedAt": "2026-12-22T09:38:14.251771+09:00",
+      "results": [
+        {
+          "url": "https://zenn.dev/",
+          "sha256": "642da0f954d31ddc2e06d9725693831c6456356e638de8783609abfe8ba00eac",
+          "status": 200
+        },
+        {
+          "url": "https://zenn.dev/feed",
+          "sha256": "fb631b79656616d47f33f78e5fc48911af3e21ea69922720ae95b75a024f1f9d",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Publickey",
+      "requestedUrl": "https://www.publickey1.jp/",
+      "observedAt": "2026-12-22T09:38:14.252288+09:00",
+      "results": [
+        {
+          "url": "https://www.publickey1.jp/",
+          "sha256": "60118bd1505e117db94640f220bf3591209de539c8d5596e6e1d43baa2541bb5",
+          "status": 200
+        },
+        {
+          "url": "https://www.publickey1.jp/atom.xml",
+          "sha256": "8998a5f065a7c18bc9cb4fef82f4d84fbf31571dc9379017479d753a9d554e28",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "ITmedia AI+",
+      "requestedUrl": "https://www.itmedia.co.jp/aiplus/",
+      "observedAt": "2026-12-22T09:38:14.252861+09:00",
+      "results": [
+        {
+          "url": "https://www.itmedia.co.jp/aiplus/",
+          "sha256": "4e2e1acb7c577c4f64edc0e58d42c468d9449f1767527067454e4a35877525bf",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "@IT",
+      "requestedUrl": "https://atmarkit.itmedia.co.jp/",
+      "observedAt": "2026-12-22T09:38:14.253184+09:00",
+      "results": [
+        {
+          "url": "https://atmarkit.itmedia.co.jp/",
+          "sha256": "3abf1a3d2d870ff5e8fd33c4761fdc63f42a26f3e854f97994a53ec0dbd63b02",
+          "status": 200
+        },
+        {
+          "url": "https://rss.itmedia.co.jp/rss/0.91/ait.xml",
+          "sha256": "94623e7233e40e40a9c31db76ff4eafe8449b661219e5b52aaa403b05ecf7f98",
+          "status": 200
+        },
+        {
+          "url": "https://rss.itmedia.co.jp/rss/1.0/ait.xml",
+          "sha256": "c5cdcdb353a4c7c2e7f550a5ddad71b88f2963d552394a49788fa0221861ec3d",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "CodeZine",
+      "requestedUrl": "https://codezine.jp/",
+      "observedAt": "2026-12-22T09:38:14.254053+09:00",
+      "results": [
+        {
+          "url": "https://codezine.jp/",
+          "error": "HTTPError"
+        }
+      ]
+    },
+    {
+      "name": "gihyo.jp",
+      "requestedUrl": "https://gihyo.jp/",
+      "observedAt": "2026-12-22T09:38:14.262299+09:00",
+      "results": [
+        {
+          "url": "https://gihyo.jp/",
+          "sha256": "31bd96f83373c97ebbc7e5a77b6d3f517a0c7cc685bd18325ee0b2c7a846368b",
+          "status": 200
+        },
+        {
+          "url": "https://gihyo.jp/feed/rss1",
+          "sha256": "3f37c22f789ec8ce7de13eb6bee57ebc848101cd8252b10a93dee15a658bb8b7",
+          "status": 200
+        },
+        {
+          "url": "https://gihyo.jp/feed/rss2",
+          "sha256": "fbd0124f60979a668bad30e19cbcde0639f0aa2f95bd4ee993903bb4b0ac873f",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "DevelopersIO",
+      "requestedUrl": "https://dev.classmethod.jp/",
+      "observedAt": "2026-12-22T09:38:14.552471+09:00",
+      "results": [
+        {
+          "url": "https://dev.classmethod.jp/",
+          "sha256": "b8c1b2946336f9eb5460611007ef5ea5c0c11f50691805dbf831703eb79a8e25",
+          "status": 200
+        },
+        {
+          "url": "https://dev.classmethod.jp/feed/",
+          "sha256": "62af59de465fd42915ded3fa21e9e2b8263571ae5fbd60b6834c463f88ccba61",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "TechFeed",
+      "requestedUrl": "https://techfeed.io/",
+      "observedAt": "2026-12-22T09:38:14.692607+09:00",
+      "results": [
+        {
+          "url": "https://techfeed.io/",
+          "sha256": "fcf0d8e9017e4aab7da0443939d4c822359cd7112ff4f56c3a2e2a2b15a40b58",
+          "status": 200
+        },
+        {
+          "url": "https://techfeed.io/feeds/categories/all",
+          "sha256": "889169650661768f70219d57e31517ee796f6d6594cd113f0509d741b68158b9",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Hatena Technology",
+      "requestedUrl": "https://b.hatena.ne.jp/hotentry/it",
+      "observedAt": "2026-12-22T09:38:15.460187+09:00",
+      "results": [
+        {
+          "url": "https://b.hatena.ne.jp/hotentry/it",
+          "sha256": "032150296fb9f126feda2e4c3fa4ab736821604d1c95723340d338c7159236fc",
+          "status": 200
+        },
+        {
+          "url": "https://b.hatena.ne.jp/hotentry/it.rss",
+          "sha256": "0a7fc90c18f29c0c59c4cb130677a2f31f0c5cd23359a2d480dc678f89add017",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "ASCII AI",
+      "requestedUrl": "https://ascii.jp/",
+      "observedAt": "2026-12-22T09:38:15.558988+09:00",
+      "results": [
+        {
+          "url": "https://ascii.jp/",
+          "sha256": "9a641de73d6713192f3d4d1d6c8383e48b690fcb169512497e828b237f7d4991",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "AINOW",
+      "requestedUrl": "https://ainow.ai/",
+      "observedAt": "2026-12-22T09:38:16.025209+09:00",
+      "results": [
+        {
+          "url": "https://ainow.ai/",
+          "sha256": "8c651fefe2f400952c3f8ffab8f0f014372bd2ca2d4677d3dd6de06ba343cdf4",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Ledge.ai",
+      "requestedUrl": "https://ledge.ai/",
+      "observedAt": "2026-12-22T09:38:16.028979+09:00",
+      "results": [
+        {
+          "url": "https://ledge.ai/",
+          "sha256": "ee1c64b277b1d287f8593767f86f5dc6c340668fec83e28aad9f7b3e1a4c377b",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "CyberAgent Developers Blog",
+      "requestedUrl": "https://developers.cyberagent.co.jp/blog/",
+      "observedAt": "2026-12-22T09:38:16.047506+09:00",
+      "results": [
+        {
+          "url": "https://developers.cyberagent.co.jp/blog/",
+          "sha256": "f05f7aea53a9cc9845ebed76121423068a0f42657a36198d059f1142a0f617a3",
+          "status": 200
+        },
+        {
+          "url": "https://developers.cyberagent.co.jp/blog/feed/",
+          "sha256": "02c02bef30c8187972a965ad79bd92562a7d30b20f9204753ee7a76b4045f705",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "LINE Yahoo Tech Blog",
+      "requestedUrl": "https://techblog.lycorp.co.jp/ja/",
+      "observedAt": "2026-12-22T09:38:16.063195+09:00",
+      "results": [
+        {
+          "url": "https://techblog.lycorp.co.jp/ja/",
+          "sha256": "09f4eccde55c9d37e8d478c7582516cbff82c6c98660642fbc28a5febe897a66",
+          "status": 200
+        },
+        {
+          "url": "https://techblog.lycorp.co.jp/ja/feed/index.xml",
+          "sha256": "d80f0e9531c8e8870f8d6dd605dce759369d474021001e59ef6caebc9a906fff",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Mercari Engineering",
+      "requestedUrl": "https://engineering.mercari.com/",
+      "observedAt": "2026-12-22T09:38:16.127600+09:00",
+      "results": [
+        {
+          "url": "https://engineering.mercari.com/",
+          "sha256": "c9255686f586dc9cc5226434d5442c11aa36ff8a5d24562e11c1de0416a0454c",
+          "status": 200
+        },
+        {
+          "url": "https://engineering.mercari.com/blog/feed.xml",
+          "sha256": "76130cf8d9881cdeb5acdf9f6ed9d406ba509b79595ec0825ddf538bd250f0f0",
+          "status": 200
+        },
+        {
+          "url": "https://engineering.mercari.com/en/blog/feed.xml",
+          "sha256": "23b8530021a2e98c077f03746a73d6f4b9c616ee974c0efc8fa625b48d3b7cdc",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "SmartHR Tech Blog",
+      "requestedUrl": "https://tech.smarthr.jp/",
+      "observedAt": "2026-12-22T09:38:16.169554+09:00",
+      "results": [
+        {
+          "url": "https://tech.smarthr.jp/",
+          "sha256": "63925d72f2e34fd1ab73564b4162b5c67ed4fdf92d1d29ca4b654bca537fa13c",
+          "status": 200
+        },
+        {
+          "url": "https://tech.smarthr.jp/feed",
+          "sha256": "54af6a7afcdc7c9319af0707d8090050fed36a2f8b59b6637fe39119ffa53c07",
+          "status": 200
+        },
+        {
+          "url": "https://tech.smarthr.jp/rss",
+          "sha256": "d5092fe712cd35bc4d23ed097820acd86456663273a32a688c7c48091e8d5405",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "LayerX Engineering Blog",
+      "requestedUrl": "https://tech.layerx.co.jp/",
+      "observedAt": "2026-12-22T09:38:16.303894+09:00",
+      "results": [
+        {
+          "url": "https://tech.layerx.co.jp/",
+          "sha256": "cff86c9fb4b3cfce4caccc6c86ab1d0cc7dfaf4909b3bfe09573b6a8d729132e",
+          "status": 200
+        },
+        {
+          "url": "https://tech.layerx.co.jp/feed",
+          "sha256": "97aedddfea8c4a2428293070eab3e3af22c3c353c91670ff1e074763963f4b5f",
+          "status": 200
+        },
+        {
+          "url": "https://tech.layerx.co.jp/rss",
+          "sha256": "71dc62f9020ef83c19317f3fddbb4da99253ae44f465524fa2233a33611a7b25",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "DeNA Engineering",
+      "requestedUrl": "https://engineering.dena.com/blog/",
+      "observedAt": "2026-12-22T09:38:16.438077+09:00",
+      "results": [
+        {
+          "url": "https://engineering.dena.com/blog/",
+          "sha256": "03a78d0c333ba7b1c90c9fca688966bb3ef2ce07e7fa38ac53b5a99b6d5d8122",
+          "status": 200
+        },
+        {
+          "url": "https://engineering.dena.com/blog/index.xml",
+          "sha256": "7080aa17091bd31da09baf48f21c21e3e5c459de6da81d89e6923fd264202d7b",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "Money Forward Developers Blog",
+      "requestedUrl": "https://moneyforward-dev.jp/",
+      "observedAt": "2026-12-22T09:38:16.794108+09:00",
+      "results": [
+        {
+          "url": "https://moneyforward-dev.jp/",
+          "sha256": "d9ff8f22758db17f000cb194ad1374063f5444e6b6790e280d53835f4af794b6",
+          "status": 200
+        },
+        {
+          "url": "https://moneyforward-dev.jp/feed",
+          "sha256": "6a7b8b7df55e7ded267414773765fd1ade05961ad3501a58289d9c5caf49ae66",
+          "status": 200
+        },
+        {
+          "url": "https://moneyforward-dev.jp/rss",
+          "sha256": "82e46364e827e0381288179f98e1bcc0e2e04fcc6c7fe7a48dcb7704f69f3667",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}
