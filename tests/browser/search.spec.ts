@@ -131,6 +131,22 @@ test('a second visit reuses verified months and replaces a damaged cached month'
     const cache = await caches.open('japan-it-ai-daily:search:v1');
     await cache.put(url, new Response('damaged'));
   }, manifest.shards[0]);
-  await search();
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route(`**${manifest.shards[0]}`, async route => {
+    await gate;
+    await route.continue();
+  });
+  const status = page.locator('.site-search-status');
+  try {
+    await page.goto(root + 'archive/');
+    await page.locator('.site-search-input').fill('Sandbox');
+    await expect.poll(() => requests).toEqual([manifest.shards[0]]);
+    await expect(status).toContainText('本文を検索中');
+    await expect(status).not.toContainText('件の候補');
+  } finally {
+    release();
+  }
+  await expect(status).toContainText('件の候補');
   expect(requests).toEqual([manifest.shards[0]]);
 });
