@@ -4,10 +4,10 @@
   "issue": 133,
   "dayNumber": 12,
   "startedAt": "2026-12-22T09:30:07.072+09:00",
-  "updatedAt": "2026-12-22T10:01:40.552+09:00",
-  "finishedAt": null,
-  "elapsedSeconds": 1893.5,
-  "status": "running",
+  "updatedAt": "2026-12-22T10:01:40.658+09:00",
+  "finishedAt": "2026-12-22T10:01:40.643+09:00",
+  "elapsedSeconds": 1893.6,
+  "status": "blocked",
   "stage": "本地发布检查",
   "completionVerified": false,
   "attempts": [
@@ -27,8 +27,8 @@
       "reason": "本地浏览器测试失败"
     }
   ],
-  "problem": null,
-  "advice": null,
+  "problem": "本地浏览器测试失败",
+  "advice": "保留原稿，排查浏览器失败项后复跑完整发布验收",
   "usage": {
     "N1": {
       "input": 10002,
@@ -73,5 +73,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-22T10:01:40.572+09:00"
+  "observedAt": "2026-12-22T10:01:40.658+09:00"
 }
