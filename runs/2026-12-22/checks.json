@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-22",
+  "checkedBaseCommit": "1fb512393160a75c48fefd80e4035d07ea44c0d7",
+  "worktree": "six uncommitted target files",
+  "nodeVersion": "v24.18.0",
+  "npmVersion": "12.0.1",
+  "checks": [
+    {
+      "command": "node --test tests/publication/recovery.node.mjs tests/publication/request.node.mjs tests/publication/publisher-origin.node.mjs",
+      "startedAt": "2026-12-22T04:22:49.493Z",
+      "completedAt": "2026-12-22T04:22:49.827Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/00-tests-publication-recovery-node-mjs.log"
+    },
+    {
+      "command": "npm audit --audit-level=high",
+      "startedAt": "2026-12-22T04:22:49.828Z",
+      "completedAt": "2026-12-22T04:22:51.430Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/01---audit-level-high.log"
+    },
+    {
+      "command": "npm run check",
+      "startedAt": "2026-12-22T04:22:49.499Z",
+      "completedAt": "2026-12-22T04:22:57.947Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/02-check.log"
+    },
+    {
+      "command": "npm run content:integrity:check",
+      "startedAt": "2026-12-22T04:22:49.500Z",
+      "completedAt": "2026-12-22T04:22:54.750Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/03-content-integrity-check.log"
+    },
+    {
+      "command": "npm run evidence:check",
+      "startedAt": "2026-12-22T04:22:51.431Z",
+      "completedAt": "2026-12-22T04:22:51.826Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/04-evidence-check.log"
+    },
+    {
+      "command": "npm run evidence:pilot",
+      "startedAt": "2026-12-22T04:22:51.827Z",
+      "completedAt": "2026-12-22T04:22:52.011Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/05-evidence-pilot.log"
+    },
+    {
+      "command": "npm run bilingual:check-interview",
+      "startedAt": "2026-12-22T04:22:52.011Z",
+      "completedAt": "2026-12-22T04:22:52.199Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/06-bilingual-check-interview.log"
+    },
+    {
+      "command": "npm run quality:check",
+      "startedAt": "2026-12-22T04:22:52.199Z",
+      "completedAt": "2026-12-22T04:22:52.753Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/07-quality-check.log"
+    },
+    {
+      "command": "npm run audio:check",
+      "startedAt": "2026-12-22T04:22:52.754Z",
+      "completedAt": "2026-12-22T04:22:53.448Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/08-audio-check.log"
+    },
+    {
+      "command": "npm run audio:integrity:check",
+      "startedAt": "2026-12-22T04:22:54.751Z",
+      "completedAt": "2026-12-22T04:22:57.238Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/09-audio-integrity-check.log"
+    },
+    {
+      "command": "npm run audio:duration:check",
+      "startedAt": "2026-12-22T04:22:57.239Z",
+      "completedAt": "2026-12-22T04:22:57.993Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/10-audio-duration-check.log"
+    },
+    {
+      "command": "npm run audio:versions:check",
+      "startedAt": "2026-12-22T04:22:57.994Z",
+      "completedAt": "2026-12-22T04:22:58.755Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/11-audio-versions-check.log"
+    },
+    {
+      "command": "npm run test -- --maxWorkers=3 --testTimeout=60000",
+      "startedAt": "2026-12-22T04:22:57.948Z",
+      "completedAt": "2026-12-22T04:23:10.643Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/12-test.log"
+    },
+    {
+      "command": "npm run build",
+      "startedAt": "2026-12-22T04:23:10.644Z",
+      "completedAt": "2026-12-22T04:23:19.164Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/13-build.log"
+    },
+    {
+      "command": "npm run test:browser:speech-smoke -- --workers=1",
+      "startedAt": "2026-12-22T04:23:19.165Z",
+      "completedAt": "2026-12-22T04:23:22.598Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/14-test-browser-speech-smoke.log"
+    },
+    {
+      "command": "npm run test:browser -- --workers=1 --grep-invert (?:^|[ /])speech-smoke[.]spec[.]ts(?:[: ]|$)",
+      "startedAt": "2026-12-22T04:23:22.599Z",
+      "completedAt": "2026-12-22T04:25:15.589Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/15-test-browser.log"
+    },
+    {
+      "command": "npm run security:check",
+      "startedAt": "2026-12-22T04:23:19.165Z",
+      "completedAt": "2026-12-22T04:23:19.704Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/16-security-check.log"
+    },
+    {
+      "command": "npm run evidence:check -- --date 2026-12-22 --source-dir /Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/originals",
+      "startedAt": "2026-12-22T04:22:53.449Z",
+      "completedAt": "2026-12-22T04:22:53.649Z",
+      "exitCode": 0,
+      "log": "/Users/paulasmith/.local/share/kai-daily/evidence/2026-12-22/daily-run/logs-final/17-evidence-check.log"
+    }
+  ]
+}
