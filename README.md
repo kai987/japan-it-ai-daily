@@ -29,6 +29,8 @@ npm run dev
 
 Astro's `http-cache-semantics` dependency currently uses a [tracked local security patch](vendor/http-cache-semantics/README.md) for GHSA-ch52-4w7c-c8xp, pending an official fixed release. Keep its dependency regression tests alongside the unchanged npm audit gate; local file dependencies are outside registry audit coverage.
 
+SVGO 4.1.0 temporarily pins its selector dependency family (`css-select` 7.0.0, `css-what` 8.1.0, `domutils` 4.1.2). This tracks the compatibility direction of [SVGO #2357](https://github.com/svg/svgo/pull/2357) while resolving [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) and [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr). Node 24 supports the updated ESM dependencies for both SVGO exports; regression tests exercise both. Remove the scoped override once a published SVGO version resolves a fixed selector family, after checking the lockfile, full audit and CI. The high-severity audit gate is unchanged.
+
 The site base path is `/japan-it-ai-daily/`. The default display language is Japanese; the language selector preserves the corresponding route. Chinese and Japanese article prose are separate content, not runtime translations.
 
 For a production preview and browser regression tests:
