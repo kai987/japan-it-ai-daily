@@ -4,9 +4,9 @@
   "issue": 134,
   "dayNumber": 13,
   "startedAt": "2026-12-23T09:30:06.904+09:00",
-  "updatedAt": "2026-12-23T17:09:52.775+09:00",
+  "updatedAt": "2026-12-23T17:16:47.277+09:00",
   "finishedAt": null,
-  "elapsedSeconds": 27585.9,
+  "elapsedSeconds": 28000.4,
   "status": "running",
   "stage": "原文检索与生成",
   "completionVerified": false,
@@ -36,9 +36,10 @@
     {
       "name": "IT 日报",
       "start": "2026-12-23T17:09:15.386+09:00",
-      "end": null,
-      "seconds": null,
-      "state": "执行中"
+      "end": "2026-12-23T17:16:47.248+09:00",
+      "seconds": 451.9,
+      "state": "失败",
+      "reason": "步骤未完成"
     }
   ],
   "problem": null,
@@ -52,19 +53,19 @@
       "heldUSD": "0.0000000"
     },
     "IT": {
-      "input": 88844,
-      "output": 8521,
-      "total": 97365,
-      "costUSD": "0.3067280",
-      "heldUSD": "1.8086900"
+      "input": 256228,
+      "output": 21505,
+      "total": 277733,
+      "costUSD": "1.1967150",
+      "heldUSD": "0.0000000"
     }
   },
   "retryCount": 0,
   "budget": {
     "capUSD": "3.2258064",
-    "costUSD": "0.8995040",
-    "heldUSD": "1.8086900",
-    "remainingUSD": "0.5176124"
+    "costUSD": "1.7894910",
+    "heldUSD": "0.0000000",
+    "remainingUSD": "1.4363154"
   },
   "recordings": {},
   "daily": {
@@ -87,5 +88,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-23T17:13:42.094+09:00"
+  "observedAt": "2026-12-23T17:16:47.285+09:00"
 }
