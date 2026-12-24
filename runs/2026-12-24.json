@@ -4,11 +4,11 @@
   "issue": 135,
   "dayNumber": 14,
   "startedAt": "2026-12-24T09:30:06.411+09:00",
-  "updatedAt": "2026-12-24T17:11:14.186+09:00",
+  "updatedAt": "2026-12-24T17:15:06.052+09:00",
   "finishedAt": null,
-  "elapsedSeconds": 27667.8,
+  "elapsedSeconds": 27899.6,
   "status": "running",
-  "stage": "网页逐段验收",
+  "stage": "构建副本核对",
   "completionVerified": false,
   "attempts": [
     {
@@ -97,6 +97,13 @@
     {
       "name": "网页逐段验收",
       "start": "2026-12-24T17:11:14.182+09:00",
+      "end": "2026-12-24T17:15:06.034+09:00",
+      "seconds": 231.9,
+      "state": "通过"
+    },
+    {
+      "name": "构建副本核对",
+      "start": "2026-12-24T17:15:06.049+09:00",
       "end": null,
       "seconds": null,
       "state": "执行中"
@@ -153,14 +160,14 @@
     "playbackChecks": 22
   },
   "playback": {
-    "passed": null,
-    "total": null,
-    "unfinished": null,
-    "pagesRun": null,
-    "verified": false,
-    "reused": null,
-    "uploaded": null,
-    "newIds": null
+    "passed": 321,
+    "total": 321,
+    "unfinished": 0,
+    "pagesRun": 51541985380,
+    "verified": true,
+    "reused": 191,
+    "uploaded": 130,
+    "newIds": 155
   },
-  "observedAt": "2026-12-24T17:15:03.748+09:00"
+  "observedAt": "2026-12-24T17:15:32.347+09:00"
 }
