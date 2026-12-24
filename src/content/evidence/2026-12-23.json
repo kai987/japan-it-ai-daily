@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-24T00:39:00.294019+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-23-top-1",
+      "url": "https://zenn.dev/zozotech/articles/015c191f0ae8b8",
+      "source": "Zenn",
+      "topic": "Rust製ツールで型検査・Lintを高速化",
+      "capturedAt": "2026-12-23T17:10:14.339571+09:00",
+      "snapshotSha256": "701ed8a0678cc4fe4a12bbe2ee67cdbd4fb038b7745f9ecfc4d36570bb8078ef",
+      "accessNote": "著者は厳しいフラグを追加して発生させた14,484件の診断をTypeScript 7とtsrsで照合し、すべての一致を確認した。移行したLintルールもファイルと行で比較し、判定差を確認した。",
+      "originalTitle": "型チェック・Lint・整形をRust製に替えたら、検査時間が6分から1分半になった話（tsrs・Oxlint・Oxfmt）",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "対象はTypeScriptファイルが約8,000ある個人開発のNext.jsリポジトリだった。",
+          "quote": "TypeScriptのファイルが約8,000",
+          "locator": "L15 · TL;DR",
+          "conditions": "手元の計測は同じPCを2コアに制限し、キャッシュなしで実施した。CI移行後の中央値は直後の10回分で、PR全体の短縮は見積もり。Lintの判定は完全には一致せず、自作ルールはESLintに残した。",
+          "usedIn": {
+            "zh": "作者研究的是一个个人开发的 Next.js 仓库，包含约8,000个 TypeScript 文件。",
+            "ja": "対象は、TypeScriptのファイルが約8,000ある個人開発のNext.jsリポジトリでした。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "型チェック・Lint・整形のツール変更と一部テストの設定変更を経て、手元の4検査の合計は6分11秒から1分25秒になった。",
+          "quote": "6分11秒から1分25秒",
+          "locator": "L17 · TL;DR",
+          "conditions": "手元の計測は同じPCを2コアに制限し、キャッシュなしで実施した。CI移行後の中央値は直後の10回分で、PR全体の短縮は見積もり。Lintの判定は完全には一致せず、自作ルールはESLintに残した。",
+          "usedIn": {
+            "zh": "更换类型检查、Lint 和格式化工具，并调整部分测试设置后，作者本地四项检查的总耗时从6分11秒降至1分25秒。",
+            "ja": "型チェック・Lint・整形のツールと一部のテスト設定を変え、手元の4検査の合計は6分11秒から1分25秒になりました。",
+            "interview": "まず、同じコードに厳しいフラグを追加して、新旧の型エラーを比べます。記事ではTypeScript 7.1とtsrsで14,484件のエラーが一致しました。型チェック・Lint・整形を合わせたCIジョブの中央値は219秒から77秒になりました。ただし、テストが最長の工程になり、PR全体の待ち時間の短縮は約1割という見積もりでした。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "型チェック・Lint・整形のCIジョブの中央値は219秒から77秒になったが、PR全体の待ち時間の短縮は約1割と見積もられた。",
+          "quote": "見積もりで1割ほどしか縮みませんでした",
+          "locator": "L752 · CIではどうなったか",
+          "conditions": "手元の計測は同じPCを2コアに制限し、キャッシュなしで実施した。CI移行後の中央値は直後の10回分で、PR全体の短縮は見積もり。Lintの判定は完全には一致せず、自作ルールはESLintに残した。",
+          "usedIn": {
+            "zh": "类型检查、Lint 和格式化的 CI 作业耗时中位数从219秒降至77秒，但作者估计整个 PR 的等待时间只缩短了约一成。",
+            "ja": "型チェック・Lint・整形のCIジョブの中央値は219秒から77秒になりましたが、PR全体の待ち時間の短縮は約1割という見積もりです。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "如果团队正在缩短 TypeScript 项目的 CI 时间，这个案例可以帮助你判断先换哪个工具，以及怎样确认迁移没有漏掉错误。",
+            "ja": "開発中の検査を速くしながら、型エラーやLintの指摘を見落とさない移行方法を学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-23-top-2",
+      "url": "https://dev.classmethod.jp/articles/gpt2-xl-gpu-memory-estimate-eks-zero1/",
+      "source": "DevelopersIO",
+      "topic": "GPT-2 XLの学習メモリを見積もる",
+      "capturedAt": "2026-12-23T17:10:20.550565+09:00",
+      "snapshotSha256": "74598c6aab134bd2499fbe763135ab7b5eed62f4e5f821f170434555e427d85a",
+      "accessNote": "著者は同じ学習コードでoptimizer stateの持ち方だけを切り替えてDPとZeRO-1を比較した。区間ごとの現在量と最大量を測り、勾配蓄積3回のプロファイルで2回目以降のforwardに勾配が残ることを確認した。",
+      "originalTitle": "GPT-2 XL の学習に必要な GPU メモリを式で見積もり、EKS の A10G 2枚（ZeRO-1）で答え合わせしてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "EKS上のA10G 2枚で、15.58億パラメータのGPT-2 XL相当モデルを学習できるか検証した。",
+          "quote": "EKS の上の A10G（24 GB）2枚",
+          "locator": "L15 · はじめに",
+          "conditions": "GBは10^9バイト。マイクロバッチ2、系列長1024、A10G 2枚の自作DP・ZeRO-1実装の比較に限る。勾配蓄積1回は21 step、128回は2 stepで、後者はアロケータ設定も異なる。DDP・FSDP・DeepSpeedや長期学習は未比較。",
+          "usedIn": {
+            "zh": "作者在 EKS 上使用两张 A10G，验证能否训练约15.58亿参数的 GPT-2 XL 同等结构模型。",
+            "ja": "筆者はEKS上のA10G 2枚で、15.58億パラメータのGPT-2 XL相当モデルを学習できるか検証しました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "GPU当たりのマイクロバッチを2、勾配蓄積回数を1にそろえると、DPはメモリ不足で停止し、optimizer stateを分割するZeRO-1のピークは見積もり23.12 GBに対して19.27 GBだった。",
+          "quote": "3.85 GB（17%）も小さく出ました",
+          "locator": "L235 · 3. 測る: DP は止まり、ZeRO-1 は入った",
+          "conditions": "GBは10^9バイト。マイクロバッチ2、系列長1024、A10G 2枚の自作DP・ZeRO-1実装の比較に限る。勾配蓄積1回は21 step、128回は2 stepで、後者はアロケータ設定も異なる。DDP・FSDP・DeepSpeedや長期学習は未比較。",
+          "usedIn": {
+            "zh": "每张 GPU 的微批量为2、梯度累积次数为1时，普通数据并行因显存不足停止，而 ZeRO-1 的单卡峰值为19.27 GB，低于预估的23.12 GB。",
+            "ja": "GPU当たり2文、勾配をためないgrad_acc 1では、DPはメモリ不足で止まり、ZeRO-1の最大は見積もり23.12 GBに対して19.27 GBでした。",
+            "interview": "勾配をためるなら、次のforwardで使うメモリに、前の勾配の分も加えて考えます。記事のZeRO-1では、GPU当たり2文のままで、grad_acc 1の最大は19.27 GB、grad_acc 128では22.32 GBでした。ただし、後者は2 stepだけの測定で、メモリの確保方法も変わっているので、長時間の学習でも安定するかは別に確認します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "勾配蓄積128回では勾配が次のforwardに持ち越され、両者が重なるピークはGPU当たり22.32 GBだった。",
+          "quote": "勾配と activation は同時にあります",
+          "locator": "L408 · 4. ずれを説明する: 勾配と activation は同時にあるのか",
+          "conditions": "GBは10^9バイト。マイクロバッチ2、系列長1024、A10G 2枚の自作DP・ZeRO-1実装の比較に限る。勾配蓄積1回は21 step、128回は2 stepで、後者はアロケータ設定も異なる。DDP・FSDP・DeepSpeedや長期学習は未比較。",
+          "usedIn": {
+            "zh": "梯度累积128次时，已有梯度保留到下一次前向传播，与激活值同时占用显存，单卡峰值达到22.32 GB。",
+            "ja": "grad_acc 128では、前の勾配を残して次のforwardを行うため、勾配とactivationが重なり、GPU当たりの最大は22.32 GBでした。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "在租用 GPU 之前，可以借助这个案例学习估算训练显存，并判断哪些张量会在同一时刻占用显存。",
+            "ja": "限られたGPUで学習を始める前に、必要なメモリと実行時のピークを見積もる考え方を学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-23-top-3",
+      "url": "https://techblog.lycorp.co.jp/ja/20261222a",
+      "source": "LINE Yahoo Tech Blog",
+      "topic": "証拠に基づくインシデント調査AI",
+      "capturedAt": "2026-12-23T17:10:13.401458+09:00",
+      "snapshotSha256": "8edb6c8c7759db9b55a70d2da4e88f4c2be1fbcf3fe2a8d47405384fc14ae475",
+      "accessNote": "著者らは、期待したハッシュを引用先に入れず非引用先だけに置く対照を用いた。また合成した所見3件で主分析の2行を入れ替え、実際の統合関数で同意と異論の付け先が変わることを確認した。",
+      "originalTitle": "インシデント調査AIエージェントのハーネス設計 - 結論を証拠で確かめる",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "所見から照合対象を一つも抽出できていないのに、不一致が0件と表示された。",
+          "quote": "検証処理で値を一つも読み取れなかったのに",
+          "locator": "L15 · 導入",
+          "conditions": "引用の存在や値の一致は、操作の成功や行為者を証明しない。未収集・未読の範囲は結論に含めない。最初に一致した候補を選ぶ統合処理には入力順依存が残り、複数候補を保留する案は本番実装ではない。",
+          "usedIn": {
+            "zh": "LINE 雅虎的 DART 团队发现，验证程序没有从调查所见中提取出任何待核对的值，却显示不一致为0件。",
+            "ja": "LINEヤフーのDARTでは、AIの所見から照合する値を一つも抽出できていないのに、不一致が0件と表示されました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "入力とツール応答を固定して検査対象を23項目から18項目に減らすと、検出したハッシュ値は1個から0個に、回帰テストの成功数は10/10から2/10になった。",
+          "quote": "5項目を外すと10件中8件が失敗し",
+          "locator": "L176 · 不一致が0件なら、まず検査できた値の数を確かめる",
+          "conditions": "引用の存在や値の一致は、操作の成功や行為者を証明しない。未収集・未読の範囲は結論に含めない。最初に一致した候補を選ぶ統合処理には入力順依存が残り、複数候補を保留する案は本番実装ではない。",
+          "usedIn": {
+            "zh": "固定输入和工具响应后，团队把检查字段从23项减至18项，提取到的哈希值从1个降至0个，回归测试通过数从10/10降至2/10。",
+            "ja": "入力とツールの応答を固定し、検査対象を23項目から18項目に減らすと、抽出したハッシュ値は1個から0個に、回帰テストの成功数は10/10から2/10になりました。",
+            "interview": "いいえ、まず検査した値の数を見ます。記事ではevidence_summaryを読んでいなかったため、ハッシュ値を一つも抽出できず、不一致も0件でした。次に、呼び出しIDから引用先の応答を確認します。ただし、24個のIDがすべて有効でも、ダウンロードの完了までは分からなかったので、結論は分析担当者が証拠を見て判断します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "引用先に値が存在しても、その証拠から所見の結論を導けるかは分析担当者が判断する。",
+          "quote": "は分析担当者が判断します。",
+          "locator": "L88 · 調査手順とツールの設計",
+          "conditions": "引用の存在や値の一致は、操作の成功や行為者を証明しない。未収集・未読の範囲は結論に含めない。最初に一致した候補を選ぶ統合処理には入力順依存が残り、複数候補を保留する案は本番実装ではない。",
+          "usedIn": {
+            "zh": "即使引用的响应中存在相关值，证据能否支持调查结论仍由分析人员判断。",
+            "ja": "引用先に値があっても、証拠から所見の結論を導けるかは分析担当者が判断します。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "开发需要引用证据的 AI 调查助手时，可以借鉴这个案例，避免把没有执行有效检查误报成验证通过。",
+            "ja": "AIが示す調査結果について、検証処理自体の不具合と、証拠の解釈の誤りを分けて考えられます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-23-top-4",
+      "url": "https://zenn.dev/iototaku/articles/deb065a8ddb58a",
+      "source": "Zenn",
+      "topic": "RailsからGoへの本番移行",
+      "capturedAt": "2026-12-23T17:10:13.183085+09:00",
+      "snapshotSha256": "96f1186e56e9bef74f8520d26a76399c1340aabea3432595576941a77b7a12bf",
+      "accessNote": "著者は架空のデータで毎秒10リクエストを1分間送り、600件すべてでHTTP 200、中央値22 ms、95パーセンタイル67 msを確認した。Railsの53件中3件が本番で未適用と判明し、その3件を検査対象から外した状態も再現して、DBを復元せず新旧アプリ間で会員と投稿を往復させた。",
+      "originalTitle": "さようならRails",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "移行前はPumaとSidekiqにFargateタスクを1つずつ割り当て、計1.25 vCPU、2,560 MiBを確保していた。",
+          "quote": "それぞれにFargateのタスクを1つずつ",
+          "locator": "L36 · 0.25 vCPUで動かしたい",
+          "conditions": "CloudWatchの比較は移行前後の各8時間で、アクセス量や処理内容を統制していない。負荷試験に画像変換と外部API呼び出しは含まれず、費用試算にはRDS、ロードバランサー、Valkeyを含まない。",
+          "usedIn": {
+            "zh": "迁移前，失物招领网站分别为 Puma 和 Sidekiq 分配一个 Fargate 任务，合计预留1.25 vCPU、2,560 MiB。",
+            "ja": "移行前の落し物ドットコムでは、PumaとSidekiqにFargateのタスクを一つずつ割り当て、計1.25 vCPU、2,560 MiBを確保していました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "Go移行後はWebとバックグラウンド処理を1つのタスクに収め、割り当てを0.25 vCPU、512 MiBに減らした。",
+          "quote": "0.25 vCPU、512 MiBのタスク1つ",
+          "locator": "L154 · いくら安くなったか",
+          "conditions": "CloudWatchの比較は移行前後の各8時間で、アクセス量や処理内容を統制していない。負荷試験に画像変換と外部API呼び出しは含まれず、費用試算にはRDS、ロードバランサー、Valkeyを含まない。",
+          "usedIn": {
+            "zh": "迁移到 Go 后，网页和后台处理合并到一个任务，资源配置降至0.25 vCPU、512 MiB。",
+            "ja": "Go移行後はWebとバックグラウンド処理が一つのタスクに収まり、割り当ては0.25 vCPU、512 MiBになりました。",
+            "interview": "切り戻しでは、Goで登録した会員と投稿をRailsで変更し、もう一度Goで確認できるかを試します。記事ではFargateの割り当てが0.25 vCPU、512 MiBに収まりました。ただし、月約4,570円の削減はSavings Plansの単価を使った試算です。実際の請求額の差ではなく、RDSなどの費用も含まれていません。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "常時稼働分の月約4,570円減はSavings Plans適用単価による試算で、請求額の実測差ではない。",
+          "quote": "実際の支払額が毎月4,570円減るとは限らない",
+          "locator": "L173 · いくら安くなったか",
+          "conditions": "CloudWatchの比較は移行前後の各8時間で、アクセス量や処理内容を統制していない。負荷試験に画像変換と外部API呼び出しは含まれず、費用試算にはRDS、ロードバランサー、Valkeyを含まない。",
+          "usedIn": {
+            "zh": "每月约4,570日元的差额是按 Savings Plans 适用单价估算的，仅涵盖常驻 Fargate 任务，不含 RDS、负载均衡器和 Valkey。",
+            "ja": "常時稼働分が月約4,570円減るという数字は、Savings Plans適用単価による試算で、請求額の実測差ではありません。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "准备重写长期运行的 Web 服务时，可以学习如何验证新旧版本的数据兼容性，并区分资源节省与实际账单变化。",
+            "ja": "既存サービスの実装を置き換える際に、データの互換性を保ちながらインフラ費用を評価する方法を学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-23-top-5",
+      "url": "https://tech.smarthr.jp/entry/2026/12/22/160640",
+      "source": "SmartHR Tech Blog",
+      "topic": "NotionのテストケースをE2Eで自動実行",
+      "capturedAt": "2026-12-23T17:10:12.933996+09:00",
+      "snapshotSha256": "8c17a3420ad829158d19d673c360e2b54787438f7badd1e4f7094fbc572baad9",
+      "accessNote": "著者らは当初ローカルで運用し、その後クラウドに切り替えた。期待文言が異なるのにOKと判定する例を確認し、文言と操作の流れが期待結果どおりの場合だけOKとする運用に変更した。",
+      "originalTitle": "マニュアルテストをClaude CodeがE2Eで実施する —— テストスイートのURLを渡すだけで、結果の記録まで - SmartHR Tech Blog",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "人がレビューしたテストケースを実装後に手で確認していたため、担当者が空くまでコードレビューに進めなかった。",
+          "quote": "人が画面を操作して1件ずつ確かめていました",
+          "locator": "L17 · マニュアルテストに時間がかかり、開発の流れも止まっていた",
+          "conditions": "対象は人事評価機能の仕様ベースの確認で、クラウド環境には架空の従業員データだけを入れる。AIは人がレビューした期待結果を読み替えず、非E2E項目とNGの最終判断は人に残す。ケース数×1分は目安で、手作業との統制比較ではない。",
+          "usedIn": {
+            "zh": "SmartHR 人事评价功能团队原本在实现功能后逐项手动检查经人工审核的测试用例，因此必须等负责人有空才能进入代码评审。",
+            "ja": "SmartHRの人事評価機能のチームでは、人がレビューしたテストケースを実装後に手で確認していたため、担当者が空くまでコードレビューに進めませんでした。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Claude CodeがPlaywright用のE2Eテストを書いて実行し、Notionに結果を記録する。スイートの所要時間の目安はケース数×1分だった。",
+          "quote": "おおよそテストケースの数×1分です",
+          "locator": "L65 · テストの実施と記録をClaude Codeに任せられ、開発の流れも止まらなくなった",
+          "conditions": "対象は人事評価機能の仕様ベースの確認で、クラウド環境には架空の従業員データだけを入れる。AIは人がレビューした期待結果を読み替えず、非E2E項目とNGの最終判断は人に残す。ケース数×1分は目安で、手作業との統制比較ではない。",
+          "usedIn": {
+            "zh": "提供 Notion 测试套件的 URL 后，Claude Code 在云端测试环境及其专用依赖服务启动期间读取用例，区分哪些用例用 E2E 验证、哪些不用。",
+            "ja": "NotionのテストスイートのURLを渡すと、Claude CodeがケースをE2Eテストで確かめるものと確かめないものに分け、前提データを用意します。",
+            "interview": "人がNotionのテストスイートのURLを渡し、見た目の違和感など、E2Eテストでは確かめない項目を確認します。記事のチームでは、Claude CodeがPlaywrightでテストを実行し、Notionに結果を記録しています。ただし、期待結果と違う場合は、テストケースのほうが古くてもNGになります。人が失敗時のスクリーンショットなどをもとに最終判断し、テストケースに誤りがあれば修正します。E2Eテストで確認できるのは仕様どおりに動くかまでなので、使いやすさは人がシナリオテストや探索的テストで別に確かめます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "E2Eの合格は仕様どおりの動作を示すが、使いやすさまでは確認できず、見た目の違和感やNGの最終判断は人が担う。",
+          "quote": "使いやすいかまではわかりません",
+          "locator": "L70 · テストを任せたことで、仕様の理解や使いやすさを確かめる機会も減っていた",
+          "conditions": "対象は人事評価機能の仕様ベースの確認で、クラウド環境には架空の従業員データだけを入れる。AIは人がレビューした期待結果を読み替えず、非E2E項目とNGの最終判断は人に残す。ケース数×1分は目安で、手作業との統制比較ではない。",
+          "usedIn": {
+            "zh": "E2E 通过表示被检查的操作符合规格，但不能证明产品好用。",
+            "ja": "E2Eテストの合格で確認できるのは仕様どおりの動作までで、使いやすさまでは分かりません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "希望自动化人工测试的团队，可以从中学习如何让 AI 留下可复查的判定依据，同时保留对用户体验的人工检查。",
+            "ja": "画面テストをAIに任せても、人が判断すべきケースと判定の根拠を残す仕組みを学べます。"
+          }
+        }
+      ]
+    }
+  ]
+}
