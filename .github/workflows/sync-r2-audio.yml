@@ -15,6 +15,7 @@ on:
       - 'scripts/validate-interview-audio-duration.mjs'
       - 'scripts/validation-options.mjs'
       - 'scripts/audio-duration-probe.mjs'
+      - 'scripts/ensure-ffprobe.sh'
       - 'scripts/interview-audio-content.mjs'
       - 'scripts/structured-interview.mjs'
       - 'scripts/validate-structured-interviews.mjs'
@@ -70,13 +71,11 @@ jobs:
 
       - name: Ensure ffprobe
         id: ffprobe
+        timeout-minutes: 12
         shell: bash
         run: |
           set -euo pipefail
-          if ! command -v ffprobe >/dev/null 2>&1; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg
-          fi
+          bash scripts/ensure-ffprobe.sh
           ffprobe -version | head -n 1
           version_sha="$(ffprobe -version | sha256sum)"
           printf 'version_sha=%s\n' "${version_sha%% *}" >> "$GITHUB_OUTPUT"
