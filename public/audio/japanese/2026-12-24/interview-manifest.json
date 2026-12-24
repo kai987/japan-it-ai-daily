@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T07:24:36.813Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "複数のエージェントに別々のブランチで動作確認を任せるなら、環境をどう用意しますか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "7a99c80b81ad8149cdd2ad038b69bcf6e9be9768ab86b8ea5cfec9aea0a9bf15",
+      "audioSha256": "38996920efc6283c2edc9b19a8a191c579b7756f5a55a001206b357a44dbd215",
+      "durationSeconds": 6.766
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "作業中のデータが混ざらないように、worktreeごとに環境を分けます。記事のkaiokenでは、エージェントが差分を見て計画を出し、開発者の承認後に必要なfragmentだけを起動します。ログなどを報告したら環境を落とします。ただし、外部SaaS連携や外部IdP経由のログインは未対応なので、別の確認手段が必要です。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "6c50efc803f2fb59ffd1396ade8c4c1327b5d049e64e7130e12329f37ab21873",
+      "audioSha256": "333bf6837b1df3212b1efb33bef92a4e654d13399fda6141775fde20812a0960",
+      "durationSeconds": 24.111,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "取引先との契約が終わったら、共有の停止をどう確認しますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "1bcc25417d819542ef76f76c01a08ebeafb0fa3178152e36981c6bac4db95a81",
+      "audioSha256": "41aec87d08e3bf7596cc221bee311ead432c1b5441af937e1a453dac5b49c74b",
+      "durationSeconds": 5.381
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "まず、共有先を対象から外して、接続中のセッションと新しいセッションの両方で確認します。記事ではUNPUBLISHだけだと、3分後も新しいセッションで読めました。ただし、対象から外した後も、発行済みのS3認証情報でmetadata.jsonを短時間参照できています。データ本体も読めたかは未確認なので、そこも別に確かめます。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "1c5bdd86ae5eca1eb3d3616f778299505c818c82787d94d356241415e3070d20",
+      "audioSha256": "e2d9022da8ae3cc808dd589e02f4a94fda2d020e8a3f72ae381b99f4fe1a7c74",
+      "durationSeconds": 25.887,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "画面の合成をwasmにすると、スクロールも同じくらい速くなると説明していいですか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "037e028ae7eee06dd0f1e263d6be80f8f985807c6a5ae30d2f3d81eb0c2bb779",
+      "audioSha256": "359c8a1dcbd37d071ab535a2feb22a69fa863f80abd22e5cbbdb93aa9ea69fa3",
+      "durationSeconds": 6.348
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "合成だけの倍率を、そのままスクロールの改善率として伝えるのは避けます。記事では200段落のページでスクロールを30回送り、JSとwasmを比較しています。合成は約4倍速くなりました。ただし、元の約27 msのうち合成は約5.4 msで、ほかの描画処理もあるため、表示までの短縮は平均約3.6 ms、1割強でした。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "672521f27d4032ee116e8cdf0367c891169182d67bb7f1c9df636d5920f15037",
+      "audioSha256": "1554b66afc8c9b8d96fbfd0a5a733e6972e4a38c7770e6c33b608378ac60b9e1",
+      "durationSeconds": 27.246,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "Vitestのテストが遅いとき、どの設定から試しますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "13dec8f8658cdf4289fd1e2d12ea604acfac18f87569ff2592ccf0d05471b0ec",
+      "audioSha256": "8c9f99ce331e11de54fd64e523ba80d6a5e6650ad41513490d4c48f17b040657",
+      "durationSeconds": 4.676
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "今のテスト件数とワーカー数を記録してから、実行方法を変えて比較します。記事ではVitest 5に上げただけだと119秒でしたが、jsdomのままvmForksにすると52秒、さらにhappy-domに替えると33秒でした。ただし、別に試した約30秒の構成では多くのテストが失敗したので、速さだけでなく全件通るかも確認します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "a4f8f78fbb85c05b7c8905ace272bd5ec3ab5d34e94a46635b8da3ae221fb4c1",
+      "audioSha256": "07fc51303310e34976d22737dc6398173047486c6f5c68b0439c2710737b599e",
+      "durationSeconds": 27.585,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "業務ルールで二つの判定が同時に成立したら、どうやって仕様を見直しますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "78e268381796607f129983745b333544915b18ef1fafcbe6cd3dab9d85dd6c4b",
+      "audioSha256": "b68e719c8c79f032924d5c9bf5f3d0c74a212453728fc8c822074604a1457924",
+      "durationSeconds": 5.773
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "判定を一つずつ独立に計算して、どの時点で結果が重なるかを調べます。記事のLean 4の例では、非合法手の後も局面を数えると、18手目に双方が反則負けになりました。そこで、判定の優先順位を決め、結果が一つに定まるかを確かめます。ただし、記事の証明は終局条件を満たした棋譜が対象で、途中の棋譜に勝敗を付けるものではありません。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "376c9892169d9c809e1beece64f57dc6c1cb26a440602500685325579670637e",
+      "audioSha256": "d47557f7558847b4600655f924e1a33830443651d479f7734f5918b475d315ef",
+      "durationSeconds": 27.22,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "UNPUBLISHだけでは共有を止めたと判断できないのはなぜですか。発行済みの認証情報について、何が未確認ですか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "8c4fb7ed425aa8d17ec0b20f6050e3574f5889cab3b48c6f4b308ae0432d2506",
+      "audioSha256": "729a5bb12fbcbbab96260573b0be4bf6b8220f54e19a4fa7879ab80033b4c43c",
+      "durationSeconds": 9.091
+    },
+    {
+      "index": 2,
+      "text": "画面の合成が約4倍速くなっても、スクロール全体の短縮が1割強だった理由を、元の処理時間から説明してください。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "6accf0bfe58970355219d732dd973ace7024d6b98fbda839f422880569990f6f",
+      "audioSha256": "ed2c1e562a115533b1fb66b86398107c79ba373e29a458424aef59af686d95e7",
+      "durationSeconds": 9.352
+    },
+    {
+      "index": 3,
+      "text": "18手目に双方が負けるという証明には、どのような前提と検証範囲の限界がありますか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "cb4ba50451dd6fa561400d3948613e10ddee4b0db04b49f6a8e7cb07d09bac17",
+      "audioSha256": "658a32ecc27e8ad862a94a90ceb0cd25f4030f955524c22a91ce5fe78c75e6a2",
+      "durationSeconds": 7.131
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-24T07:24:40.215Z"
+}
