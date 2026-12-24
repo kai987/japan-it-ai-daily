@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-24T07:07:55.648935+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-24-top-1",
+      "url": "https://zenn.dev/knowledgework/articles/0cca970794f91c",
+      "source": "Zenn",
+      "topic": "git worktree別のローカル開発環境",
+      "capturedAt": "2026-12-24T15:30:05.997486+09:00",
+      "snapshotSha256": "84a6c671662beee07c1e7f523cd9b77b3ccbc0d398b28c52011e6ce0bfe36ca5",
+      "accessNote": "著者は同じ内容のGoモジュールを2ディレクトリに置き、片方のビルド結果をもう片方で再利用できるか確かめた。記事にあるエージェントの手順は、差分から検証可否を判断し、計画を提示して開発者の承認を待ち、承認後に必要なfragmentで確認し、スクリーンショット・ログ・DB内容を報告して停止する。証拠なしの成功報告、独断でのモック作成、検証目的のプロダクトコード変更、他の環境への干渉は禁止している。",
+      "originalTitle": "git worktree friendly なローカル開発環境を構築した話",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "従来の全サービスをコンテナで動かす環境は、macOSではビルドと起動が遅く、メモリ消費も大きかった。",
+          "quote": "ビルドや起動に時間がかかり",
+          "locator": "L17 · これまでの課題と、目指したこと",
+          "conditions": "社内モノレポでの事例で、起動やビルドの短縮時間は示されていない。macOSで2つ目以降のアドレスを使うにはループバックの別名が必要で、記事のコンテナ環境ではVMからホストへの転送設定も必要。外部SaaS連携、外部IdPログイン、一部サービスは未対応。",
+          "usedIn": {
+            "zh": "过去将所有服务放进容器的开发环境，在 macOS 上构建和启动较慢，内存消耗也较大。",
+            "ja": "ナレッジワークでは、全サービスをコンテナで動かす従来の環境は、macOSでビルドや起動に時間がかかり、メモリ消費も大きいという課題がありました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "Goの-trimpathを使い、同じ内容のモジュールを置いた2つのディレクトリ間でビルド結果を再利用できることを確認した。",
+          "quote": "同じ内容のモジュールを 2 つのディレクトリに置き",
+          "locator": "L50 · worktree をまたいでビルドキャッシュを使う",
+          "conditions": "社内モノレポでの事例で、起動やビルドの短縮時間は示されていない。macOSで2つ目以降のアドレスを使うにはループバックの別名が必要で、記事のコンテナ環境ではVMからホストへの転送設定も必要。外部SaaS連携、外部IdPログイン、一部サービスは未対応。",
+          "usedIn": {
+            "zh": "团队使用 Go 的 -trimpath 选项，确认两个目录中内容相同的模块可以复用构建结果。",
+            "ja": "開発チームは、同じ内容のモジュールを置いた2つのディレクトリで、Goの-trimpathを使うとビルド結果を再利用できることを確認しました。",
+            "interview": "作業中のデータが混ざらないように、worktreeごとに環境を分けます。記事のkaiokenでは、エージェントが差分を見て計画を出し、開発者の承認後に必要なfragmentだけを起動します。ログなどを報告したら環境を落とします。ただし、外部SaaS連携や外部IdP経由のログインは未対応なので、別の確認手段が必要です。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "kaiokenはworktreeごとに環境を起動できるが、外部SaaS連携と外部IdP経由のログインには未対応で、未対応のサービスも残る。",
+          "quote": "外部 IdP 経由のログインには、まだ対応していません",
+          "locator": "L30 · 必要なサービスだけを、手元で速く動かす",
+          "conditions": "社内モノレポでの事例で、起動やビルドの短縮時間は示されていない。macOSで2つ目以降のアドレスを使うにはループバックの別名が必要で、記事のコンテナ環境ではVMからホストへの転送設定も必要。外部SaaS連携、外部IdPログイン、一部サービスは未対応。",
+          "usedIn": {
+            "zh": "kaioken 可以为各个 worktree 启动独立环境，但尚不支持外部 SaaS 集成、通过外部 IdP 登录及部分服务。",
+            "ja": "kaiokenはworktreeごとにループバックアドレスを変え、同じポート番号で複数の環境を起動します。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "同时维护多个分支或使用多个编程智能体时，了解如何隔离运行环境、共享构建缓存，可以减少重复构建和环境冲突。",
+            "ja": "複数のブランチで同時に開発するとき、環境を分けながらビルドの待ち時間を減らす設計を学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-24-top-2",
+      "url": "https://dev.classmethod.jp/articles/snowflake-open-data-sharing-duckdb-iceberg/",
+      "source": "DevelopersIO",
+      "topic": "DuckDBでSnowflake共有データを参照",
+      "capturedAt": "2026-12-24T15:30:11.800231+09:00",
+      "snapshotSha256": "0dd0034491abbceb807b47158479739d111f6747d16266adf9a92ed37e0162f9",
+      "accessNote": "著者は2社分のPATで接続し、Snowflake側の追加・更新・削除がDuckDBに反映されること、AのPATではBのカタログを開けないこと、BのPATではBの表だけが見えることを確認した。INSERT・UPDATE・DELETEはS3への書き込みで、CREATE TABLE・DROP TABLEはカタログで拒否された。共有停止の4操作を調べ、PAT削除直後は既存セッションのSELECTが一度通った後、認証エラーになった。",
+      "originalTitle": "Snowflake の Open Data Sharing で Snowflake アカウントを持たない環境から DuckDB で Iceberg table を参照してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "小売企業が、Snowflakeアカウントのないメーカー2社に、自社商品分のPOSデータだけを共有する構成を試した。",
+          "quote": "Snowflake アカウントを持たない共有先は",
+          "locator": "L18 · Open Data Sharing の概要",
+          "conditions": "実測はEnterpriseのtrial、同一リージョン、PAT認証、Windows 11上のDuckDB v2.0.1で、書き込み拒否の段階はAWSでの結果。共有対象は仕様上Snowflake-managed Iceberg tableのみで、通常テーブルと外部管理Iceberg tableは対象外。REVOKE後の新規セッションは未確認。S3認証情報は約12時間有効だったが、失効操作の数十秒〜数分後にmetadata.jsonを読めたことしか確認しておらず、期限までの参照、データファイル本体の参照、外部共有先へのAPI料金の適用は未確認。",
+          "usedIn": {
+            "zh": "作者模拟零售企业向两家没有 Snowflake 账号的制造商共享数据，每家只能查看自家商品的 POS 记录。",
+            "ja": "記事の著者は、小売企業がSnowflakeアカウントのないメーカー2社に各社の商品分だけPOSデータを共有する構成を試しました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "同一リージョンでPAT認証を使い、DuckDB v2.0.1で追加・更新・削除が再接続なしで見えた。書き込み試験後も対象表は3行で、AのPATではBのカタログに接続できなかった。",
+          "quote": "追加・更新・削除のどれも、DuckDB に接続し直さずに",
+          "locator": "L604 · 試してみた／Snowflake 側の変更が反映される",
+          "conditions": "実測はEnterpriseのtrial、同一リージョン、PAT認証、Windows 11上のDuckDB v2.0.1で、書き込み拒否の段階はAWSでの結果。共有対象は仕様上Snowflake-managed Iceberg tableのみで、通常テーブルと外部管理Iceberg tableは対象外。REVOKE後の新規セッションは未確認。S3認証情報は約12時間有効だったが、失効操作の数十秒〜数分後にmetadata.jsonを読めたことしか確認しておらず、期限までの参照、データファイル本体の参照、外部共有先へのAPI料金の適用は未確認。",
+          "usedIn": {
+            "zh": "在同一地区使用 PAT 认证时，作者通过 DuckDB v2.0.1 无须重新连接就看到了新增、更新和删除结果。",
+            "ja": "同一リージョンでPAT認証を使った検証では、著者はDuckDB v2.0.1で追加・更新・削除を再接続なしで確認できました。",
+            "interview": "まず、共有先を対象から外して、接続中のセッションと新しいセッションの両方で確認します。記事ではUNPUBLISHだけだと、3分後も新しいセッションで読めました。ただし、対象から外した後も、発行済みのS3認証情報でmetadata.jsonを短時間参照できています。データ本体も読めたかは未確認なので、そこも別に確かめます。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "UNPUBLISH後も既存の共有先は新規セッションで3分後に参照できた。REVOKE、対象からの除外、PAT削除の後も、発行済みS3認証情報でmetadata.jsonを短時間参照できた。",
+          "quote": "listing の UNPUBLISH では、共有は止まりませんでした",
+          "locator": "L793 · 共有を止める",
+          "conditions": "実測はEnterpriseのtrial、同一リージョン、PAT認証、Windows 11上のDuckDB v2.0.1で、書き込み拒否の段階はAWSでの結果。共有対象は仕様上Snowflake-managed Iceberg tableのみで、通常テーブルと外部管理Iceberg tableは対象外。REVOKE後の新規セッションは未確認。S3認証情報は約12時間有効だったが、失効操作の数十秒〜数分後にmetadata.jsonを読めたことしか確認しておらず、期限までの参照、データファイル本体の参照、外部共有先へのAPI料金の適用は未確認。",
+          "usedIn": {
+            "zh": "将 listing 设为 UNPUBLISH 后，原共享对象在3分钟后仍可通过新会话读取数据。",
+            "ja": "UNPUBLISH後も、既存の共有先は3分後に新しいセッションで参照できました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "向没有 Snowflake 账号的合作方共享数据时，需要同时确认读取范围、写入限制，以及停止共享后已有凭证还能做什么。",
+            "ja": "取引先にデータを共有するとき、読み取り権限の分離だけでなく、契約終了時にアクセスを止める方法も検討できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-24-top-3",
+      "url": "https://zenn.dev/progate/articles/when-to-use-wasm",
+      "source": "Zenn",
+      "topic": "WebAssemblyとJavaScriptの性能比較",
+      "capturedAt": "2026-12-24T15:30:05.327529+09:00",
+      "snapshotSha256": "9d18728a722e06f58e4b16d52333ada33b7990b66fb4b8113cc1e4b17d2da818",
+      "accessNote": "著者はChromeのWorkerで3種類の窓の合成を各実装200回ずつ測り、画素出力も比較した。さらにスクロール操作全体を測り、別の試験ではNumPyのビルド時に-msimd128の有無だけを変えて比較した。",
+      "originalTitle": "その処理 wasm で書く？ JS で書く？",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "従来のJS実装では、1280×800の画面合成に3〜7 msかかることがあった。",
+          "quote": "画面の合成では 3〜7 ms かかることもあります",
+          "locator": "L39 · 画面の合成で比べてみる／画面の合成を速くしたい",
+          "conditions": "約4〜9倍はSIMD付きwasmと元のJSの比較であり、差のすべてがSIMD単独の効果とは限らず、最適化したJSに対する倍率も測っていない。出力一致は比較した入力に限る。別試験ではNumPy 2.5.2をApple M3 ProとNode.js 22で動かし、100万要素の中央値でfloat64からint32への変換がSIMD付きで約1.4倍遅かったが、理由は特定していない。",
+          "usedIn": {
+            "zh": "Progate 原有的 JS 实现有时需要3～7 ms才能完成1280×800画面的合成。",
+            "ja": "Progateの従来のJS実装では、1280×800の画面の合成に3〜7 msかかることがありました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "ChromeのWorkerで、1280×800の画面に1000×700の窓を1枚重ねる処理を各実装で200回計測した。SIMD付きwasmは元のJSより約4〜9倍速く、比較した入力では出力が1バイトも違わなかった。",
+          "quote": "それぞれ 200 回ずつ動かして",
+          "locator": "L58 · 画面の合成で比べてみる／合成の処理だけを比べると、wasm が 4〜9 倍速かった",
+          "conditions": "約4〜9倍はSIMD付きwasmと元のJSの比較であり、差のすべてがSIMD単独の効果とは限らず、最適化したJSに対する倍率も測っていない。出力一致は比較した入力に限る。別試験ではNumPy 2.5.2をApple M3 ProとNode.js 22で動かし、100万要素の中央値でfloat64からint32への変換がSIMD付きで約1.4倍遅かったが、理由は特定していない。",
+          "usedIn": {
+            "zh": "团队在 Chrome 的 Worker 中，将一个1000×700窗口叠加到1280×800画面上，两种实现各运行200次。",
+            "ja": "開発チームはChromeのWorkerで、1280×800の画面に1000×700の窓を1枚重ね、各実装を200回ずつ計測しました。",
+            "interview": "合成だけの倍率を、そのままスクロールの改善率として伝えるのは避けます。記事では200段落のページでスクロールを30回送り、JSとwasmを比較しています。合成は約4倍速くなりました。ただし、元の約27 msのうち合成は約5.4 msで、ほかの描画処理もあるため、表示までの短縮は平均約3.6 ms、1割強でした。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "200段落のページでスクロールを30回送り、JSとwasmを交互に各2回測定した。合成は約4倍速くなったが、画面が変わるまでの時間は平均で約3.6 ms、1割強の短縮だった。",
+          "quote": "約 3.6 ms、1 割強しか縮んでいません",
+          "locator": "L90 · 画面の合成で比べてみる／スクロール全体では 1 割強しか速くならなかった",
+          "conditions": "約4〜9倍はSIMD付きwasmと元のJSの比較であり、差のすべてがSIMD単独の効果とは限らず、最適化したJSに対する倍率も測っていない。出力一致は比較した入力に限る。別試験ではNumPy 2.5.2をApple M3 ProとNode.js 22で動かし、100万要素の中央値でfloat64からint32への変換がSIMD付きで約1.4倍遅かったが、理由は特定していない。",
+          "usedIn": {
+            "zh": "团队在200段的长页面上发送30次滚动指令，交替测量 JS 和 wasm，各测2轮。",
+            "ja": "200段落のページにスクロールを30回送り、JSとwasmを交互に各2回計ったところ、合成は約4倍速くなりました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "决定是否把 JavaScript 热点代码改写成 WebAssembly 时，可以先估算整体收益，避免为局部跑分快而承担不必要的维护成本。",
+            "ja": "処理の一部をwasmに移す前に、利用者が実際に感じる待ち時間をどれだけ減らせるか見積もれます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-24-top-4",
+      "url": "https://zenn.dev/socialplus/articles/a06277d632f76d",
+      "source": "Zenn",
+      "topic": "Vitestの実行時間短縮",
+      "capturedAt": "2026-12-24T15:30:04.070617+09:00",
+      "snapshotSha256": "3210154066b6f5959cfee0ed28d6c7a01cf3b5ff083ec15073aa526d6356d953",
+      "accessNote": "著者はVitestのバージョン、pool、DOM環境を順に変更し、MSWが必要とするグローバルをsetupFilesで補って採用構成の全件通過を確認した。isolate: falseも別に試した。CIの3ジョブはそれぞれ250秒から92秒、114秒から35秒、97秒から32秒になった。",
+      "originalTitle": "フロントエンドテストを速くしたいならVitestの設定を見直そう",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "Vitest 4、既定のforks、jsdomの構成では、100ファイル超、約450ケースがローカルの4ワーカーで約120秒かかった。",
+          "quote": "100ファイル超の約450ケースのテストがあり",
+          "locator": "L53 · 実験をしながら段階的にテストの速度を改善していく",
+          "conditions": "ローカル測定は4ワーカーで、poolとenvironmentの比較は各3回の平均。CIで示されたのは時間がかかっていた3プロジェクトのみで、ファイル数は102、91、53。全リポジトリや異なる構成で同じ短縮率になるとは限らない。",
+          "usedIn": {
+            "zh": "使用 Vitest 4、默认的 forks 和 jsdom 时，作者在本地用4个工作进程运行100多个文件中的约450个测试用例，耗时约120秒。",
+            "ja": "ソーシャルPLUSの著者のローカル環境では、Vitest 4、既定のforks、jsdomで、100ファイル超の約450ケースに約120秒かかりました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "Vitest 5への更新だけでは119秒だった。3回の平均では、jsdomのままvmThreadsで61秒、vmForksで52秒となり、vmForksのままhappy-domに替えると33秒だった。",
+          "quote": "120秒が119秒になりました",
+          "locator": "L58 · 実験をしながら段階的にテストの速度を改善していく／Vitestのバージョンアップ、poolの変更、environmentの変更",
+          "conditions": "ローカル測定は4ワーカーで、poolとenvironmentの比較は各3回の平均。CIで示されたのは時間がかかっていた3プロジェクトのみで、ファイル数は102、91、53。全リポジトリや異なる構成で同じ短縮率になるとは限らない。",
+          "usedIn": {
+            "zh": "仅升级至 Vitest 5，耗时从120秒变为119秒。",
+            "ja": "Vitest 5への更新だけでは119秒でした。",
+            "interview": "今のテスト件数とワーカー数を記録してから、実行方法を変えて比較します。記事ではVitest 5に上げただけだと119秒でしたが、jsdomのままvmForksにすると52秒、さらにhappy-domに替えると33秒でした。ただし、別に試した約30秒の構成では多くのテストが失敗したので、速さだけでなく全件通るかも確認します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "全件が通った採用構成はローカルで120秒から33秒（72%減）。isolate: falseは約30秒だったが、多数のテストが失敗し、著者は修正量に見合わないと判断した。",
+          "quote": "修正の量が見合っていないと判断しました",
+          "locator": "L282 · おまけ／isolate: falseもついでに検証してみた、結果",
+          "conditions": "ローカル測定は4ワーカーで、poolとenvironmentの比較は各3回の平均。CIで示されたのは時間がかかっていた3プロジェクトのみで、ファイル数は102、91、53。全リポジトリや異なる構成で同じ短縮率になるとは限らない。",
+          "usedIn": {
+            "zh": "最终采用的 Vitest 5、vmForks 和 happy-dom 组合通过了全部测试，本地耗时从120秒降到33秒，减少约72%。",
+            "ja": "全件が通った採用構成では、ローカルの実行時間が120秒から33秒に減り、著者の集計で72%減となりました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "当本地测试和 CI 等待时间过长时，逐项调整 Vitest 配置，有助于找出比单纯升级版本更有效的优化措施。",
+            "ja": "テストを大量に書き直す前に、Vitestの設定変更だけで改善できる範囲を調べる手順が分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-24-top-5",
+      "url": "https://zenn.dev/ymg_aq/articles/dd26b9afa43de4",
+      "source": "Zenn",
+      "topic": "Lean 4で将棋の双方負けを証明",
+      "capturedAt": "2026-12-24T15:30:04.608860+09:00",
+      "snapshotSha256": "20e81a9c7e955c07f85e07abc381a3338b5dcc5cdcc6a40099460ad4b1c1ad40",
+      "accessNote": "著者は非合法手も記録できる棋譜をLean 4で定義し、18手目のワープと26手目の打歩詰の例で、最初の反則時点に双方の負けが成立することを確認した。さらに競合を分類し、提案した優先順位の下で、終局条件を満たす棋譜の結果が一意になることを証明した。",
+      "originalTitle": "将棋で「双方負け」になる局面があることをLean 4で証明する",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "連続王手の千日手では、相手の着手で王手を続けた側が負ける場合があり、その着手自体も反則なら判定が競合し得る。",
+          "quote": "相手が指した瞬間に自分が反則負けになる",
+          "locator": "L31 · 0. はじめに",
+          "conditions": "Lean 4の結論は定義した盤上モデルについてのもの。5類型の分類は直前まで手番どおりの盤上の着手が続くことを前提とし、双方の連続王手を除く。投了、時間切れ、合意による持将棋、千日手の指し継ぎなどは対象外で、例示局面の平手初期局面からの到達可能性も未検証。優先順位は著者の規定案であり、公式裁定ではない。",
+          "usedIn": {
+            "zh": "在将棋的连续将军千日手规则下，对手落子时，持续将军的一方也可能被判负；如果这一步本身违规，判定就可能冲突。",
+            "ja": "将棋の連続王手の千日手では、相手が指した瞬間に王手を続けた側が負ける場合があり、その着手自体も反則なら判定が競合し得ます。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "非合法な着手後の局面も数える形式化では、同一局面が2、6、10、18手目に現れ、最初の反則が生じた18手目に先手は連続王手、後手は不可能な着手で負けとなった。",
+          "quote": "2、6、10、18手目の4回出現しています",
+          "locator": "L114 · 1. ケース1：不可能な着手と連続王手の千日手",
+          "conditions": "Lean 4の結論は定義した盤上モデルについてのもの。5類型の分類は直前まで手番どおりの盤上の着手が続くことを前提とし、双方の連続王手を除く。投了、時間切れ、合意による持将棋、千日手の指し継ぎなどは対象外で、例示局面の平手初期局面からの到達可能性も未検証。優先順位は著者の規定案であり、公式裁定ではない。",
+          "usedIn": {
+            "zh": "在把违规着法产生的局面也计入重复次数的模型中，同一局面出现在第2、6、10、18手，首次违规发生在第18手。",
+            "ja": "非合法手の後も局面を数えるモデルでは、同一局面が2、6、10、18手目に現れ、最初の反則が生じた18手目に双方が負けることを著者が証明しました。",
+            "interview": "判定を一つずつ独立に計算して、どの時点で結果が重なるかを調べます。記事のLean 4の例では、非合法手の後も局面を数えると、18手目に双方が反則負けになりました。そこで、判定の優先順位を決め、結果が一つに定まるかを確かめます。ただし、記事の証明は終局条件を満たした棋譜が対象で、途中の棋譜に勝敗を付けるものではありません。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "直前まで手番どおりの盤上の着手が続くことを前提とし、双方が王手を続ける場合を除くと、結果の競合は5類型だった。提案した優先順位では、棋譜が終局条件を満たした場合に限り、結果が一意で得点の和が0になることを証明した。",
+          "quote": "対局結果に矛盾が生じるコーナーケースは",
+          "locator": "L475 · 6. 矛盾が生じるケースの網羅的な分類と形式／6.2 規定案の正当性の証明",
+          "conditions": "Lean 4の結論は定義した盤上モデルについてのもの。5類型の分類は直前まで手番どおりの盤上の着手が続くことを前提とし、双方の連続王手を除く。投了、時間切れ、合意による持将棋、千日手の指し継ぎなどは対象外で、例示局面の平手初期局面からの到達可能性も未検証。優先順位は著者の規定案であり、公式裁定ではない。",
+          "usedIn": {
+            "zh": "在此前双方一直按手番交替走棋的盘上模型中，排除双方持续将军的情况后，作者证明结果冲突共有5类。",
+            "ja": "直前まで手番どおりに盤上の着手が続き、双方が王手を続ける場合を除くという条件で、判定の競合は5通りでした。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "当业务规则可能同时触发多个互斥结果时，可以借鉴将棋规则的形式化方法，查找冲突并验证优先级设计是否完整。",
+            "ja": "複数の業務ルールが同時に成立するとき、判定の優先順位が不足していないかを形式的に検証する考え方を学べます。"
+          }
+        }
+      ]
+    }
+  ]
+}
