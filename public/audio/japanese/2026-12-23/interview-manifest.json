@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-24T05:44:01.549Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "チームのCIが遅いので型チェックを替えたいのですが、速さ以外に何を確認しますか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "6f50aff1a1d01e651e796814e0660eb2ef88caca563f973c6ba88543f53d27b3",
+      "audioSha256": "50c741e6c0fe899d458fa912c0e84e18347ca77e4d71adc5e2b472e5b2d8a4ad",
+      "durationSeconds": 6.531
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、同じコードに厳しいフラグを追加して、新旧の型エラーを比べます。記事ではTypeScript 7.1とtsrsで14,484件のエラーが一致しました。型チェック・Lint・整形を合わせたCIジョブの中央値は219秒から77秒になりました。ただし、テストが最長の工程になり、PR全体の待ち時間の短縮は約1割という見積もりでした。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "bf5c613ee7d8bda32e94bfe6272a6a0269a5a3a82b1d4f609ff535e77239d594",
+      "audioSha256": "8298fa2d8753113405f11536f67d984941940d8519cb41d4bb200b12e2e0cc32",
+      "durationSeconds": 28.996,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "24 GBのGPUで大きなモデルを学習するとき、勾配をためる設定はメモリの見積もりにどう反映しますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "d4900d926fe4d50f02509a06ba819508c6b6db289568e818c48050003f4aca8b",
+      "audioSha256": "7c4e01885a36d398e0e0f59abd5ab5b0131cf2baf6ee4daf4cb20702fe2c8e92",
+      "durationSeconds": 9.221
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "勾配をためるなら、次のforwardで使うメモリに、前の勾配の分も加えて考えます。記事のZeRO-1では、GPU当たり2文のままで、grad_acc 1の最大は19.27 GB、grad_acc 128では22.32 GBでした。ただし、後者は2 stepだけの測定で、メモリの確保方法も変わっているので、長時間の学習でも安定するかは別に確認します。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "ec49bbf8e39344138dfa4d24f7fb9b3c420c26bbe30f2c2aeb206f6c0bafe56b",
+      "audioSha256": "3e22d2b891900a3083a2958037a4cc4b6fb9937b815e11a2b2d6cc8f5bb5a820",
+      "durationSeconds": 29.022,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "AIのインシデント報告で、引用の不一致が0件なら、そのまま承認してもいいですか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "2b011e6e8f485c5ae68767bde015681813f732217c31d88f693fa6f7171267af",
+      "audioSha256": "875a43f8b60a874ec007e5028ee6559267aa88477d9390ed63f2238e0b2565d0",
+      "durationSeconds": 6.531
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "いいえ、まず検査した値の数を見ます。記事ではevidence_summaryを読んでいなかったため、ハッシュ値を一つも抽出できず、不一致も0件でした。次に、呼び出しIDから引用先の応答を確認します。ただし、24個のIDがすべて有効でも、ダウンロードの完了までは分からなかったので、結論は分析担当者が証拠を見て判断します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "49c5f99c1fd65f2cc6a4eb1bad47bd216d82af2a93970bf849cf35c83ef06544",
+      "audioSha256": "728b5bd979ab86097a5c8b4cfdaea4c073861783c573de74acd3e66d267e0748",
+      "durationSeconds": 25.652,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "RailsからGoへの移行で費用を減らす場合、切り戻しと削減額について何を確認しますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "cfa187e54866ad88e8deb550f683d5999ff497aad74540f78b12257802e97915",
+      "audioSha256": "e889c25560ed383e804ffaebb59ecbdb8f878c0e942bd9aba92464792f216f29",
+      "durationSeconds": 7.367
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "切り戻しでは、Goで登録した会員と投稿をRailsで変更し、もう一度Goで確認できるかを試します。記事ではFargateの割り当てが0.25 vCPU、512 MiBに収まりました。ただし、月約4,570円の削減はSavings Plansの単価を使った試算です。実際の請求額の差ではなく、RDSなどの費用も含まれていません。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "e6d27177c5db28c70980ef1e6b2b070ed4da6c2f57589e28d4befea66baa9e96",
+      "audioSha256": "d5b38af0fcfea4871948f62de9ff90cee17ad8f53ed8029c21ebdadb4faa5c18",
+      "durationSeconds": 27.089,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Claude Codeに画面テストを任せたら、どんな作業を人の担当として残しますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "2c5988beabf85f160a0af7a699ac61f80e40285d00005d1e38f74fb99f02bef2",
+      "audioSha256": "dc840db446d4475fc420ba03e6264589374ecf47776b37a601c7cff45c58fcf9",
+      "durationSeconds": 6.217
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "人がNotionのテストスイートのURLを渡し、見た目の違和感など、E2Eテストでは確かめない項目を確認します。記事のチームでは、Claude CodeがPlaywrightでテストを実行し、Notionに結果を記録しています。ただし、期待結果と違う場合は、テストケースのほうが古くてもNGになります。人が失敗時のスクリーンショットなどをもとに最終判断し、テストケースに誤りがあれば修正します。E2Eテストで確認できるのは仕様どおりに動くかまでなので、使いやすさは人がシナリオテストや探索的テストで別に確かめます。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "429e975ff1dc551dfdf305b77bad0d860f91c0f8b64072382bce537f226ed9ee",
+      "audioSha256": "1ef8f677859d271a939a07747e93e730c385e9b2f8a1615746d06024e5adaf01",
+      "durationSeconds": 38.191,
+      "durationStatus": "warn"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "手元の4検査が6分11秒から1分25秒になったのに、PR全体の短縮が約1割と見積もられたのはなぜですか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "37700a3a353f70a10fad25279b54a94f4d0b2db3edabad2262c3fccda8593ec4",
+      "audioSha256": "59c173fcfe518c4a767c3409b982b72da95b94e6abd9be0c8708cb6fab76079f",
+      "durationSeconds": 9.691
+    },
+    {
+      "index": 2,
+      "text": "ZeRO-1でgrad_acc 1とgrad_acc 128の最大メモリが異なった理由と、比較の限界を説明してください。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "d8959bcea07ec7947de5cff4bcc658a81875faed73928b33423fb2ae2de4c060",
+      "audioSha256": "09449bd2986fd2f34ada0feb63ac59fe46f8e9ac245c01114c32007c56100ac2",
+      "durationSeconds": 9.195
+    },
+    {
+      "index": 3,
+      "text": "検査対象を23項目から18項目に減らした実験は、検証処理のどんな問題を示しましたか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "4a44cd4bc0edcab80da3a5baaa52139c697194b3937e7e3a239e4afbcb332ab5",
+      "audioSha256": "0f8bfde893c8ad70ddd45a10066a650ef86e502a55b561b7b093067baca672bf",
+      "durationSeconds": 8.15
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-24T05:44:04.780Z"
+}
