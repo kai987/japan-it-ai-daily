@@ -69,13 +69,29 @@ const levenshtein = (a: string, b: string): number => {
 // Fuzzy matching is limited to similarly sized words, instead of every
 // sliding substring of every field. Exact full-text matching stays unchanged.
 const wordSegmenter = new Intl.Segmenter('ja', { granularity: 'word' });
-type PreparedField = { compact: string; words: string[] };
-const prepareField = (text: string): PreparedField => ({
-  compact: compactSearchText(text),
-  words: [...wordSegmenter.segment(text)]
-    .filter((part) => part.isWordLike)
-    .map((part) => compactSearchText(part.segment)),
-});
+type PreparedField = { compact: string; readonly words: string[] };
+// Historical article rows repeat the same report metadata. Share its prepared
+// form, but bound the cache so navigating across locales/releases stays cheap.
+const preparedFields = new Map<string, PreparedField>();
+const prepareField = (text: string): PreparedField => {
+  const cached = preparedFields.get(text);
+  if (cached) return cached;
+  let words: string[] | undefined;
+  const field = {
+    compact: compactSearchText(text),
+    get words() {
+      return words ??= [...wordSegmenter.segment(text)]
+        .filter((part) => part.isWordLike)
+        .map((part) => compactSearchText(part.segment));
+    },
+  };
+  if (preparedFields.size >= 4096) {
+    const oldest = preparedFields.keys().next().value;
+    if (oldest !== undefined) preparedFields.delete(oldest);
+  }
+  preparedFields.set(text, field);
+  return field;
+};
 
 const editSimilarity = (query: string, words: string[]): number => {
   if (query.length < 3 || query.length > 32) return 0;
@@ -115,7 +131,8 @@ const preparedFieldScore = (normalizedQuery: string, field: PreparedField): numb
   const found = normalizedText.indexOf(normalizedQuery);
   if (found >= 0) return Math.max(0.78, 0.97 - Math.min(found, 40) * 0.006);
   const subsequence = subsequenceScore(normalizedQuery, normalizedText);
-  const edit = editSimilarity(normalizedQuery, field.words);
+  const edit = normalizedQuery.length >= 3 && normalizedQuery.length <= 32
+    ? editSimilarity(normalizedQuery, field.words) : 0;
   return Math.max(subsequence, edit >= 0.62 ? edit * 0.82 : 0);
 };
 
@@ -244,19 +261,28 @@ export const searchItems = (
 export const searchItemsAsync = async (
   items: readonly SearchItem[],
   query: string,
-  { signal, yieldControl = () => new Promise<void>((resolve) => setTimeout(resolve, 0)) }: {
+  { signal, yieldControl = () => new Promise<void>((resolve) => setTimeout(resolve, 0)), now = () => performance.now() }: {
     signal?: AbortSignal;
     yieldControl?: () => Promise<void>;
+    now?: () => number;
   } = {},
 ): Promise<SearchResult[]> => {
   signal?.throwIfAborted();
   const normalized = normalizeSearchText(query);
   if (!normalized) return searchItems(items, query);
   const scored: ScoredSearchItem[] = [];
-  for (let offset = 0; offset < items.length; offset += 6) {
-    await yieldControl();
-    signal?.throwIfAborted();
-    for (const item of items.slice(offset, offset + 6)) scored.push(scoreItem(item, normalized));
+  await yieldControl();
+  signal?.throwIfAborted();
+  let sliceStarted = now();
+  for (const item of items) {
+    scored.push(scoreItem(item, normalized));
+    // Budget work by elapsed time, not item count: cheap rows should not
+    // queue hundreds of nested timers, and expensive rows yield promptly.
+    if (now() - sliceStarted >= 6) {
+      await yieldControl();
+      signal?.throwIfAborted();
+      sliceStarted = now();
+    }
   }
   signal?.throwIfAborted();
   return rankedResults(scored, query, 8);

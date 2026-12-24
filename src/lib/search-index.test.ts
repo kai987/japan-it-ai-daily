@@ -49,8 +49,10 @@ describe('complete, interruptible full-text search', () => {
 
   it('yields between bounded groups and stops obsolete work before the next group', async () => {
     const controller = new AbortController();
+    let time = 0;
+    const now = () => { time += 7; return time; };
     const yieldControl = vi.fn(async () => { if (yieldControl.mock.calls.length === 2) controller.abort(); });
-    await expect(searchItemsAsync(items, 'Sandbox', { signal: controller.signal, yieldControl }))
+    await expect(searchItemsAsync(items, 'Sandbox', { signal: controller.signal, yieldControl, now }))
       .rejects.toMatchObject({ name: 'AbortError' });
     expect(yieldControl).toHaveBeenCalledTimes(2);
   });
