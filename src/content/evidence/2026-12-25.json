@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-25T06:54:33.428443+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-25-top-1",
+      "url": "https://dev.classmethod.jp/articles/santa-toy-factory-physical-ai-production-designer/",
+      "source": "DevelopersIO",
+      "topic": "溶接ロボットの計画とコード生成",
+      "capturedAt": "2026-12-25T09:36:52.493368+09:00",
+      "snapshotSha256": "006dce54902f92705cff05cd903203a4748990895464df8a5f4b5521600ef405",
+      "accessNote": "肩8点、胸を加えた17点の自動分担、胸の担当を指定した17点の3計画を作り、いずれもBedrock呼び出しは0回だった。生成コードを各2サイクル動かし、全動作、順序と依存関係、区間の排他、許可前の不動作、計画時間×1.25＋10秒以内を確認した。コードの1サイクルは順に10.3秒、33.0秒、31.9秒だった。",
+      "originalTitle": "フィジカルAIでサンタのおもちゃ工場 〜Kiroの代わりにClaude Codeを置き、Production Designerのプランナーとコード生成を手元で動かした〜 | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "溶接動作の対象は肩8点と胸9点の計17点で、2台のKUKAを使った。",
+          "quote": "肩に左右4点ずつの8点と、胸のCの9点です。",
+          "locator": "L15 · はじめに",
+          "conditions": "Apple SiliconのMac上でのシミュレーションであり、溶接命令はなく0.5秒の待機で代用した。治具は置かず、飾りの頭はU3の形状入力に含めず、MuJoCoのdense checkも未実施。README上、plan2cellは安全規格の認証を受けておらず、実機のKUKAコントローラーでも未検証。乱数を使う経路探索を各条件で1回しか行っていないため、計画時間42.9秒と41.9秒の差を担当指定の効果とは断定できない。",
+          "usedIn": {
+            "zh": "作者用两台 KUKA 机器人规划了17个焊点，其中左右肩各4个，胸前字母 C 占9个。",
+            "ja": "筆者は2台のKUKAで、左右の肩に4点ずつ、胸のCに9点、計17点を打つ動作を計画しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "胸9点を自動割り当てした②では12点対5点、胸の上4点と下5点の担当を指定した③では9点対8点となり、どちらも全17点を計画できた。",
+          "quote": "割り当てはrobot1が9点、robot2が8点",
+          "locator": "L126 · ③胸の点にロボットを指定すると、分担は9点と8点になった",
+          "conditions": "Apple SiliconのMac上でのシミュレーションであり、溶接命令はなく0.5秒の待機で代用した。治具は置かず、飾りの頭はU3の形状入力に含めず、MuJoCoのdense checkも未実施。README上、plan2cellは安全規格の認証を受けておらず、実機のKUKAコントローラーでも未検証。乱数を使う経路探索を各条件で1回しか行っていないため、計画時間42.9秒と41.9秒の差を担当指定の効果とは断定できない。",
+          "usedIn": {
+            "zh": "胸部焊点自动分配时，两台机器人分别负责12点和5点；指定胸部上方4点与下方5点的归属后，分工变为9点和8点，两套方案都覆盖全部17点。",
+            "ja": "胸の担当をU3に任せると全体の分担は12点対5点、担当を指定すると9点対8点になり、どちらも17点を計画できました。",
+            "interview": "まず、2台の位置は変えずに、胸の溶接点ごとにassigned_robotで担当を指定します。記事では、U3に任せた場合の12点対5点が9点対8点になり、どちらも17点を計画できました。次に、生成したコードをco-simulationで動かし、順序や排他制御を確認します。ただし、実際に溶接するのではなく、溶接点で0.5秒待つだけです。コードを生成したplan2cellは安全規格の認証を受けておらず、実機のKUKAコントローラーでもまだ試されていません。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "生成したPLCコードとKUKA KRLは、3計画を各2サイクル実行した協調シミュレーションで、順序や排他制御などの合格条件を満たした。",
+          "quote": "①〜③を2サイクルずつ動かし、3つとも合格",
+          "locator": "L188 · 生成したコードをco-simulationで動かした",
+          "conditions": "Apple SiliconのMac上でのシミュレーションであり、溶接命令はなく0.5秒の待機で代用した。治具は置かず、飾りの頭はU3の形状入力に含めず、MuJoCoのdense checkも未実施。README上、plan2cellは安全規格の認証を受けておらず、実機のKUKAコントローラーでも未検証。乱数を使う経路探索を各条件で1回しか行っていないため、計画時間42.9秒と41.9秒の差を担当指定の効果とは断定できない。",
+          "usedIn": {
+            "zh": "作者将生成的 PLC 代码与 KUKA KRL 联合仿真，三套方案各运行2个周期，均通过动作顺序、区间互斥等检查。",
+            "ja": "plan2cellが計画から生成したPLCコードとKUKA KRLを筆者がco-simulationで各2サイクル動かすと、肩だけの計画を含む3計画すべてが合格しました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "了解如何把 AI 助手、机器人运动规划器和控制代码生成器分开使用，并通过联合仿真检查两台机器人的协作。",
+            "ja": "複数のロボットを動かすとき、作業の分担と、生成した制御コードの動作を別々に検証する方法が分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-25-top-2",
+      "url": "https://dev.classmethod.jp/articles/azure-blob-etag-if-match/",
+      "source": "DevelopersIO",
+      "topic": "ETagによる上書き防止",
+      "capturedAt": "2026-12-25T09:36:59.126517+09:00",
+      "snapshotSha256": "d76bbd2cbfb579fb4c7f181e1acd25de1fa5a8e5c5df9d108cc08b12448658cf",
+      "accessNote": "同じ本文とETagを得るダウンロードを2回行い、初期ETagで先の保存を成功させた後、同じETagで後の保存がCLIとPut Blob REST APIで拒否されることを確認した。再取得した本文をcmpで比較し、ポータルのETagも照合した。",
+      "originalTitle": "Azure Blob Storageで古い編集による上書きをETagで防ぐ | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "同じBlobを別々に編集すると、後の保存が先に保存された変更を消すことがある。",
+          "quote": "先に保存された変更ごと上書きしてしまう",
+          "locator": "L10 · 導入",
+          "conditions": "macOS 26.7.2とAzure CLI 2.91.0を用い、東日本のStorageV2 / Standard LRSの非公開コンテナーにある既存のブロックBlobで、2人の編集を順次保存で模擬した。REST APIのバージョンは2023-11-03。競合後にETagだけ取り直して古い本文を再送すると、先の変更を上書きし得る。",
+          "usedIn": {
+            "zh": "两个人分别编辑同一个 Blob 时，后保存的人可能覆盖先保存的修改。",
+            "ja": "Azure Blob Storageで同じBlobを別々に編集すると、後の保存が先の変更を消すことがあります。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "本文とETagを同じダウンロードで取得し、保存時のIf-MatchにそのETagを指定する。初期ETagを使った先の保存は成功し、ETagが変わった。",
+          "quote": "同じダウンロード操作から両方を取得します。",
+          "locator": "L21 · ファイルと ETag を一緒に取得する",
+          "conditions": "macOS 26.7.2とAzure CLI 2.91.0を用い、東日本のStorageV2 / Standard LRSの非公開コンテナーにある既存のブロックBlobで、2人の編集を順次保存で模擬した。REST APIのバージョンは2023-11-03。競合後にETagだけ取り直して古い本文を再送すると、先の変更を上書きし得る。",
+          "usedIn": {
+            "zh": "作者在同一次下载中取得文件正文和 ETag，保存时将该值传给 If-Match，第一次写入成功后 ETag 随之改变。",
+            "ja": "本文とETagを同じダウンロードで取得し、保存時のIf-Matchに初期ETagを指定すると、最初の保存は成功してETagが変わりました。",
+            "interview": "まず、編集を始めたときのETagをIf-Matchに指定していたか確認します。記事では、先の保存でETagが変わり、古い値でのPut BlobはHTTP 412になりました。先に保存された本文も残っていました。そこで、最新の本文とETagを取り直して変更を見直します。ただし、ETagだけを新しくして古い本文を送ると、先の変更を消すおそれがあります。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "古いETagでのPut BlobはHTTP 412（ConditionNotMet）となり、再取得した本文は先の保存元とcmpで一致した。",
+          "quote": "HTTP 412",
+          "locator": "L2 · 先に保存した変更が残ることを確かめる",
+          "conditions": "macOS 26.7.2とAzure CLI 2.91.0を用い、東日本のStorageV2 / Standard LRSの非公開コンテナーにある既存のブロックBlobで、2人の編集を順次保存で模擬した。REST APIのバージョンは2023-11-03。競合後にETagだけ取り直して古い本文を再送すると、先の変更を上書きし得る。",
+          "usedIn": {
+            "zh": "作者用旧 ETag 调用 Put Blob，收到 HTTP 412（ConditionNotMet）。",
+            "ja": "古いETagを指定した後の保存は、CLIではConditionNotMetで拒否され、Put BlobではHTTP 412（ConditionNotMet）となりました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "掌握多人编辑同一个云端配置文件时，如何拒绝基于旧版本的写入，避免不知情地覆盖他人的修改。",
+            "ja": "共有の設定ファイルを編集するとき、ほかの人が先に保存した変更を消さずに競合を処理できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-25-top-3",
+      "url": "https://dev.classmethod.jp/articles/dbt-v2-static-analysis-modes-inheritance/",
+      "source": "DevelopersIO",
+      "topic": "dbt v2の静的解析と設定継承",
+      "capturedAt": "2026-12-25T09:36:58.534093+09:00",
+      "snapshotSha256": "a6f55166f2d70ab748e23eb99de518366b420b987f4812351c7e44cf3041bb17",
+      "accessNote": "正常1本と異常4本でcompileとbuildを3モードずつ試し、SnowsightのQuery Historyで送信されたCREATE VIEWを確認した。別の親子13モデルでは、意図的な誤りの検出結果から継承を調べ、dbt lsの出力とStudio IDEのCodeLens表示も確認した。",
+      "originalTitle": "dbt v2 の static analysis で off / baseline / strict の検出範囲と継承を dbt platform で試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "dbt v2のStudio IDEとSnowflakeで、正常な比較用モデル1本と、異なる誤りを1つずつ入れた4本を用意した。",
+          "quote": "誤りを 1 つずつ入れた model を 4 本",
+          "locator": "L140 · mode ごとの検出差を試してみた",
+          "conditions": "Studio IDEのdbt v2とSnowflakeでの検証。上流のstg_ordersビューがないとstrictのcompileでも誤りが検出されなかったが、原因は未確認。子の適用モードは親より厳しくならず、dbt lsの設定値だけでは適用結果を確認できなかった。データ値や業務ロジックの正しさは別のテストが必要。",
+          "usedIn": {
+            "zh": "作者在 dbt v2 的 Studio IDE 和 Snowflake 中准备了1个正常对照模型，以及4个各含一种错误的模型。",
+            "ja": "筆者はdbt v2のStudio IDEとSnowflakeで、正常な比較用のmodelを1本、異なる誤りを1つずつ含むmodelを4本用意しました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "compileではoffは4種類とも未検出、baselineは構文だけ警告、strictは構文・存在しない列・型・関数の引数の4種類すべてをエラーにした。",
+          "quote": "で検出されたのは構文エラーだけでした。",
+          "locator": "L247 · 最後に",
+          "conditions": "Studio IDEのdbt v2とSnowflakeでの検証。上流のstg_ordersビューがないとstrictのcompileでも誤りが検出されなかったが、原因は未確認。子の適用モードは親より厳しくならず、dbt lsの設定値だけでは適用結果を確認できなかった。データ値や業務ロジックの正しさは別のテストが必要。",
+          "usedIn": {
+            "zh": "执行 compile 时，off 未发现任何一种错误，baseline 只对语法错误发出警告，strict 则将语法、缺失列、类型和函数参数四类问题全部判为错误。",
+            "ja": "dbt compileではoffは4種類とも検出せず、baselineは構文だけを警告し、strictは4種類すべてをエラーにしました。",
+            "interview": "子の設定だけでなく、まず親のmodeを調べます。記事のdbt v2の検証では、親がbaselineだと子にstrictを指定してもbaselineになり、存在しない列の参照は検出されませんでした。参照先のviewがあるかも確認します。ただし、stg_ordersがない状態でstrictのcompileが検出0件になった原因は、まだ分かっていません。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "この検証ではstrictでも正常な1本は作成され、誤りのある4本のCREATE VIEWだけがSnowflakeに送られなかった。",
+          "quote": "の build は成功しています。",
+          "locator": "L309 · build したときの違い",
+          "conditions": "Studio IDEのdbt v2とSnowflakeでの検証。上流のstg_ordersビューがないとstrictのcompileでも誤りが検出されなかったが、原因は未確認。子の適用モードは親より厳しくならず、dbt lsの設定値だけでは適用結果を確認できなかった。データ値や業務ロジックの正しさは別のテストが必要。",
+          "usedIn": {
+            "zh": "作者发现，strict 下正常模型仍创建成功，只有4个错误模型的 CREATE VIEW 未发送到 Snowflake。",
+            "ja": "筆者のdbt buildでは、3つのmodeすべてでPass 1 / Error 4でした。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "判断 dbt 项目应该在哪个阶段启用严格检查，并识别配置值与实际生效模式不一致的情况。",
+            "ja": "dbtの設定だけを見て、存在しない列や型の誤りを実行前に検出できると思い込むのを防げます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-25-top-4",
+      "url": "https://dev.classmethod.jp/articles/cloudwatch-logs-iam-log-group-arn/",
+      "source": "DevelopersIO",
+      "topic": "CloudWatch LogsのIAM判定変更",
+      "capturedAt": "2026-12-25T09:36:57.019594+09:00",
+      "snapshotSha256": "80729d37911f0c1a9c8ffb98f4dffbf594401940adfc486ec5360cf72af8a16e",
+      "accessNote": "AWS公式ドキュメントの操作とリソース種別の対応、変更予定、公開された読み取り専用の確認手段2点を整理した。記事には移行後の実測結果や確認スクリプトを実行した結果はない。",
+      "originalTitle": "CloudWatch LogsのIAMポリシーでARN末尾が `:*` だけの場合、2027/4/26以降に拒否される操作が出てくるそうなので情報を整理してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "記事は、2027/4/26 16:00（JST）以降に予定されるCloudWatch LogsのIAM判定変更を扱う。",
+          "quote": "2027/4/26 16:00（JST）以降、CloudWatch Logs の IAM権限の判定が変更される旨の通知がありました。",
+          "locator": "L10 · 記事概要",
+          "conditions": "2026年12月時点の公式資料に基づく予定の整理で、変更後の実環境での動作報告ではない。適用はリージョンごとに順次行われる。AWSの一覧化手順はARN形式で候補を出すもので、ActionやグループARNの併記は判定せず、AWS管理ポリシーも対象外。",
+          "usedIn": {
+            "zh": "文章整理了计划从2027年4月26日16:00（日本时间）起实施的 CloudWatch Logs IAM 权限判定变更。",
+            "ja": "記事は2027/4/26 16:00（JST）以降に予定されるCloudWatch LogsのIAM権限判定の変更を扱っています。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "変更後、FilterLogEventsなどのロググループ操作には末尾にコロンとアスタリスクを付けないARNが必要になる。GetLogEventsなど4つのログストリーム操作はストリーム側のARNで判定される。",
+          "quote": "ロググループのARNが必要になります。",
+          "locator": "L23 · 何が変わるのか？",
+          "conditions": "2026年12月時点の公式資料に基づく予定の整理で、変更後の実環境での動作報告ではない。適用はリージョンごとに順次行われる。AWSの一覧化手順はARN形式で候補を出すもので、ActionやグループARNの併記は判定せず、AWS管理ポリシーも対象外。",
+          "usedIn": {
+            "zh": "变更后，FilterLogEvents 等日志组操作需要末尾不带 :* 的日志组 ARN，而 GetLogEvents 等4项操作按日志流 ARN 判定。",
+            "ja": "変更後、FilterLogEventsには末尾に:*のないロググループのARNが必要で、GetLogEventsなど4操作はログストリームのARNで判定されます。",
+            "interview": "検索のFilterLogEventsと、ストリームを読むGetLogEventsを分けて考えます。変更後は検索にロググループのARNが必要なので、既存のストリーム用のARNを残して追加します。置き換えると読み取りが通らなくなります。ただし、AWSの一覧用スクリプトはActionの内容や両方のARNの有無までは判定しないので、候補を個別に確認します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "両種の操作を許可する例では、既存のストリーム側のARNを置き換えず、グループ側のARNを追加する方法を著者は勧めている。",
+          "quote": "既存のARNは残しておく方法が安全です。",
+          "locator": "L137 · 修正案",
+          "conditions": "2026年12月時点の公式資料に基づく予定の整理で、変更後の実環境での動作報告ではない。適用はリージョンごとに順次行われる。AWSの一覧化手順はARN形式で候補を出すもので、ActionやグループARNの併記は判定せず、AWS管理ポリシーも対象外。",
+          "usedIn": {
+            "zh": "对于同时允许日志组和日志流操作的示例，作者建议保留原有日志流 ARN，另加日志组 ARN。",
+            "ja": "両方の操作を許可する例では、筆者は既存の:*付きARNを残し、ロググループのARNを追加する方法を勧めています。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "提前识别 CloudWatch Logs 权限判定调整可能影响的日志查询操作，避免修改策略时误删仍然需要的访问权限。",
+            "ja": "CloudWatch Logsでログの閲覧はできるのに検索だけ失敗する事態に備え、見直すべきIAMポリシーを絞れます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-25-top-5",
+      "url": "https://tech.smarthr.jp/entry/2026/12/24/125610",
+      "source": "SmartHR Tech Blog",
+      "topic": "AIによる性能改善の定期実行",
+      "capturedAt": "2026-12-25T09:36:53.168947+09:00",
+      "snapshotSha256": "8eb80b8d15a4ec5ed4ebf84e6a8074f64e3c4301fd751b5e3108dd478e69a26b",
+      "accessNote": "本番の計測値とローカル再現で原因を調べる手順を整えた。修正前のコードを意図的に壊してテストが失敗するか確認し、不足するテストを追加してから、同一データで修正前後の戻り値とDB書き込みを比較する。改善した9処理では、クエリ削減の実績を事前見込みと比べた。",
+      "originalTitle": "性能改善をAIで自動化する —— プロダクトの非機能要件を継続的に仕組みで守る - SmartHR Tech Blog",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "人事評価チームでは機能開発が優先されやすく、性能改善への着手が遅れがちだった。",
+          "quote": "性能改善の着手が後回しになる",
+          "locator": "L34 · 性能改善は後回しになりがちだった",
+          "conditions": "本番からAIに渡したのは処理時間やSQL本数などの計測値で、顧客の評価内容は渡していない。ローカルでは件数を本番に合わせたテストデータを使った。33%から111%は見込み削減本数に対する達成率で、処理時間の短縮率ではない。試行はまだ少なく、対象は主にバックエンドだった。",
+          "usedIn": {
+            "zh": "SmartHR 的人事评价团队过去往往优先开发功能，性能改善因而容易推迟。",
+            "ja": "SmartHRの人事評価チームでは、機能開発を優先しやすく、性能改善への着手が遅れがちでした。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "クラウドで発見・調査・改善を月2回実行し、定期実行ではAIが対象と改善案を選び、人がPRのレビューとマージを判断する。",
+          "quote": "発見から改善までを月に2回、自動で動かす",
+          "locator": "L87 · 発見から改善までを定期実行する仕組みを作った",
+          "conditions": "本番からAIに渡したのは処理時間やSQL本数などの計測値で、顧客の評価内容は渡していない。ローカルでは件数を本番に合わせたテストデータを使った。33%から111%は見込み削減本数に対する達成率で、処理時間の短縮率ではない。試行はまだ少なく、対象は主にバックエンドだった。",
+          "usedIn": {
+            "zh": "手动运行时由人选择处理对象和改善方案；团队在云端每月自动执行2次发现、调查和改善，定期运行时由 AI 作出这些选择，人负责审查拉取请求并决定是否合并。",
+            "ja": "手動では人が着手対象と改善案を選び、クラウドで月に2回行う発見・調査・改善の定期実行ではAIが選びます。",
+            "interview": "マージ前は、速さよりも既存の振る舞いが変わっていないかを確認します。元のコードをわざと壊してもテストが落ちなければ、修正前にテストを追加します。さらに、同じデータで改善前後の戻り値とデータベースへの書き込みが完全に一致するかを確かめ、人がレビューしてマージを判断します。ただし、本番でクエリ本数が実際にどれだけ減ったかを確認するのはリリース後です。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "改善した9処理すべてでクエリ本数が減り、事前に見込んだ削減本数に対する実績の割合は33%から111%だった。",
+          "quote": "達成率は33%から111%でした。",
+          "locator": "L101 · AIが改善した9つの処理で、クエリ本数が減った",
+          "conditions": "本番からAIに渡したのは処理時間やSQL本数などの計測値で、顧客の評価内容は渡していない。ローカルでは件数を本番に合わせたテストデータを使った。33%から111%は見込み削減本数に対する達成率で、処理時間の短縮率ではない。試行はまだ少なく、対象は主にバックエンドだった。",
+          "usedIn": {
+            "zh": "团队观察到，AI 改善的9项处理全部减少了查询次数，实际减少量相当于事先预计减少量的33%至111%。",
+            "ja": "チームがAIで改善した9つの処理すべてでクエリ本数が減り、事前に見込んだ削減本数に対する実際の削減本数の割合は33%から111%でした。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "学习如何把依赖个人经验的性能排查转成可重复执行的工程流程，同时保留代码审查和业务行为验证。",
+            "ja": "性能改善を定期的に進めながら、AIが既存の処理の振る舞いを変えていないか確認する手順を学べます。"
+          }
+        }
+      ]
+    }
+  ]
+}
