@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T08:16:51.057Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "ロボット2台の担当が偏ったら、どこを変えて、何を確認しますか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "71a3399a57f3e771ffe0535e5cf8a9b8d5c87f84d7824d1138c656ec867a9218",
+      "audioSha256": "c4746ab6de008fc5fc84a950799599853f2bcefe11732c92302db6d0175c3ba6",
+      "durationSeconds": 5.721
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、2台の位置は変えずに、胸の溶接点ごとにassigned_robotで担当を指定します。記事では、U3に任せた場合の12点対5点が9点対8点になり、どちらも17点を計画できました。次に、生成したコードをco-simulationで動かし、順序や排他制御を確認します。ただし、実際に溶接するのではなく、溶接点で0.5秒待つだけです。コードを生成したplan2cellは安全規格の認証を受けておらず、実機のKUKAコントローラーでもまだ試されていません。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "2d3922e9a1d6ce38af85e8c97ef17f29e5517e33ebd3fde780349d28dcd9b779",
+      "audioSha256": "716171dbb572a5312912e5449297aa85794801bb8d4bf103392d70fe461a8bd8",
+      "durationSeconds": 36.154,
+      "durationStatus": "warn"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "共有の設定ファイルを保存したらHTTP 412が返りました。どう対応しますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "66eb1fc2a952452237b3b0cf379a62aa227239f52b4d9734da2e0c5f830125e0",
+      "audioSha256": "d7ed9574a2a4b2b508378dd9c3d1188ef5acaeda3c891e8cb4a99953acb4a06d",
+      "durationSeconds": 6.949
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "まず、編集を始めたときのETagをIf-Matchに指定していたか確認します。記事では、先の保存でETagが変わり、古い値でのPut BlobはHTTP 412になりました。先に保存された本文も残っていました。そこで、最新の本文とETagを取り直して変更を見直します。ただし、ETagだけを新しくして古い本文を送ると、先の変更を消すおそれがあります。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "ba846d83dedd1262a7b0abaf9ac0f936885aad2cea12aaeb19c7a3b464a302d4",
+      "audioSha256": "ba29465d8c1084e3c905e4f94d23c9a327a6f760840aaaf4629d813dcdd698fe",
+      "durationSeconds": 28.891,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "dbtで子のmodelにstrictを指定したのに、列名の間違いが見つかりません。何を調べますか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "15c0927f42c23684d39ba3eeae3bb77fc92e1dfc985308e9bface377d1297ded",
+      "audioSha256": "1c11e1251dbf9e21a9210ca5e897b4849564f5014344e6fc787961a6f4b60ab0",
+      "durationSeconds": 7.732
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "子の設定だけでなく、まず親のmodeを調べます。記事のdbt v2の検証では、親がbaselineだと子にstrictを指定してもbaselineになり、存在しない列の参照は検出されませんでした。参照先のviewがあるかも確認します。ただし、stg_ordersがない状態でstrictのcompileが検出0件になった原因は、まだ分かっていません。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "eeb1d0c916bc7346b035872512ca57eca647dbb7d48abd45c7ed90c0127eeca4",
+      "audioSha256": "74b0b9a4a9e91f527ed61effe609dee53fac452c07ff7fbe18ec6083fb70866b",
+      "durationSeconds": 25.757,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "CloudWatch Logsの検索と読み取りを両方使う場合、IAMポリシーをどう見直しますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "7f5f79b22cf44ab7b5606dc98e28de3fe947a0be2d4f64e3fa343d06d3db59ab",
+      "audioSha256": "55f956f5a277dd615976bb365fd33908fafeb6e0e3b74413d721942950d62812",
+      "durationSeconds": 6.896
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "検索のFilterLogEventsと、ストリームを読むGetLogEventsを分けて考えます。変更後は検索にロググループのARNが必要なので、既存のストリーム用のARNを残して追加します。置き換えると読み取りが通らなくなります。ただし、AWSの一覧用スクリプトはActionの内容や両方のARNの有無までは判定しないので、候補を個別に確認します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "094ba81be6adfce5aa1a32781b6abfcde9806fe50e45045da33effbec3098b1a",
+      "audioSha256": "db962c6cf30daf3153021377933e3a3d3d4a81a998033c02629c5ca113e2af67",
+      "durationSeconds": 25.287,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "AIに性能改善を任せる場合、マージする前にどんな結果を見ますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "bf1b58789ee197e218b95475e49ba076856935353c471754b6d41f24e1d261b7",
+      "audioSha256": "f11e861494d4a89bacf763386c574d79e70bdf59e456ef5afbfd296466e0527b",
+      "durationSeconds": 5.773
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "マージ前は、速さよりも既存の振る舞いが変わっていないかを確認します。元のコードをわざと壊してもテストが落ちなければ、修正前にテストを追加します。さらに、同じデータで改善前後の戻り値とデータベースへの書き込みが完全に一致するかを確かめ、人がレビューしてマージを判断します。ただし、本番でクエリ本数が実際にどれだけ減ったかを確認するのはリリース後です。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "7e0d5c9cce203c2a654242a0140a4437e64fd53278cf20a953a276b478e9d2c2",
+      "audioSha256": "0b52b784ea5e31d4213a6325ec454634d036a2912df664e45d5b875cb7b3da6f",
+      "durationSeconds": 27.455,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "胸の担当を指定した計画と自動で割り当てた計画では、何を同じにし、どの結果が変わりましたか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "dd50d62d4172dd5f4773e49950e715622a7ce6acb20274f9f82706cf0a8e64df",
+      "audioSha256": "76c883508fd24561dd81b5ea417ad81a110c5eb197fd7bb3c3a222ba00eca56d",
+      "durationSeconds": 8.176
+    },
+    {
+      "index": 2,
+      "text": "strictのbuildでは、誤りのあるmodelが1本でもあると、正常なmodelも作成されませんか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "074048119eef009794bfedf9fbdec273c81a7607ec90db4dd677b43e0bcdc732",
+      "audioSha256": "1d78e9acff23d4c4e14386fa42267d134b34783c069082fa4d7d9120d73ec18f",
+      "durationSeconds": 7.419
+    },
+    {
+      "index": 3,
+      "text": "クエリ削減の達成率が111%でも、処理時間の改善幅が分からないのはなぜですか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "dc62a7c793d5fd4d0ed81ed2d7d09b8ccb7c218d8aff27331ac292ae96a9c1b4",
+      "audioSha256": "5ccfdb45e0b0213c8b0fe9d9eee5501c9abfa277f056b23da4dee96910d1e8c2",
+      "durationSeconds": 7.367
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-25T08:16:54.346Z"
+}
