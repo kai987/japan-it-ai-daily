@@ -4,9 +4,9 @@
   "issue": 136,
   "dayNumber": 15,
   "startedAt": "2026-12-25T09:30:05.626+09:00",
-  "updatedAt": "2026-12-25T16:28:40.564+09:00",
+  "updatedAt": "2026-12-25T17:15:24.870+09:00",
   "finishedAt": null,
-  "elapsedSeconds": 25114.9,
+  "elapsedSeconds": 27919.2,
   "status": "running",
   "stage": "日报录音与本地检查",
   "completionVerified": false,
@@ -29,9 +29,10 @@
     {
       "name": "IT 日报",
       "start": "2026-12-25T15:52:59.981+09:00",
-      "end": null,
-      "seconds": null,
-      "state": "执行中"
+      "end": "2026-12-25T16:36:10.327+09:00",
+      "seconds": 2590.3,
+      "state": "失败",
+      "reason": "步骤未完成"
     }
   ],
   "problem": null,
@@ -53,14 +54,20 @@
     }
   },
   "retryCount": 0,
-  "manualRecoveryStarts": 1,
+  "manualRecoveryStarts": 2,
   "budget": {
     "capUSD": "3.2258064",
     "costUSD": "2.0933520",
     "heldUSD": "0.0000000",
     "remainingUSD": "1.1324544"
   },
-  "recordings": {},
+  "recordings": {
+    "IT": {
+      "generated": 0,
+      "seconds": 126.03,
+      "engines": 1
+    }
+  },
   "daily": {
     "verified": false,
     "r2Run": null,
@@ -81,5 +88,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-25T16:34:05.133+09:00"
+  "observedAt": "2026-12-25T17:15:24.874+09:00"
 }
