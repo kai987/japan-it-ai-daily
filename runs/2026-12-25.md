@@ -2,9 +2,9 @@
 
 **执行中**　网页逐段验收　·　已记录 2 次失败或中断
 
-日本时间　开始 09:30:05　结束 —　记录用时 08:07:59
+日本时间　开始 09:30:05　结束 —　记录用时 08:11:38
 
-阶段更新 17:38:04　最近同步采样 17:38:29
+阶段更新 17:41:43　最近同步采样 17:41:43
 
 流程阶段自动重试 0 次。断点续跑和终审修订单独记录，不计入自动重试。
 
@@ -21,7 +21,7 @@
 | N1 同步 | 17:21:30 | 17:28:27 | 00:06:57 | 通过 |
 | N1 共享音频 | 17:28:27 | 17:28:32 | 00:00:04 | 通过 |
 | N1 录音 | 17:28:32 | 17:38:04 | 00:09:32 | 通过 |
-| 网页逐段验收 | 17:38:04 | — | 00:00:25 | 执行中 |
+| 网页逐段验收 | 17:38:04 | 17:41:43 | 00:03:38 | 通过 |
 
 ## API 用量
 
@@ -37,11 +37,11 @@
 | 项目 | 新合成 | 复用 | 本次上传确认 | 引擎数 | 录音用时 |
 |---|---:|---:|---:|---:|---:|
 | IT | 17 | 44 | 21 | 3 | 00:01:05 |
-| N1 | 65 | — | — | 3 | 00:01:28 |
+| N1 | 65 | 232 | 65 | 3 | 00:01:28 |
 
 - 日报已验收，公开字节核验 61 段，网页播放检查 22 项。
-- N1 待完成实播及回写，新增 ID — 个，逐段播放 —/—，未完成 — 段。
+- N1 实播和回写通过，新增 ID 207 个，逐段播放 297/297，未完成 0 段。
 
 日报上传按 R2 与公开字节均通过的新增 MP3 文件统计，复用按引用数减新合成数统计。N1 上传只计本次确认的新增上传。空缺表示数据尚未确认或当天不适用。
 
-[日报 Pages](https://github.com/kai987/japan-it-ai-daily/actions/runs/51753907879) · [日报 R2](https://github.com/kai987/japan-it-ai-daily/actions/runs/51753907844) · [全部日期](https://github.com/kai987/japan-it-ai-daily/tree/automation/run-reports/runs) · [当日 JSON](https://github.com/kai987/japan-it-ai-daily/blob/automation/run-reports/runs/2026-12-25.json) · [云端监测](https://github.com/kai987/japan-it-ai-daily/actions/workflows/check-run-reports.yml)
+[日报 Pages](https://github.com/kai987/japan-it-ai-daily/actions/runs/51753907879) · [日报 R2](https://github.com/kai987/japan-it-ai-daily/actions/runs/51753907844) · [N1 Pages](https://github.com/kai987/Japanese-N1-Immersive-Sparring-Partner/actions/runs/51755920947) · [全部日期](https://github.com/kai987/japan-it-ai-daily/tree/automation/run-reports/runs) · [当日 JSON](https://github.com/kai987/japan-it-ai-daily/blob/automation/run-reports/runs/2026-12-25.json) · [云端监测](https://github.com/kai987/japan-it-ai-daily/actions/workflows/check-run-reports.yml)
