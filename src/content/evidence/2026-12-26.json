@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-26T04:50:54.047539+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-26-top-1",
+      "url": "https://zenn.dev/mixi/articles/3f3206091ff47f",
+      "source": "Zenn",
+      "topic": "モンストのMariaDBからAuroraへの移行",
+      "capturedAt": "2026-12-26T09:30:44.988879+09:00",
+      "snapshotSha256": "28fd25345f23e1ed20b862c045564bf49f28ecad08b96a8400240916f5ffbace",
+      "accessNote": "筆者らはbinlogレプリケーション案とDMS案を検証した。本番では順方向のCDCの完了をマーカーレコードで確認し、循環参照を避けるため順方向のタスクを停止してから逆方向のCDCを開始した。欠落が見つかった範囲はpt-table-syncで同期し、DMSで再検証した。",
+      "originalTitle": "モンスト DB の Aurora 移行奮闘記",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "移行対象は79組のDBで、サービスへの影響を抑えるためオンプレのバックアップ機を移行元にした。",
+          "quote": "移行対象となるデータベースは 79 組",
+          "locator": "L42 · 1. 移行以前の構成",
+          "conditions": "79組のMariaDB移行に関する事例であり、メンテナンス中に全件を別手段で比較したわけではない。DMSビルド更新とValidationのタイムアウトの関係は推測で、根本原因は特定されていない。",
+          "usedIn": {
+            "zh": "《怪物弹珠》团队需要迁移79组数据库，为减少对线上服务的影响，选择本地机房的备份服务器作为迁移源。",
+            "ja": "モンストのAurora移行では、対象となる79組のDBについて、本番サービスへの影響を抑えるべく、オンプレのbackup機を移行元にしました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "初回の逆方向DMSで接続断が続いた。合意を得て、オンプレprimaryのnet_read_timeoutとnet_write_timeoutをそれぞれ30秒と60秒から600秒に変更し、DMSを再起動するとエラーが落ち着いた。推奨値は両方とも300秒だった。",
+          "quote": "推奨値は 300 ですが、余裕を見て 600",
+          "locator": "L251 · 4.1. 第一回",
+          "conditions": "79組のMariaDB移行に関する事例であり、メンテナンス中に全件を別手段で比較したわけではない。DMSビルド更新とValidationのタイムアウトの関係は推測で、根本原因は特定されていない。",
+          "usedIn": {
+            "zh": "首次迁移启动反向DMS任务后，团队发现数据库连接持续中断。",
+            "ja": "初回は逆方向のDMSで接続断が続きました。",
+            "interview": "まず、逆方向の接続先になっているprimary機の設定を確認します。モンストの事例では、読み取りと書き込みのタイムアウトが30秒と60秒で、DMSの推奨値はどちらも300秒でした。担当者は合意を得て600秒に変更し、タスクを再起動するとエラーが落ち着きました。ただし、メンテナンスは1時間半以上延びたので、両方向の事前確認が重要です。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "4回で予定の79組を移行した。最終回当日はValidationのタイムアウトが出ず、予備のチェックサム比較は使わなかった。記事では、移行に起因するユーザーデータの消失・破損は確認されていない。",
+          "quote": "予定していた全てのデータベースを Aurora に移行",
+          "locator": "L397 · 4.4.3. メンテナンス本番",
+          "conditions": "79組のMariaDB移行に関する事例であり、メンテナンス中に全件を別手段で比較したわけではない。DMSビルド更新とValidationのタイムアウトの関係は推測で、根本原因は特定されていない。",
+          "usedIn": {
+            "zh": "团队分4次完成了全部79组数据库的迁移。",
+            "ja": "チームは4回のメンテナンスで、予定の79組をすべて移行しました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "了解大规模数据库迁移中如何兼顾数据一致性、业务负载和回退能力，尤其是如何处理迁移工具自身的异常。",
+            "ja": "大規模なDB移行で、通常の移行経路だけでなく、切り戻し用の経路も事前に検証する理由が分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-26-top-2",
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67779/",
+      "source": "CyberAgent Developers Blog",
+      "topic": "MCP向けOAuth 2.1認可サーバー",
+      "capturedAt": "2026-12-26T09:30:46.632770+09:00",
+      "snapshotSha256": "c42d2460e43f22629eea2ea353c72c527d83f9be006efff0f1b58ebf78869767",
+      "accessNote": "筆者はOAuth 2.0と2.1ドラフトの差分やMCPの仕様を照合し、CIMDでの接続、認可コード交換、ファミリー単位の失効を社内向けに実装した。攻撃の再現試験や負荷試験の結果は示していない。",
+      "originalTitle": "MCPの認可サーバーを自前で実装して学んだ OAuth 2.1 CyberAgent Developers Blog | サイバーエージェント デベロッパーズブログ",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "記事の社内向けMCPでは、既存のログインだけでAPI呼び出しを認可せず、別途OAuthの認可サーバーを実装した。",
+          "quote": "MCPクライアントはCookieを送ってきません",
+          "locator": "L15 · はじめに",
+          "conditions": "社内向けの実装例で、クライアント登録はCIMDのみ、接続は許可リストに載せたパブリッククライアントを対象としている。DCRは未実装で、アクセストークンの盗用そのものをファミリーキーで検知できるわけではない。",
+          "usedIn": {
+            "zh": "应用开发团队为内部MCP服务另行实现了OAuth授权服务器，没有仅凭现有登录状态批准API调用。",
+            "ja": "アプリボットの社内向けMCPでは、既存のログインとは別にOAuthの認可サーバーを実装しました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "認可コードは1分・1回限りとし、PKCEのS256で交換を保護する。有効なアクセストークンも、毎リクエスト1回のKVS参照でファミリーキーの存在を確認する。",
+          "quote": "認可コードは1分・1回限り",
+          "locator": "L417 · 再利用を検知したときのファミリー失効",
+          "conditions": "社内向けの実装例で、クライアント登録はCIMDのみ、接続は許可リストに載せたパブリッククライアントを対象としている。DCRは未実装で、アクセストークンの盗用そのものをファミリーキーで検知できるわけではない。",
+          "usedIn": {
+            "zh": "该实现将授权码有效期设为1分钟且只允许使用1次，并采用PKCE的S256方式保护令牌交换。",
+            "ja": "この実装では認可コードを1分・1回限りとし、PKCEのS256でトークンへの交換を保護します。",
+            "interview": "記事の方式なら、同じログインから発行したトークンに共通のファミリーIDを持たせます。リクエストごとにKVSのGETでファミリーキーを確認するので、削除後は次のリクエストから401を返せます。ただし、更新時の猶予期間がなく、通信障害でリフレッシュトークンを再送しただけでも、ファミリー全体が失効して再ログインが必要になる場合があります。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "この実装には更新時の猶予期間がなく、同じリフレッシュトークンを並行使用したり通信障害で再送したりすると、正当な利用でもファミリーが失効し、再ログインが必要になり得る。",
+          "quote": "正当な再送が再利用と判定される",
+          "locator": "L426 · ファミリーキーの制約",
+          "conditions": "社内向けの実装例で、クライアント登録はCIMDのみ、接続は許可リストに載せたパブリッククライアントを対象としている。DCRは未実装で、アクセストークンの盗用そのものをファミリーキーで検知できるわけではない。",
+          "usedIn": {
+            "zh": "该实现没有为刷新令牌的重复使用设置宽限期，因此正常重试也可能导致整个令牌家族失效。",
+            "ja": "この実装では、正当なリフレッシュトークンの再送でも再利用と判定されることがあります。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "理解已有网页登录为什么不能直接替代MCP接口授权，以及令牌即时失效与正常请求重试之间的取舍。",
+            "ja": "社内のログイン機能をMCPに利用するとき、本人確認とAPIの利用許可を分けて設計できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-26-top-3",
+      "url": "https://dev.classmethod.jp/articles/hcsec-2026-64-terraform-hash-pinning/",
+      "source": "DevelopersIO",
+      "topic": "Terraformのサプライチェーン対策",
+      "capturedAt": "2026-12-26T09:30:48.028132+09:00",
+      "snapshotSha256": "34462981ee4622b11f27f99b0b6809e9c2c5f44c4e4df331cf042b6e44f23451",
+      "accessNote": "筆者は告知とロックファイルの対象範囲を確認し、イメージのダイジェストを配布先で照合した。devcontainerのarm64向け期待ハッシュを意図的に変え、ビルドが停止することも確認した。",
+      "originalTitle": "HCSEC-2026-64 で HashiCorp に何が起きたのか、Terraform と HCP Terraform の利用者向けにまとめてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "記事が引用する発表では、HashiCorpは2026年12月5日にCIの不正活動を検知し、社内自動化用の認証情報の漏えいを確認した。調査した公式配布経路では改ざんの証拠は見つかっていない。",
+          "quote": "CI システムで不正な活動を検知しました",
+          "locator": "L15 · HCSEC-2026-64 で何が起きたのか",
+          "conditions": "インシデントの記述は2026年12月25日時点。HashiCorpが管理せず、同社のCIや署名の仕組みを使わないサードパーティ、コミュニティ、パートナーのプロバイダーはリリース調査の対象外で、正規と確認された具体的なバージョン範囲も示されていない。同日時点で自動アップグレード回避の推奨は継続中だった。",
+          "usedIn": {
+            "zh": "据文章引用的公告，HashiCorp于2026年12月5日发现CI系统存在异常活动，并确认内部自动化使用的凭据泄露。",
+            "ja": "記事が引用した発表によると、HashiCorpは2026年12月5日にCIの不正な活動を検知し、社内自動化用の認証情報の漏えいを確認しました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "CodeBuild例ではTerraform 1.17.3のlinux_amd64向けZIPをSHA-256で照合してから展開する。別のdevcontainer検証では、arm64の期待値の先頭4文字を変えるとDockerビルドが停止した。",
+          "quote": "照合を展開より前に置いておけば",
+          "locator": "L134 · Terraform 本体は照合してから展開する",
+          "conditions": "インシデントの記述は2026年12月25日時点。HashiCorpが管理せず、同社のCIや署名の仕組みを使わないサードパーティ、コミュニティ、パートナーのプロバイダーはリリース調査の対象外で、正規と確認された具体的なバージョン範囲も示されていない。同日時点で自動アップグレード回避の推奨は継続中だった。",
+          "usedIn": {
+            "zh": "文章的CodeBuild示例在解压前核对Terraform 1.17.3的linux_amd64版ZIP文件的SHA-256值。",
+            "ja": "記事のCodeBuild例では、Terraform 1.17.3のlinux_amd64向けZIPをSHA-256で照合してから展開します。",
+            "interview": "ロックファイルの対象はプロバイダーだけなので、本体は別に確認します。記事のCodeBuild例では、Terraform 1.17.3のZIPを展開する前にSHA-256で照合しています。ただし、固定した値で分かるのは記録後の差し替えだけです。初回の取得物は署名などで確認し、実行権限についてもplanとapplyを分けて考える必要があります。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "固定ハッシュが検出するのは、記録後に内容が変わった場合であり、初回取得物の信頼性や実行権限までは保証しない。記事のCI例ではplanとapplyの間に承認を置いている。",
+          "quote": "記録した後の差し替えだけです",
+          "locator": "L337 · ハッシュで固定しても防げないこと",
+          "conditions": "インシデントの記述は2026年12月25日時点。HashiCorpが管理せず、同社のCIや署名の仕組みを使わないサードパーティ、コミュニティ、パートナーのプロバイダーはリリース調査の対象外で、正規と確認された具体的なバージョン範囲も示されていない。同日時点で自動アップグレード回避の推奨は継続中だった。",
+          "usedIn": {
+            "zh": "固定哈希只能识别记录之后发生的内容替换，不能保证首次取得的文件可信，也不能限制程序的执行权限。",
+            "ja": "固定したハッシュで検出できるのは、値を記録した後の差し替えです。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "掌握Terraform锁文件的覆盖范围，学习在供应链事件调查期间分别验证工具、镜像、提供商和模块。",
+            "ja": "Terraformのロックファイルが保護する範囲を理解し、CI/CDで取得する実行ファイルの検証漏れを減らせます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-26-top-4",
+      "url": "https://tech.smarthr.jp/entry/2026/12/25/152126",
+      "source": "SmartHR Tech Blog",
+      "topic": "Cloud SQLのPostgreSQL 14から18への更新",
+      "capturedAt": "2026-12-26T09:30:45.491993+09:00",
+      "snapshotSha256": "83e695b4cd44ee3e7fc29d0f50fa87b992024c8ed881ca334225ed83768d68a9",
+      "accessNote": "筆者は検証環境のCI失敗を調べ、ステージングで工程ごとの所要時間を測った。さらに本番クローンで旧版インスタンスの作成とバックアップ復元を試した。",
+      "originalTitle": "PostgreSQL 14から18へのアップグレード —— 新卒1年目が落ち着いて本番を終えるまで - SmartHR Tech Blog",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "PostgreSQL 14のコミュニティサポート終了を前に、15〜18の非互換変更47件をコードと設定に照らして調べ、14から18への直接のインプレース更新を選んだ。",
+          "quote": "互換性のない変更を47件洗い出し",
+          "locator": "L22 · PostgreSQL 14から18まで一気に上げた経緯と結果",
+          "conditions": "キャリア台帳のCloud SQLにおける1回の本番更新の事例。約13分はクローンでの作成・復元の実測で、約1時間は接続変更と確認も含む切り戻し全体の見積もり。本番では切り戻しを実施していない。",
+          "usedIn": {
+            "zh": "SmartHR团队在PostgreSQL 14社区支持结束前，核对了15至18版本的47项不兼容变更，决定直接原地升级到18。",
+            "ja": "SmartHRのチームは、PostgreSQL 15〜18の互換性のない変更47件をコードや設定と照らし合わせ、14から18への直接更新を選びました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "ステージングでは更新自体が約20分、バックアップや動作確認を含む全体が68分だった。本番では2時間の枠を確保し、作業全体を約1.5時間で終えた。",
+          "quote": "メンテナンス全体で68分かかりました",
+          "locator": "L31 · 環境ごとに少しずつ進める",
+          "conditions": "キャリア台帳のCloud SQLにおける1回の本番更新の事例。約13分はクローンでの作成・復元の実測で、約1時間は接続変更と確認も含む切り戻し全体の見積もり。本番では切り戻しを実施していない。",
+          "usedIn": {
+            "zh": "团队在预发布环境测得升级本身约需20分钟，但包括备份和功能检查在内，维护全过程耗时68分钟。",
+            "ja": "ステージング環境では更新自体が約20分、バックアップや動作確認を含む全体が68分でした。",
+            "interview": "いいえ。SmartHRでは、ステージングで更新自体は約20分、バックアップや動作確認を含めると68分でした。本番は2時間を確保し、約1時間半で終えました。ただし、切り戻しはクローンでの作成と復元だけで約13分、全体では約1時間の見積もりです。書き込み再開後のデータは事前バックアップにないので、再開後は現環境での修正を優先します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "本番では切り戻さなかった。クローンでは旧版インスタンスの作成と復元に約13分かかり、接続切り替えなどを含む全体は約1時間と見積もった。書き込み再開後のデータは事前バックアップには含まれない。",
+          "quote": "本番で切り戻すことはありませんでした",
+          "locator": "L49 · 切り戻す基準を事前に決めておく",
+          "conditions": "キャリア台帳のCloud SQLにおける1回の本番更新の事例。約13分はクローンでの作成・復元の実測で、約1時間は接続変更と確認も含む切り戻し全体の見積もり。本番では切り戻しを実施していない。",
+          "usedIn": {
+            "zh": "此次生产升级没有执行回退。",
+            "ja": "本番では切り戻しを行いませんでした。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "学习如何把数据库升级的兼容性调查、维护时间估算和回退判断写进可以由团队共同执行的作业计划。",
+            "ja": "本番のメンテナンス時間を見積もるとき、更新処理以外の作業や切り戻しの判断時間も計画に含められます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-26-top-5",
+      "url": "https://dev.classmethod.jp/articles/try-clickhouse-with-wsl-container/",
+      "source": "DevelopersIO",
+      "topic": "WSLコンテナーでのClickHouse実行",
+      "capturedAt": "2026-12-26T09:30:44.757996+09:00",
+      "snapshotSha256": "0680d0befbc3b797ab4e74ab4c8c8266a6f8d40b6050fb5415d8b6436e9e9e5a",
+      "accessNote": "筆者はulimit指定あり・なしでexecとサーバープロセスのファイル上限を比較し、HTTP接続、CLIとWeb UIの集計、名前付きボリュームでの再作成を確認した。名前付きボリュームなしでも再作成して結果を比較した。",
+      "originalTitle": "WSL containerでClickHouseを動かしてSQLで集計してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "Windows 11 Pro 25H2上でWSLとwslcの3.0.5.0を使い、Docker DesktopなしでClickHouse 26.12.7.8を起動した。",
+          "quote": "Docker DesktopなしでPowerShellから",
+          "locator": "L2 · 冒頭の概要",
+          "conditions": "特定のWindows・WSL環境で、3行を使ったローカル動作確認。イメージ取得込みの約26秒は1回の計測であり、CPU・メモリ設定は試していない。名前付きボリュームでの再利用確認はバックアップの検証ではない。",
+          "usedIn": {
+            "zh": "作者在Windows 11 Pro 25H2上使用版本均为3.0.5.0的WSL和wslc，无需Docker Desktop便启动了ClickHouse。",
+            "ja": "筆者はWindows 11 Pro 25H2で、WSLとwslcの3.0.5.0を使い、Docker DesktopなしでClickHouseを起動しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "投入した3行を集計すると、purchaseは2件で合計2000、viewは1件で合計0だった。Web UIでも同じ結果が得られた。",
+          "quote": "が2件で合計2000、",
+          "locator": "L303 · 3. SQLクライアントで集計する",
+          "conditions": "特定のWindows・WSL環境で、3行を使ったローカル動作確認。イメージ取得込みの約26秒は1回の計測であり、CPU・メモリ設定は試していない。名前付きボリュームでの再利用確認はバックアップの検証ではない。",
+          "usedIn": {
+            "zh": "作者对写入的3行记录进行分组统计，得到purchase为2条、金额合计2000，view为1条、金额合计0。",
+            "ja": "筆者が投入した3行を集計すると、purchaseは2件で合計2000、viewは1件で合計0でした。",
+            "interview": "前のコンテナーと同じボリュームを使っているか確認します。記事では、名前付きボリュームのch-dataを/var/lib/clickhouseに再接続すると、作り直した後もpurchaseは2件で合計2000でした。一方で、名前を指定しない場合は古い匿名ボリュームが残っていても別のものが割り当てられ、元のテーブルは見つかりませんでした。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "同じ名前付きボリュームを再接続すると集計結果は維持された。名前付きボリュームなしの比較では、古い匿名ボリュームを削除しなくても、新しいコンテナーには別の匿名ボリュームが割り当てられ、元のテーブルは見つからなかった。",
+          "quote": "作り直したコンテナーには新しい匿名ボリューム",
+          "locator": "L515 · 試す中でうまくいかなかったこと：ボリュームを指定せずに作り直すとテーブルがなくなった",
+          "conditions": "特定のWindows・WSL環境で、3行を使ったローカル動作確認。イメージ取得込みの約26秒は1回の計測であり、CPU・メモリ設定は試していない。名前付きボリュームでの再利用確認はバックアップの検証ではない。",
+          "usedIn": {
+            "zh": "作者重新挂载同一个命名卷后，重建的容器仍能返回原来的统计结果。",
+            "ja": "同じ名前付きボリュームを再接続すると、コンテナーを作り直しても同じ集計結果が得られました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "学习在Windows本地搭建可重复使用的ClickHouse实验环境，并通过对照实验理解容器与持久化存储的关系。",
+            "ja": "Windowsで分析用DBを試すとき、コンテナーを作り直しても集計用データを使い続けるための設定が分かります。"
+          }
+        }
+      ]
+    }
+  ]
+}
