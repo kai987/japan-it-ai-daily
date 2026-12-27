@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-27T03:25:30.414351+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-27-top-1",
+      "url": "https://dev.classmethod.jp/articles/aurora-dsql-vs-postgresql/",
+      "source": "DevelopersIO",
+      "topic": "Aurora DSQLとPostgreSQLの挙動比較",
+      "capturedAt": "2026-12-27T09:30:44.006163+09:00",
+      "snapshotSha256": "ca27c4f3cc33e05a77da0c8bef9d998df612d8db5f75bebff9dac151969e1917",
+      "accessNote": "同じSQLを3環境で実行し、同一行の更新と親削除・子追加の競合、DDL、行数上限、権限などを比較した。親削除・子追加ではPostgreSQLのINSERTが23503、DSQLのCOMMITが40001となり、どちらも子は0件だった。",
+      "originalTitle": "Aurora DSQLは普通のPostgreSQLと何が違う？同じSQLを流して比べてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "2接続で同じ行を更新する条件を比較した。",
+          "quote": "2つの接続AとBでトランザクションを始めて、同じ行を更新します",
+          "locator": "L290 · 同時に書き換えたとき",
+          "conditions": "PostgreSQL 16、dsql-emulator 0.3.0、2026年12月20日の東京リージョンのAurora DSQLを比較した。別接続での列追加後のSELECTではOC001が出なかったが、文書上は発生し得る。CHECK制約によるNOT NULLの代替案は未検証。",
+          "usedIn": {
+            "zh": "作者让两个数据库连接同时更新同一行，比较不同环境的事务行为。",
+            "ja": "筆者は2つの接続AとBで同じ行を更新し、同時実行の結果を比較しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "DSQLではBのUPDATEが待たずに通ったが、Aのコミット後にBのCOMMITが40001（OC000）で失敗し、nは1だった。PostgreSQL 16ではBが約1.5秒待ち、Read Committedではnが11、Repeatable ReadではBがUPDATE時に40001となりnは1だった。",
+          "quote": "BのUPDATEは待たされず",
+          "locator": "L322 · 同時に書き換えたとき／Aurora DSQL",
+          "conditions": "PostgreSQL 16、dsql-emulator 0.3.0、2026年12月20日の東京リージョンのAurora DSQLを比較した。別接続での列追加後のSELECTではOC001が出なかったが、文書上は発生し得る。CHECK制約によるNOT NULLの代替案は未検証。",
+          "usedIn": {
+            "zh": "DSQL 中B的更新无需等待，但A提交后，B在提交时收到40001（OC000），最终值为1。",
+            "ja": "Aurora DSQLではBのUPDATEは待たされずに通りましたが、Aのコミット後にBのCOMMITが40001（OC000）で失敗し、nは1でした。",
+            "interview": "まず、同じ行を更新する2つの接続を用意して、待ち時間とエラーの出る場所を比べます。記事ではAurora DSQLのUPDATEは待たされずに通りましたが、COMMITで40001になりました。一方でPostgreSQL 16のRepeatable Readでは約1.5秒待って更新時に失敗しています。最終値だけでなく、コミットまで確認します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "1トランザクションの変更上限は3,000行で、CASCADEによる子の削除も含む。子が3,001行の試験では54000となり、親子とも削除されなかった。",
+          "quote": "一緒に消える子の行も数えられる",
+          "locator": "L503 · 3,000行の上限",
+          "conditions": "PostgreSQL 16、dsql-emulator 0.3.0、2026年12月20日の東京リージョンのAurora DSQLを比較した。別接続での列追加後のSELECTではOC001が出なかったが、文書上は発生し得る。CHECK制約によるNOT NULLの代替案は未検証。",
+          "usedIn": {
+            "zh": "DSQL 每个事务最多修改3,000行，级联删除的子记录也计入上限。",
+            "ja": "Aurora DSQLでは1トランザクションの変更上限が3,000行で、ON DELETE CASCADEで消える子の行も含みます。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "迁移 PostgreSQL 应用时，了解事务冲突发生的时机，可以避免把尚未提交的更新误判为成功。",
+            "ja": "PostgreSQLを使うアプリをAurora DSQLへ移行するときに、競合時の再試行や大量削除の設計を見直すためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-27-top-2",
+      "url": "https://dev.classmethod.jp/articles/snowflake-tokenization-policy-on-write/",
+      "source": "DevelopersIO",
+      "topic": "Snowflakeの書き込み時トークン化",
+      "capturedAt": "2026-12-27T09:30:48.087529+09:00",
+      "snapshotSha256": "4c411be67e206209018e841a7dde754262f992ebf0b33065f42175eba763c953",
+      "accessNote": "SQL UDFとLambdaを呼ぶexternal functionで保存値とロール別の読み取りを確認した。ロール比較ではセカンダリロールを無効化し、INSERT、UPDATE、MERGE、COPY INTO、CTAS・LIKE・CLONE、タグ適用も調べた。",
+      "originalTitle": "[新機能]Snowflake の tokenization policy で書き込み時にデータをトークン化してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "書き込み時のポリシーは変換結果を保存し、読み取り時のmasking policyはロールに応じて返す値を制御する。",
+          "quote": "書き込み時に値を変換する",
+          "locator": "L29 · tokenization policy の概要",
+          "conditions": "2026年12月24日のAWS東京リージョンのEnterprise Editionトライアルでの結果。COPY INTOの公式記載には食い違いがあり、Snowpipeは未検証。数字置換は実演用で、ステージファイルやSQLリテラルはポリシーの保護対象外。",
+          "usedIn": {
+            "zh": "Snowflake 的令牌化策略在写入时保存转换结果，掩码策略则在读取时按角色决定返回值。",
+            "ja": "Snowflakeのtokenization policyは書き込み時に変換結果を保存し、masking policyは読み取り時にロールに応じて返す値を制御します。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "適用後の2行はトークンとして保存され、適用前の1行は元の値のままだった。復元条件を満たさない分析用ロールにも、その既存行の元の値が返った。",
+          "quote": "適用後に INSERT した 2 行は",
+          "locator": "L261 · UDF でトークン化してみた／列に適用して INSERT する",
+          "conditions": "2026年12月24日のAWS東京リージョンのEnterprise Editionトライアルでの結果。COPY INTOの公式記載には食い違いがあり、Snowpipeは未検証。数字置換は実演用で、ステージファイルやSQLリテラルはポリシーの保護対象外。",
+          "usedIn": {
+            "zh": "应用策略后插入的两行保存为令牌，应用前已有的一行仍保留原值。",
+            "ja": "筆者の検証では、適用後にINSERTした2行はトークンになりましたが、適用前の1行は元の値のままでした。",
+            "interview": "先に既存行と新しい行を分けて、保存された値を確認します。記事ではINSERTした2行はトークンになりましたが、適用前の1行は分析用ロールにも元の値で返りました。既存行を移行してから読み取りを許可したいです。ただし、変換済みの値を対象列に書き戻すと二重にトークン化されますし、COPY INTOも使う関数によって結果が違うので、実際のロード方法でも試します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "検証環境のCOPY INTOではPython UDFとCONCATを使うSQL UDFが成功し、TRANSLATEを使うSQL UDF、JavaScript UDF、external functionは失敗した。Snowpipeは未検証。",
+          "quote": "今回の環境では成功しました",
+          "locator": "L746 · DML とテーブル作成時の挙動を確認してみた／COPY INTO",
+          "conditions": "2026年12月24日のAWS東京リージョンのEnterprise Editionトライアルでの結果。COPY INTOの公式記載には食い違いがあり、Snowpipeは未検証。数字置換は実演用で、ステージファイルやSQLリテラルはポリシーの保護対象外。",
+          "usedIn": {
+            "zh": "作者在2026年12月24日的环境中验证了多种函数对 COPY INTO 的支持。",
+            "ja": "筆者の環境のCOPY INTOでは、Python UDFとCONCATを使うSQL UDFでロードに成功しました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "为已有数据表引入令牌化时，必须确认历史记录是否仍会向未经授权的分析人员暴露原值。",
+            "ja": "機密情報を保存するテーブルに新しい保護機能を導入するとき、既存データの漏れやロード処理の失敗を防ぐためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-27-top-3",
+      "url": "https://dev.classmethod.jp/articles/hasuto-temporary-admin-role-ssm-automation/",
+      "source": "DevelopersIO",
+      "topic": "承認制・期限付きのAWS本番管理者権限",
+      "capturedAt": "2026-12-27T09:30:46.754131+09:00",
+      "snapshotSha256": "d96f39c7c82edbdb82a4c531512aaf026360314d0a0dcd412a97325cb15d414b",
+      "accessNote": "承認前、承認後、期限後のスイッチロールと、次回実行での期限切れ記述の削除を確認した。CloudTrailの2イベントを実行IDで照合し、伏せられる申請者と理由はSSMの実行履歴で確認する構成だった。",
+      "originalTitle": "本番のAdminロールを、承認されたときだけ期限つきで使える仕組みをSSM Automationで作ってみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "通常時のAdminロールには信頼ポリシー上のAllowがなく、新規に引き受けられない構成とした。",
+          "quote": "普段はだれもAssumeRoleできない",
+          "locator": "L14 · やりたいこと",
+          "conditions": "別アカウントの同一IAMユーザーが申請者と承認者を兼ねたコンソール試験であり、職務分離は実証していない。承認期限は新規AssumeRoleの可否に関するもので、発行済みセッションの即時失効は確認していない。セッションは最大1時間の設定。",
+          "usedIn": {
+            "zh": "作者将生产管理角色配置为平时没有允许代入的信任策略条目。",
+            "ja": "筆者は通常時のAdminロールの信頼ポリシーにAllowを置かず、だれも新たにAssumeRoleできない構成にしました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "申請者がIAMユーザーARNと理由を提出し、承認者が専用ロールに切り替えて1、2、4、8時間から選ぶ。ランブックの実行用ロールが、申請者に対するMFA条件付きAllowを1件追加する。",
+          "quote": "「この申請者を期限まで許可する」Allowの行を1行足す",
+          "locator": "L22 · やりたいこと",
+          "conditions": "別アカウントの同一IAMユーザーが申請者と承認者を兼ねたコンソール試験であり、職務分離は実証していない。承認期限は新規AssumeRoleの可否に関するもので、発行済みセッションの即時失効は確認していない。セッションは最大1時間の設定。",
+          "usedIn": {
+            "zh": "申请人提交 IAM 用户 ARN 和理由，审批人切换到专用角色后，从1、2、4、8小时中选择授权时长。",
+            "ja": "申請者がIAMユーザーのARNと理由を提出し、専用ロールに切り替えた承認者が1、2、4、8時間から選んでランブックを実行します。",
+            "interview": "申請者にはIAMユーザーのARNと理由を出してもらい、承認者が利用時間を選んでランブックを実行します。MFAと期限の条件を付けたAllowを追加するのは、専用の実行用ロールです。ただし、CloudTrailでは入力値が伏せられるので、申請者や理由はSystems Managerの実行履歴で確認します。期限後の新規切り替えもテストします。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "承認前の切り替えは失敗し、承認後は成功した。期限後はAllowが残っていても新規切り替えに失敗し、次回実行で期限切れの記述が削除された。",
+          "quote": "条件に合わないため使えません",
+          "locator": "L856 · やってみた／期限を過ぎると入れない",
+          "conditions": "別アカウントの同一IAMユーザーが申請者と承認者を兼ねたコンソール試験であり、職務分離は実証していない。承認期限は新規AssumeRoleの可否に関するもので、発行済みセッションの即時失効は確認していない。セッションは最大1時間の設定。",
+          "usedIn": {
+            "zh": "作者实测审批前切换失败、审批后成功，期限过后即使允许条目仍存在，也无法再次切换。",
+            "ja": "筆者の検証では、承認前の切り替えは失敗し、承認後は成功しました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "在使用 IAM 用户而非 IAM Identity Center 的环境中，可以研究如何减少生产管理员权限长期开放的风险。",
+            "ja": "IAMユーザーから本番環境を操作するチームで、管理者権限を常時利用できる状態から、承認に基づく運用へ変えるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-27-top-4",
+      "url": "https://dev.classmethod.jp/articles/opencode-desktop-automations/",
+      "source": "DevelopersIO",
+      "topic": "OpenCodeの定期実行を実機検証",
+      "capturedAt": "2026-12-27T09:30:45.012257+09:00",
+      "snapshotSha256": "27d056b132f99fef1440a3960021b7aaa9ee77b81ce06481e5d0824c68047544",
+      "accessNote": "登録を2モデルで各3回試し、チャット、サブエージェント、シェルのどれが選ばれたかを確認した。レポートの数値、モデルのメモリ未ロード時の完了時間、アプリ終了やMac再起動後の実行有無も調べた。",
+      "originalTitle": "OpenCode デスクトップ版に定期実行の設定ができるオートメーション機能が追加されたので試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "架空の売上CSVを読み、毎朝9時に3行のレポートを作成する定期処理を試した。",
+          "quote": "毎朝の売上レポートを作成する",
+          "locator": "L9 · はじめに",
+          "conditions": "macOS 26.6.2とデスクトップ版2.6.7で、2モデルと架空の売上データを使用した。モデル未ロード状態のQwen4は2回とも成功したが、他の環境での定刻実行や集計精度を保証する結果ではない。",
+          "usedIn": {
+            "zh": "作者用虚构的销售 CSV 测试每天上午9点自动生成三行报告的任务。",
+            "ja": "筆者は架空のsales.csvを読み、毎朝9時に売上の傾向を3行でreport.mdにまとめる定期処理を試しました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "Qwen4の5回とDeepSeekの3回では、合計・件数・商品別金額は全8回で正しかったが、平均や期間の比較は3回で誤った。",
+          "quote": "8 回のうち 3 回で間違っていました",
+          "locator": "L63 · 売上の傾向分析が使えるレベルか確認してみる",
+          "conditions": "macOS 26.6.2とデスクトップ版2.6.7で、2モデルと架空の売上データを使用した。モデル未ロード状態のQwen4は2回とも成功したが、他の環境での定刻実行や集計精度を保証する結果ではない。",
+          "usedIn": {
+            "zh": "作者运行 Qwen4 共5次、DeepSeek 共3次，8次报告的总额、笔数及各商品金额都正确，但有3次算错平均值或期间比较。",
+            "ja": "Qwen4で5回、DeepSeekで3回実行した結果、合計、件数、商品別の金額は全8回で正しかったものの、平均や期間の比較は3回で誤りました。",
+            "interview": "売上の傾向を説明する下書きには使いますが、数字は元データと比べます。記事ではQwen4とDeepSeekを合わせた8回のうち、平均や期間の比較に3回誤りがありました。一方で合計や件数は全8回で正しかったそうです。実行環境も重要で、Macを再起動してログインしただけでは動かなかった例があるので、朝9時までにアプリの状態を確認します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "バックグラウンド維持がオンならアプリ終了だけでは実行されたが、終了後にMacを再起動し、アプリを開き直さない場合は実行されなかった。",
+          "quote": "再起動してログインしただけでは実行されませんでした",
+          "locator": "L90 · アプリの終了後や Mac の再起動後も動くかを確認してみる",
+          "conditions": "macOS 26.6.2とデスクトップ版2.6.7で、2モデルと架空の売上データを使用した。モデル未ロード状態のQwen4は2回とも成功したが、他の環境での定刻実行や集計精度を保証する結果ではない。",
+          "usedIn": {
+            "zh": "开启后台运行后，仅退出应用仍能执行任务，但退出后重启 Mac 且不重新打开应用，任务就没有执行。",
+            "ja": "バックグラウンドで実行を維持する設定がオンなら、アプリを終了しただけでは予定どおり実行されました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "把每日销售报告交给桌面 AI 之前，需要分别确认任务是否按时执行、计算结果是否可靠。",
+            "ja": "AIに毎朝のレポート作成を任せる前に、計算の正確さと、端末の状態による実行漏れを評価するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-27-top-5",
+      "url": "https://zenn.dev/sakura_internet/articles/40f1f3884c0d59",
+      "source": "Zenn",
+      "topic": "ナレッジグラフとオントロジーを使ったRAG",
+      "capturedAt": "2026-12-27T09:30:44.767243+09:00",
+      "snapshotSha256": "f2e738a9060f8af62476e0e82ac6e261725d1d7e8224de76a564e78bc3475317",
+      "accessNote": "ベクトル検索のみ、自由抽出したグラフ、オントロジーに従ったグラフを同じ質問で比較した。最後の方式で抽出した88件の関係は、元の文書と照合して漏れと誤りがないことを確認した。",
+      "originalTitle": "さくらのAI Engineで学ぶナレッジグラフとオントロジー",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "案件一覧12件、社員名簿16件、出張申請書30件を用意し、3種類の文書をまたぐ質問を試した。",
+          "quote": "58件の架空データを作ります",
+          "locator": "L430 · Step4. 架空の申請書データの作成",
+          "conditions": "評価は短い架空文書58件と質問1問に限る。同姓の社員はおらず、グラフの起点は質問文中の名前との一致で探した。出張先と金額はオントロジーの対象外で、ベクトル検索による起点探索は今回試していない。",
+          "usedIn": {
+            "zh": "作者准备12份项目记录、16份员工记录和30份出差申请，共58份虚构文档，测试跨三类文档的问题。",
+            "ja": "筆者は案件一覧12件、社員名簿16件、出張申請書30件の計58件を作り、3種類の文書をまたぐ質問を試しました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "必要な根拠12件のうちベクトル検索で得たのは、上位5件では1件、上位12件では3件だった。どちらも回答に至らなかった。",
+          "quote": "見つかったのは5件検索で1件",
+          "locator": "L1585 · Step5. ベクトル検索だけのRAGを動かす／結果の考察",
+          "conditions": "評価は短い架空文書58件と質問1問に限る。同姓の社員はおらず、グラフの起点は質問文中の名前との一致で探した。出張先と金額はオントロジーの対象外で、ベクトル検索による起点探索は今回試していない。",
+          "usedIn": {
+            "zh": "回答问题需要12份依据，但向量检索取前5份仅命中1份，取前12份也只命中3份，两次都无法作答。",
+            "ja": "ベクトル検索で必要な根拠12件のうち取得できたのは、上位5件では1件、上位12件では3件でした。",
+            "interview": "正解に必要な文書を先に洗い出して、検索で何件取れたかを調べます。記事ではベクトル検索の上位12件に必要な根拠が3件しかありませんでした。そこで、案件番号を使って文書をつなぎ、オントロジーで関係名を統一する方法を検討します。ただし、5人と4部署を正答したのは1つの質問での結果なので、別の質問でも評価したいです。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "同じグラフ検索プログラムとLLMで、オントロジーなしでは175関係中174件を集めても回答できず、ありでは88関係中22件を集め、5人と4部署を正答した。",
+          "quote": "正解と完全に一致しました",
+          "locator": "L3068 · Step8 オントロジーによる問題解決／結果の考察",
+          "conditions": "評価は短い架空文書58件と質問1問に限る。同姓の社員はおらず、グラフの起点は質問文中の名前との一致で探した。出張先と金額はオントロジーの対象外で、ベクトル検索による起点探索は今回試していない。",
+          "usedIn": {
+            "zh": "使用相同的图检索程序和大模型时，无本体的图收集了175条关系中的174条仍无法作答，引入本体后只取88条中的22条便答对5人和4个部门。",
+            "ja": "同じグラフ検索プログラムとLLMでも、オントロジーなしでは175件中174件の関係を集めて回答できず、導入後は88件中22件で5人と4部署を正答しました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "当企业知识库包含答案却检索不到时，可以通过对照实验判断应改进检索方式还是重新设计数据关系。",
+            "ja": "社内文書に答えがあるのにRAGが回答できないとき、検索の不足とデータのつながり方の問題を区別するためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
