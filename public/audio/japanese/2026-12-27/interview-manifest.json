@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T03:40:57.641Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "PostgreSQLからAurora DSQLへ移行する場合、同時更新のテストでは何を確認しますか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "7fc1c8e381c1ac1821d64a5ba1372cea1180c0f6a667f27a85452053ec1e6774",
+      "audioSha256": "c4ffaefe945ece62a91929ef538d91cc50f5933132a9fe98123c0bd1ee68744e",
+      "durationSeconds": 7.863
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、同じ行を更新する2つの接続を用意して、待ち時間とエラーの出る場所を比べます。記事ではAurora DSQLのUPDATEは待たされずに通りましたが、COMMITで40001になりました。一方でPostgreSQL 16のRepeatable Readでは約1.5秒待って更新時に失敗しています。最終値だけでなく、コミットまで確認します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "f35f4ac4fdfacb05125e5ea0172cb113085b0b37bec5adfa118c5bfa8985d1aa",
+      "audioSha256": "9561a3d4cbc3bd1fa7015014354c8a1f1444e649c57d4e98151f574fa1c3fd8b",
+      "durationSeconds": 25.391,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "Snowflakeの既存テーブルにトークン化を導入するなら、どんな順番で確認しますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "05887b0b2ece93844cb830b3d3126ad0df25536064b987aebcb886f740c10641",
+      "audioSha256": "f1fd5d704a6cdcc96f0aebec2cfb8ba8dbf56b9df8f460aa58483319968975c2",
+      "durationSeconds": 6.478
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "先に既存行と新しい行を分けて、保存された値を確認します。記事ではINSERTした2行はトークンになりましたが、適用前の1行は分析用ロールにも元の値で返りました。既存行を移行してから読み取りを許可したいです。ただし、変換済みの値を対象列に書き戻すと二重にトークン化されますし、COPY INTOも使う関数によって結果が違うので、実際のロード方法でも試します。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "7c54ff47ad561d22c5d89621a8ac41258a64d6ff1f65a4cf3ef42b5aadf71b1f",
+      "audioSha256": "cc5043702cf93bc734638152cd2a573bbfaf374a9beb16056f248b991f8e1724",
+      "durationSeconds": 28.709,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "本番のAdminロールを一時的に使える仕組みでは、承認と監査をどう分けますか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "31f22e7fab9bba8d7eb9616222471256dd90c2e2c688b4f8c9240225da423ee7",
+      "audioSha256": "980b51bc759959c115204dcc8207b3ad845c83584b8d6c0e68584069a7b2ef7c",
+      "durationSeconds": 6.296
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "申請者にはIAMユーザーのARNと理由を出してもらい、承認者が利用時間を選んでランブックを実行します。MFAと期限の条件を付けたAllowを追加するのは、専用の実行用ロールです。ただし、CloudTrailでは入力値が伏せられるので、申請者や理由はSystems Managerの実行履歴で確認します。期限後の新規切り替えもテストします。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "e0615af3041f431ce6120ec84a79dc2f0127360c135fc9c6da8f936942617923",
+      "audioSha256": "6dff9df6cc260b7fa199eb4c75b7f8c83348d81f404700a2e731658bdd6588df",
+      "durationSeconds": 25.757,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "OpenCodeで毎朝の売上レポートを自動作成する場合、どこまでAIに任せますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "81425c8f5c95db990cfe1ee632c7ecf6c6c5bc2bbc456b90d977d91ab40f0d98",
+      "audioSha256": "508dc8126f1643ab2af18c5574d62445803ad86b434db108b8f65ec238aff579",
+      "durationSeconds": 6.687
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "売上の傾向を説明する下書きには使いますが、数字は元データと比べます。記事ではQwen4とDeepSeekを合わせた8回のうち、平均や期間の比較に3回誤りがありました。一方で合計や件数は全8回で正しかったそうです。実行環境も重要で、Macを再起動してログインしただけでは動かなかった例があるので、朝9時までにアプリの状態を確認します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "52517a3d5dd66844a3d7db00e1bbdae75824925864db07e1b0827fb88e0ae16f",
+      "audioSha256": "ed3baed0ef688d8e05e03d27342b97073211bb9006a5833548c2b13144690fc8",
+      "durationSeconds": 27.716,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "社内文書のRAGが複数の資料をまたぐ質問に答えられないとき、どう調査しますか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "b64d35b2d8522e4d328b2420c48f8dde218ebc02c152d5579e608c8aae9e0b40",
+      "audioSha256": "376cac14e5a1c3e9a654b82a5e421041badd9167879a4ac9c2f3558fef806791",
+      "durationSeconds": 6.609
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "正解に必要な文書を先に洗い出して、検索で何件取れたかを調べます。記事ではベクトル検索の上位12件に必要な根拠が3件しかありませんでした。そこで、案件番号を使って文書をつなぎ、オントロジーで関係名を統一する方法を検討します。ただし、5人と4部署を正答したのは1つの質問での結果なので、別の質問でも評価したいです。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "02b8b91c2219a5e4108567edb8424be75ce94f129378550a3392febb114a4c1c",
+      "audioSha256": "31cab74c2ba7a69cc3af372aba01f4f1412ad01ba64dd2a4cf5c7526170d1fc6",
+      "durationSeconds": 26.514,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "Aurora DSQLで子が3,001行ある親を削除するとどうなりましたか。大量削除はどう設計しますか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "e50b2f9bab87193649820d5023ab35af609dd3ac2a9d451b1880283bea266b5f",
+      "audioSha256": "b317541c1329954a177db02eb0f8f9e2b9a715ca47687a5f581c491bdbf7827a",
+      "durationSeconds": 8.124
+    },
+    {
+      "index": 2,
+      "text": "SnowflakeのCOPY INTOで成功した関数と失敗した関数は何ですか。結果をどこまで一般化できますか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "34f3ce2aa8531b7854305d4d4ae75066e044568e3195f86515b185ec4c02451f",
+      "audioSha256": "5018907fd6efff9bde4f6c7d45a8d908a5526e1c2c6e9f503ab06abdce72c9f3",
+      "durationSeconds": 8.202
+    },
+    {
+      "index": 3,
+      "text": "グラフ検索で集めた関係が174件から22件に減っても、正答できたのはなぜですか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "8edd52119c59ff7192801ea1768fe679e4aa8e6f5f2c6064832cb239f58b5891",
+      "audioSha256": "34f3945fb57e18d5a0cfa7906f896fb009f2771d183d45fa6be26a688b0a120e",
+      "durationSeconds": 7.628
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-27T03:40:59.874Z"
+}
