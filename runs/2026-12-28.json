@@ -4,11 +4,11 @@
   "issue": 139,
   "dayNumber": 16,
   "startedAt": "2026-12-28T09:30:05.724+09:00",
-  "updatedAt": "2026-12-28T15:10:16.674+09:00",
+  "updatedAt": "2026-12-28T15:18:18.305+09:00",
   "finishedAt": null,
-  "elapsedSeconds": 20411.0,
+  "elapsedSeconds": 20892.6,
   "status": "running",
-  "stage": "日报录音已核验",
+  "stage": "N1 同步",
   "completionVerified": false,
   "attempts": [
     {
@@ -37,6 +37,13 @@
     {
       "name": "IT 日报",
       "start": "2026-12-28T14:04:49.832+09:00",
+      "end": "2026-12-28T15:18:16.877+09:00",
+      "seconds": 4407.0,
+      "state": "通过"
+    },
+    {
+      "name": "N1 同步",
+      "start": "2026-12-28T15:18:18.149+09:00",
       "end": null,
       "seconds": null,
       "state": "执行中"
@@ -76,14 +83,14 @@
     }
   },
   "daily": {
-    "verified": false,
+    "verified": true,
     "r2Run": 52235292267,
     "pagesRun": 52235292306,
     "references": 61,
     "changed": 27,
-    "reused": null,
+    "reused": 41,
     "publicVerified": 61,
-    "playbackChecks": null
+    "playbackChecks": 22
   },
   "playback": {
     "passed": null,
@@ -95,5 +102,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-28T15:10:16.689+09:00"
+  "observedAt": "2026-12-28T15:18:43.824+09:00"
 }
