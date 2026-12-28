@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-28T05:10:16.615534+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-28-top-1",
+      "url": "https://dev.classmethod.jp/articles/cloudflare-workers-grpc-streaming/",
+      "source": "DevelopersIO",
+      "topic": "Cloudflare WorkersのgRPC全二重通信",
+      "capturedAt": "2026-12-28T13:59:37.496726+09:00",
+      "snapshotSha256": "b5fe5c6dfebf0d3f6e51b17f644ed5f2eb3b94e528e9255ef21dc6c63fa13342",
+      "accessNote": "著者は wrangler dev で gRPC-Web の単項を確認し、ローカル HTTP/1.1 の Chat は unexpected EOF で終わった。デプロイ後は buf curl と wrangler tail で受信を比較し、送信では convert と passthrough の両方について Say と Converse を比較した。",
+      "originalTitle": "Cloudflare WorkersのgRPC対応を試す：workers.devで受けられる範囲と、双方向ストリーミングを全二重で呼ぶ条件 | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "検証にはゾーンのない Workers Free アカウントを使い、Worker を workers.dev に公開した。",
+          "quote": "プランのアカウント（ゾーンなし）。",
+          "locator": "L88 · 試してみる／環境",
+          "conditions": "対象はゾーンなしの Workers Free と、Cloudflare を経由しない Connect の公開デモサーバー。workers.dev への gRPC-Web の Chat は2件を約3秒空けても入力終了後に応答したが、gRPC を有効にしたカスタムドメインでの受信全二重は公式文書の条件であり、実測していない。送信側の単項 Say は convert と passthrough の両方で HTTP 200 だった。",
+          "usedIn": {
+            "zh": "作者使用没有配置区域的 Workers Free 账户，将 Worker 部署到 workers.dev。",
+            "ja": "著者はゾーンのない Workers Free アカウントを使い、サーバー役とクライアント役の Worker を workers.dev に公開しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "2026年12月26日時点の単項 SayHello では、gRPC-Web が HTTP/2 の 200 を返した。同じメソッドへのネイティブ gRPC は 403 で、wrangler tail に記録されたのは gRPC-Web だけだった。",
+          "quote": "HTTP/2 の 200 で応答しました。",
+          "locator": "L383 · 2. workers.dev でネイティブ gRPC と gRPC-Web を比べる",
+          "conditions": "対象はゾーンなしの Workers Free と、Cloudflare を経由しない Connect の公開デモサーバー。workers.dev への gRPC-Web の Chat は2件を約3秒空けても入力終了後に応答したが、gRPC を有効にしたカスタムドメインでの受信全二重は公式文書の条件であり、実測していない。送信側の単項 Say は convert と passthrough の両方で HTTP 200 だった。",
+          "usedIn": {
+            "zh": "2026年12月26日，作者调用一元方法 SayHello，gRPC-Web 得到 HTTP/2 200，原生 gRPC 则得到403。",
+            "ja": "2026年12月26日の単項 SayHello の検証では、gRPC-Web が HTTP/2 の 200 を返しました。",
+            "interview": "まず、送信時の cf.grpcWeb の設定を確認します。記事では、最初の返事を待ってから次を送ると、convert では開始から170msと327msに返事が届きました。一方で、passthrough は10秒でタイムアウトしました。単項は両方で成功しましたが、今回の接続先は gRPC-Web にも対応していたので、単項の成功だけでは判断できません。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "1件目の応答を待ってから2件目を送る Converse の検証では、convert で170msと327msに応答を受信した。passthrough ではトランスポートの期限である10秒で deadline_exceeded になった。",
+          "quote": "秒（トランスポートの",
+          "locator": "L711 · 3. Worker から既存の gRPC サーバーを呼ぶ",
+          "conditions": "対象はゾーンなしの Workers Free と、Cloudflare を経由しない Connect の公開デモサーバー。workers.dev への gRPC-Web の Chat は2件を約3秒空けても入力終了後に応答したが、gRPC を有効にしたカスタムドメインでの受信全二重は公式文書の条件であり、実測していない。送信側の単項 Say は convert と passthrough の両方で HTTP 200 だった。",
+          "usedIn": {
+            "zh": "与原生 gRPC 入站不同，出站全双工测试使用的是部署在 workers.dev 上、没有配置区域的 Worker。",
+            "ja": "著者は Worker から、Cloudflare を経由せず gRPC-Web にも対応する Connect の公開デモサーバーを呼びました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "判断现有 gRPC 客户端能否直接接入 Workers，以及实时双向通信是否需要额外的域名和协议配置。",
+            "ja": "双方向通信を使うAPIで、接続には成功しても相手の応答を待ったまま処理が止まる問題を防ぐためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-28-top-2",
+      "url": "https://dev.classmethod.jp/articles/snowflake-cortex-agents-agent-router/",
+      "source": "DevelopersIO",
+      "topic": "Snowflakeのエージェント振り分け",
+      "capturedAt": "2026-12-28T13:59:36.133148+09:00",
+      "snapshotSha256": "6b600dee68fd68572b0711c3e5036d3447ca0127ed026df976717f1e49884c56",
+      "accessNote": "著者は2つの専門 Agent と router を作成し、単独・複合・履歴付き・対象外の質問、二段構成、権限差、accept と reject の挙動を調べた。CoCo の実行モードは Manual で、確認が出た USE ROLE、USE SECONDARY ROLES、CALL は文ごとに Allow を押した。履歴付きの SELECT は確認なしで実行され、クエリ履歴では実行ロールを調べた。",
+      "originalTitle": "[新機能]Snowflake の Cortex Agents で agent router を使って質問を複数の Agent に振り分けてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "振り分け先の subagent は、それぞれ独自の指示・モデル・ツールで回答する。",
+          "quote": "自分の instructions・モデル・ツールで回答する",
+          "locator": "L26 · agent router の概要",
+          "conditions": "2026年12月26日時点のプレビューを AWS 東京の Enterprise アカウントで検証。権限比較では secondary roles を無効にし、両ロールにデータ参照権限を付けた上で Agent の USAGE を変えた。振り分けや文面はモデル依存で、CoCo の整形や追記は Agent の応答と区別する。",
+          "usedIn": {
+            "zh": "被选中的子智能体使用各自的指令、模型和工具回答问题。",
+            "ja": "Snowflake の agent_router が選んだ subagent は、自分の instructions・モデル・ツールで回答します。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "複合質問では SALES_AGENT の回答で特定したノートPCを次の質問に入れ、SUPPORT_AGENT に渡した。最終回答は売上合計1,800,000円、未解決の問い合わせ3件だった。",
+          "quote": "1 回目の回答で分かった「ノートPC」",
+          "locator": "L806 · 質問を振り分けてみた／2 つの Agent にまたがる質問を送る",
+          "conditions": "2026年12月26日時点のプレビューを AWS 東京の Enterprise アカウントで検証。権限比較では secondary roles を無効にし、両ロールにデータ参照権限を付けた上で Agent の USAGE を変えた。振り分けや文面はモデル依存で、CoCo の整形や追記は Agent の応答と区別する。",
+          "usedIn": {
+            "zh": "在复合问题中，路由器把 SALES_AGENT 查出的笔记本电脑写入下一条问题，再交给 SUPPORT_AGENT。",
+            "ja": "著者の複合質問では、SALES_AGENT が特定したノートPCを次の質問に入れ、SUPPORT_AGENT に渡しました。",
+            "interview": "使えないAgentが一つでもあると、質問全体を拒否する設定になっている可能性があります。記事では、問い合わせ用AgentのUSAGEがなくても、既定のacceptなら売上の回答と警告が返りました。一方で、rejectでは売上の質問も実行されませんでした。SQL自体は成功したので、設定と実行ロールに加えて、返されたJSONのエラーも確認します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "tool_not_accessible を reject にすると、USAGE のない SUPPORT_AGENT を使わない売上の質問でも実行されず、DATA_AGENT_RUN がエラーを JSON で返した。",
+          "quote": "使えない subagent が 1 つあると",
+          "locator": "L1206 · router の設定を変えてみた",
+          "conditions": "2026年12月26日時点のプレビューを AWS 東京の Enterprise アカウントで検証。権限比較では secondary roles を無効にし、両ロールにデータ参照権限を付けた上で Agent の USAGE を変えた。振り分けや文面はモデル依存で、CoCo の整形や追記は Agent の応答と区別する。",
+          "usedIn": {
+            "zh": "将 tool_not_accessible 设为 reject 后，即使只问销售额，缺少 SUPPORT_AGENT 的 USAGE 权限也会导致请求失败。",
+            "ja": "tool_not_accessible を reject にすると、SUPPORT_AGENT の USAGE がないロールでは売上の質問も実行されませんでした。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "设计跨业务的智能体入口时，预先确定问题如何拆分，以及部分智能体不可访问时是否应拒绝整个请求。",
+            "ja": "複数の業務用Agentをまとめるときに、質問の引き渡し方と利用者の権限が回答に与える影響を把握するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-28-top-3",
+      "url": "https://zenn.dev/kariya_mitsuru/articles/7c3e9a51d0b264",
+      "source": "Zenn",
+      "topic": "Linuxのpingと実行権限",
+      "capturedAt": "2026-12-28T13:59:37.369553+09:00",
+      "snapshotSha256": "d0c54d5ee08f7164963b793ea5a61eae90a91812d82f197e07a5a4040f11a364",
+      "accessNote": "著者は ls と getcap で付与状態を調べ、strace と ping -v でソケット種別を確認した。新規の network namespace で Capability の有無を比較し、さらに capsh で CAP_NET_RAW を外して =ep と =p の起動結果を比べた。",
+      "originalTitle": "ping はもう setuid されていないし、raw socket も使ってない",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "検証した AlmaLinux 9 の /usr/bin/ping には setuid もファイル Capability もなかった。",
+          "quote": "setuid も Capability も、綺麗さっぱり何も無い。",
+          "locator": "L55 · 何が付いているのか？",
+          "conditions": "WSL2 の Ubuntu 26.04 と AlmaLinux 9 におけるループバックの検証であり、全ディストリビューションやコンテナの既定値を示すものではない。WSL2 での名前空間共有を考慮して片方ずつ起動し、raw socket の追跡では一般ユーザーの strace がファイル Capability を無効にする影響を区別した。",
+          "usedIn": {
+            "zh": "作者检查的 AlmaLinux 9 环境中，/usr/bin/ping 既没有 setuid，也没有文件 Capability。",
+            "ja": "著者が調べた AlmaLinux 9 の /usr/bin/ping には、setuid もファイルの Capability も付いていないことが分かりました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "カーネル既定値の 1 0 では ping ソケットを作れるグループがない。一方、検証環境では systemd の設定ファイルに 0 2147483647 があり、その値が sysctl で確認された。",
+          "quote": "最小値が最大値より大きいので",
+          "locator": "L124 · 誰でも使えるわけではない",
+          "conditions": "WSL2 の Ubuntu 26.04 と AlmaLinux 9 におけるループバックの検証であり、全ディストリビューションやコンテナの既定値を示すものではない。WSL2 での名前空間共有を考慮して片方ずつ起動し、raw socket の追跡では一般ユーザーの strace がファイル Capability を無効にする影響を区別した。",
+          "usedIn": {
+            "zh": "Linux 内核默认的组范围是1 0，没有任何组能创建 ping 套接字。",
+            "ja": "カーネル既定の ping_group_range は 1 0 で、ping ソケットを作れるグループはありません。",
+            "interview": "すぐに権限を追加せず、まず起動時の失敗とソケット作成時の失敗を切り分けます。記事では、CAP_NET_RAWを取得できないと、指定がepのpingは起動できませんでした。一方で、pだけのコピーはpingソケットで通信できました。ただし、新しいネットワーク名前空間でpingソケットが使えない場合は、raw socketへの切り替えに権限が必要でした。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "Ubuntu 26.04 で CAP_NET_RAW を bounding set から外すと、cap_net_raw=ep の ping は bash の段階で起動に失敗した。同条件で cap_net_raw=p のコピーは ping ソケットで動いた。",
+          "quote": "エラーを出しているのが",
+          "locator": "L416 · その e って要る？",
+          "conditions": "WSL2 の Ubuntu 26.04 と AlmaLinux 9 におけるループバックの検証であり、全ディストリビューションやコンテナの既定値を示すものではない。WSL2 での名前空間共有を考慮して片方ずつ起動し、raw socket の追跡では一般ユーザーの strace がファイル Capability を無効にする影響を区別した。",
+          "usedIn": {
+            "zh": "在 Ubuntu 26.04 中，从权限边界集移除 CAP_NET_RAW 后，bash 报告无法执行带 cap_net_raw=ep 的 ping，ping 本身尚未开始运行。",
+            "ja": "Ubuntu 26.04 で CAP_NET_RAW を bounding set から外すと、cap_net_raw=ep の ping は bash の段階で起動に失敗しました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "排查容器中 ping 无法启动或发送失败的问题，避免未经确认就为程序增加不必要的特权。",
+            "ja": "コンテナで ping が動かないとき、必要以上に権限を追加する前に、ソケットの種類と実行条件を切り分けるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-28-top-4",
+      "url": "https://zenn.dev/kiakiraki/articles/4f2592ebe1c6bc",
+      "source": "Zenn",
+      "topic": "RTX 4090で日本語LLMをゼロから学習",
+      "capturedAt": "2026-12-28T13:59:38.161308+09:00",
+      "snapshotSha256": "ead7aa72c33cabc456aad25bb33aa46218cdd363f93d98bbc185f8471dacb177",
+      "accessNote": "著者は3ソースから抽出したデータで約150mパラメータのモデルを事前学習し、合成対話20,000件を用意して SFT を256ステップ実施した。llm-jp-3-150m-instruct3 との8項目の正解数比較に加え、個別の生成例も観察した。",
+      "originalTitle": "RTX4090で日本語LLMはフルスクラッチできるのか",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "モデルは公開済みの重みから初期化せず、RTX4090で学習した。ただし、対話データの作成と評価の一部には公開モデルを使った。",
+          "quote": "公開モデルのWeightは使わず、フルスクラッチ",
+          "locator": "L16 · レギュレーション",
+          "conditions": "Ryzen 9 5950X、RAM 64GB、RTX4090、SSD 50GBという制約下で、事前学習と事後学習はそれぞれ24時間以内。比較は指定データと機械判定に限られ、RTX4090で実用的なモデルを作れないことは示さない。応答部分だけで損失を計算するなどの改善案は未検証。",
+          "usedIn": {
+            "zh": "作者没有用公开模型的权重初始化，而是在 RTX4090 上从零训练日语模型。",
+            "ja": "著者は公開モデルの重みを初期値に使わず、Ryzen 9 5950X、RAM 64GB、VRAM 24GBのRTX4090、SSD 50GBという構成で日本語LLMを学習しました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "約150mパラメータの日本語モデルを、事前学習で6150ステップ、約12時間かけて訓練した。",
+          "quote": "6150Stepの学習に約12時間を要しています。",
+          "locator": "L45 · 事前学習／学習",
+          "conditions": "Ryzen 9 5950X、RAM 64GB、RTX4090、SSD 50GBという制約下で、事前学習と事後学習はそれぞれ24時間以内。比較は指定データと機械判定に限られ、RTX4090で実用的なモデルを作れないことは示さない。応答部分だけで損失を計算するなどの改善案は未検証。",
+          "usedIn": {
+            "zh": "约1.5亿参数的日语模型完成了6150步预训练，作者记录的耗时约为12小时。",
+            "ja": "約150mパラメータのモデルの事前学習には、6150ステップで約12時間かかりました。",
+            "interview": "学習を終えられるかと、回答が実用的かは分けて考えます。記事ではRTX4090で約150mパラメータのモデルを事前学習し、6150ステップに約12時間かかりました。ただし、同規模の既存モデルと比べると、8項目中7項目で正解数が少なく、JNLI はともに114件でした。この結果だけで機材の限界とは判断できません。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "各200件以上のデータセットでは先頭200件を使い、LLM as a Judge で採点した。比較表では自作モデルが8項目中7項目で同規模モデルを下回り、JNLI の正解数はともに114だった。",
+          "quote": "200件以上のデータセットは先頭200件を利用しています。",
+          "locator": "L64 · 評価／ベンチマークでの比較",
+          "conditions": "Ryzen 9 5950X、RAM 64GB、RTX4090、SSD 50GBという制約下で、事前学習と事後学習はそれぞれ24時間以内。比較は指定データと機械判定に限られ、RTX4090で実用的なモデルを作れないことは示さない。応答部分だけで損失を計算するなどの改善案は未検証。",
+          "usedIn": {
+            "zh": "对至少有200条数据的评测集，作者只取前200条，并用大模型担任裁判。",
+            "ja": "著者は200件以上のデータセットでは先頭200件を使い、LLM as a Judge で採点しました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "评估个人 GPU 从零训练语言模型的实际成本，并判断训练完成与模型可用之间还有多大差距。",
+            "ja": "手元のGPUで日本語モデルを作る計画を立てる際に、学習を完了できることと実用的な回答が得られることを区別するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-28-top-5",
+      "url": "https://zenn.dev/iceman/articles/e4385f9f1bd5a1",
+      "source": "Zenn",
+      "topic": "Swiftのデータ構造とメモリ最適化",
+      "capturedAt": "2026-12-28T13:59:36.189387+09:00",
+      "snapshotSha256": "8ccff90be2d255fd666e9f335caf278571e917eb731600f36d4d8911c7341795",
+      "accessNote": "著者は線形探索の辞書、文字列のインターン化、RigidArray、5要素の InlineArray を導入し、それぞれ28%、40%、11%、2.5%の処理時間短縮を報告した。",
+      "originalTitle": "データ構造とメモリ表現によるSwiftコードの最適化",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "防具ごとのスキルポイントの項目数は通常2～3個で、多くても4個だった。",
+          "quote": "スキルポイントは大抵2~3個程度で",
+          "locator": "L62 · 最適化事例の紹介／線形探索を行う辞書型の導入",
+          "conditions": "短縮率は枝刈りと並列化がすでに入ったアプリでの事例で、他の入力規模や実装に一般化できない。武器は固定入力で、探索対象は残り6部位と装飾品。短縮率を単純に合計して全体の改善率とはしない。",
+          "usedIn": {
+            "zh": "作者的装备搜索应用中，每件防具通常只有2～3项技能点，最多4项。",
+            "ja": "著者のアプリでは、防具ごとのスキルポイントは通常2～3個で、最大でも4個でした。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "防具のスキルポイントを保持する辞書を、配列を線形探索する FlatDictionary に変えたところ、処理時間が28%短縮された。",
+          "quote": "これにより28%処理時間が短縮できました。",
+          "locator": "L160 · 最適化事例の紹介／線形探索を行う辞書型の導入",
+          "conditions": "短縮率は枝刈りと並列化がすでに入ったアプリでの事例で、他の入力規模や実装に一般化できない。武器は固定入力で、探索対象は残り6部位と装飾品。短縮率を単純に合計して全体の改善率とはしない。",
+          "usedIn": {
+            "zh": "作者将保存防具技能点的标准字典换成按数组线性查找的 FlatDictionary，处理时间缩短了28%。",
+            "ja": "著者が防具の辞書を FlatDictionary に変えると、従来の辞書型に比べて処理時間が28%短縮されました。",
+            "interview": "検索する項目数を調べてから決めます。記事の防具では通常2～3個、最大でも4個だったので、配列を順番に調べる FlatDictionary に変えると処理時間が28%短縮されました。ただし、件数が多い場合の効果は確認されていません。実際のデータを使って、通常の辞書型と同じ条件で時間を比べるのがよいと思います。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "InternedString は確保した文字列を解放しないため、この実装は自由入力には不向きと著者は判断した。アプリでは探索前に初期化でき、自由入力もなかった。",
+          "quote": "自由入力される文字列には向きません",
+          "locator": "L265 · 最適化事例の紹介／文字列型のハッシュ計算・同値比較を高速化",
+          "conditions": "短縮率は枝刈りと並列化がすでに入ったアプリでの事例で、他の入力規模や実装に一般化できない。武器は固定入力で、探索対象は残り6部位と装飾品。短縮率を単純に合計して全体の改善率とはしない。",
+          "usedIn": {
+            "zh": "作者认为该版 InternedString 不适合自由输入，因为已分配的字符串不会释放。",
+            "ja": "InternedString は確保した文字列を解放しないため、著者は自由入力には不向きだと判断しました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "优化 Swift 中高频执行的搜索代码时，根据数据规模与生命周期选择更合适的内存表示，而不是只看算法复杂度。",
+            "ja": "Swiftの探索処理で、アルゴリズムを変更せずに、データの件数や利用方法に合った表現を選ぶためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
