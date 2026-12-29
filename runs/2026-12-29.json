@@ -4,10 +4,10 @@
   "issue": 140,
   "dayNumber": 17,
   "startedAt": "2026-12-29T09:30:06.103+09:00",
-  "updatedAt": "2026-12-29T13:18:30.080+09:00",
-  "finishedAt": null,
-  "elapsedSeconds": 13704.0,
-  "status": "running",
+  "updatedAt": "2026-12-29T13:19:03.421+09:00",
+  "finishedAt": "2026-12-29T13:19:03.417+09:00",
+  "elapsedSeconds": 13737.3,
+  "status": "blocked",
   "stage": "原文检索与生成",
   "completionVerified": false,
   "attempts": [
@@ -45,13 +45,14 @@
     {
       "name": "IT 日报",
       "start": "2026-12-29T13:18:17.577+09:00",
-      "end": null,
-      "seconds": null,
-      "state": "执行中"
+      "end": "2026-12-29T13:19:03.387+09:00",
+      "seconds": 45.8,
+      "state": "失败",
+      "reason": "独立终审未通过"
     }
   ],
-  "problem": null,
-  "advice": null,
+  "problem": "独立终审未通过",
+  "advice": "检查终审回执及最后一版候选稿",
   "usage": {
     "N1": {
       "input": 8763,
@@ -61,20 +62,20 @@
       "heldUSD": "0.0000000"
     },
     "IT": {
-      "input": 497429,
-      "output": 26808,
-      "total": 524237,
-      "costUSD": "2.1363508",
-      "heldUSD": "0.6241300"
+      "input": 547746,
+      "output": 27300,
+      "total": 575046,
+      "costUSD": "2.3035336",
+      "heldUSD": "0.0000000"
     }
   },
   "retryCount": 0,
   "manualRecoveryStarts": 3,
   "budget": {
     "capUSD": "3.3500000",
-    "costUSD": "2.7139368",
-    "heldUSD": "0.6241300",
-    "remainingUSD": "0.0119332",
+    "costUSD": "2.8811196",
+    "heldUSD": "0.0000000",
+    "remainingUSD": "0.4688804",
     "nominalCapUSD": "3.2258064",
     "temporaryCapUSD": "3.3500000"
   },
@@ -99,5 +100,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-29T13:18:55.254+09:00"
+  "observedAt": "2026-12-29T13:19:03.421+09:00"
 }
