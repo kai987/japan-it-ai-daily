@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-29T04:31:20.630318+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-29-top-1",
+      "url": "https://dev.classmethod.jp/articles/agentcore-harness-data-pipeline-failure-triage/",
+      "source": "DevelopersIO",
+      "topic": "データ取り込み障害の一次調査",
+      "capturedAt": "2026-12-29T12:49:51.147010+09:00",
+      "snapshotSha256": "5549e83d017cac25f2334edfa3f2bca9cd0ecb4ed20328830eec5452784b32a5",
+      "accessNote": "著者は取り込み失敗9種類を各1回検証した。CSVが届かない場合と失敗直後に届く場合で判定が分かれ、数値列に混入した指示にもエージェントは従わなかった。別途、9回のトレースを採点し、ツール選択精度は51回のツール実行を母数として0.98だった。",
+      "originalTitle": "AgentCore harnessでデータ取り込みの失敗調査を自動化してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "CSVが見つからなかったというエラーだけでは、到着が遅れているのか、連携元への確認が必要なのかを区別できないことがある。",
+          "quote": "エラーメッセージだけではできない場合があります",
+          "locator": "L14 · 前提 / 想定するデータ取り込みの失敗",
+          "conditions": "9種類各1回の検証であり、一般的な正答率を示すものではない。各ケースの前に事例ファイルを空にし、評価後に元の記録を復元した。中断ケースは次回回復の判定を採点対象から外した。SNSのメール通知には購読承認が必要。本番とは評価環境を分けることが推奨され、売上CSV本文・Icebergデータ・クエリ結果の読み取り権限はないが、型変換に失敗した値が実行履歴に残る例外がある。",
+          "usedIn": {
+            "zh": "仅凭找不到 CSV 的错误信息，有时无法区分文件只是迟到，还是需要联系上游系统。",
+            "ja": "CSVが見つからないというエラーだけでは、到着の遅れと連携元への確認が必要な状況を区別できない場合があります。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "CSVなしで取り込みを失敗させた直後にCSVを置くと、エージェントはS3の一覧から失敗の約2秒後の到着を確認し、warningと判定した。",
+          "quote": "失敗の約2秒後に届いていた",
+          "locator": "L314 · デプロイ後確認 / 遅れて届いたときの調査",
+          "conditions": "9種類各1回の検証であり、一般的な正答率を示すものではない。各ケースの前に事例ファイルを空にし、評価後に元の記録を復元した。中断ケースは次回回復の判定を採点対象から外した。SNSのメール通知には購読承認が必要。本番とは評価環境を分けることが推奨され、売上CSV本文・Icebergデータ・クエリ結果の読み取り権限はないが、型変換に失敗した値が実行履歴に残る例外がある。",
+          "usedIn": {
+            "zh": "作者在没有 CSV 的情况下触发导入失败，随后立即上传文件，智能体从 S3 列表确认文件约在失败后2秒到达，判定为 warning。",
+            "ja": "著者がCSVなしで取り込みを失敗させた直後にCSVを置くと、エージェントはS3の一覧から失敗の約2秒後の到着を確認し、warningと判定しました。",
+            "interview": "まず、Step Functionsの実行履歴とS3のファイル一覧を照らし合わせます。記事の検証では、失敗の約2秒後にCSVが届いたケースはwarningで、調査時点でも届いていないケースはerrorでした。売上の中身を読む権限は与えていません。ただし、9種類の失敗を各1回試した結果なので、別の条件でも正しく判定できるかは追加の評価が必要です。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "検証環境で9種類の失敗を各1回起こしたところ、9件すべてが評価スクリプトの正解条件を満たした。",
+          "quote": "9種類すべてに正解しました",
+          "locator": "L358 · デプロイ後確認 / 判定の評価",
+          "conditions": "9種類各1回の検証であり、一般的な正答率を示すものではない。各ケースの前に事例ファイルを空にし、評価後に元の記録を復元した。中断ケースは次回回復の判定を採点対象から外した。SNSのメール通知には購読承認が必要。本番とは評価環境を分けることが推奨され、売上CSV本文・Icebergデータ・クエリ結果の読み取り権限はないが、型変換に失敗した値が実行履歴に残る例外がある。",
+          "usedIn": {
+            "zh": "作者在验证环境中分别触发9种故障，每种1次，9次都满足了评估脚本的正确条件。",
+            "ja": "著者が検証環境で9種類の失敗を各1回起こすと、9件すべてが評価スクリプトの正解条件を満たしました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "同一种数据导入错误可能需要完全不同的处理方式，掌握判断依据可以减少不必要的人工排查，也能避免遗漏真正需要处理的故障。",
+            "ja": "同じエラーでも、次の定期実行を待つべきか、すぐに担当者が対応すべきかを判断する方法が学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-29-top-2",
+      "url": "https://dev.classmethod.jp/articles/agentcore-gateway-header-size/",
+      "source": "DevelopersIO",
+      "topic": "AgentCore Gatewayの413エラー",
+      "capturedAt": "2026-12-29T12:49:55.578210+09:00",
+      "snapshotSha256": "9093496cf5531bb06775b10146f16970dfa859b39427bd51a1e809f84f6b4ac5",
+      "accessNote": "著者はSigV4で署名した直接送信とGateway経由の両方でヘッダー値の長さを変えた。200件のグループを含む10,814バイトの模擬JWTでは、Gatewayのクライアント向けHTTP応答は200でもisErrorはtrueで、対象Lambdaに実行ログはなかった。同じ模擬JWTを圧縮すると呼び出せ、復元した文字列の一致を確認し、未圧縮に戻すと再び413になった。",
+      "originalTitle": "【小ネタ】AgentCore GatewayからLambda関数URLを呼び出したときに発生した413エラーの原因はヘッダーサイズだった | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "利用者のJWTをAgentCore GatewayからLambda関数URL上のMCPサーバーに転送しており、所属グループが多い利用者で呼び出しが失敗した。",
+          "quote": "所属グループが多い人ほどJWTは長くなり",
+          "locator": "L12 · はじめに",
+          "conditions": "境界値はus-east-1、Python 3.13の構成での観測で、直接送信は10,647バイトまで成功し、10,648バイトで失敗した。関数URLの413本文が示した12,288バイトは判定対象のヘッダーサイズであり、追加する値単体の上限ではない。Gatewayの転送ヘッダー値は文書上4KBまでで、圧縮後の6,307バイトが通ったことはサポートの保証にならない。",
+          "usedIn": {
+            "zh": "作者通过 AgentCore Gateway 将用户 JWT 转发给运行在 Lambda 函数 URL 上的 MCP 服务器，所属群组较多的用户出现了调用失败。",
+            "ja": "著者がAgentCore GatewayからLambda関数URL上のMCPサーバーへ利用者のJWTを転送すると、所属グループが多い利用者で呼び出しが失敗しました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "Gateway経由ではヘッダー値が10,327バイトまで成功し、10,328バイトで413となった。後者では初期化前のserver/discoverだけがLambdaに届いた。",
+          "quote": "10,328バイトで413になりました",
+          "locator": "L118 · Gateway経由で送ってみる",
+          "conditions": "境界値はus-east-1、Python 3.13の構成での観測で、直接送信は10,647バイトまで成功し、10,648バイトで失敗した。関数URLの413本文が示した12,288バイトは判定対象のヘッダーサイズであり、追加する値単体の上限ではない。Gatewayの転送ヘッダー値は文書上4KBまでで、圧縮後の6,307バイトが通ったことはサポートの保証にならない。",
+          "usedIn": {
+            "zh": "作者经 Gateway 测试时，请求头值为10,327字节仍能通过，增加到10,328字节便收到413。",
+            "ja": "著者のGateway経由の検証では、ヘッダー値が10,327バイトまで通り、10,328バイトで413が返りました。",
+            "interview": "HTTPのステータスだけでなく、ツールの実行結果にあるisErrorとエラー本文を確認します。記事では、Gateway経由でヘッダー値が10,327バイトなら成功し、10,328バイトでは413になりました。ただし、これは検証環境での境界です。転送する値の公式上限は4KBなので、本番ではJWTに含めるグループを絞れるか検討します。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "実験では4KBを超える値も届いたが、公式文書に記載された転送ヘッダー値の上限は4KBである。",
+          "quote": "ドキュメントの上限を超えた使い方です",
+          "locator": "L124 · Gateway経由で送ってみる",
+          "conditions": "境界値はus-east-1、Python 3.13の構成での観測で、直接送信は10,647バイトまで成功し、10,648バイトで失敗した。関数URLの413本文が示した12,288バイトは判定対象のヘッダーサイズであり、追加する値単体の上限ではない。Gatewayの転送ヘッダー値は文書上4KBまでで、圧縮後の6,307バイトが通ったことはサポートの保証にならない。",
+          "usedIn": {
+            "zh": "实验中超过4KB的请求头值也曾成功送达，但 Gateway 官方文档规定的转发请求头值上限为4KB，即4,096字节。",
+            "ja": "実験では4KBを超える値も届きましたが、公式文書にある転送ヘッダー値の上限は4KBです。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "当部分用户的工具调用失败，而 Lambda 又没有留下执行日志时，了解请求头的容量限制能帮助工程师确定排查方向。",
+            "ja": "Lambdaにログが残らないときでも、呼び出し経路とヘッダーの実測値から原因を絞り込めます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-29-top-3",
+      "url": "https://dev.classmethod.jp/articles/snowflake-app-runtime-role-viewer/",
+      "source": "DevelopersIO",
+      "topic": "Snowflakeのロール・権限ビューア",
+      "capturedAt": "2026-12-29T12:49:49.581469+09:00",
+      "snapshotSha256": "756d41864d0703184e941840df96bdaf0729bd6ab65b36b1af43aa42ab77fea9",
+      "accessNote": "著者はサンプルデータでツリー、継承権限、ユーザー、オブジェクト、所有物、変更検討の画面を示した。収集を実行した検証環境では、ロールへの権限等が45,236件、ユーザーへの付与が89件、将来の権限が134件だった。",
+      "originalTitle": "【Snowflake】App RuntimeでSnowflakeのロール階層と権限を見るWebアプリを作ってみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "Snowsightの階層画面だけでは個々のロールの権限を把握しきれず、著者はSHOW GRANTSを繰り返し実行していた。",
+          "quote": "ロールごとの権限は結局",
+          "locator": "L8 · はじめに",
+          "conditions": "収集時間は1ロールで構築した検証環境の値。掲載の3ロール分離版とACCOUNT_USAGE方式は未検証で、後者は記事によれば反映に最大2時間かかり、対象ビューだけでは将来の権限を取得できない。アプリは原則として完了済みの最新スナップショットを表示し、画面上の組み替えは実際の権限を変更しない。",
+          "usedIn": {
+            "zh": "仅靠 Snowsight 的层级画面，作者难以掌握各个角色的权限，不得不反复执行 SHOW GRANTS。",
+            "ja": "著者はSnowsightの階層画面だけでは個々のロールの権限を把握しきれず、SHOW GRANTSを繰り返し実行していました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "RV_COLLECTでSHOWの結果を保存する方式では、ロール44件、ユーザー48件の検証環境で、収集1回に約1〜1.5分かかった。",
+          "quote": "1回の収集に1〜1.5分ほどかかりました",
+          "locator": "L2048 · RV_COLLECTを実行して収集結果を確認する",
+          "conditions": "収集時間は1ロールで構築した検証環境の値。掲載の3ロール分離版とACCOUNT_USAGE方式は未検証で、後者は記事によれば反映に最大2時間かかり、対象ビューだけでは将来の権限を取得できない。アプリは原則として完了済みの最新スナップショットを表示し、画面上の組み替えは実際の権限を変更しない。",
+          "usedIn": {
+            "zh": "作者用 RV_COLLECT 保存 SHOW 命令的结果，在有44个角色、48名用户的验证环境中，每次收集约需1至1.5分钟。",
+            "ja": "著者がRV_COLLECTでSHOWの結果を保存したところ、ロール44件、ユーザー48件の環境で、収集1回に約1〜1.5分かかりました。",
+            "interview": "アプリに直接付けるより、収集用のロールにMANAGE GRANTSを持たせる案がよいと思います。RV_COLLECTで結果を保存すれば、アプリは完了済みのスナップショットを読めます。ただし、記事の検証は1つのロールで行われ、3ロール分離版のSQLはそのまま実行されていません。初回デプロイ時のロールも後から変更できないので、事前に確認します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "掲載した3ロール分離版のSQLはそのまま実行しておらず、著者の検証環境では1つのロールで構築した。",
+          "quote": "そのままの形では実行していません",
+          "locator": "L102 · ロール権限ビューアに必要なSnowflakeリソースはどう作るのか",
+          "conditions": "収集時間は1ロールで構築した検証環境の値。掲載の3ロール分離版とACCOUNT_USAGE方式は未検証で、後者は記事によれば反映に最大2時間かかり、対象ビューだけでは将来の権限を取得できない。アプリは原則として完了済みの最新スナップショットを表示し、画面上の組み替えは実際の権限を変更しない。",
+          "usedIn": {
+            "zh": "文章列出的三角色分离版 SQL 并未按原样执行，作者实际在验证环境中使用一个角色完成了构建。",
+            "ja": "記事に掲載された3ロール分離版のSQLはそのまま実行されておらず、著者は検証環境を1つのロールで構築しました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "权限问题往往涉及多层角色继承。将关系和实际权限放在同一界面，可以更快查明某个用户为什么能够访问某张表。",
+            "ja": "権限の継承経路を調べる作業を減らしながら、情報収集に必要な強い権限をアプリから分離する設計が学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-29-top-4",
+      "url": "https://zenn.dev/catatsuy/articles/ae2dcf867e7404",
+      "source": "Zenn",
+      "topic": "LLMによるRSS記事推薦",
+      "capturedAt": "2026-12-29T12:49:51.723752+09:00",
+      "snapshotSha256": "653e1cebaf9eabe821e3db7a470c6ed1180defa29aa8b1e4df72200688d69f43",
+      "accessNote": "著者は通知された記事だけでなく元のRSSも見返し、スコア0.03の障害記事を偽陰性、1.95のAWSサービス紹介を偽陽性として評価基準を見直した。また、紹介文の日本語を比較し、gpt-6.1-solからgpt-6.1-terraに変更した。",
+      "originalTitle": "LLMを使って自分専用の推薦システムを作る",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "海外の技術記事を読んでから自分には不要だったと気づくことがあり、著者は読む前に記事を選別したいと考えた。",
+          "quote": "特に自分が読む必要のない記事だった",
+          "locator": "L15 · 冒頭 / rss-curatorを作った背景",
+          "conditions": "1.4は著者個人の採用閾値であり、他の読者にも適切とは限らない。元のRSSチャンネルを時々見て取りこぼしを確認しているが、適合率・再現率の実測値や全件の正解ラベルは示されていない。",
+          "usedIn": {
+            "zh": "作者有时读完海外技术文章才发现自己并不需要这些信息，因此希望在阅读前完成筛选。",
+            "ja": "著者は海外の技術記事を読み終えてから自分には不要だったと気づくことがあり、読む前に記事を選別したいと考えました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "Decisions APIで得る3段階の推定確率から0〜2の期待値を求め、記事執筆時点では1.4以上を採用している。",
+          "quote": "1.4以上の記事を採用しています",
+          "locator": "L82 · LLM-as-a-Judgeで記事の価値を判定する",
+          "conditions": "1.4は著者個人の採用閾値であり、他の読者にも適切とは限らない。元のRSSチャンネルを時々見て取りこぼしを確認しているが、適合率・再現率の実測値や全件の正解ラベルは示されていない。",
+          "usedIn": {
+            "zh": "作者利用 Decisions API 返回的三个评价等级的估计概率，计算0至2分的期望值，写作时采用1.4分及以上的文章。",
+            "ja": "著者はDecisions APIで3段階の推定確率から0〜2の期待値を求め、記事執筆時点では1.4以上の記事を採用しています。",
+            "interview": "先に、元のRSSと通知結果を比べて、どんな記事が漏れたかを確認します。記事では、読みたい障害記事が0.03で、不要なサービス紹介が1.95でした。これでは閾値を変えるだけで両方を直せません。評価基準そのものを修正する必要があります。ただし、著者はRecallよりPrecisionを重視しているので、すべての取りこぼしをなくす方針ではありません。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "著者は一部の記事を取りこぼしても通知の質を保つ方針で、再現率より適合率を優先している。",
+          "quote": "RecallよりもPrecisionを重視しています",
+          "locator": "L118 · LLMでも評価が難しい記事",
+          "conditions": "1.4は著者個人の採用閾値であり、他の読者にも適切とは限らない。元のRSSチャンネルを時々見て取りこぼしを確認しているが、適合率・再現率の実測値や全件の正解ラベルは示されていない。",
+          "usedIn": {
+            "zh": "作者宁愿漏掉部分值得阅读的文章，也希望保持通知质量，因此优先考虑精确率而非召回率。",
+            "ja": "著者は多少の取りこぼしを許容し、RecallよりもPrecisionを重視しています。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "技术文章的主题与个人兴趣相近，并不代表内容值得立即阅读。明确评价标准可以减少阅读负担，同时发现过去不熟悉的技术。",
+            "ja": "自分に必要な技術記事を選ぶ基準を、通知の成功例と失敗例の両方から改善できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-29-top-5",
+      "url": "https://dev.classmethod.jp/articles/202612-update-iam-identity-center-multiple-idps/",
+      "source": "DevelopersIO",
+      "topic": "IAM Identity Centerの複数IdP連携",
+      "capturedAt": "2026-12-29T12:49:52.406362+09:00",
+      "snapshotSha256": "0be07a386b6f40ab2cb189c5ca2901f723adb2eededcd5f13e14253f191a8bde",
+      "accessNote": "著者はOktaのSCIMによるユーザーとグループの作成、両IdPへのサインイン時の振り分け、IdCで作成した未紐づけユーザーがDo not restrictのEntra IDに転送される挙動を確認した。別環境では、既存のEntra IDにSCIMを設定していないとIdP追加に進めないことも確認した。",
+      "originalTitle": "[アップデート] AWS IAM Identity Center が複数の外部 ID プロバイダーをサポートしたので、Entra ID に加えて Okta を連携してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "更新前は、IAM Identity Centerの1インスタンスに接続できる外部IdPは1つだった。",
+          "quote": "接続できる外部 IdP が 1 つでした",
+          "locator": "L17 · 何が嬉しいのか",
+          "conditions": "観測は東京リージョンの組織インスタンスでEntra IDとOktaを使った検証。外部IdPは標準で最大3つで、既存IdPのSCIM自動プロビジョニングと追加先のSAML 2.0・SCIM対応が必要。既定で有効な17の商用リージョンが対象で、オプトインリージョンへレプリケートしたインスタンスは対象外。OktaのテストユーザーにはAWSアカウントが割り当てられておらず、一覧は0件だった。AWSアカウントへのアクセスとCLIでのサインインの検証結果は報告されていない。IdPの削除は今回は未検証。",
+          "usedIn": {
+            "zh": "更新前，一个 AWS IAM Identity Center 实例只能连接一个外部身份提供商。",
+            "ja": "更新前のAWS IAM Identity Centerでは、1つのインスタンスに接続できる外部IdPは1つでした。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Entra IDをSAML 2.0とSCIMで接続済みの環境にOktaを追加したところ、IdP一覧は2件になり、その時点ではOktaは手動プロビジョニングと表示された。",
+          "quote": "ID プロバイダーの一覧は 2 件になりました",
+          "locator": "L77 · やってみた / 2. Okta にサインオンの設定を入れる",
+          "conditions": "観測は東京リージョンの組織インスタンスでEntra IDとOktaを使った検証。外部IdPは標準で最大3つで、既存IdPのSCIM自動プロビジョニングと追加先のSAML 2.0・SCIM対応が必要。既定で有効な17の商用リージョンが対象で、オプトインリージョンへレプリケートしたインスタンスは対象外。OktaのテストユーザーにはAWSアカウントが割り当てられておらず、一覧は0件だった。AWSアカウントへのアクセスとCLIでのサインインの検証結果は報告されていない。IdPの削除は今回は未検証。",
+          "usedIn": {
+            "zh": "作者在已通过 SAML 2.0 和 SCIM 接入 Entra ID 的环境中添加 Okta 后，提供商列表变为2项，此时 Okta 仍显示为手动配置。",
+            "ja": "著者がEntra IDをSAML 2.0とSCIMで接続済みの環境にOktaを追加すると、IdP一覧は2件になり、その時点でOktaは手動プロビジョニングと表示されました。",
+            "interview": "既存のEntra IDでSCIMの自動プロビジョニングが有効か確認します。記事では、Oktaを追加した直後は手動と表示され、その後に専用の接続情報を設定しています。同じアクセスポータルから各IdPに移動できました。ただし、すべての認証スコープをRestrictにすると、IdPに紐づいていない管理者はサインインできないので注意が必要です。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "同じアクセスポータルURLで両IdPのテストユーザーを1人ずつ試し、ユーザー名に応じて各サインイン画面に振り分けられることを確認した。",
+          "quote": "ユーザー名に応じて Okta と Entra ID",
+          "locator": "L122 · やってみた / 5. サインインを確認する",
+          "conditions": "観測は東京リージョンの組織インスタンスでEntra IDとOktaを使った検証。外部IdPは標準で最大3つで、既存IdPのSCIM自動プロビジョニングと追加先のSAML 2.0・SCIM対応が必要。既定で有効な17の商用リージョンが対象で、オプトインリージョンへレプリケートしたインスタンスは対象外。OktaのテストユーザーにはAWSアカウントが割り当てられておらず、一覧は0件だった。AWSアカウントへのアクセスとCLIでのサインインの検証結果は報告されていない。IdPの削除は今回は未検証。",
+          "usedIn": {
+            "zh": "作者分别用两个身份提供商的各1名测试用户访问同一门户网址，确认系统会根据用户名转到 Okta 或 Entra ID 的登录画面。",
+            "ja": "著者が同じアクセスポータルURLで両IdPのユーザーを1人ずつ試すと、ユーザー名に応じてOktaとEntra IDの各サインイン画面に移動し、同じポータルにサインインできました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "企业合并、子公司接入或外部合作时，多个身份提供商可能需要共用 AWS 访问入口，管理员必须提前了解认证分流和账号归属。",
+            "ja": "複数の組織の認証基盤を接続するときに、既存ユーザーのサインインへの影響を事前に確認できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
