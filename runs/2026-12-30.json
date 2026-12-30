@@ -4,9 +4,9 @@
   "issue": 141,
   "dayNumber": 18,
   "startedAt": "2026-12-30T09:30:06.431+09:00",
-  "updatedAt": "2026-12-30T12:11:09.149+09:00",
+  "updatedAt": "2026-12-30T12:23:14.854+09:00",
   "finishedAt": null,
-  "elapsedSeconds": 9662.7,
+  "elapsedSeconds": 10388.4,
   "status": "running",
   "stage": "N1 录音",
   "completionVerified": false,
@@ -58,9 +58,10 @@
     {
       "name": "N1 录音",
       "start": "2026-12-30T12:11:09.145+09:00",
-      "end": null,
-      "seconds": null,
-      "state": "执行中"
+      "end": "2026-12-30T12:23:14.846+09:00",
+      "seconds": 725.7,
+      "state": "失败",
+      "reason": "步骤未完成"
     }
   ],
   "problem": null,
@@ -94,6 +95,11 @@
       "generated": 17,
       "seconds": 72.18,
       "engines": 1
+    },
+    "N1": {
+      "generated": 61,
+      "seconds": 105.32,
+      "engines": 1
     }
   },
   "daily": {
@@ -116,5 +122,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-30T12:21:27.787+09:00"
+  "observedAt": "2026-12-30T12:23:14.858+09:00"
 }
