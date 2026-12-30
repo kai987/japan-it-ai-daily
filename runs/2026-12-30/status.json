@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "targetDate": "2026-12-30",
-  "stage": "request_ready",
+  "stage": "publisher_queued",
   "sourceCommit": "093e9a36f71bad0759ec5c7f2282796078c14350",
   "sourceWindow": {
     "from": "2026-12-29T09:30:00+09:00",
     "to": "2026-12-30T09:30:00+09:00"
   },
   "createdAt": "2026-12-30T00:36:57.384Z",
-  "updatedAt": "2026-12-30T02:50:58.446Z",
+  "updatedAt": "2026-12-30T02:51:09.842Z",
   "completedArtifacts": [
     {
       "path": "runs/2026-12-30/checks.json",
@@ -56,8 +56,10 @@
     }
   ],
   "lastError": null,
-  "nextAction": "Save and submit exact source-bound publication request",
+  "nextAction": "Wait exact publisher and main Pages, then verify public snapshot and report bytes",
   "draftCommit": "e6c65c3a726ab48394c5dea81ad6fcc58cf14a9d",
   "preflightRunId": 52665716387,
-  "preflightWorkflowPath": ".github/workflows/deploy.yml"
+  "preflightWorkflowPath": ".github/workflows/deploy.yml",
+  "requestCommit": "e8e1798ac6d8ced71dbba77909e5fe7ee0b4df20",
+  "requestBlob": "b956330320e32e65d536d63e4d40693da504e06d"
 }
