@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T02:58:31.476Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "ローカルのkindでACKを試したいのですが、AWSのアクセスキーを保存しない方法はありますか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "58f410f51d03abd1570a87f3919007c69debae4ca72d81d42efc9fa32e339825",
+      "audioSha256": "6c6ce855194e441a9ad5f88a892bb97cb29cee99e508826710630cdf4b924c00",
+      "durationSeconds": 7.21
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "OIDC連携を使う方法があります。記事では、公開鍵をCloudFront経由で配信し、Podには有効期限1時間のServiceAccountトークンを渡しています。AWS SDKはこれを使って一時認証情報を取得します。ただし、kindクラスターを作り直すと署名鍵が変わるので、JWKSをもう一度アップロードする必要があります。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "a1b555c6e86bdd38b64165a61179e2b2563a2ff9e09fa0e327ebf93aa7c4a1df",
+      "audioSha256": "6029bcbd3dc32c2dd75cb0c662f59bee3c117c82b25c7ce87c476b0fb65c2c5f",
+      "durationSeconds": 25.417,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "社内FAQの回答は規程どおりなのに、オンライン評価が低いときは、何から調べますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "0783b80482d3467bf2ef3d80ccff1c2ef3932f35bce8e3275a4444392c716650",
+      "audioSha256": "dcc11785ede3d3e113cdcc2dd5d331a420a3d55c6537be543d83f428264abd9e",
+      "durationSeconds": 6.949
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "まず、採点する側が社内規程を確認できるか調べます。記事では、規程をシステムプロンプトに書いた構成で、Correctnessが0.5か0.0でした。S3のSKILL.mdをツールで読ませると、同じ3問がすべて1.0になりました。ただし、規程自体に誤りがあれば、誤った回答にも高い点数が付く可能性があります。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "ad2d2c60706854396d62222d2190dcc5b6b5734b8cdc12221e516cae593d68c9",
+      "audioSha256": "582d8bb62d3c7d733321ef96a7a7696d49bd6b97b4e9d53c632ee421d2ee86c8",
+      "durationSeconds": 24.372,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "今回の比較で46点を取ったMuseなら、Qwen4より優れていると判断していいですか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "74b5c99f02e44ea8a100c68391fe01a0119bd9baa33a10c85acf53358f28d4c1",
+      "audioSha256": "b9ae0cc74f60b769843cf5dc41b262ef2f0df7ae356e039ddc2abe7a826443b7",
+      "durationSeconds": 6.661
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "この結果だけで優劣を決めるのは難しいです。検索を使わない50点満点の比較で、Muse Glimmer 1.5は46点、Qwen4は平均42.7点でした。ただし、Museは1回だけで、Qwen4は3回の得点が40点から45点まで変動しています。業務で選ぶなら、試行回数をそろえ、必要な分野ごとに結果を比べたいです。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "b54b161b0e9283b3f74c8508e0ffe5cbd6f5718cf96b5b2b3b9c4ea14349239c",
+      "audioSha256": "eb4e11f51313b423e4029f4c04a841aed59980472e14119863a3f7ea84486fdc",
+      "durationSeconds": 25.992,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "共有したSSMのランブックを各アカウントで直接実行すれば、専用のIAMロールは不要ですか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "b83961a3dd17a2e09b9eb9e9aefc63c4a96399a1f51684b3537625ca17a97ad9",
+      "audioSha256": "61ed266fc8a5932fe3e92173cbf48c6264d9d9607b8fb86c69497d057a074408",
+      "durationSeconds": 7.549
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "直接実行でも、処理の内容によります。たとえば、aws:executeAwsApiを使う手動の作業なら、運用者自身の権限で動かせる場合があります。ただし、自作のランブックでaws:executeScriptからAWS APIを呼ぶ場合や、12時間を超える処理、State Managerの関連付けには、サービスロールが必要です。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "078ef07872bc589e40d07ec58014366dca088dd1070eb6a9230a2e41a377321d",
+      "audioSha256": "c8a439d29567b2eb66bb4b2b1ac842bdcaffe7d08563db9af339da3d13abb3ca",
+      "durationSeconds": 25.914,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "Macのメモリを節約したいのですが、MCPサーバーをColimaからApple containerに移すべきですか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "c5d635c8fedb1c5f267d24dbf3c228a12254953b772ac208754c810fcabf225d",
+      "audioSha256": "19264862b3913cd3b9b2b7450e5a191e0bcfc0f92c6786a00d06e8b3dd7773b0",
+      "durationSeconds": 7.68
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "同時に動かす数で判断するのがよさそうです。記事の環境では、3個ならApple containerが995 MiBで、Colimaの1,356 MiBより少なくなりました。一方で、5個ではApple containerが1,702 MiB、Colimaが1,410 MiBと逆転しています。4個の場合の結果は記事にないので、普段の起動数で確かめたいです。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "066861e9e97b19f2bbd940eddd93694becb40609f4c1d4289f7c1e1908ba7311",
+      "audioSha256": "654d3bc8efba22e09c38904e447cbab41c1de334c4d3b5d84c173170e6e23c11",
+      "durationSeconds": 26.645,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "ACKが想定した権限だけで動いているか、バケット名を変えてどう確認できますか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "6f66b73c93d8967885cc54ff3b963aff8a9f6b4c2f0c749700280488f57dd778",
+      "audioSha256": "d1c9cc6dc37d13d68b492e85aab5e2380c4a8eeb7555ec95d22e1a4e1693f152",
+      "durationSeconds": 6.217
+    },
+    {
+      "index": 2,
+      "text": "オンライン評価で18件の採点結果が出たのはなぜですか。また、設定した割合と待ち時間はどうなっていましたか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "a72c186bbf432dc62342c99b5f2f68e5bea5f15c18c65a78bfd2788c9f445279",
+      "audioSha256": "2c0cf5c9dbfd35207fe039440feb6a753514e0e4efb59b93b9e0e39392acb8c1",
+      "durationSeconds": 8.96
+    },
+    {
+      "index": 3,
+      "text": "Apple containerでVMのメモリ上限を下げれば、ホストの使用量も同じ割合で減るといえますか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "869acced9817eaebe2f391f2f89b7075a4d975d60ebe5ca2ba095b3ed7e3d024",
+      "audioSha256": "8f4f668e54ab258c3078879886a7ca5bb22ae90ecd0fde7975c409ffc8e8e59d",
+      "durationSeconds": 7.236
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-30T02:58:33.737Z"
+}
