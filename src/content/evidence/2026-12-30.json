@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-30T02:43:28.764451+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-30-top-1",
+      "url": "https://dev.classmethod.jp/articles/ack-local-kind-oidc/",
+      "source": "DevelopersIO",
+      "topic": "kind上のACKでS3を管理",
+      "capturedAt": "2026-12-30T09:37:06.210253+09:00",
+      "snapshotSha256": "f1a068f3e71113ec1ffdd2435271aee8aabdff06550f0b078a8293035e531319",
+      "accessNote": "JWTのペイロードでiss、sub、audを確認し、許可対象のS3バケットの作成、タグ、バージョニング更新、削除を確認した。許可対象外の名前では作成が拒否され、許可対象バケットの削除後はHeadBucketが404を返した。",
+      "originalTitle": "ローカルのkindでAWS Controllers for Kubernetes (ACK)を動かしてみる | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "筆者は長期のAWS認証情報をローカルのkindクラスターに置かずにACKを試そうとした。",
+          "quote": "長期の認証情報をローカルのクラスターに置くのは避けたい",
+          "locator": "L15 · はじめに",
+          "conditions": "ローカルのkindでの観測はACK S3コントローラーv1.17.0とap-northeast-1での検証であり、EKS Pod IdentityやIAM Roles Anywhereの比較試験ではない。クラスターを再作成すると署名鍵が変わるため、同じissuerでもJWKSの再公開が必要になる。",
+          "usedIn": {
+            "zh": "作者希望在本地 kind 集群中试用 ACK，同时避免保存长期 AWS 凭证。",
+            "ja": "筆者は長期のAWS認証情報をローカルのkindクラスターに置かずに、ACKを試そうとしました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "STS向けのServiceAccountトークンを有効期限1時間でPodにマウントし、AWS SDKが一時認証情報の取得に使う構成にした。",
+          "quote": "トークンの有効期限は1時間",
+          "locator": "L410 · 構築手順 > 4. ACKをインストールする",
+          "conditions": "ローカルのkindでの観測はACK S3コントローラーv1.17.0とap-northeast-1での検証であり、EKS Pod IdentityやIAM Roles Anywhereの比較試験ではない。クラスターを再作成すると署名鍵が変わるため、同じissuerでもJWKSの再公開が必要になる。",
+          "usedIn": {
+            "zh": "作者将有效期为1小时、面向 STS 的 ServiceAccount 令牌挂载到 Pod，供 AWS SDK 获取临时凭证。",
+            "ja": "STS向けのServiceAccountトークンを有効期限1時間でPodにマウントし、AWS SDKが一時認証情報の取得に使う構成です。",
+            "interview": "OIDC連携を使う方法があります。記事では、公開鍵をCloudFront経由で配信し、Podには有効期限1時間のServiceAccountトークンを渡しています。AWS SDKはこれを使って一時認証情報を取得します。ただし、kindクラスターを作り直すと署名鍵が変わるので、JWKSをもう一度アップロードする必要があります。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "IAMポリシーで許可していない名前のバケットでは、ACKが使うロールによるs3:CreateBucketが拒否された。",
+          "quote": "が拒否されました。",
+          "locator": "L762 · 動作確認 > 4. 許可していない名前のバケットを作成する",
+          "conditions": "ローカルのkindでの観測はACK S3コントローラーv1.17.0とap-northeast-1での検証であり、EKS Pod IdentityやIAM Roles Anywhereの比較試験ではない。クラスターを再作成すると署名鍵が変わるため、同じissuerでもJWKSの再公開が必要になる。",
+          "usedIn": {
+            "zh": "对于 IAM 策略未允许的存储桶名称，ACK 所用角色执行的 s3:CreateBucket 请求遭到拒绝。",
+            "ja": "許可していない名前のバケットでは、ACKが使うロールによるs3:CreateBucketが拒否されました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "如果只想在本地验证 Kubernetes 管理 AWS 资源的能力，可以借此了解如何避免部署 EKS 集群和保存长期访问密钥。",
+            "ja": "EKSを用意せず、長期のアクセスキーもクラスターに保存しないで、AWSリソースの管理を練習できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-30-top-2",
+      "url": "https://dev.classmethod.jp/articles/agentcore-evaluations-online-evaluation/",
+      "source": "DevelopersIO",
+      "topic": "AIエージェントのオンライン評価",
+      "capturedAt": "2026-12-30T09:37:04.856957+09:00",
+      "snapshotSha256": "5c3b2e916f56279c5c14906e14762c9e491dbfe64f5ebfb0ba06d8b15fc707dc",
+      "accessNote": "人手で3問の回答を規程と照合したうえで、CloudWatch上の自動採点の点数と理由を確認した。同じ質問をスキル利用構成でも送り、ツール出力に規程本文が載ることと、評価理由がそれを参照することを確認した。",
+      "originalTitle": "AgentCore Evaluationsのオンライン評価で自作エージェントの回答を評価してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "最初の構成では、架空の社内規程をシステムプロンプトに直接記載した。",
+          "quote": "最初は社内規程もシステムプロンプトに書きます。",
+          "locator": "L59 · 検証の準備 > エージェントを作成する",
+          "conditions": "架空の規程に対する3問を別セッションで評価し、サンプリングは100%、アイドルタイムアウトは1分とした。両構成の実際の試行順はスキル版が先で、スキル版は各問1回のみ。高得点は参照した規程との一致を示すが、規程そのものの正しさまでは保証しない。",
+          "usedIn": {
+            "zh": "作者最初将虚构的公司规章直接写入智能体的系统提示词。",
+            "ja": "最初の構成では、筆者は架空の社内規程をシステムプロンプトに直接書きました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "1問ずつ別セッションで送った3問について、組み込み評価器6つによる計18件の採点が追加操作なしで行われた。",
+          "quote": "18件はすべて自動で採点されました。",
+          "locator": "L105 · 検証1: 会話のあとの自動採点 > 採点の結果",
+          "conditions": "架空の規程に対する3問を別セッションで評価し、サンプリングは100%、アイドルタイムアウトは1分とした。両構成の実際の試行順はスキル版が先で、スキル版は各問1回のみ。高得点は参照した規程との一致を示すが、規程そのものの正しさまでは保証しない。",
+          "usedIn": {
+            "zh": "作者将3道问题分别放入独立会话，6个内置评估器无需额外操作便完成了全部18次评分。",
+            "ja": "別々のセッションで送った3問について、組み込みの評価器6つによる計18件の採点が自動で行われました。",
+            "interview": "まず、採点する側が社内規程を確認できるか調べます。記事では、規程をシステムプロンプトに書いた構成で、Correctnessが0.5か0.0でした。S3のSKILL.mdをツールで読ませると、同じ3問がすべて1.0になりました。ただし、規程自体に誤りがあれば、誤った回答にも高い点数が付く可能性があります。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "規程をスキル経由で読み、その本文をツール出力に含めた構成では、3問ともCorrectnessとGoal success rateが1.0になった。",
+          "quote": "3問とも最高の 1.0 に上がりました。",
+          "locator": "L280 · 再検証: ツールで読ませた規程での採点 > 点数を比べる",
+          "conditions": "架空の規程に対する3問を別セッションで評価し、サンプリングは100%、アイドルタイムアウトは1分とした。両構成の実際の試行順はスキル版が先で、スキル版は各問1回のみ。高得点は参照した規程との一致を示すが、規程そのものの正しさまでは保証しない。",
+          "usedIn": {
+            "zh": "改用技能读取规章并将正文纳入工具输出后，3道问题的 Correctness 和 Goal success rate 均达到1.0。",
+            "ja": "規程をスキルで読み、本文をツールの出力に含めると、3問ともCorrectnessとGoal success rateが1.0になりました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "当智能体给出了正确答案却得到低分时，可以利用这次实验判断问题出在回答内容，还是评估模型缺少必要依据。",
+            "ja": "社内FAQの回答が正しいのに評価が低い場合、回答側と採点側のどちらを調べるべきか判断できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-30-top-3",
+      "url": "https://zenn.dev/mediiiiium/articles/open-weights-vs-claude-50-questions",
+      "source": "Zenn",
+      "topic": "オープンウェイトLLMの実測比較",
+      "capturedAt": "2026-12-30T09:37:05.688970+09:00",
+      "snapshotSha256": "db25438735c61fd492c8949354c22c1c13490e9715685c30cef05a9915c96483",
+      "accessNote": "5モデルに同じ50問を解かせ、Qwen4は3回、ほかは各1回試した。別途、Qwen4の問題作成では24回中19回が途中で切れ、天安門事件については4通りで計12回質問したが、何が起きたかを説明した回答は0回だった。",
+      "originalTitle": "オープンウェイトモデルはClaudeの代わりになるか：QwenとMuseを動かし、50問で比べた",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "筆者はプログラムで正誤を判定できる50問でモデルを比較した。",
+          "quote": "正解をプログラムで採点できる問題を50問用意しました。",
+          "locator": "L95 · フロンティアモデルなみに使えるか",
+          "conditions": "50問はClaudeが作成しており、Claudeに有利だった可能性がある。検索などのツールは全モデルで使わず、Claude以外には1問8,192トークンの上限があり、Qwen3.5-4Bだけは考えない設定だった。Museの32GB Macでの速度は実測していない。",
+          "usedIn": {
+            "zh": "作者使用50道可由程序判定正误的问题比较多个模型。",
+            "ja": "筆者はプログラムで正誤を判定できる50問を用意し、複数のモデルを比較しました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "検索などのツールを使わない50点満点の比較で、Qwen4の3回の得点は43点、40点、45点だった。",
+          "quote": "各回は43点、40点、45点でした。",
+          "locator": "L144 · フロンティアモデルなみに使えるか",
+          "conditions": "50問はClaudeが作成しており、Claudeに有利だった可能性がある。検索などのツールは全モデルで使わず、Claude以外には1問8,192トークンの上限があり、Qwen3.5-4Bだけは考えない設定だった。Museの32GB Macでの速度は実測していない。",
+          "usedIn": {
+            "zh": "在不使用搜索等工具、满分为50分的测试中，Qwen4 三次分别得到43分、40分和45分。",
+            "ja": "検索などのツールを使わない50点満点の比較で、Qwen4の得点は順に43点、40点、45点でした。",
+            "interview": "この結果だけで優劣を決めるのは難しいです。検索を使わない50点満点の比較で、Muse Glimmer 1.5は46点、Qwen4は平均42.7点でした。ただし、Museは1回だけで、Qwen4は3回の得点が40点から45点まで変動しています。業務で選ぶなら、試行回数をそろえ、必要な分野ごとに結果を比べたいです。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "Qwen4以外は各モデル1回のみの試行であり、筆者はMuseとQwen4の得点差を明確な優劣とはみなしていない。",
+          "quote": "MuseとQwen4の差は、はっきりしたものではありません。",
+          "locator": "L144 · フロンティアモデルなみに使えるか",
+          "conditions": "50問はClaudeが作成しており、Claudeに有利だった可能性がある。検索などのツールは全モデルで使わず、Claude以外には1問8,192トークンの上限があり、Qwen3.5-4Bだけは考えない設定だった。Museの32GB Macでの速度は実測していない。",
+          "usedIn": {
+            "zh": "除 Qwen4 外，各模型都只测试了一次，因此作者没有将 Muse 与 Qwen4 的分差视为明确的优劣证据。",
+            "ja": "Qwen4以外は各モデル1回しか試しておらず、筆者はMuseとQwen4の得点差から明確な優劣は判断できないとしています。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "准备将日常 AI 工作迁移到开放权重模型时，需要同时考虑任务质量、硬件容量、推理费用和实验公平性。",
+            "ja": "モデルを切り替える前に、得点だけでなく、日本語の品質や出力制限、試行回数も比較できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-30-top-4",
+      "url": "https://dev.classmethod.jp/articles/ssm-automation-multi-account-execution-comparison/",
+      "source": "DevelopersIO",
+      "topic": "SSM Automationの実行方式比較",
+      "capturedAt": "2026-12-30T09:37:05.706760+09:00",
+      "snapshotSha256": "3540b7188989145d9ef0d1eec9cddefc799f70c40ca1803dbf4fe989d8518a5b",
+      "accessNote": "中央から子オートメーションを起動する方式と、各アカウントで共有ランブックを直接実行する方式について、必要なIAMロール、iam:PassRole、信頼関係、サービスロールが必要な条件、結果の確認先を整理した。",
+      "originalTitle": "【SSM Automation】マルチアカウント実行と各アカウントでの直接実行、どちらを採用するべきか | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "両方式とも、運用アカウントにランブックを1つ作成してワークロードアカウントへ共有する前提である。",
+          "quote": "SSM ドキュメント本体は中央のアカウント",
+          "locator": "L16 · 前提：SSM ドキュメントは1つのアカウントで管理して共有できる",
+          "conditions": "ランブックを中央に配置して共有する前提での方式比較であり、実測ベンチマークではない。直接実行で専用ロールを省けるのは実行者権限で処理できる場合に限られ、State Managerの関連付けや12時間を超える処理などではサービスロールが必要になる。",
+          "usedIn": {
+            "zh": "两种执行方式都以在运维账户中创建一份运行手册并共享给业务账户为前提。",
+            "ja": "両方式とも、運用アカウントにランブックを1つ作り、各ワークロードアカウントに共有するのが前提です。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "方式Aでは対象側の実行ロールを使う子オートメーションが動き、1回の実行で複数のアカウント・リージョン・OUを対象にできる。",
+          "quote": "1回の実行で、複数のアカウント・リージョン・OU",
+          "locator": "L75 · 方式A：マルチアカウント実行 > メリット",
+          "conditions": "ランブックを中央に配置して共有する前提での方式比較であり、実測ベンチマークではない。直接実行で専用ロールを省けるのは実行者権限で処理できる場合に限られ、State Managerの関連付けや12時間を超える処理などではサービスロールが必要になる。",
+          "usedIn": {
+            "zh": "方式A通过目标账户执行角色启动子自动化任务，一次操作即可覆盖多个账户、区域或组织单元。",
+            "ja": "方式Aでは対象側の実行ロールで子オートメーションが動き、複数のアカウント、リージョン、OUを一度に対象にできます。",
+            "interview": "直接実行でも、処理の内容によります。たとえば、aws:executeAwsApiを使う手動の作業なら、運用者自身の権限で動かせる場合があります。ただし、自作のランブックでaws:executeScriptからAWS APIを呼ぶ場合や、12時間を超える処理、State Managerの関連付けには、サービスロールが必要です。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "AWS所有ではないランブックでaws:executeScriptからAWS APIを呼ぶにはサービスロールが必要であり、直接実行でも省略できない。",
+          "quote": "スクリプトは権限なしで実行され、ステップが失敗します",
+          "locator": "L113 · サービスロールが必要になるケース",
+          "conditions": "ランブックを中央に配置して共有する前提での方式比較であり、実測ベンチマークではない。直接実行で専用ロールを省けるのは実行者権限で処理できる場合に限られ、State Managerの関連付けや12時間を超える処理などではサービスロールが必要になる。",
+          "usedIn": {
+            "zh": "非 AWS 所有的运行手册通过 aws:executeScript 调用 AWS API 时必须使用服务角色，直接执行也不能省略。",
+            "ja": "AWS所有ではないランブックでaws:executeScriptからAWS APIを呼ぶ場合、方式Bでもサービスロールが必要です。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "管理多个 AWS 账户时，可以据此判断是否值得维护跨账户角色，以及现有运行手册能否直接使用操作人员的权限。",
+            "ja": "複数のAWSアカウントで同じ運用手順を使う際に、IAMロールの管理負担と自動化の必要性を整理できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-30-top-5",
+      "url": "https://dev.classmethod.jp/articles/apple-container-mcp-server-resource-usage/",
+      "source": "DevelopersIO",
+      "topic": "Apple containerでのMCP運用",
+      "capturedAt": "2026-12-30T09:37:07.390049+09:00",
+      "snapshotSha256": "9b874f0a98d6745c9fddd479ed460548ed8aa65143bc64f6695284455872db66",
+      "accessNote": "ホストのメモリ、60秒平均のCPU使用率、起動時間、ツール応答、終了後の残存コンテナ、ディスク使用量を計測した。起動済みtimeサーバーの応答は各20回の中央値で比較し、追加でメモリ上限とDNS指定を試した。",
+      "originalTitle": "MCPサーバーをApple containerで動かしてリソースを節約できるか試してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "筆者はMCPサーバーのためだけにColimaのLinux VMを常駐させることに疑問を持った。",
+          "quote": "LinuxのVMを常駐させておくのは",
+          "locator": "L11 · はじめに",
+          "conditions": "Apple M3・メモリ16 GBのMacで、Apple container 1.8.0とColima 0.9.1を片方ずつ動かし、指定したstdioサーバーを0、1、3、5個で測った。4個の測定結果は報告されておらず、サーバー構成も個数に応じて変わる。DNSの不具合はCloudflare WARPを使う筆者の環境での観測である。",
+          "usedIn": {
+            "zh": "作者质疑仅为运行 MCP 服务器而让 Colima 的 Linux 虚拟机长期驻留是否值得。",
+            "ja": "筆者はMCPサーバーのためだけにColimaのLinux VMを常駐させる必要があるのか疑問に思いました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "Apple containerはコンテナごとに軽量VMを1台起動する方式で、サーバーを動かさない待機時の実測は18 MiBだった。",
+          "quote": "コンテナを1つ作るごとに軽量なVMを1台起動します。",
+          "locator": "L47 · Apple containerとColimaの違い",
+          "conditions": "Apple M3・メモリ16 GBのMacで、Apple container 1.8.0とColima 0.9.1を片方ずつ動かし、指定したstdioサーバーを0、1、3、5個で測った。4個の測定結果は報告されておらず、サーバー構成も個数に応じて変わる。DNSの不具合はCloudflare WARPを使う筆者の環境での観測である。",
+          "usedIn": {
+            "zh": "Apple container 为每个容器启动一台轻量虚拟机，未运行服务器时实测仅占18 MiB。",
+            "ja": "Apple containerはコンテナごとに軽量なVMを1台起動し、筆者が測った待機時のメモリは18 MiBでした。",
+            "interview": "同時に動かす数で判断するのがよさそうです。記事の環境では、3個ならApple containerが995 MiBで、Colimaの1,356 MiBより少なくなりました。一方で、5個ではApple containerが1,702 MiB、Colimaが1,410 MiBと逆転しています。4個の場合の結果は記事にないので、普段の起動数で確かめたいです。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "5個を同時に動かすと、ホストのメモリ使用量はApple containerの1,702 MiBに対し、Colimaは1,410 MiBだった。",
+          "quote": "5個ではColimaのほうが少なくなりました。",
+          "locator": "L249 · 計測結果 > MCPサーバーを同時に動かしたときのメモリ",
+          "conditions": "Apple M3・メモリ16 GBのMacで、Apple container 1.8.0とColima 0.9.1を片方ずつ動かし、指定したstdioサーバーを0、1、3、5個で測った。4個の測定結果は報告されておらず、サーバー構成も個数に応じて変わる。DNSの不具合はCloudflare WARPを使う筆者の環境での観測である。",
+          "usedIn": {
+            "zh": "同时运行5个服务器时，Apple container 占用1,702 MiB 主机内存，Colima 则为1,410 MiB。",
+            "ja": "5個を同時に動かすと、ホストのメモリ使用量はApple containerが1,702 MiB、Colimaが1,410 MiBでした。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "在 Mac 上同时运行多个 AI 编程会话时，可以根据实际启动的 MCP 服务器数量选择容器运行环境，而不是只看注册了几个工具。",
+            "ja": "Macで複数のMCPサーバーを使うときに、待機時と同時利用時の両方を基準にランタイムを選べます。"
+          }
+        }
+      ]
+    }
+  ]
+}
