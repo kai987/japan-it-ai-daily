@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T06:42:21.706Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "バックアップの初回テストが成功しました。運用を始める前に、ほかに何を確認しますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "d94ceabb4dd1f80970127da43c8f717d9629eb3471592c262bd2051f11fd4b08",
+      "audioSha256": "48aacae5f556fb47b0c333fcbd3de80acbd21c8cb2053f6be7953c9a6af6dcb0",
+      "durationSeconds": 7.027
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、同じ名前でもう一度アップロードします。記事では初回は成功しましたが、2回目はstorage.objects.getがなく、HTTP 403になりました。次に別のDBへ復元し、本番と件数や内容を比べます。実機では20テーブル中19で一致しました。ただし、本番DBを入れ替える手順までは試されていないので、そこは別に確認します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "47a6540ae9a69744347e6d8b142ccd3967b2ba0d292224250839899f209b3327",
+      "audioSha256": "f6c2502a882a74ce37bff39610aa7526820f82a6f2ea60aea77ec2dea49f385f",
+      "durationSeconds": 26.54,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "Claude Codeの承認画面で保存先が分かりにくい場合、どう改善しますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "d889792240f4821d863c887bdb430b95fd0fbf33ee5566931358b4b43b1fcdcf",
+      "audioSha256": "7db2e401de5e572a64399b2c98205dd1ca6adb85098398934546079f8aac690b",
+      "durationSeconds": 5.799
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "保存先のフォルダ名と共有範囲を、書き込み前に表示するようにします。記事の例では、parentIdだけでは場所が分からないため、PreToolUseで宣言したIDと引数を照合しています。ただし、表示する説明はClaudeが書いたものです。承認が必要な設定では、独自のダイアログで許可した後、標準の確認画面でも承認する流れです。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "81f24b0a8c2277d59858744b8f2ac2a0165a1c296171fbd30ce295020e665938",
+      "audioSha256": "64784c1d6aa370f32c8bdded6f61ce58ef2c928e5a5ce38546c763fb2fda820f",
+      "durationSeconds": 25.469,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "AWSの調査用ロールでデータの読み取りを制限するとき、更新された権限をどう確認しますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "699e50a356d6586056d11d0f741298796537330fabd9b21da222ff047b872370",
+      "audioSha256": "53bef783a3d87c3584e10f299630c22b390cbec81270450aad0ae1bc03d9156f",
+      "durationSeconds": 7.758
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "前回確認したReadOnlyAccessと現在のバージョンを比較します。記事ではv192からv193で98件増え、IsDataPlaneがtrueの8件と未分類の15件が優先確認の候補でした。ただし、falseでもCognitoのように個人情報を返す例があります。分類だけで拒否を決めず、必要な設定が引き続き読めるかも確認します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "57cc523def1cc5042e1f67fd20dbe494efce18b205b55e6a19e7cab16c827d43",
+      "audioSha256": "a4c34f331830d2c195beef81c436108437ce4b43da0b713cdd08f10a5578f3c4",
+      "durationSeconds": 26.645,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "画像の形が似ていて正しい組み合わせを選べません。最初に何を見直しますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "d582dc377e8eb961b4f0ca7c0f5db3653756df74330a9d37e024e4ca537f7e6e",
+      "audioSha256": "96309d60c7f2007eed4b83c3860cf7b57f9734674a5261c25688cd0d1dd8d86a",
+      "durationSeconds": 6.505
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "探索の手順を変える前に、画素数と輪郭の取り方を見直します。記事ではseed 1の正しい辺202組で、平均ずれの中央値が0.86画素から0.43画素に減りました。112枚の比較でも、1ピースを120画素から240画素にすると、5例とも解けるようになりました。ただし、生成画像での結果なので、実物の写真でも別に測定します。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "277e1a235b60962f18ac5f174425bf1e6e6019206d4a4de4659c6bbd8dd4e683",
+      "audioSha256": "8ec9ecdf566aabfcf44c4375ca8d62667f669caac41b1f18378141f5a8d3e72c",
+      "durationSeconds": 28.63,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "複数のサブドメインでパスキーを使う場合、サーバー側では何に注意しますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "16d25afed2625c9aa6b5073dafb155f8616bf3f48d0cf8b8e8fe87033ba1f344",
+      "audioSha256": "862905594b8774181a25ededc97242f4c9292371cba6deca6d5ad2e2409c689d",
+      "durationSeconds": 5.773
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "信頼できるログインページのoriginを列挙し、サーバーで完全一致を確認します。上位ドメインをRP IDにすると、兄弟サブドメインもブラウザの検証を通ります。記事では、正規のoriginだけを許可すると兄弟サイトからの認証は拒否され、全サブドメインを許可して再度試すと成功しました。ただし、OTPを使う復旧経路の安全性は別に確認します。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "76a7ac3bdd995b33110897c845c915f8152dba5df4dd76921455ee57eaabe4bb",
+      "audioSha256": "1e7788f7766a19fa20c0e118e36ec797662d2139c49b0c133e871e44eb3442d6",
+      "durationSeconds": 26.436,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "実機で復元した20テーブルのうち、1テーブルだけが本番と違いました。なぜ復元漏れとは判断されなかったのでしょうか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "d7e87adc58d69bb0e15eaa0c2f583f26bc8c098ece886e49693f76ca4330c4a8",
+      "audioSha256": "b4f62df252114abbe5898d488d41cffde965b5fbec5f69d6be9fa29d39acaf3c",
+      "durationSeconds": 9.169
+    },
+    {
+      "index": 2,
+      "text": "IsDataPlaneがtrueのアクションだけを確認する方法では、何を見落とす可能性がありますか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "e162b0937baa38e0cbab12748fbdfd6505f2713d5224eefda0df64e5df9ad63a",
+      "audioSha256": "bec79ad4fd5ad8418e203161d314ac07103fac271dd59433a65edb684ae8753c",
+      "durationSeconds": 6.714
+    },
+    {
+      "index": 3,
+      "text": "112枚で成功したしきい値6.0を252枚にも使うと、どんな問題が起きましたか。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "b9e16d3ef18d194591a6f8b7695483023b6751e89cbdfe2e78b0beed990047e1",
+      "audioSha256": "259c79caebeaccac1434f9a3bec4de47b95fcf1b5798f4f86d7589acfcf19901",
+      "durationSeconds": 7.576
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2026-12-31T06:42:23.942Z"
+}
