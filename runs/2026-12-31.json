@@ -4,9 +4,9 @@
   "issue": null,
   "dayNumber": 19,
   "startedAt": "2026-12-31T09:30:04.872+09:00",
-  "updatedAt": "2026-12-31T15:08:41.021+09:00",
+  "updatedAt": "2026-12-31T15:09:38.046+09:00",
   "finishedAt": null,
-  "elapsedSeconds": 20316.1,
+  "elapsedSeconds": 20373.2,
   "status": "running",
   "stage": "IT 日报",
   "completionVerified": false,
@@ -29,6 +29,14 @@
     {
       "name": "IT 日报",
       "start": "2026-12-31T15:08:41.018+09:00",
+      "end": "2026-12-31T15:09:22.985+09:00",
+      "seconds": 42.0,
+      "state": "失败",
+      "reason": "并发任务或租约占用"
+    },
+    {
+      "name": "IT 日报",
+      "start": "2026-12-31T15:09:38.032+09:00",
       "end": null,
       "seconds": null,
       "state": "执行中"
@@ -52,7 +60,7 @@
       "heldUSD": null
     }
   },
-  "retryCount": 0,
+  "retryCount": 1,
   "manualRecoveryStarts": 1,
   "budget": {
     "capUSD": "3.2258064",
@@ -81,5 +89,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-31T15:09:08.842+09:00"
+  "observedAt": "2026-12-31T15:09:38.054+09:00"
 }
