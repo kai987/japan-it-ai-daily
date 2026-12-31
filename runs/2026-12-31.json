@@ -4,23 +4,24 @@
   "issue": null,
   "dayNumber": null,
   "startedAt": "2026-12-31T09:30:04.872+09:00",
-  "updatedAt": "2026-12-31T09:30:04.890+09:00",
-  "finishedAt": null,
-  "elapsedSeconds": 0.0,
-  "status": "running",
-  "stage": "依赖预检",
+  "updatedAt": "2026-12-31T09:30:08.945+09:00",
+  "finishedAt": "2026-12-31T09:30:08.939+09:00",
+  "elapsedSeconds": 4.1,
+  "status": "blocked",
+  "stage": "N1 原稿",
   "completionVerified": false,
   "attempts": [
     {
       "name": "N1 原稿",
       "start": "2026-12-31T09:30:04.878+09:00",
-      "end": null,
-      "seconds": null,
-      "state": "执行中"
+      "end": "2026-12-31T09:30:07.433+09:00",
+      "seconds": 2.6,
+      "state": "失败",
+      "reason": "依赖审计阻塞"
     }
   ],
-  "problem": null,
-  "advice": null,
+  "problem": "依赖审计阻塞",
+  "advice": "核对依赖审计日志并修复",
   "usage": {
     "N1": {
       "input": null,
@@ -65,5 +66,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2026-12-31T09:30:04.892+09:00"
+  "observedAt": "2026-12-31T09:30:08.945+09:00"
 }
