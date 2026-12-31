@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-31",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2026-12-31T06:18:11.926020+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2026-12-31-top-1",
+      "url": "https://dev.classmethod.jp/articles/k3s-postgresql-backup-gcs-restore/",
+      "source": "DevelopersIO",
+      "topic": "PostgreSQLのバックアップと復元",
+      "capturedAt": "2026-12-31T15:11:00.794440+09:00",
+      "snapshotSha256": "4f9f1928262dd63bd6bc278510968d3c812bc0f2c9012c5f210f8a2fca305e21",
+      "accessNote": "手動Jobを3回動かして初回作成・上書き失敗・権限変更後の成功を確認した。Macの空DBでは20テーブルの件数を比較し、翌朝の自動Jobのダンプは実機の別DBに復元して行数と内容のハッシュを比較した。トークンが更新された時刻は確認したが、Claudeの起動が更新のきっかけだったという説明は推測。",
+      "originalTitle": "自宅k3sのPostgreSQLを毎日GCSにバックアップして、リストアまで確かめてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "ラズパイが突然停止し、家計簿DBの保存先がSSD1台だけだと気づいた。停止原因は未特定だった。",
+          "quote": "ラズパイのSSD1台の中にしかありません。",
+          "locator": "L13 · はじめに",
+          "conditions": "手動実行と4:00の自動実行、別DBへの復元を確認した。日次30・月次12バージョンの保持は設定値で、30個を超えた日次履歴の削除と本番DBの入れ替えは未検証。成功が途絶えたときの通知も未実装。",
+          "usedIn": {
+            "zh": "树莓派突然停止运行后，作者才意识到记账应用的数据库只保存在一块 SSD 上。",
+            "ja": "自宅のラズパイが突然停止し、著者は家計簿のDBがSSD1台にしかないことに気づきました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "同名オブジェクトへの2回目のアップロードは、認証後に storage.objects.get がなく HTTP 403 で失敗した。roles/storage.objectUser に変更した後の3回目は成功した。",
+          "quote": "2回目は、",
+          "locator": "L486 · 5. 2回目で失敗した",
+          "conditions": "手動実行と4:00の自動実行、別DBへの復元を確認した。日次30・月次12バージョンの保持は設定値で、30個を超えた日次履歴の削除と本番DBの入れ替えは未検証。成功が途絶えたときの通知も未実装。",
+          "usedIn": {
+            "zh": "第二次上传同名对象时，身份验证已经成功，但因缺少 storage.objects.get 权限而收到 HTTP 403。",
+            "ja": "同じ名前で送った2回目は、認証に成功した後、storage.objects.getがなくHTTP 403で失敗しました。",
+            "interview": "まず、同じ名前でもう一度アップロードします。記事では初回は成功しましたが、2回目はstorage.objects.getがなく、HTTP 403になりました。次に別のDBへ復元し、本番と件数や内容を比べます。実機では20テーブル中19で一致しました。ただし、本番DBを入れ替える手順までは試されていないので、そこは別に確認します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "4:00の自動バックアップを実機のテストDBに復元し、20テーブル中19で件数と内容の比較結果が一致した。残る1テーブルの差分はバックアップ後の変更だった。",
+          "quote": "20テーブル中19で、件数も中身も一致しました。",
+          "locator": "L769 · 8. 実機に戻して、中身まで比べる",
+          "conditions": "手動実行と4:00の自動実行、別DBへの復元を確認した。日次30・月次12バージョンの保持は設定値で、30個を超えた日次履歴の削除と本番DBの入れ替えは未検証。成功が途絶えたときの通知も未実装。",
+          "usedIn": {
+            "zh": "作者将凌晨 4:00 自动生成的备份恢复到树莓派上的测试数据库，20 张表中有 19 张的行数和内容哈希均一致。",
+            "ja": "4:00の自動バックアップを実機のテスト用DBに戻すと、20テーブル中19で本番と件数も内容のハッシュも一致しました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "理解为什么备份任务执行成功并不等于数据可以恢复，学习为小规模数据库设计可验证的备份流程。",
+            "ja": "バックアップの初回成功だけでは見つからない権限の問題と、障害時にデータを戻せるかを確認する方法を学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-31-top-2",
+      "url": "https://dev.classmethod.jp/articles/claude-code-write-intent-hook/",
+      "source": "DevelopersIO",
+      "topic": "Claude Codeの書き込み先確認",
+      "capturedAt": "2026-12-31T15:10:56.059622+09:00",
+      "snapshotSha256": "4f53b0c887f84542e30ad6a228804027958f75752929aae74d216f10a51127ca",
+      "accessNote": "拡張機能2.1.329で指定フォルダへのテキストファイル作成を試し、書き込み前のmacOSダイアログと、その後の標準承認画面を確認した。別の試行では permissionDecision を ask にした際、標準画面に説明文が表示されなかった。",
+      "originalTitle": "Claude Codeのコネクタで書き込み先を事前に宣言させるフックを作ってみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "書き込みに承認が必要な設定でも、標準の確認画面では保存先が parentId のIDで示され、人が読めるフォルダ名は分からなかった。",
+          "quote": "どこに書き込むのかが分かりません。",
+          "locator": "L11 · 導入",
+          "conditions": "提示された実演はmacOS上のGoogle Driveのファイル作成。フックは照合対象のIDが引数内に現れるかを見るもので、表示する保存先名や共有範囲を独立に検証した結果ではない。共有範囲が分からない場合は未確認と明記するルールだった。",
+          "usedIn": {
+            "zh": "即使设置了写入前必须审批，Claude Code 的标准确认界面也只用 parentId 显示保存位置，用户看不到文件夹名称。",
+            "ja": "書き込みに承認が必要な設定でも、Claude Codeの標準の確認画面では、Google Driveの保存先がparentIdのIDで示され、フォルダ名は分かりませんでした。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "PreToolUse フックで宣言のIDをツール引数と照合する。macOSのダイアログは5分、フックのタイムアウトは360秒で、フック失敗時はブロックする設定にした。",
+          "quote": "ダイアログの待ち時間（5分）より長い360秒",
+          "locator": "L126 · 設定方法：フックの設定",
+          "conditions": "提示された実演はmacOS上のGoogle Driveのファイル作成。フックは照合対象のIDが引数内に現れるかを見るもので、表示する保存先名や共有範囲を独立に検証した結果ではない。共有範囲が分からない場合は未確認と明記するルールだった。",
+          "usedIn": {
+            "zh": "作者用 PreToolUse 钩子核对声明中的 ID 与工具参数，将 macOS 对话框的等待时间设为 5 分钟，钩子超时设为 360 秒。",
+            "ja": "PreToolUseフックは、宣言したツール名と実際の名前を比べ、宣言したIDを特定の欄に限定せず引数全体から探し、SAMPLE-1がSAMPLE-10の一部として一致しないよう、IDの前後の境界も確認します。",
+            "interview": "保存先のフォルダ名と共有範囲を、書き込み前に表示するようにします。記事の例では、parentIdだけでは場所が分からないため、PreToolUseで宣言したIDと引数を照合しています。ただし、表示する説明はClaudeが書いたものです。承認が必要な設定では、独自のダイアログで許可した後、標準の確認画面でも承認する流れです。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "VS CodeのClaude Code拡張機能2.1.329で、ダイアログの「許可」に続いて標準の確認画面が出た。書き込みに承認が必要な設定では、そこで承認してからファイルが作られた。",
+          "quote": "この画面に出るのはIDだけですが、",
+          "locator": "L22 · フックを入れたときの動き",
+          "conditions": "提示された実演はmacOS上のGoogle Driveのファイル作成。フックは照合対象のIDが引数内に現れるかを見るもので、表示する保存先名や共有範囲を独立に検証した結果ではない。共有範囲が分からない場合は未確認と明記するルールだった。",
+          "usedIn": {
+            "zh": "作者在 VS Code 的 Claude Code 扩展 2.1.329 中点击对话框的允许按钮后，又看到了标准确认界面。",
+            "ja": "VS CodeのClaude Code拡張機能2.1.329では、ダイアログで「許可」を押した後に標準の確認画面が出ました。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "学习如何让 AI 工具的外部写入审批显示可读的目标位置，而不是让审批人员仅凭资源 ID 作出判断。",
+            "ja": "AIが示す保存先のIDだけでは承認を判断しにくい場合に、人が理解できる情報を追加する方法を学べます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-31-top-3",
+      "url": "https://dev.classmethod.jp/articles/iam-readonlyaccess-version-diff-isdataplane/",
+      "source": "DevelopersIO",
+      "topic": "AWS読み取り権限の棚卸し",
+      "capturedAt": "2026-12-31T15:10:59.333034+09:00",
+      "snapshotSha256": "12c4d823d935a01ac58e1fdcad5aea848aba1254c8eddd5db3a8eed0da36d567",
+      "accessNote": "ダミー1件のDynamoDBテーブルで GetItem と Scan が拒否されても PartiQL SELECT が通ることを確認した。ほかのサービスの取得操作や追加Deny後の挙動も調べ、管理ポリシーのバージョン差分をService Referenceで分類した。",
+      "originalTitle": "ReadOnlyAccessの更新で増えたアクションをIsDataPlaneで分類し、Denyを見直す | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "ReadOnlyAccess は設定だけでなくデータも参照できるため、著者は設定参照を残しつつ一部のデータ取得を明示的に拒否した。",
+          "quote": "設定の参照だけを許可したい場合",
+          "locator": "L11 · 導入",
+          "conditions": "IsDataPlane はCloudTrailのイベントカテゴリに由来し、false や未分類でもデータを返す場合がある。逆に true でも調査に必要な操作がある。比較は指定のポリシーバージョンと取得したService Referenceに基づき、将来の更新まで網羅しない。",
+          "usedIn": {
+            "zh": "ReadOnlyAccess 不仅允许查看资源配置，也能读取部分业务数据，因此作者额外添加了明确拒绝 S3 和 DynamoDB 部分读取操作的策略。",
+            "ja": "ReadOnlyAccessは設定だけでなくデータも読めるため、著者は設定の参照を残し、一部の取得操作をDenyで拒否しました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "データを返す操作に関係する10アクションのうち、IsDataPlane は true が3件、未分類が5件、false が2件だった。",
+          "quote": "10アクションの値は次のとおりです。",
+          "locator": "L177 · IsDataPlaneがtrueのアクションは10のうち3つ",
+          "conditions": "IsDataPlane はCloudTrailのイベントカテゴリに由来し、false や未分類でもデータを返す場合がある。逆に true でも調査に必要な操作がある。比較は指定のポリシーバージョンと取得したService Referenceに基づき、将来の更新まで網羅しない。",
+          "usedIn": {
+            "zh": "作者检查了涉及数据读取的 10 个操作权限，其中 IsDataPlane 为 true 的有 3 个，未分类的有 5 个，false 的有 2 个。",
+            "ja": "データ取得に関係する10アクションを調べると、IsDataPlaneはtrueが3件、未分類が5件、falseが2件でした。",
+            "interview": "前回確認したReadOnlyAccessと現在のバージョンを比較します。記事ではv192からv193で98件増え、IsDataPlaneがtrueの8件と未分類の15件が優先確認の候補でした。ただし、falseでもCognitoのように個人情報を返す例があります。分類だけで拒否を決めず、必要な設定が引き続き読めるかも確認します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "v192からv193で増えた98件のうち、true が8件、未分類が15件だった。この計23件は優先確認の候補であり、拒否対象と確定したわけではない。",
+          "quote": "増えた98アクションのうち、",
+          "locator": "L541 · ReadOnlyAccessの更新で増えたアクションを分類する",
+          "conditions": "IsDataPlane はCloudTrailのイベントカテゴリに由来し、false や未分類でもデータを返す場合がある。逆に true でも調査に必要な操作がある。比較は指定のポリシーバージョンと取得したService Referenceに基づき、将来の更新まで網羅しない。",
+          "usedIn": {
+            "zh": "作者比较 ReadOnlyAccess 的 v192 和 v193，新增的 98 个权限中，8 个为 true，15 个未分类。",
+            "ja": "著者がReadOnlyAccessのv192とv193を比較すると、増えた98件のうちtrueは8件、未分類は15件でした。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "掌握 AWS 管理策略更新后的权限复查方法，避免把只读权限误认为只能查看资源配置。",
+            "ja": "調査用のIAMロールで設定の参照を残しながら、管理ポリシーの更新によってデータへのアクセスが広がっていないか確認できます。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-31-top-4",
+      "url": "https://dev.classmethod.jp/articles/white-jigsaw-puzzle-shape-only-solver/",
+      "source": "DevelopersIO",
+      "topic": "形状だけで解く白いジグソーパズル",
+      "capturedAt": "2026-12-31T15:10:54.362029+09:00",
+      "snapshotSha256": "008b5c2533bd2e58afcddbfa17bb6c142e29a7fccc33a7a0c6a2139afa2532ca",
+      "accessNote": "同じ5つのseedを使い、画像の画素数、輪郭、形状のばらつき、しきい値、配置順、探索法を比較した。例えば112枚では四隅から置く方法が160〜3,463回、行順が112〜174回で、どちらも5例すべて正解だった。",
+      "originalTitle": "ホワイトジグソーパズルを、ピースの形だけを手がかりに、四隅から順にプログラムで解いてみました（Claude Opus 4.8 で実況） | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "白いパズルでは完成図や色を照合に使わず、四隅、外周、内側の順に、辺の形だけで候補を評価した。",
+          "quote": "白いパズルには、この色がありません。",
+          "locator": "L54 · 3 前回からの変更：(2) 変えた点",
+          "conditions": "主比較は生成画像のseed 1〜5。112枚の標準設定は1ピース240画素で、実物の影やレンズのゆがみは評価していない。Claude Opus 4.8は解答には関与せず、解答後の数値から実況だけを作った。",
+          "usedIn": {
+            "zh": "白色拼图没有可用于匹配的图案，作者不使用完成图或颜色，而是按照四角、外框、内部的顺序，仅根据边缘形状评价候选拼片。",
+            "ja": "白いパズルでは完成図も色も照合に使わず、著者は四隅、外周、内側の順に、辺の形だけで候補を評価しました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "seed 1の正しい辺202組では、辺ごとの平均ずれの中央値が、1画素きざみの輪郭で0.86画素、細かい輪郭で0.43画素だった。",
+          "quote": "細かい輪郭で 0.43 画素でした。",
+          "locator": "L527 · 6 気づいた事項：(3) 輪郭の取り方",
+          "conditions": "主比較は生成画像のseed 1〜5。112枚の標準設定は1ピース240画素で、実物の影やレンズのゆがみは評価していない。Claude Opus 4.8は解答には関与せず、解答後の数値から実況だけを作った。",
+          "usedIn": {
+            "zh": "在随机种子为 1 的样本中，作者测量了 202 对正确匹配的边，每对边的平均偏差取中位数后，从整像素轮廓的 0.86 像素降至精细轮廓的 0.43 像素。",
+            "ja": "seed 1で正しい辺202組を重ねたところ、組ごとの平均ずれの中央値は、1画素きざみの輪郭で0.86画素、細かい輪郭で0.43画素でした。",
+            "interview": "探索の手順を変える前に、画素数と輪郭の取り方を見直します。記事ではseed 1の正しい辺202組で、平均ずれの中央値が0.86画素から0.43画素に減りました。112枚の比較でも、1ピースを120画素から240画素にすると、5例とも解けるようになりました。ただし、生成画像での結果なので、実物の写真でも別に測定します。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "結果は生成画像に限られる。採用した戻る方法では112枚で5例中5例、252枚で5例中2例で全ピースの位置と向きが正しく、実物の写真は未検証だった。",
+          "quote": "実物の白いパズルを撮影した写真では試したものではありません。",
+          "locator": "L21 · 1 はじめに",
+          "conditions": "主比較は生成画像のseed 1〜5。112枚の標準設定は1ピース240画素で、実物の影やレンズのゆがみは評価していない。Claude Opus 4.8は解答には関与せず、解答後の数値から実況だけを作った。",
+          "usedIn": {
+            "zh": "实验仅使用程序生成的图像，采用回退法时，112 片拼图有 5 例全部正确，252 片则只有 5 例中的 2 例全部正确，实物照片尚未验证。",
+            "ja": "生成画像でしきい値6.0の戻る方法を使うと、全ピースが正解したのは112枚で5例中5例、252枚で5例中2例でした。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "通过白色拼图的对照实验，理解输入分辨率、轮廓测量精度和搜索算法如何共同影响图像识别结果。",
+            "ja": "画像から小さな形の違いを見分ける処理で、探索方法を変える前に入力の解像度や輪郭の精度を評価する理由が分かります。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2026-12-31-top-5",
+      "url": "https://zenn.dev/loglass/articles/acbc2877bf6d42",
+      "source": "Zenn",
+      "topic": "パスキーのフィッシング耐性",
+      "capturedAt": "2026-12-31T15:10:55.376048+09:00",
+      "snapshotSha256": "80c08c8ab873394376d282c1bb276c7ff1377f2b11940a114c0f524ad1c0a306",
+      "accessNote": "正規ホストで登録とログインを確認した後、別ドメインで正規RP IDを指定する場合と省略する場合を比較した。前者は SecurityError、後者は NotAllowedError だった。兄弟サブドメインでは、サーバーのorigin許可設定を変えて結果を比較した。",
+      "originalTitle": "ワンタイムパスワードはフィッシングを防げないのに、パスキーはなぜ防げるのか",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "手入力するTOTPコードは入力先サイトに結びつかないため、NISTはフィッシング耐性ありとはみなさない。",
+          "quote": "どのサイトに入力したかの情報が入っていません",
+          "locator": "L70 · 2.1 TOTP のコードは偽サイトから転送できる",
+          "conditions": "検証はローカルChromeの仮想認証器とSimpleWebAuthnを使ったパスキー経路に限る。パスワードとOTPの併用経路や、メール・SMSコードによる復旧経路は検証対象外。",
+          "usedIn": {
+            "zh": "手动输入的 TOTP 验证码没有绑定接收它的网站，因此 NIST 不把这种方式视为具有抗钓鱼能力。",
+            "ja": "手入力するTOTPのコードは入力先のサイトに結びつく情報を持たないため、NISTはフィッシング耐性があるとはみなしません。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "上位ドメインをRP IDにした3ホストの比較では、正規ホストと兄弟サブドメインはブラウザのRP ID検証を通り、別ドメインが正規のRP IDを指定すると Chrome は SecurityError を返した。",
+          "quote": "ブラウザが止めるのは",
+          "locator": "L208 · 3.2 例に使う3つのページ",
+          "conditions": "検証はローカルChromeの仮想認証器とSimpleWebAuthnを使ったパスキー経路に限る。パスワードとOTPの併用経路や、メール・SMSコードによる復旧経路は検証対象外。",
+          "usedIn": {
+            "zh": "将上级域名设为 RP ID 后，作者发现正规主机和同级子域名都通过了浏览器检查，另一个域名指定正规 RP ID 时，Chrome 返回 SecurityError。",
+            "ja": "著者がChromeで3つのホストを比べると、正規のlogin.example.localhostと兄弟のpages.example.localhostはブラウザの検証を通りました。",
+            "interview": "信頼できるログインページのoriginを列挙し、サーバーで完全一致を確認します。上位ドメインをRP IDにすると、兄弟サブドメインもブラウザの検証を通ります。記事では、正規のoriginだけを許可すると兄弟サイトからの認証は拒否され、全サブドメインを許可して再度試すと成功しました。ただし、OTPを使う復旧経路の安全性は別に確認します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "同じサブドメインからの署名済み応答は、正規のoriginだけを許可すると拒否され、実験用の全サブドメイン許可設定では受理された。",
+          "quote": "サーバーが許可する origin の範囲で決まります。",
+          "locator": "L367 · 5. サーバーが origin を検証する",
+          "conditions": "検証はローカルChromeの仮想認証器とSimpleWebAuthnを使ったパスキー経路に限る。パスワードとOTPの併用経路や、メール・SMSコードによる復旧経路は検証対象外。",
+          "usedIn": {
+            "zh": "同一子域名产生的签名响应，在服务器仅允许正规 origin 时被拒绝，但在实验性地允许全部子域名后获得通过。",
+            "ja": "同じ兄弟サブドメインからの署名済み応答は、正規のoriginだけを許可すると拒否され、実験用に全サブドメインを許可すると受理されました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "厘清多因素认证与抗钓鱼能力的区别，理解浏览器和服务器在通行密钥登录流程中各自承担的验证责任。",
+            "ja": "パスキーを導入するとき、ブラウザに任せられる確認と、サーバー側で明示的に設定すべき確認を区別できます。"
+          }
+        }
+      ]
+    }
+  ]
+}
