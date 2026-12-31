@@ -1,20 +1,28 @@
 {
   "schemaVersion": 1,
   "targetDate": "2026-12-31",
-  "stage": "sources_verified",
+  "stage": "learning_verified",
   "sourceCommit": "bc989ecb2562b6c57bdfb42560f3e7560ee94383",
   "sourceWindow": {
     "from": "2026-12-30T09:30:00+09:00",
     "to": "2026-12-31T09:30:00+09:00"
   },
   "createdAt": "2026-12-31T06:10:45.272Z",
-  "updatedAt": "2026-12-31T06:11:20.521Z",
+  "updatedAt": "2026-12-31T06:18:30.298Z",
   "completedArtifacts": [
+    {
+      "path": "runs/2026-12-31/history.json",
+      "blobSha": "d1264f4804c855117031e17905bbe2eb59944f80"
+    },
+    {
+      "path": "runs/2026-12-31/learning.json",
+      "blobSha": "f2d73de8e2888e64cbe552b8c37996a02bd96f8f"
+    },
     {
       "path": "runs/2026-12-31/sources.json",
       "blobSha": "7b3c61cffa9d67e7fea0ccf3c6b5fafc63a4d9fe"
     }
   ],
   "lastError": null,
-  "nextAction": "Verify all prior identities and study mapping"
+  "nextAction": "Checkpoint six files and run local gates"
 }
