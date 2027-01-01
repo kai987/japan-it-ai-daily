@@ -1,18 +1,50 @@
 {
   "schemaVersion": 1,
   "targetDate": "2027-01-01",
-  "stage": "learning_verified",
+  "stage": "drafts_ready",
   "sourceCommit": "38feea40cfba35327d0947fa62d86a04b4bffc7a",
   "sourceWindow": {
     "from": "2026-12-31T09:30:00+09:00",
     "to": "2027-01-01T09:30:00+09:00"
   },
   "createdAt": "2027-01-01T00:36:37.856Z",
-  "updatedAt": "2027-01-01T00:43:17.481Z",
+  "updatedAt": "2027-01-01T00:47:16.789Z",
   "completedArtifacts": [
+    {
+      "path": "runs/2027-01-01/checks.json",
+      "blobSha": "09b5c56a5be27b404da6024e16c3cee72bfae9cf"
+    },
+    {
+      "path": "runs/2027-01-01/drafts/src/content/daily-ja/2027-01-01.md",
+      "blobSha": "49d15024c1dc08d86e3c44a38d4bd13de7599701"
+    },
+    {
+      "path": "runs/2027-01-01/drafts/src/content/daily/2027-01-01.md",
+      "blobSha": "1f47d47472ad0c64ccb9f4922bc7b0b248cab000"
+    },
+    {
+      "path": "runs/2027-01-01/drafts/src/content/evidence/2027-01-01.json",
+      "blobSha": "5a0edff0009569b413e72242ef202308bfb70574"
+    },
+    {
+      "path": "runs/2027-01-01/drafts/src/content/japanese-ja/2027-01-01.md",
+      "blobSha": "14948c432129647fdc458e8753a63997cf7fc97c"
+    },
+    {
+      "path": "runs/2027-01-01/drafts/src/content/japanese/2027-01-01.md",
+      "blobSha": "1c32209ed2754df56e19320d771df0794a7714d1"
+    },
+    {
+      "path": "runs/2027-01-01/drafts/src/data/interviews/2027-01-01.json",
+      "blobSha": "668363d17dc939e5de3a8384c79388c7fe233df9"
+    },
     {
       "path": "runs/2027-01-01/history.json",
       "blobSha": "97dfc4d461a4f2d8448502e8e2eb8d6003399727"
+    },
+    {
+      "path": "runs/2027-01-01/interviews.json",
+      "blobSha": "668363d17dc939e5de3a8384c79388c7fe233df9"
     },
     {
       "path": "runs/2027-01-01/learning.json",
@@ -24,5 +56,5 @@
     }
   ],
   "lastError": null,
-  "nextAction": "Checkpoint six files and run local gates"
+  "nextAction": "Push exact six-file draft and wait for successful preflight"
 }
