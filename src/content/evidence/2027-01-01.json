@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-01",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2027-01-01T00:43:00.316476+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2027-01-01-top-1",
+      "url": "https://dev.classmethod.jp/articles/aws-emulator-pynamodb-pytest/",
+      "source": "DevelopersIO",
+      "topic": "DynamoDBエミュレーターの互換性検証",
+      "capturedAt": "2027-01-01T09:36:46.507793+09:00",
+      "snapshotSha256": "f4fef137f0bbfc524c4ce72b362ff845e9150b23ca7a63c47087c33c1618bb22",
+      "accessNote": "著者はAWS Emulator公開スコアのDynamoDB単体2,874件（合格2,705件、不合格169件）を確認し、43件のpytestと、リトライを止めて各5回の追加操作比較を実施した。31操作中、AWS Emulatorは結果が4件、文言だけが3件異なった。",
+      "originalTitle": "PynamoDBのpytestをAWS Emulatorで流してmoto・ExtendDB・本物のDynamoDBと比べてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "既存のPynamoDBテストは変更せず、fixtureにAWS Emulatorへの接続設定を追加した。",
+          "quote": "テスト本体は1行も変えていません",
+          "locator": "L265 · fixtureに接続先を足す",
+          "conditions": "43件が全件一致してもAPI全体の一致は示さない。追加の32操作は差が出そうなものを選んだ比較で、実機でLastEvaluatedKeyの有無が揺れたQueryを除く31操作が集計対象。ローカルと実機では実行条件もそろっていない。",
+          "usedIn": {
+            "zh": "作者没有修改原有的 PynamoDB 测试代码，只在 pytest 的 fixture 中增加了 AWS Emulator 的连接配置。",
+            "ja": "著者は既存のPynamoDBのテスト本体を変更せず、fixtureにAWS Emulatorへの接続設定を追加しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "AWS Emulator 1.0.1364では43件のpytestが10回とも全件合格し、本物のDynamoDBでの再実行でも43件すべて通った。",
+          "quote": "10回とも43件すべて通っています",
+          "locator": "L293 · 43件のテストを流した結果",
+          "conditions": "43件が全件一致してもAPI全体の一致は示さない。追加の32操作は差が出そうなものを選んだ比較で、実機でLastEvaluatedKeyの有無が揺れたQueryを除く31操作が集計対象。ローカルと実機では実行条件もそろっていない。",
+          "usedIn": {
+            "zh": "AWS Emulator 1.0.1364 连续运行 10 次，每次都通过全部 43 项测试，作者在真实 DynamoDB 上重新运行时也全部通过。",
+            "ja": "AWS Emulator 1.0.1364では43件のpytestが10回とも全件合格し、本物のDynamoDBでの再実行でも43件すべて通りました。",
+            "interview": "通常のテストにはAWS Emulatorが候補です。43件のpytestが10回とも通りました。ただし、boto3の既定のリトライ設定で、同じ項目に20スレッドで計200件のトランザクション更新を送ると、3回とも本物では133〜136件が競合で失敗し、ローカルでは全件成功しました。競合後の再実行はモックか本物で別に確認します。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "boto3の既定リトライで同一項目へのTransactWriteItemsを20スレッドで各回合計200件送った3回の試行では、本物で各回133〜136件がTransactionConflictとなり、ローカル3種は各回200件すべて成功した。",
+          "quote": "ローカルの3つでは1件も失敗していません",
+          "locator": "L504 · 同時に実行したトランザクションが競合しなかった",
+          "conditions": "43件が全件一致してもAPI全体の一致は示さない。追加の32操作は差が出そうなものを選んだ比較で、実機でLastEvaluatedKeyの有無が揺れたQueryを除く31操作が集計対象。ローカルと実機では実行条件もそろっていない。",
+          "usedIn": {
+            "zh": "使用 boto3 默认重试设置，以 20 个线程对同一条记录发起 200 次事务更新，连续试验 3 次，真实服务每次有 133～136 次因 TransactionConflict 失败，三种本地方案却每次全部成功。",
+            "ja": "boto3の既定のリトライ設定で、同一項目へのTransactWriteItemsを20スレッドで各回合計200件、3回試すと、本物は各回133〜136件がTransactionConflictとなり、ローカル3種は各回200件すべて成功しました。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "帮助开发者判断哪些 DynamoDB 测试适合放在本地持续集成环境中，哪些并发行为仍需连接真实服务验证。",
+            "ja": "ローカルで通ったテストだけでは見つけられない、同時更新時の処理漏れを考えるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-01-top-2",
+      "url": "https://zenn.dev/y8dectir/articles/c14aa08333c8fe",
+      "source": "Zenn",
+      "topic": "AIエージェントの記憶検索と適用",
+      "capturedAt": "2027-01-01T09:36:45.648854+09:00",
+      "snapshotSha256": "6562af9b3567cc500eeae3df5bdb0d0bb7073ab82ff52be7c6ac0f2763a75074",
+      "accessNote": "著者は初稿の実行記録から提示数・適用数・取得経路を確認した。再利用性25点満点のうち研究終了時は最大18点で、残り7点は次の研究で判断改善を確認できた場合に限り、試す機会がなければ評価対象外とした。",
+      "originalTitle": "AIエージェントの記憶基盤の設計と実装｜Agent Architecture（2/4）",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "研究カードの管理は専用SQLiteからMarkdown中心に移り、研究コードや検証結果と同じGitコミットで追跡できるようにした。",
+          "quote": "現在はMarkdownを中心に管理しています",
+          "locator": "L67 · 2. 知見の保存（Markdown・OKF）",
+          "conditions": "187件から9件を提示し2件の適用を記録したのは紹介された一実行の結果で、検索精度や判断改善の一般的な測定ではない。記事内の1月登録・3月訂正は説明用の仮定。",
+          "usedIn": {
+            "zh": "作者把研究卡片的管理方式从专用 SQLite 数据库改为以 Markdown 为中心，使研究代码和验证结果能够在同一次 Git 提交中追溯。",
+            "ja": "著者は研究カードの管理を専用のSQLiteからMarkdown中心に移し、研究コードや検証結果と同じGitコミットで追跡できるようにしました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "紹介された実行では、有効な187件の研究手順のうち9件が初稿作成時に提示され、2件の適用が記録された。GOLD-1#4はベクトル検索、GOLD-16#4は共通原則の枠から届いた。",
+          "quote": "は、ベクトル検索で見つかりました。",
+          "locator": "L135 · 3. 知見の検索（QMD）／表現の異なる知見をどう探すか",
+          "conditions": "187件から9件を提示し2件の適用を記録したのは紹介された一実行の結果で、検索精度や判断改善の一般的な測定ではない。記事内の1月登録・3月訂正は説明用の仮定。",
+          "usedIn": {
+            "zh": "在作者展示的一次执行中，187 条有效研究步骤里有 9 条被提供给初稿生成环节，最终记录到 2 条实际应用。",
+            "ja": "紹介された実行では、有効な研究手順187件から初稿作成時に9件が提示され、2件の適用が記録されました。",
+            "interview": "まず、研究記録と現在使う手順を分けて管理します。記事ではMarkdownとGitで根拠を残し、Graphitiで知見の有効期間を管理しています。新しいグラフは読み戻して、研究記録と照合してから切り替えます。ただし、訂正が正しいと判断できない間は、古い手順をすぐに失効させず、確認待ちの関係として残す設計です。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "新しいグラフは一時ファイルに構築して読み戻し、研究記録との照合に成功した場合だけ切り替える。",
+          "quote": "それまでの知識グラフを維持できます",
+          "locator": "L197 · 4. 知見の更新（Graphiti・Relate）／Relateで知識グラフを永続化する",
+          "conditions": "187件から9件を提示し2件の適用を記録したのは紹介された一実行の結果で、検索精度や判断改善の一般的な測定ではない。記事内の1月登録・3月訂正は説明用の仮定。",
+          "usedIn": {
+            "zh": "作者先在临时文件中构建新的知识图谱，重新读取并与原始研究记录核对，只有验证成功才切换文件。",
+            "ja": "新しい知識グラフは一時ファイルに構築して読み戻し、元の研究記録との照合に成功した場合だけ切り替えます。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "帮助智能体开发者设计能够追溯来源、按需检索并安全更新的长期记忆，而不是把全部历史记录反复放进上下文。",
+            "ja": "研究記録を残しながら、訂正された古い知見を次の仕事に使わない仕組みを学ぶためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-01-top-3",
+      "url": "https://dev.classmethod.jp/articles/reona-aws-context-glossary-lookup/",
+      "source": "DevelopersIO",
+      "topic": "AIへの社内用語の渡し方比較",
+      "capturedAt": "2027-01-01T09:36:49.711247+09:00",
+      "snapshotSha256": "7a0014282240c35a79ca2d3980e3587c4b71388b8b61596f1138d9fb0722ff0f",
+      "accessNote": "著者は合計120回答を採点し、用語なしでも正解した8問が用語不要4問と尋ね返しが正解の4問であることを確認した。どの方式も誤った数値を回答せず、AWS ContextではTraverseAgentContextの呼び出しは0回だった。",
+      "originalTitle": "100 語ほどの社内用語を AI エージェントに渡すなら、AWS Context と対応表のどちらがよいか比べてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "比較対象は、データベースが1つで用語一覧が既にあるケースで、架空の教室データと115語を使った。",
+          "quote": "データベースが 1 つで、用語の一覧がもうある場合",
+          "locator": "L23 · はじめに",
+          "conditions": "1データベース、115語、30問を各方式1回ずつ試した比較。AWS Contextに渡さなかった10語は出題されず、複数ソース横断や独自オントロジーは比較していない。",
+          "usedIn": {
+            "zh": "作者把比较范围限定在只有一个数据库、已经整理好术语表的场景，使用虚构的培训教室数据和 115 个术语。",
+            "ja": "著者はデータベースが1つで用語一覧が既にある場合を想定し、架空の教室のデータと115語を用意しました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "SQLツールとスキーマを共通にして30問を各方式で1回ずつ試した結果、対応表、AWS Context、全語を指示文に入れる方式は各30問正解し、用語なしは8問正解した。",
+          "quote": "用語を渡した 3 つは、どれも 30 問すべてに正解",
+          "locator": "L404 · 30 問の正答数",
+          "conditions": "1データベース、115語、30問を各方式1回ずつ試した比較。AWS Contextに渡さなかった10語は出題されず、複数ソース横断や独自オントロジーは比較していない。",
+          "usedIn": {
+            "zh": "在共用 SQL 工具和表结构的条件下，作者让每种方案分别回答 30 道题各一次，查询对应表、使用 AWS Context 和把全部术语写入提示词均答对 30 道，不提供术语则答对 8 道。",
+            "ja": "SQLツールと表・列の一覧を共通にして30問を各方式で1回ずつ試すと、対応表、AWS Context、全語を指示文に入れる方式は各30問正解し、用語なしは8問正解しました。",
+            "interview": "費用を優先するなら、まず対応表を試します。記事の115語の比較では、対応表もAWS Contextも30問すべてに正解しましたが、費用はそれぞれ0.70ドルと7.39ドルでした。速さを優先するなら、全語を指示文に入れる方法も候補です。ただし、データベースが1つで用語一覧がある場合の結果なので、複数の資料を使う場合は改めて比較します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "30問の費用は対応表が0.70ドル、AWS Contextが7.39ドル。1問の時間の中央値はそれぞれ11.3秒と23.8秒で、全語を指示文に入れる方式は7.8秒だった。",
+          "quote": "AWS Context の費用は対応表の約 10 倍",
+          "locator": "L445 · 費用と時間",
+          "conditions": "1データベース、115語、30問を各方式1回ずつ試した比較。AWS Contextに渡さなかった10語は出題されず、複数ソース横断や独自オントロジーは比較していない。",
+          "usedIn": {
+            "zh": "30 道题的计算费用分别为对应表 0.70 美元、AWS Context 7.39 美元，单题耗时中位数分别为 11.3 秒和 23.8 秒，全部写入提示词则为 7.8 秒。",
+            "ja": "30問の費用は対応表が0.70ドル、AWS Contextが7.39ドルで、1問の時間の中央値はそれぞれ11.3秒と23.8秒でした。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "帮助团队在已有业务术语表的情况下，依据回答准确性、模型输入成本和响应时间选择知识提供方式。",
+            "ja": "社内用語をAIに渡す方法を、正答数だけでなく利用費と応答時間から選ぶためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-01-top-4",
+      "url": "https://dev.classmethod.jp/articles/k3s-remote-mcp-server-oauth-openiddict/",
+      "source": "DevelopersIO",
+      "topic": "自宅k3sのMCPをOAuth対応",
+      "capturedAt": "2027-01-01T09:36:48.689027+09:00",
+      "snapshotSha256": "21988a57267c59789b6012b10ee2564bcbe52e5e5649d76c5082bb35e919cd51",
+      "accessNote": "著者はスマホでレシートを撮り、ツール実行を承認してから家計簿への反映を確認した。認可テストでは読み取り専用連携の書き込みが403、交換済みトークンでのAPIキー発行、無効トークンでの接続、解除後の再接続が401だった。",
+      "originalTitle": "スマホのClaudeでレシートを撮って家計簿に登録したいので、自宅k3sのMCPサーバーをOAuthに対応させた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "従来は端末ごとにstdio方式のMCPサーバーを動かす構成で、著者はスマホから利用できなかった。",
+          "quote": "スマホからは使えません",
+          "locator": "L26 · これまで（As-Is）",
+          "conditions": "認可の拒否テストはOAuth対応時点の手元環境で実施され、スマホとCSVの実演も著者の構成に限る。連携解除後に確認したのは同じMCPトークンでの接続拒否で、交換済みトークンの即時失効までは示していない。",
+          "usedIn": {
+            "zh": "原来的 MCP 服务器采用 stdio 通信，需要在每台终端上单独运行，因此作者无法从手机使用它。",
+            "ja": "従来は端末ごとにstdio方式のMCPサーバーを動かす構成で、著者はスマホから利用できませんでした。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "k3sに常駐させたMCPサーバーは、Claudeが持つ有効期限60分のMCP宛てトークンを認可サーバーに提示し、検証後に返る有効期限5分のAPI宛てトークンで家計簿APIを呼ぶ。",
+          "quote": "API用の別のトークンを返す",
+          "locator": "L167 · トークンを使い分ける",
+          "conditions": "認可の拒否テストはOAuth対応時点の手元環境で実施され、スマホとCSVの実演も著者の構成に限る。連携解除後に確認したのは同じMCPトークンでの接続拒否で、交換済みトークンの即時失効までは示していない。",
+          "usedIn": {
+            "zh": "常驻 k3s 的 MCP 服务器把 Claude 持有的、有效期为 60 分钟的 MCP 专用令牌交给授权服务器验证，再用换取的、有效期为 5 分钟的 API 专用令牌调用记账接口。",
+            "ja": "k3sに常駐するMCPサーバーは、Claudeが持つ有効期限60分のMCP宛てトークンを認可サーバーに提示し、検証後に受け取る有効期限5分のAPI宛てトークンで家計簿APIを呼びます。",
+            "interview": "本人がログインして連携を許可したうえで、MCPサーバーとAPIのトークンを分けます。記事では60分有効なMCP宛てのトークンを検証し、5分有効なAPI宛てのトークンに交換しています。ただし、接続できてもすべての操作を許すわけではありません。読み取りだけの許可でカテゴリを作ると403が返り、一括登録の内容も本人が確認しています。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "CSV全91行から、支払い78件のうち登録済み4件を除き、送金4件を加えた78件を、登録案の確認と著者の承認後に登録した。重複候補もエラーも0件だった。",
+          "quote": "78件をまとめて登録してくれました",
+          "locator": "L810 · 10. PayPayの利用履歴をまとめて登録する",
+          "conditions": "認可の拒否テストはOAuth対応時点の手元環境で実施され、スマホとCSVの実演も著者の構成に限る。連携解除後に確認したのは同じMCPトークンでの接続拒否で、交換済みトークンの即時失効までは示していない。",
+          "usedIn": {
+            "zh": "Claude 根据 91 行 PayPay CSV 提出登记方案，从 78 笔支付中扣除已登记的 4 笔，再加入 4 笔转账。",
+            "ja": "著者はPayPayのCSV全91行から、支払い78件のうち登録済み4件を除き、送金4件を加えた78件を、登録案の確認と承認を経て登録しました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "帮助开发者理解如何让手机和网页端共享远程 MCP 服务，同时限制智能体对个人数据及后台管理功能的访问权限。",
+            "ja": "スマホから個人データを操作するときに、利用者の承認とAPIのアクセス権をどう分けるか学ぶためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-01-top-5",
+      "url": "https://dev.classmethod.jp/articles/grafana-ductus-dynamodb-daily-monthly-energy-timezone/",
+      "source": "DevelopersIO",
+      "topic": "DynamoDBの電力量を日本時間で集計",
+      "capturedAt": "2027-01-01T09:36:45.620841+09:00",
+      "snapshotSha256": "4373a5a8cf112acde6d442fd9a9cb5c3d254fa69abdc4bdcd8404bc154c92172",
+      "accessNote": "著者は式で求めた3台×30日の日別値と月別値を応答・表示と照合した。tzの有無と、Format timeのタイムゾーン未指定時のブラウザ差を確認し、1か月と3か月の応答時間をそれぞれ3回測った。",
+      "originalTitle": "[Grafana] Ductus で、DynamoDB の電力データを日別・月別に集計してみました | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "DynamoDBには電力量計ごとに10分間の使用量を1件ずつ記録し、ソートキーに区間先頭のepochミリ秒を使った。",
+          "quote": "10 分おきに 1 件",
+          "locator": "L47 · 3 データ／(1) テーブル",
+          "conditions": "Ductus 0.1.0とGrafana 13.3.1でダミーデータを検証した一例。12月の集計は31日17:50までの投入分で、4台なら52,848件になるという値は実測ではなく試算。",
+          "usedIn": {
+            "zh": "作者在 DynamoDB 中为每台电表每 10 分钟记录一条用电量，并以该时段起点的 epoch 毫秒值作为排序键。",
+            "ja": "著者はDynamoDBに電力量計ごとの10分間の使用量を1件ずつ記録し、区間先頭のepochミリ秒をソートキーにしました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "3台の11月合計はtz=Asia/Tokyoで23,770.56 kWhだった。tzを省くとUTCの日境界への丸めで読み込みが30日分から31日分に広がり、24,211.32 kWhになった。",
+          "quote": "440.76 kWh（1.9%）多く",
+          "locator": "L474 · 5 tz の省略／(2) 合計",
+          "conditions": "Ductus 0.1.0とGrafana 13.3.1でダミーデータを検証した一例。12月の集計は31日17:50までの投入分で、4台なら52,848件になるという値は実測ではなく試算。",
+          "usedIn": {
+            "zh": "指定 tz=Asia/Tokyo 时，3 台电表的 11 月总用电量为 23,770.56 kWh；省略时，Ductus 按 UTC 日期边界取整，读取范围由 30 天扩大到 31 天，总量变为 24,211.32 kWh，多出 440.76 kWh，即约 1.9%。",
+            "ja": "3台の11月合計はtz=Asia/Tokyoで23,770.56 kWhでした。",
+            "interview": "最初に、Ductusが実際に読んだ期間を調べます。記事ではtz=Asia/Tokyoを省くと、11月の読み込みが30日分から31日分に広がり、合計が440.76 kWh増えました。ただし、APIの指定だけでは十分ではありません。GrafanaのFormat timeにも日本時間を指定し、ブラウザの設定を変えても月初の値が正しい月に入るか確認します。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "GrafanaでJSTの日別値を月別に合計する構成でも、元の10分値を読む。今回の3か月分は39,636件で、Ductusの既定上限50,000件以内だった。",
+          "quote": "日別に集計しても、DynamoDB から読む件数は減りません",
+          "locator": "L654 · 6 月別の集計／(3) 読み込みの量",
+          "conditions": "Ductus 0.1.0とGrafana 13.3.1でダミーデータを検証した一例。12月の集計は31日17:50までの投入分で、4台なら52,848件になるという値は実測ではなく試算。",
+          "usedIn": {
+            "zh": "为一次查询 3 个月的数据，作者将 Ductus 的 maxRange 从默认的 31 天调至 93 天。",
+            "ja": "3か月分を一度に取得するため、DuctusのmaxRangeを既定の31日から93日に変更しました。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "帮助数据工程师发现日报和月报中不触发错误、却会改变统计结果的时区设置问题，并估算长期查询的读取规模。",
+            "ja": "月報のグラフが自然に見えても、日付の区切りによって合計が変わる問題を防ぐためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
