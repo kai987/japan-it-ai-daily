@@ -4,10 +4,10 @@
   "issue": 143,
   "dayNumber": 20,
   "startedAt": "2027-01-01T09:30:05.389+09:00",
-  "updatedAt": "2027-01-01T12:12:35.515+09:00",
-  "finishedAt": null,
-  "elapsedSeconds": 9750.1,
-  "status": "running",
+  "updatedAt": "2027-01-01T12:12:40.760+09:00",
+  "finishedAt": "2027-01-01T12:12:40.756+09:00",
+  "elapsedSeconds": 9755.4,
+  "status": "blocked",
   "stage": "日报发布及线上检查",
   "completionVerified": false,
   "attempts": [
@@ -25,10 +25,18 @@
       "seconds": 1320.1,
       "state": "失败",
       "reason": "步骤未完成"
+    },
+    {
+      "name": "IT 日报",
+      "start": "2027-01-01T12:12:35.516+09:00",
+      "end": "2027-01-01T12:12:40.725+09:00",
+      "seconds": 5.2,
+      "state": "失败",
+      "reason": "步骤未完成"
     }
   ],
-  "problem": null,
-  "advice": null,
+  "problem": "步骤未完成",
+  "advice": "核对本机执行记录及失败日志",
   "usage": {
     "N1": {
       "input": 8400,
@@ -74,5 +82,5 @@
     "uploaded": null,
     "newIds": null
   },
-  "observedAt": "2027-01-01T12:12:35.517+09:00"
+  "observedAt": "2027-01-01T12:12:40.760+09:00"
 }
