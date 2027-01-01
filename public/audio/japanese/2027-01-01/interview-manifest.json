@@ -1,0 +1,163 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T03:20:35.226Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "DynamoDBのテストを全部ローカルに移したいと言われたら、どう答えますか。",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "16daadfa993ba8a477d0995102c4c2c2f42c72fecc5547eb5e5fc2f382cd09c6",
+      "audioSha256": "8168883a6da0594bbb43bcd8ace2a1ac4fd380b871c6dc686e04131cc95ac640",
+      "durationSeconds": 5.59
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "通常のテストにはAWS Emulatorが候補です。43件のpytestが10回とも通りました。ただし、boto3の既定のリトライ設定で、同じ項目に20スレッドで計200件のトランザクション更新を送ると、3回とも本物では133〜136件が競合で失敗し、ローカルでは全件成功しました。競合後の再実行はモックか本物で別に確認します。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "186d5d1b3af261edb8341c3fbab7fb4e91feed38f46df6acdaf48e9dbe4cb43b",
+      "audioSha256": "a6d87c0f70e01621017c36c6f278e94d84846a7059df51e9aacdf14d1ccfad56",
+      "durationSeconds": 28.369,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "過去の研究結果を使いながら、訂正された手順を誤って使わないようにするにはどうしますか。",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "caef9d726efbbc6cbd73e939a088aa419e321c295292c0b590eacd03795464d0",
+      "audioSha256": "139c53c04c3e338010da5a3be736998e97fbedcef17f34f0b171c537cc74c5ad",
+      "durationSeconds": 7.001
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "まず、研究記録と現在使う手順を分けて管理します。記事ではMarkdownとGitで根拠を残し、Graphitiで知見の有効期間を管理しています。新しいグラフは読み戻して、研究記録と照合してから切り替えます。ただし、訂正が正しいと判断できない間は、古い手順をすぐに失効させず、確認待ちの関係として残す設計です。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "5bfee7ce13a8a05511b5688baa4a196289c8ace1f9c353d5a024631f2d6c6287",
+      "audioSha256": "0b8ee779caa7399f0a39442eed347a263d1532c9f3a91b95cbb1fe835da2a363",
+      "durationSeconds": 24.738,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "社内用語が100語ほどあるチームなら、どの方法でAIに渡しますか。",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "1753a15a820ff75db426d5ad879296d8ff7885704efd0f940de9ad3477c962fa",
+      "audioSha256": "c45f235debd42f7b78fffea0c6a0102a7db1700d7fdc3d60f8ad34ff23f784cf",
+      "durationSeconds": 5.303
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "費用を優先するなら、まず対応表を試します。記事の115語の比較では、対応表もAWS Contextも30問すべてに正解しましたが、費用はそれぞれ0.70ドルと7.39ドルでした。速さを優先するなら、全語を指示文に入れる方法も候補です。ただし、データベースが1つで用語一覧がある場合の結果なので、複数の資料を使う場合は改めて比較します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "3f07fd9c323d3eba2fcfac15a2be61a2319929dd4e8dde5445a4f4e03e92f9c5",
+      "audioSha256": "a2e3037e7052b99e78a51ff376868f249cd9cb2248c91ed2c495a9c88ae72bf3",
+      "durationSeconds": 29.022,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "スマホのClaudeから家計簿を更新できるようにするとき、どんな権限管理にしますか。",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "c30526e114ce2653a91708393f0429fafb3365fdcb09118181cb2122e9e833f3",
+      "audioSha256": "584ed4037aab07c43edd396249391be66d0aa5d2d37eb5763260104c8b61173d",
+      "durationSeconds": 6.505
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "本人がログインして連携を許可したうえで、MCPサーバーとAPIのトークンを分けます。記事では60分有効なMCP宛てのトークンを検証し、5分有効なAPI宛てのトークンに交換しています。ただし、接続できてもすべての操作を許すわけではありません。読み取りだけの許可でカテゴリを作ると403が返り、一括登録の内容も本人が確認しています。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "d795b5e01949863337c114c4af38a91a934aa6609caa249da478a63cb32bd6dd",
+      "audioSha256": "2a8429920d9902aa2a3726cb5a5ac04abecade4ffa2829fa2d23f1551a48a0da",
+      "durationSeconds": 27.22,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "電力の月報で、グラフの合計が予想より少し大きかったら、どこを調べますか。",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "cb9e06e15ac045773971438ff81cd48a816f2b499ac3f71e43a41d1c51131f6a",
+      "audioSha256": "5e5fad6a0ec54ef1125e18521464b2d38407bbb3e8ed51691023818fd159378f",
+      "durationSeconds": 6.635
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "最初に、Ductusが実際に読んだ期間を調べます。記事ではtz=Asia/Tokyoを省くと、11月の読み込みが30日分から31日分に広がり、合計が440.76 kWh増えました。ただし、APIの指定だけでは十分ではありません。GrafanaのFormat timeにも日本時間を指定し、ブラウザの設定を変えても月初の値が正しい月に入るか確認します。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "31fd770e797344a88ff5c7c7b1d2c0853d14bdcf48bafbdde51213cd848ddad0",
+      "audioSha256": "354fa7be792758f0f14c3c717bb808e733e72dc26c7ece069204b120e25e4ef8",
+      "durationSeconds": 28.839,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "追加比較で32操作のうち1操作を集計から外したのはなぜですか。残りの結果はどうでしたか。",
+      "audio": "review-question-01.mp3",
+      "audioHash": "68a0662d4341584bf64d2c64dee551128f8665b60ccc2e9d430d0d6898bd7647",
+      "audioSha256": "59c5aa324e36e759d8aebe264524b79801882f98c2d4314c0a5364f8fa29364d",
+      "durationSeconds": 7.758
+    },
+    {
+      "index": 2,
+      "text": "初稿に使われた2件の研究手順は、どのように選ばれましたか。",
+      "audio": "review-question-02.mp3",
+      "audioHash": "da45be9ba0ff26ddeed3e72b7c709f23652bdef52571954d97fbd74d8cd5d4c7",
+      "audioSha256": "4f31afd39aca51669c3cb7ce2a2105e0fb627753151bd8d01cfb4b72e2af2388",
+      "durationSeconds": 5.12
+    },
+    {
+      "index": 3,
+      "text": "PayPayのCSV全91行から、最終的に78件を登録した計算と確認手順を説明してください。",
+      "audio": "review-question-03.mp3",
+      "audioHash": "868f325962c13e032c643c0cfab9292d624d290a9245eecb1f203cee973fff64",
+      "audioSha256": "d3897c3048fb9c2db80b26d617d076f88c3d666c8cde2c91e01b101a898f2c00",
+      "durationSeconds": 8.934
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2027-01-01T03:20:37.586Z"
+}
