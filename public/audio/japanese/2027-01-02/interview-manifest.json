@@ -1,0 +1,163 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T06:03:54.760Z",
+  "audioCache": {
+    "version": 1,
+    "algorithm": "sha256"
+  },
+  "engineUrl": "http://127.0.0.1:10101",
+  "voice": {
+    "name": "morioki",
+    "style": "ノーマル",
+    "styleId": 497929760,
+    "speakerUuid": "396a746d-742f-4e43-b722-1182a7fab9af",
+    "modelVersion": "1.0.0"
+  },
+  "format": {
+    "container": "mp3",
+    "sampleRate": 44100,
+    "bitrate": "96k",
+    "channels": 1
+  },
+  "settings": {
+    "speed": 1,
+    "intonationScale": 1
+  },
+  "interview": [
+    {
+      "index": 1,
+      "type": "question",
+      "text": "Grafanaで20台の温度を7日分表示したいんですが、1時間平均にすれば安心ですか？",
+      "audio": "interview-question-01.mp3",
+      "audioHash": "ade275ca6fa827864cecc0f0b16dc30ec58a11f0534a72e43c045c4e8db74ee2",
+      "audioSha256": "2139245bd6b435382670192a9443ee02e86c7d7836ccfcda9a88a40aa26c5507",
+      "durationSeconds": 6.844
+    },
+    {
+      "index": 1,
+      "type": "answer",
+      "text": "まず、集計で減るのは読み込み件数なのか、返すデータ量なのかを確認します。記事では20台×24時間で、1時間平均でも28,800件を読み、190 RCUを使いました。ただし、既定の上限で7日分の1時間平均を求めると、HTTP 200でも12台分しか返らず、最後の1台は途中まででした。画面にはtruncatedByを表示し、要求した台数と返った台数も比べたいです。",
+      "audio": "interview-answer-01.mp3",
+      "audioHash": "494626ad1f3fdba8327d2a7280c91735d7e84f468191b616187fe21b9f231b08",
+      "audioSha256": "1b8ace4724e07aa29e8690b25cdc6b68f7b1af7d646a263c96408ec8419c0204",
+      "durationSeconds": 31.425,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 2,
+      "type": "question",
+      "text": "社内FAQで規程名の書き忘れを検出したい場合、どんな評価を用意しますか？",
+      "audio": "interview-question-02.mp3",
+      "audioHash": "353c247d9beb2d932ea299d779a3f2f6d40522ad35192088c9ff53ef4a36af96",
+      "audioSha256": "4eb93b73811c41961e14bf181a6bba8cd8d2fc50d22bccbb15982c1aa8399111",
+      "durationSeconds": 6.322
+    },
+    {
+      "index": 2,
+      "type": "answer",
+      "text": "規程にある質問なら規程名を示し、ない質問なら人事部の窓口を案内する、という基準を日本語で書きます。記事のカスタム評価器では、同じ4問に対する計8件の回答が、遵守1.0、違反0.0に分かれました。ただし、日数や金額の正しさは採点対象外です。各設定で各質問を試したのも1回だけなので、判定理由と再現性を別に確かめたいです。",
+      "audio": "interview-answer-02.mp3",
+      "audioHash": "66713327e6ed070c792b987711db35736ab5628aff1b1beec183acddc4691117",
+      "audioSha256": "25626ab5f27baf48df2c6e2372b92ae7b02452d820312a5684351887f0a5ea85",
+      "durationSeconds": 29.205,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 3,
+      "type": "question",
+      "text": "無料のDatabricksを使っているだけなのに、S3料金が増えたらどう調べますか？",
+      "audio": "interview-question-03.mp3",
+      "audioHash": "830e3d8d7df0f3e9d4189aee687cfdfb29f4762b3b50b09d456ec76bbb3da5e2",
+      "audioSha256": "e36baa81e2225bfdbdf441bb8ad710b64545dd5f05b12c6df78522343c0c2fe7",
+      "durationSeconds": 6.217
+    },
+    {
+      "index": 3,
+      "type": "answer",
+      "text": "最初にCost Explorerで、保管料と転送料、リクエスト料金を分けて見ます。記事の例では、新着ファイルがなくても1分ごとの更新で一覧の取得などが発生し、約9,000回の更新に対して1回あたり約400リクエストでした。ただし、ほかの処理も含む概算です。定期更新が不要なら、解除後にMANUALになったか確認します。",
+      "audio": "interview-answer-03.mp3",
+      "audioHash": "0ab3d43f4e448360b65d9b9fa7eafb9fd75d1b73f8bacf0ae09ba7aaa4e06dbe",
+      "audioSha256": "a4ac3916fba3108cc1e20c4f1d808285db0224d68ec8f42e6177c7ed0709b772",
+      "durationSeconds": 25.678,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 4,
+      "type": "question",
+      "text": "コスト異常を調べるAIが要エスカレーションと答えたら、すぐ担当者に対応を依頼しますか？",
+      "audio": "interview-question-04.mp3",
+      "audioHash": "2aacb378152a2c70d253d3e92cba91ab4b99b75dbd396dfee7e4b5a74b245103",
+      "audioSha256": "6b80f73f50f3226bf1b4d02d25378e0014d6cfabfe28bab6be116ca107075e35",
+      "durationSeconds": 6.583
+    },
+    {
+      "index": 4,
+      "type": "answer",
+      "text": "金額とリソースを先に確認して、対応の必要性は人が判断します。記事ではNAT Gatewayについて同じ質問を3回しても、NatGateway-Bytesの金額は毎回$1.4278でした。ただし、判定は分類なし、要エスカレーション、想定内の可能性が高い、の3通りでした。調査結果のうち、確認できた事実と対応の提案を分けて扱います。",
+      "audio": "interview-answer-04.mp3",
+      "audioHash": "eabd9553c690f5580ffcb8b41e6aaddb099696e5581afc95493697f768c1df9c",
+      "audioSha256": "c23543469254670b680c1fe8bc23e0733b640f320c4a8526658c89de1812988e",
+      "durationSeconds": 27.429,
+      "durationStatus": "ideal"
+    },
+    {
+      "index": 5,
+      "type": "question",
+      "text": "スマホで始めた開発をPCで続けたいんですが、共有のVPSを用意すれば十分でしょうか？",
+      "audio": "interview-question-05.mp3",
+      "audioHash": "a121040bb7a7b93f2fa220c48f2e1787a1b03ac073d1dde93af36087145eb7bb",
+      "audioSha256": "c3e5d8cd5084844e49cc0a4c283a0ca283d1836913d5235ccf97f0539f966df4",
+      "durationSeconds": 7.367
+    },
+    {
+      "index": 5,
+      "type": "answer",
+      "text": "同じVPS上のT3 Codeに接続すれば、端末を替えても同じ会話や作業中のファイルを使える構成にできます。記事ではAndroidとMacでその使い方を確認しています。ただし、新規VPSの構築からスマホ接続までの通し検証はしていません。また、VPSだけにある変更は復元できないので、作業の共有とは別に保存先も決めておきます。",
+      "audio": "interview-answer-05.mp3",
+      "audioHash": "25ed784d66614dd25b523091f76eb3dadf2e5b707a3f1accbfe12ed818990555",
+      "audioSha256": "de555cac289b76a7c012a7696ec29d72c742afeb39f195f7bec8538d99b92ea7",
+      "durationSeconds": 27.402,
+      "durationStatus": "ideal"
+    }
+  ],
+  "review": [
+    {
+      "index": 1,
+      "text": "maxItemsが50,000件なのに、なぜ120,560件も読み込んだのでしょうか。結果は完全でしたか？",
+      "audio": "review-question-01.mp3",
+      "audioHash": "184a6b322e91b705c161fd0314367532cefa08a38ebff47e81b00da10e4d3e38",
+      "audioSha256": "e995cafb93867222c9b69c8aff51e39d33c18f5a88851831d03693191e1cd6ce",
+      "durationSeconds": 8.255
+    },
+    {
+      "index": 2,
+      "text": "カスタム評価器で8件の点数が完全に分かれても、回答全体の品質を保証できないのはなぜですか？",
+      "audio": "review-question-02.mp3",
+      "audioHash": "089bd75a3c2dd105ec679ba46ef78be038cee51978cf78b495c8d13f1da417b3",
+      "audioSha256": "7ac74ef6d028a20615292d5ee08f52a1f9adc6fe47cc65aa4ee0581bd3db5255",
+      "durationSeconds": 7.758
+    },
+    {
+      "index": 3,
+      "text": "12月の更新1回あたり約400リクエストという数字は、どのように求めたものですか？",
+      "audio": "review-question-03.mp3",
+      "audioHash": "4c23eab63655662c55460a7931c37bb53625ccded476aab12f53b5868847d87f",
+      "audioSha256": "adfc9cfc15dfc4db2328ea3562e58b09341cca382fdbe54d6cb92f40df9c84f8",
+      "durationSeconds": 6.766
+    }
+  ],
+  "durationPolicy": {
+    "source": "ffprobe",
+    "enforceFrom": "2026-08-12",
+    "idealSeconds": [
+      24,
+      34
+    ],
+    "hardSeconds": [
+      18,
+      40
+    ],
+    "maxStoredDriftSeconds": 0.08
+  },
+  "durationMeasuredAt": "2027-01-02T06:03:56.773Z"
+}
