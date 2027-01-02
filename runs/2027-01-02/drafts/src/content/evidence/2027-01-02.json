@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "status": "reviewed",
+  "reviewedBy": "Independent automated source audit and local quote validation",
+  "reviewedAt": "2027-01-02T05:45:56.831266+00:00",
+  "scope": "Five primary captures checked for methods, results and limitations. No human review claimed.",
+  "articles": [
+    {
+      "articleId": "2027-01-02-top-1",
+      "url": "https://dev.classmethod.jp/articles/grafana-ductus-dynamodb-1000-devices-response-time-rcu/",
+      "source": "DevelopersIO",
+      "topic": "Grafana・DynamoDBの性能実測",
+      "capturedAt": "2027-01-02T09:30:48.743821+09:00",
+      "snapshotSha256": "c4ffaa7153799c904840a91f79afdd6f96cb0a2a071630f2771b3ecbc31e6526",
+      "accessNote": "台数・期間・集計を変えてDuctus APIを直接呼び、応答を受け取り終えるまでの時間とmetaの件数・RCU・打ち切りを記録した。500台未満はデバイスを替え、500台以上は31秒空けた。Grafanaで部分表示を確認し、504時はLambdaのログも調べた。",
+      "originalTitle": "[Grafana] Ductus で、1000 台分の DynamoDB の時系列を表示して、応答時間と RCU を実測してみました | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top1-fact1",
+          "kind": "source-fact",
+          "statement": "1000台が1分ごとに記録する7日分のダミーデータ、10,080,000件を用意した。",
+          "quote": "1000 台のデバイスが 1 分ごとに記録した 7 日分",
+          "locator": "L11 · 1 はじめに",
+          "conditions": "東京リージョンのDuctus v0.1.0、Lambda 512MB・arm64、Grafana 13.3.1、Infinity 4.1.5でのダミーデータ検証。APIの応答時間は各条件3回の中央値で、既定30秒のキャッシュを避けた。29秒のタイムアウトは今回の設定であり、事前集計テーブルは未検証。",
+          "usedIn": {
+            "zh": "作者准备了1000台设备每分钟记录一次、连续7天的模拟数据，共10,080,000条。",
+            "ja": "筆者は、1000台のデバイスが1分ごとに記録する7日分のダミーデータ、計10,080,000件を用意しました。"
+          }
+        },
+        {
+          "id": "top1-fact2",
+          "kind": "source-fact",
+          "statement": "既定設定の20台×24時間では28,800件を読み、190 RCUを消費した。応答時間は生データ・5分平均・1時間平均のいずれも3回の中央値で2秒以内だった。",
+          "quote": "20 台 × 24 時間までは、中央値で 2 秒以内に返りました",
+          "locator": "L449 · 5 既定の上限 (1) 結果",
+          "conditions": "東京リージョンのDuctus v0.1.0、Lambda 512MB・arm64、Grafana 13.3.1、Infinity 4.1.5でのダミーデータ検証。APIの応答時間は各条件3回の中央値で、既定30秒のキャッシュを避けた。29秒のタイムアウトは今回の設定であり、事前集計テーブルは未検証。",
+          "usedIn": {
+            "zh": "默认设置下，20台设备查询24小时读取28,800条记录，消耗190 RCU，三种查询各测3次，响应时间中位数均在2秒以内。",
+            "ja": "既定設定の20台×24時間では、28,800件を読み、190 RCUを消費しました。",
+            "interview": "まず、集計で減るのは読み込み件数なのか、返すデータ量なのかを確認します。記事では20台×24時間で、1時間平均でも28,800件を読み、190 RCUを使いました。ただし、既定の上限で7日分の1時間平均を求めると、HTTP 200でも12台分しか返らず、最後の1台は途中まででした。画面にはtruncatedByを表示し、要求した台数と返った台数も比べたいです。"
+          }
+        },
+        {
+          "id": "top1-fact3",
+          "kind": "source-fact",
+          "statement": "既定設定の20台×7日の1時間平均は、HTTP 200でも打ち切られ、20台中12台分しか返らなかった。",
+          "quote": "20 台のうち 12 台分でした",
+          "locator": "L498 · 5 既定の上限 (3) 打ち切り",
+          "conditions": "東京リージョンのDuctus v0.1.0、Lambda 512MB・arm64、Grafana 13.3.1、Infinity 4.1.5でのダミーデータ検証。APIの応答時間は各条件3回の中央値で、既定30秒のキャッシュを避けた。29秒のタイムアウトは今回の設定であり、事前集計テーブルは未検証。",
+          "usedIn": {
+            "zh": "默认设置下，20台设备查询7天的1小时平均值时，HTTP 200响应实际只包含12台的数据。",
+            "ja": "既定設定の20台×7日の1時間平均は、HTTP 200でも打ち切られ、12台分しか返りませんでした。"
+          }
+        },
+        {
+          "id": "top1-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top1-fact1",
+            "top1-fact3"
+          ],
+          "usedIn": {
+            "zh": "设计设备监控仪表盘时，需要同时估算查询延迟、读取费用和数据完整性，避免把缺少设备数据的图表误认为完整结果。",
+            "ja": "Grafanaで多数のデバイスを監視するとき、表示の遅れとデータの欠落を区別するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-02-top-2",
+      "url": "https://dev.classmethod.jp/articles/agentcore-evaluations-custom-evaluator-answer-rules/",
+      "source": "DevelopersIO",
+      "topic": "AIエージェントの独自ルール評価",
+      "capturedAt": "2027-01-02T09:30:47.808499+09:00",
+      "snapshotSha256": "7b5d53671799ed53e5d0ed4a5753060e576df226a1f6a10d705d9006fac7b6e5",
+      "accessNote": "1問ごとに新しいセッションを使い、プレイグラウンドで回答指示だけを切り替えた。CloudWatchで8件のトレースを照合し、日本語の採点手順に沿った理由と、組み込み評価器3つの点数を確認した。",
+      "originalTitle": "独自の回答ルールは採点できる？AgentCore Evaluationsのカスタム評価器で検証してみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top2-fact1",
+          "kind": "source-fact",
+          "statement": "同じ4問について、回答ルールを守る設定と破る設定で4件ずつ、計8件の回答を用意した。",
+          "quote": "回答ルールを守った回答と破った回答を4件ずつ用意し",
+          "locator": "L33 · 今回のゴール",
+          "conditions": "4問×2設定の計8件で、同じ設定・同じ質問の繰り返しはない。採点対象は指定した回答ルールだけで、日数・金額の正しさや丁寧さ、役立ち度は対象外。内線1234は架空で、境界例・採点のばらつき・実運用の料金は未評価。",
+          "usedIn": {
+            "zh": "作者让同一组4个问题分别在遵守规则和故意违反规则的设置下生成回答，各4条，共8条。",
+            "ja": "筆者は同じ4問について、回答ルールを守る設定と破る設定で4件ずつ、計8件の回答を集めました。"
+          }
+        },
+        {
+          "id": "top2-fact2",
+          "kind": "source-fact",
+          "statement": "オンライン評価では、最後の質問を送信してから結果が記録されるまで7分52秒かかった。",
+          "quote": "最後の質問を送ってから結果が書き込まれるまで7分52秒",
+          "locator": "L145 · 検証1: 回答ルールを守った回答と破った回答／点数を見る",
+          "conditions": "4問×2設定の計8件で、同じ設定・同じ質問の繰り返しはない。採点対象は指定した回答ルールだけで、日数・金額の正しさや丁寧さ、役立ち度は対象外。内線1234は架空で、境界例・採点のばらつき・実運用の料金は未評価。",
+          "usedIn": {
+            "zh": "本次在线评估从发送最后一个问题到记录结果耗时7分52秒。",
+            "ja": "オンライン評価では、最後の質問を送ってから結果が書き込まれるまで7分52秒かかりました。",
+            "interview": "規程にある質問なら規程名を示し、ない質問なら人事部の窓口を案内する、という基準を日本語で書きます。記事のカスタム評価器では、同じ4問に対する計8件の回答が、遵守1.0、違反0.0に分かれました。ただし、日数や金額の正しさは採点対象外です。各設定で各質問を試したのも1回だけなので、判定理由と再現性を別に確かめたいです。"
+          }
+        },
+        {
+          "id": "top2-fact3",
+          "kind": "source-fact",
+          "statement": "カスタム評価器は8件すべてを遵守1.0、違反0.0に分けたが、選んだ組み込み評価器3つでは点数だけで違反を見分けられなかった。",
+          "quote": "守った回答は1.0、破った回答は0.0に分かれました",
+          "locator": "L203 · 最後に",
+          "conditions": "4問×2設定の計8件で、同じ設定・同じ質問の繰り返しはない。採点対象は指定した回答ルールだけで、日数・金額の正しさや丁寧さ、役立ち度は対象外。内線1234は架空で、境界例・採点のばらつき・実運用の料金は未評価。",
+          "usedIn": {
+            "zh": "自定义评估器将8条回答全部分为遵守1.0和违反0.0，但所选3个内置评估器均无法仅凭分数识别违规。",
+            "ja": "カスタム評価器は8件すべてを遵守1.0、違反0.0に分けましたが、組み込みの評価器3つでは点数だけで違反を見分けられませんでした。"
+          }
+        },
+        {
+          "id": "top2-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top2-fact1",
+            "top2-fact3"
+          ],
+          "usedIn": {
+            "zh": "评估企业内部问答助手时，可以将业务规则遵守情况与答案正确性分开，发现通用评分无法揭示的违规回答。",
+            "ja": "社内FAQの回答が正しくても、根拠の提示や問い合わせ先の案内が抜ける問題を発見するためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-02-top-3",
+      "url": "https://dev.classmethod.jp/articles/databricks-free-edition-s3-cost-increase/",
+      "source": "DevelopersIO",
+      "topic": "S3料金急増の原因調査",
+      "capturedAt": "2027-01-02T09:30:50.935732+09:00",
+      "snapshotSha256": "61652bc47a04a94b089fc074491e900a115ba060301da0a27821a2bccff2a9e9",
+      "accessNote": "Cost Explorerの使用タイプ・操作別料金とIAMロールの利用状況から接続元を絞り、Databricksの請求・パイプライン・監査ログを照合した。起動待ちの平均は2025年7月の370.8秒に対し2026年12月は18.1秒で、定期更新解除後はMANUAL表示を確認した。",
+      "originalTitle": "身に覚えのないS3の料金増加の原因はDatabricks Free Editionに残した1分ごとの更新だった話 | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top3-fact1",
+          "kind": "source-fact",
+          "statement": "検証用AWSアカウントのS3料金は、2026年11月の$0.96から12月の$16.84に増えた。",
+          "quote": "2026年11月の$0.96に対して、12月は$16.84",
+          "locator": "L20 · 起きていたこと",
+          "conditions": "単一の検証用AWSアカウントで、オハイオのDatabricksと東京のS3を使った事例。ログインと再開の一致は観察されたが、再開条件は公式資料で未確認。起動待ちが短くなった理由も不明で、更新あたりのリクエスト数は他の処理を含む概算。",
+          "usedIn": {
+            "zh": "作者的测试用AWS账户中，S3费用从2026年11月的0.96美元增至12月的16.84美元。",
+            "ja": "筆者の検証用AWSアカウントでは、S3料金が2026年11月の$0.96から12月の$16.84に増えました。"
+          }
+        },
+        {
+          "id": "top3-fact2",
+          "kind": "source-fact",
+          "statement": "新着ファイルがなくても一覧取得やDeltaログなどの読み書きが発生した。12月の約9,000回の更新を分母にすると、他の処理分も含む概算で1回あたり約400リクエストだった。",
+          "quote": "1回の更新で約400回のリクエスト",
+          "locator": "L268 · 1分ごとの更新では、毎回S3へのアクセスが発生する",
+          "conditions": "単一の検証用AWSアカウントで、オハイオのDatabricksと東京のS3を使った事例。ログインと再開の一致は観察されたが、再開条件は公式資料で未確認。起動待ちが短くなった理由も不明で、更新あたりのリクエスト数は他の処理を含む概算。",
+          "usedIn": {
+            "zh": "即使没有新文件，更新仍会列出源目录并读写Delta日志等数据；以12月约9,000次更新计算，平均每次约400个S3请求。",
+            "ja": "新着ファイルがなくても、1分ごとの更新で一覧の取得やDeltaログなどの読み書きが発生しました。",
+            "interview": "最初にCost Explorerで、保管料と転送料、リクエスト料金を分けて見ます。記事の例では、新着ファイルがなくても1分ごとの更新で一覧の取得などが発生し、約9,000回の更新に対して1回あたり約400リクエストでした。ただし、ほかの処理も含む概算です。定期更新が不要なら、解除後にMANUALになったか確認します。"
+          }
+        },
+        {
+          "id": "top3-fact3",
+          "kind": "source-fact",
+          "statement": "テーブルを削除せずに定期更新だけを解除し、スケジュール表示がMANUALになったことを確認した。",
+          "quote": "テーブルは残して、定期更新だけを止めます",
+          "locator": "L274 · 対処：スケジュールを削除する",
+          "conditions": "単一の検証用AWSアカウントで、オハイオのDatabricksと東京のS3を使った事例。ログインと再開の一致は観察されたが、再開条件は公式資料で未確認。起動待ちが短くなった理由も不明で、更新あたりのリクエスト数は他の処理を含む概算。",
+          "usedIn": {
+            "zh": "作者保留了流式表，只取消定期更新，并确认更新计划显示为MANUAL。",
+            "ja": "筆者はテーブルを残してDROP SCHEDULEで定期更新だけを解除し、Refresh ScheduleがMANUALになったことを確認しました。"
+          }
+        },
+        {
+          "id": "top3-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top3-fact1",
+            "top3-fact3"
+          ],
+          "usedIn": {
+            "zh": "排查对象存储账单时，不能只查看存储容量，还要追踪外部平台留下的定时任务、请求次数和跨区域传输费用。",
+            "ja": "無料の外部サービスにつないだAWSリソースで、使っていないつもりの期間に料金が増えた原因を調べるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-02-top-4",
+      "url": "https://dev.classmethod.jp/articles/202701-mitsuguchi-ops-agent-for-finops-kensho-02/",
+      "source": "DevelopersIO",
+      "topic": "FinOpsエージェントの原因特定精度",
+      "capturedAt": "2027-01-02T09:30:53.546758+09:00",
+      "snapshotSha256": "9df47eec3d92653c2a3e07cbbeef1dde0f4f8d37bab0c8cf328becd9835c7eca",
+      "accessNote": "EC2は自動調査、残り3件は日付指定の手動調査で、サービス・使用タイプ・リソース・金額・削減案の5点を確認した。金額はCost Explorerと照合し、NATのみ別チャットで3回試した。",
+      "originalTitle": "仕込んだ4つのコスト異常の原因を、Ops Agent for FinOps は当てられるか確かめてみた | DevelopersIO",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top4-fact1",
+          "kind": "source-fact",
+          "statement": "原因が既知のNAT Gateway、大きなEC2、未接続EBS、CloudWatch Logsの4パターンで調査結果を照合した。",
+          "quote": "原因が分かっているコスト異常を4種類",
+          "locator": "L20 · はじめに",
+          "conditions": "2026年12月時点のバージニア北部のプレビューを、履歴の少ないメンバーアカウントで検証した。名前に原因のヒントがあり、同じ質問を3回試したのはNATだけ。金額は確定前で、組織全体や日付を指定しない質問は未検証。Slack投稿は承認不要だが、Jira課題作成はチャットでは承認が必要で、自動化では設定時に事前承認する。停止・削除は人が判断し、Agentは実行しない。",
+          "usedIn": {
+            "zh": "作者设置了4种原因已知的成本异常，分别涉及NAT Gateway、大规格EC2、未挂载的EBS和CloudWatch Logs。",
+            "ja": "筆者は原因が分かっているNAT Gateway、大きなEC2、未接続のEBS、CloudWatch Logsの4パターンで、Agentの回答を実際の値と照らしました。"
+          }
+        },
+        {
+          "id": "top4-fact2",
+          "kind": "source-fact",
+          "statement": "Cost Anomaly Detectionが検知したのは4件中1件のEC2だけで、残る3件は日付を指定して手動調査した。4件ともサービス・使用タイプ・金額・リソースが一致した。",
+          "quote": "検知されなかった3つ（NAT、EBS、CloudWatch",
+          "locator": "L37 · 先に結論",
+          "conditions": "2026年12月時点のバージニア北部のプレビューを、履歴の少ないメンバーアカウントで検証した。名前に原因のヒントがあり、同じ質問を3回試したのはNATだけ。金額は確定前で、組織全体や日付を指定しない質問は未検証。Slack投稿は承認不要だが、Jira課題作成はチャットでは承認が必要で、自動化では設定時に事前承認する。停止・削除は人が判断し、Agentは実行しない。",
+          "usedIn": {
+            "zh": "Cost Anomaly Detection只检出4例中的EC2，其余3例由作者指定日期手动调查，4例的服务、使用类型、金额和资源均与核对结果一致。",
+            "ja": "Cost Anomaly Detectionが検知したのは4件中EC2の1件だけで、残り3件は日付を指定して手動で調べました。",
+            "interview": "金額とリソースを先に確認して、対応の必要性は人が判断します。記事ではNAT Gatewayについて同じ質問を3回しても、NatGateway-Bytesの金額は毎回$1.4278でした。ただし、判定は分類なし、要エスカレーション、想定内の可能性が高い、の3通りでした。調査結果のうち、確認できた事実と対応の提案を分けて扱います。"
+          }
+        },
+        {
+          "id": "top4-fact3",
+          "kind": "source-fact",
+          "statement": "NATについて同じ質問を別のチャットで3回すると、判定は分類なし、要エスカレーション、想定内の変動の可能性が高い、に分かれた。",
+          "quote": "判定が、回ごとに変わりました",
+          "locator": "L328 · Agent がうまく扱えなかったこと",
+          "conditions": "2026年12月時点のバージニア北部のプレビューを、履歴の少ないメンバーアカウントで検証した。名前に原因のヒントがあり、同じ質問を3回試したのはNATだけ。金額は確定前で、組織全体や日付を指定しない質問は未検証。Slack投稿は承認不要だが、Jira課題作成はチャットでは承認が必要で、自動化では設定時に事前承認する。停止・削除は人が判断し、Agentは実行しない。",
+          "usedIn": {
+            "zh": "针对NAT Gateway，作者在不同会话中重复同一问题3次，得到未分类、需要升级处理、很可能属于预期波动三种判断。",
+            "ja": "NAT Gatewayについて別のチャットで同じ質問を3回すると、判定は分類なし、要エスカレーション、想定内の変動の可能性が高い、に分かれました。"
+          }
+        },
+        {
+          "id": "top4-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top4-fact1",
+            "top4-fact3"
+          ],
+          "usedIn": {
+            "zh": "引入自动化成本调查工具前，需要分别验证异常检出能力、事实提取精度和处置建议的一致性，明确人工决策的边界。",
+            "ja": "コスト異常の調査をAIに任せるとき、事実の確認と対応の判断をどこで分けるか決めるためです。"
+          }
+        }
+      ]
+    },
+    {
+      "articleId": "2027-01-02-top-5",
+      "url": "https://zenn.dev/pagoragi/articles/t3-code-vps-ai-workspace",
+      "source": "Zenn",
+      "topic": "VPS上の個人用AI開発環境",
+      "capturedAt": "2027-01-02T09:30:49.684172+09:00",
+      "snapshotSha256": "5c44fa9cd0ba78b02011619452613868ed4666f3fc9c6648492fdb49f51b8021",
+      "accessNote": "AndroidとMacで同じ会話を開き、承認待ちのBを候補から外す処理を確認した。承認待ちの解除時にBが戻ることと、記録順を逆にしても除外できることを試し、別途、共有DBを参照する場合としない場合の回答を比較した。",
+      "originalTitle": "開発・情報収集・記憶共有まで、T3 CodeとVPSで作る個人用AI環境",
+      "access": "full",
+      "claims": [
+        {
+          "id": "top5-fact1",
+          "kind": "source-fact",
+          "statement": "Linux VPSにT3 Codeサーバーと開発・設計ツールを置き、スマホとPCから操作する構成にした。",
+          "quote": "Linux VPSにT3 Codeサーバーと",
+          "locator": "L16 · 導入（第1章の前）",
+          "conditions": "筆者個人の構成で、記憶共有の比較は同じ質問を新規会話2つで試した例。レビューだけを頼んでも書き込み権限は変わらないため、実資料を扱う前に権限と自動許可の範囲を確認する。認証情報や不要な個人情報は記録対象外で、VPS全体のバックアップはない。",
+          "usedIn": {
+            "zh": "作者在Linux VPS上安装T3 Code服务器及开发、设计工具，由手机和电脑远程操作。",
+            "ja": "筆者はLinux VPSにT3 Codeサーバーと開発・設計ツールを置き、スマホとPCから操作する構成にしました。"
+          }
+        },
+        {
+          "id": "top5-fact2",
+          "kind": "source-fact",
+          "statement": "新規会話2つで同じ質問を比べた。参照なしでは理由が分からないと答え、共有DBを参照した方は以前の不満の理由を答え、根拠として発言記録7件を挙げた。",
+          "quote": "根拠として私の発言記録を7件挙げていました",
+          "locator": "L92 · 2.2 AIエージェント間で記憶を共有する",
+          "conditions": "筆者個人の構成で、記憶共有の比較は同じ質問を新規会話2つで試した例。レビューだけを頼んでも書き込み権限は変わらないため、実資料を扱う前に権限と自動許可の範囲を確認する。認証情報や不要な個人情報は記録対象外で、VPS全体のバックアップはない。",
+          "usedIn": {
+            "zh": "作者在两个新会话中提出同一问题，不允许查阅旧记录时，Claude Code无法解释此前的不满；允许查询共享数据库后，它说明了原因，并列出7条发言记录作为依据。",
+            "ja": "筆者はClaude Codeの新しい会話を2つ開き、以前の記事レビューに不満を持った理由を同じ質問で比べました。",
+            "interview": "同じVPS上のT3 Codeに接続すれば、端末を替えても同じ会話や作業中のファイルを使える構成にできます。記事ではAndroidとMacでその使い方を確認しています。ただし、新規VPSの構築からスマホ接続までの通し検証はしていません。また、VPSだけにある変更は復元できないので、作業の共有とは別に保存先も決めておきます。"
+          }
+        },
+        {
+          "id": "top5-fact3",
+          "kind": "source-fact",
+          "statement": "稼働中のVPSではAndroidとMacから同じ会話を開いたが、新規VPSの構築からスマホ実機接続までの一連の手順は未検証だった。",
+          "quote": "スマホ実機の接続までの通し検証はしていません",
+          "locator": "L219 · 付録｜自分の環境で試す／VPSで試す場合（Linux）",
+          "conditions": "筆者個人の構成で、記憶共有の比較は同じ質問を新規会話2つで試した例。レビューだけを頼んでも書き込み権限は変わらないため、実資料を扱う前に権限と自動許可の範囲を確認する。認証情報や不要な個人情報は記録対象外で、VPS全体のバックアップはない。",
+          "usedIn": {
+            "zh": "作者在运行中的VPS上用Android和Mac打开了同一会话，但未从新建VPS到连接真实手机完整验证附录中的全部步骤。",
+            "ja": "筆者は稼働中のVPSでAndroidとMacから同じ会話を開きましたが、新規VPSの構築からスマホ実機の接続までの通し検証はしていません。"
+          }
+        },
+        {
+          "id": "top5-reading",
+          "kind": "author-interpretation",
+          "statement": "Application to engineering interviews inferred from the cited conditions and results.",
+          "conditions": "Editorial interpretation. No new experiment.",
+          "basedOn": [
+            "top5-fact1",
+            "top5-fact3"
+          ],
+          "usedIn": {
+            "zh": "希望在手机和电脑之间切换开发任务时，可以把工作目录、运行工具和必要的决策记录集中管理，同时控制AI能够读取和修改的内容。",
+            "ja": "複数の端末やAIエージェントで開発を続けるとき、ファイルだけでなく過去の判断理由も引き継ぐためです。"
+          }
+        }
+      ]
+    }
+  ]
+}
